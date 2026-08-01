@@ -1,6 +1,6 @@
 # Vivergia - Runbook Dogane: stato fasi
 
-Ultimo aggiornamento: 2026-08-01 18:28 CEST.
+Ultimo aggiornamento: 2026-08-01 19:02 CEST.
 
 ## FASE 0 - Orientamento e baseline
 
@@ -166,8 +166,80 @@ Commit:
 
 - Chiusura Fase 2: commit `modello dati e seed`.
 
+## FASE 3 - Motore agganciato dietro API / XML annuale conforme
+
+Stato: completata.
+
+Cosa e' cambiato:
+
+- Ritirato `bozza-vivergia-0.2` per l'XML annuale.
+- `motore-dogane/genera.py` ora genera:
+  - XML annuale ADM con root `EnergiaElettrica` e namespace dello XSD 2021;
+  - XML semestrale 2026 provvisorio ed etichettato;
+  - PDF invariato.
+- Il backend in `backend/motore_bridge.py` applica la policy:
+  - impianto `<=20 kW`: classificazione `sotto_soglia_non_dovuta`, PDF si',
+    XML accise no;
+  - periodo `ANNO` e impianto `>20 kW`: XML ADM generato e validato contro
+    `XSD_CORRENTE` (`EnergiaElettrica_2021.xsd`);
+  - periodo `SEM1/SEM2`: XML provvisorio, non validato contro XSD 2021.
+- Il caso sintetico 45 kW annuale usa i dati storici del motore:
+  produzione/immessa mensile del demo 45 kW, con accisa `187.88` e saldo
+  `211.12`.
+- Gli identificativi ADM seed sono ben formati ma fittizi; lo snapshot e il
+  commento XML li etichettano come placeholder per il caso sintetico.
+- Aggiunto `tests/test_phase3_xml.py`.
+
+Mapping XML annuale:
+
+- Ordine elementi da XSD: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`.
+- `A`: produzione totale da contatore produzione.
+- `E`: quota assoggettata/autoconsumo.
+- `G`: energia immessa/ceduta in rete.
+- `P`: liquidazione accisa, capitolo `1411`, articolo `01`, aliquota convertita
+  in euro/kWh come richiesto da `decimal1_7`.
+- `Q`: riepilogo saldo accisa per ambito.
+
+Test:
+
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`.
+- `.venv/bin/python -m pytest -q tests/test_phase3_xml.py` -> `3 passed`.
+- `.venv/bin/python -m pytest -q tests` -> `24 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend motore-dogane` -> ok.
+
+Validazione XML:
+
+- Caso `SINTETICO - Officina FV 45 kW annuale`:
+  - XML annuale generato: si';
+  - validazione contro `EnergiaElettrica_2021.xsd`: si';
+  - root: `EnergiaElettrica`;
+  - ordine elementi validato: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`;
+  - regressione: accisa `187.88`, saldo `211.12`.
+- Caso semestrale 2026:
+  - XML provvisorio generato;
+  - validazione XSD 2021 non forzata;
+  - regressione: accisa `94.50`, saldo `44.50`.
+- Sei fixture sotto soglia:
+  - classificate `sotto_soglia_non_dovuta`;
+  - accisa `0.00`;
+  - nessun XML accise generato.
+
+Domande aperte / gap:
+
+- XSD semestrale 2026 da recuperare da Area Riservata ADM o da inDogana.
+- Conferma doganalista su aliquota, diritto licenza ed esenzione FV.
+- Identificativi ADM reali, comune/provincia/indirizzo ADM e codice catastale
+  vanno sostituiti ai placeholder prima di qualsiasi invio reale.
+- Mappatura semantica completa dei righi P/Q da confermare con doganalista o
+  documentazione ADM/Toolbox.
+
+Commit:
+
+- Chiusura Fase 3: commit `xml annuale ADM validato`.
+
 ## Prossima fase
 
-FASE 3 - Motore agganciato dietro API / XML annuale conforme.
+FASE 4 - Macchina a stati + audit trail.
 
 Da iniziare solo dopo ok esplicito di Loris.

@@ -27,7 +27,9 @@ Principio legale di partenza: **il cliente resta il dichiarante**. Vivergia prep
 `motore-dogane/`:
 - `modello.py`: dataclass `Titolare`, `Impianto`, `Contatore`, `MeseEnergia`, `Dichiarazione` (con `periodo` ∈ {ANNO, SEM1, SEM2} e `acconti_versati_eur`), e `Dichiarazione.valida()` (soglia 20 kW, coerenza mesi/periodo, immessa ≤ prodotta).
 - `calcolo.py`: `calcola(d, aliquota=12.50, quota_esente_kwh=0.0, diritto_licenza_eur=None) -> RisultatoCalcolo` (autoconsumo, assoggettata, accisa, diritto, acconti, saldo, quadri A/E/G/P/Q, proprietà `a_debito`).
-- `genera.py`: `genera_xml(...)` (schema bozza "bozza-vivergia-0.2") + `genera_pdf(...)` (weasyprint).
+- `genera.py`: `genera_xml(...)` annuale ADM `EnergiaElettrica_2021.xsd`
+  tramite backend, semestrale 2026 provvisorio etichettato + `genera_pdf(...)`
+  (weasyprint).
 - `test_calcolo.py`: 11 test verdi. Mantienili verdi.
 
 ## 4. Stack (proposto, adattabile)

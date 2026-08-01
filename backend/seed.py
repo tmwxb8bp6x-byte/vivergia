@@ -31,7 +31,20 @@ SYNTHETIC_ANNUAL_CASE = {
     "anno_imposta": 2026,
     "periodo": "ANNO",
     "acconti_versati_eur": 0.0,
-    "letture": [{"mese": month, "prodotta_kwh": 1000.0, "immessa_kwh": 700.0} for month in range(1, 13)],
+    "letture": [
+        {"mese": 1, "prodotta_kwh": 1800.0, "immessa_kwh": 1260.0},
+        {"mese": 2, "prodotta_kwh": 2400.0, "immessa_kwh": 1680.0},
+        {"mese": 3, "prodotta_kwh": 3600.0, "immessa_kwh": 2520.0},
+        {"mese": 4, "prodotta_kwh": 4800.0, "immessa_kwh": 3360.0},
+        {"mese": 5, "prodotta_kwh": 6000.0, "immessa_kwh": 4200.0},
+        {"mese": 6, "prodotta_kwh": 6600.0, "immessa_kwh": 4620.0},
+        {"mese": 7, "prodotta_kwh": 6900.0, "immessa_kwh": 4830.0},
+        {"mese": 8, "prodotta_kwh": 6300.0, "immessa_kwh": 4410.0},
+        {"mese": 9, "prodotta_kwh": 4800.0, "immessa_kwh": 3360.0},
+        {"mese": 10, "prodotta_kwh": 3300.0, "immessa_kwh": 2310.0},
+        {"mese": 11, "prodotta_kwh": 2100.0, "immessa_kwh": 1470.0},
+        {"mese": 12, "prodotta_kwh": 1500.0, "immessa_kwh": 1050.0},
+    ],
 }
 
 
@@ -233,14 +246,17 @@ def _get_or_create_dichiarazione(session: Session, titolare_id: int, impianto_id
 
 
 def _ensure_letture(session: Session, dichiarazione_id: int, readings: Iterable[Dict]) -> None:
-    existing_months = {
-        item.mese
+    existing = {
+        item.mese: item
         for item in session.query(models.LetturaMese)
         .filter(models.LetturaMese.dichiarazione_id == dichiarazione_id)
         .all()
     }
     for reading in readings:
-        if reading["mese"] not in existing_months:
+        if reading["mese"] in existing:
+            existing[reading["mese"]].prodotta_kwh = reading["prodotta_kwh"]
+            existing[reading["mese"]].immessa_kwh = reading["immessa_kwh"]
+        else:
             session.add(models.LetturaMese(dichiarazione_id=dichiarazione_id, **reading))
 
 

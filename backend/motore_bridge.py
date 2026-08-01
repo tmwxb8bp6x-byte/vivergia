@@ -1,12 +1,12 @@
 import dataclasses
 import json
 import sys
-from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import models
 from .config import MOTORE_DOGANE_DIR
 from .storage import storage
+from .validators.adm_xml import XSD_CORRENTE, validate_energia_elettrica_xml
 
 
 if str(MOTORE_DOGANE_DIR) not in sys.path:
@@ -70,7 +70,7 @@ def validation_errors(record: models.Dichiarazione) -> List[str]:
     return errors
 
 
-def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, str]:
+def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, Optional[str]]:
     declaration = build_motore_declaration(record)
     quota_esente = None
     diritto = None
@@ -83,12 +83,32 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
     snapshot = dataclasses.asdict(result)
     snapshot["a_debito"] = result.a_debito
     snapshot["obbligo_officina"] = obbligo_officina
-    snapshot["schema_version"] = "bozza-vivergia-0.2"
+    snapshot["classificazione_dogane"] = "officina_elettrica_accise" if obbligo_officina else "sotto_soglia_non_dovuta"
     snapshot["canale_invio"] = record.canale_invio
 
-    xml_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}.xml")
     pdf_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}.pdf")
-    genera_xml(declaration, result, str(storage.path(xml_ref)))
     genera_pdf(declaration, result, str(storage.path(pdf_ref)))
-    return json.loads(json.dumps(snapshot, default=str)), pdf_ref, xml_ref
 
+    xml_ref: Optional[str] = None
+    if not obbligo_officina:
+        snapshot["schema_version"] = None
+        snapshot["xml_status"] = "NON_GENERATO_SOTTO_SOGLIA_ACCISA_NON_DOVUTA"
+        snapshot["xml_validato"] = False
+    elif record.periodo == "ANNO":
+        xml_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}-adm-2021.xml")
+        genera_xml(declaration, result, str(storage.path(xml_ref)))
+        validate_energia_elettrica_xml(storage.path(xml_ref))
+        snapshot["schema_version"] = XSD_CORRENTE.name
+        snapshot["xml_status"] = "XML_ANNUALE_ADM_VALIDATO"
+        snapshot["xml_validato"] = True
+        snapshot["xml_schema"] = XSD_CORRENTE.name
+        snapshot["identificativi_adm_placeholder"] = "SINTETICO" in record.titolare.denominazione.upper()
+    else:
+        xml_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}-semestrale-2026-provvisorio.xml")
+        genera_xml(declaration, result, str(storage.path(xml_ref)))
+        snapshot["schema_version"] = "provvisorio-vivergia-semestrale-2026"
+        snapshot["xml_status"] = "SEMESTRALE_2026_PROVVISORIO_NON_VALIDATO"
+        snapshot["xml_validato"] = False
+        snapshot["xml_schema"] = None
+
+    return json.loads(json.dumps(snapshot, default=str)), pdf_ref, xml_ref

@@ -34,6 +34,11 @@ Funzionante in locale:
   - porta dev fissata a `127.0.0.1:8765`;
   - seed idempotente con 6 fixture sotto soglia e 1 caso sintetico annuale
     >20 kW.
+- Fase 3 XML:
+  - annuale >20 kW generato come root ADM `EnergiaElettrica`;
+  - validazione annuale contro `XSD_CORRENTE`;
+  - sotto soglia classificato `sotto_soglia_non_dovuta`, senza XML accise;
+  - semestrale 2026 provvisorio e non validato contro XSD 2021.
 
 ## Regola legale
 
@@ -93,11 +98,13 @@ Copertura attuale:
   bozza Vivergia non e' ancora conforme ADM.
 - Seed DB Fase 2: righe SQLAlchemy -> oggetti dominio del motore; 6 fixture
   sotto soglia senza accisa e 1 sintetico annuale >20 kW con accisa/diritto.
+- Fase 3 XML: regressione annuale `187.88/211.12`, regressione semestrale
+  `94.50/44.50`, XML annuale validato, sotto soglia senza XML.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`
-- `.venv/bin/python -m pytest -q tests` -> `21 passed`
+- `.venv/bin/python -m pytest -q tests` -> `24 passed`
 
 ## Modello dati
 
@@ -163,6 +170,22 @@ conferma definitiva del tracciato semestrale 2026.
 Regola Fase 3: validare l'XML annuale contro `EnergiaElettrica_2021.xsd`.
 Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD
 specifico da Area Riservata ADM o da inDogana.
+
+Mapping annuale implementato:
+
+- root: `EnergiaElettrica`, namespace ADM.
+- ordine XSD: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`.
+- `Dich`: `CodDitta`, `TipoSogg=L`, `CodAtt=02`, comune/provincia/indirizzo
+  ADM placeholder validi per i seed.
+- `A`: produzione totale.
+- `E`: quota assoggettata/autoconsumo.
+- `G`: energia immessa/ceduta in rete.
+- `P`: liquidazione accisa con capitolo `1411`, articolo `01`, aliquota
+  convertita in euro/kWh per il tipo `decimal1_7`.
+- `Q`: riepilogo saldo accisa per ambito.
+
+Nota: gli identificativi ADM del caso sintetico sono ben formati ma fittizi,
+etichettati nello snapshot e in commento XML. Non usarli in invio reale.
 
 ## Endpoint principali
 

@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 18:28 CEST.
+Stato aggiornato: 2026-08-01 19:02 CEST.
 
 ## Dogane mini-app reale
 
@@ -36,6 +36,9 @@ Implementato:
   XSD pubblico ADM 2024 copiato in `backend/schema/`, validatore XML aggiunto.
 - Fase 2 DB/seed: SQLAlchemy confermato, porta dev `8765`, seed idempotente con
   6 fixture sotto soglia + 1 caso sintetico annuale >20 kW.
+- Fase 3 XML: annuale >20 kW generato come `EnergiaElettrica` e validato
+  contro `EnergiaElettrica_2021.xsd`; semestrale 2026 provvisorio; sotto soglia
+  senza XML accise.
 
 Verifica:
 
@@ -44,7 +47,7 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `11 passed`; suite completa `21 passed`.
+Ultimo esito: motore `11 passed`; suite completa `24 passed`.
 
 Seed locale:
 
@@ -68,15 +71,15 @@ Ambiente locale:
 - Costante applicativa corrente: `XSD_CORRENTE` in
   `backend/validators/adm_xml.py`.
 - Fonte pubblica verificata: ZIP ADM 2024 con `EnergiaElettrica_2021.xsd`.
-- In Fase 3 l'XML annuale andra' validato contro `EnergiaElettrica_2021.xsd`.
-- Il semestrale 2026 resta provvisorio ed etichettato: non forzare la
-  validazione finche' non arriva lo schema corretto.
+- L'XML annuale viene validato contro `EnergiaElettrica_2021.xsd`.
+- Il semestrale 2026 resta provvisorio ed etichettato: la validazione non viene
+  forzata finche' non arriva lo schema corretto.
 - I riferimenti semestrali 2026 sono pubblici, ma senza XSD pubblico trovato.
 - ADM indica che la documentazione tecnica successiva al 2024 e' in Area
   Riservata/Toolbox: serve accesso operatore per confermare lo schema piu'
   recente.
-- L'XML generato oggi da Vivergia resta `bozza-vivergia-0.2`; la conversione a
-  XML ADM valido e' lavoro della Fase 3.
+- `bozza-vivergia-0.2` e' ritirato per l'annuale. Resta solo il tracciato
+  provvisorio semestrale 2026, etichettato.
 
 ## Blocchi esterni non inventabili
 

@@ -1,6 +1,6 @@
 # Stato operativo Vivergia
 
-Ultimo aggiornamento: 2026-08-01 18:28 CEST.
+Ultimo aggiornamento: 2026-08-01 19:02 CEST.
 
 ## Decisioni ferme
 
@@ -43,7 +43,7 @@ Ultimo aggiornamento: 2026-08-01 18:28 CEST.
   - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-    `.venv/bin/python -m pytest -q tests` -> 21 passed.
+    `.venv/bin/python -m pytest -q tests` -> 24 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
@@ -59,6 +59,10 @@ Ultimo aggiornamento: 2026-08-01 18:28 CEST.
   - Fase 2 completata: SQLAlchemy confermato, seed idempotente con 6 fixture
     sotto soglia + 1 caso sintetico annuale >20 kW; conversione DB -> motore
     coperta da test.
+  - Fase 3 completata: annuale >20 kW genera XML ADM `EnergiaElettrica`
+    validato contro `EnergiaElettrica_2021.xsd`; sotto soglia non genera XML
+    accise; semestrale 2026 resta provvisorio non validato; regressioni
+    `187.88/211.12` e `94.50/44.50` coperte da test.
 - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,
@@ -148,6 +152,5 @@ Quando arrivano i file:
 8. aggiornare `vivergia-gestionale-installatori.html` con i casi reali validati
    e con gli esiti effettivi dei test API inDogana/inSun.
 
-Per la slice Dogane, il prossimo passo tecnico e' FASE 2 del runbook solo dopo
-ok esplicito: FASE 3, motore agganciato dietro API e XML annuale conforme allo
-schema corrente.
+Per la slice Dogane, il prossimo passo tecnico e' FASE 4, macchina a stati +
+audit trail, solo dopo ok esplicito.

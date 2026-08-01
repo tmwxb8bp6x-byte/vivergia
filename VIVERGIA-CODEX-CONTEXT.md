@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 18:28 CEST.
+Ultimo aggiornamento: 2026-08-01 19:02 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -191,7 +191,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-  `.venv/bin/python -m pytest -q tests` -> 21 passed.
+  `.venv/bin/python -m pytest -q tests` -> 24 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -204,18 +204,21 @@ Stato reale:
   `backend/validators/adm_xml.py` con costante `XSD_CORRENTE`.
 - Lo schema pubblico trovato arriva dal pacchetto ADM 2024 e contiene
   `EnergiaElettrica_2021.xsd`; non va spacciato come schema definitivo 2026.
-- In Fase 3 validare l'XML annuale contro `EnergiaElettrica_2021.xsd`; il
-  semestrale 2026 resta provvisorio ed etichettato senza forzarne la
-  validazione finche' non arriva l'XSD specifico.
-- XML Vivergia e' ancora bozza `bozza-vivergia-0.2`, da allineare allo schema
-  ADM in Fase 3.
 - Fase 2 completata: SQLAlchemy confermato, seed idempotente con 6 fixture
   sotto soglia e 1 caso sintetico annuale >20 kW. Le righe DB sono testate
   nella conversione verso gli oggetti dominio del motore.
 - Seed sotto soglia: Dossena 7.44 kW, Nata/Natalino 6.34 kW, Vercelli 6.56 kW,
   Zoagli/Cammarata 7.04 kW, Teatro 6.0 kW provvisorio, Scali 6.3 kW.
 - Seed accise: `SINTETICO - Officina FV 45 kW annuale`, periodo `ANNO`,
-  potenza `45.0 kW`.
+  potenza `45.0 kW`, regressione annuale `187.88` accisa e `211.12` saldo.
+- Fase 3 completata: l'XML annuale >20 kW usa root ADM `EnergiaElettrica`,
+  ordine `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q` e valida contro
+  `EnergiaElettrica_2021.xsd`.
+- `bozza-vivergia-0.2` e' ritirato per l'annuale.
+- Sotto soglia `<=20 kW`: classificazione `sotto_soglia_non_dovuta`, PDF si',
+  XML accise no.
+- Semestrale 2026: XML provvisorio etichettato, non validato contro XSD 2021;
+  regressione `94.50` accisa e `44.50` saldo.
 - invio SPID/S2S non implementato: e' da definire con inDogana/doganalista
 
 Materiali consolidati aggiunti il 2026-07-31:

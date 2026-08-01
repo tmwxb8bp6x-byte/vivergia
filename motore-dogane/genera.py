@@ -1,10 +1,12 @@
 """
-Vivergia — Motore Dogane · GENERAZIONE ARTEFATTI
+Vivergia - Motore Dogane - generazione artefatti.
+
 Due file per la cartella del cliente:
-  - XML  = il file tecnico per l'invio (struttura tracciato ADM; da allineare
-           all'XSD ufficiale EnergiaElettrica.xsd quando lo abbiamo dal doganalista)
-  - PDF  = la copia leggibile che il cliente rivede, conferma e archivia
+  - XML = file tecnico per l'invio;
+  - PDF = copia leggibile che il cliente rivede, conferma e archivia.
 """
+from decimal import Decimal, ROUND_HALF_UP
+import re
 import xml.etree.ElementTree as ET
 from textwrap import wrap
 from xml.dom import minidom
@@ -13,13 +15,179 @@ from modello import Dichiarazione
 from calcolo import RisultatoCalcolo
 
 
-def genera_xml(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
-    """Genera l'XML della dichiarazione. STRUTTURA PROVVISORIA da allineare all'XSD ADM."""
-    root = ET.Element("DichiarazioneConsumoEE", {
+ADM_NS = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
+ET.register_namespace("", ADM_NS)
+
+
+def _qname(name: str) -> str:
+    return f"{{{ADM_NS}}}{name}"
+
+
+def _sub(parent: ET.Element, name: str, text) -> ET.Element:
+    element = ET.SubElement(parent, _qname(name))
+    element.text = "" if text is None else str(text)
+    return element
+
+
+def _money(value) -> str:
+    amount = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    if amount == 0:
+        amount = Decimal("0.00")
+    return str(amount)
+
+
+def _int_kwh(value) -> str:
+    return str(int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)))
+
+
+def _decimal_8_4(value) -> str:
+    return str(Decimal(str(value)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+
+
+def _decimal_7_2(value) -> str:
+    return str(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _aliquota_eur_kwh(value_eur_mwh) -> str:
+    value = Decimal(str(value_eur_mwh)) / Decimal("1000")
+    return str(value.quantize(Decimal("0.0000001"), rounding=ROUND_HALF_UP))
+
+
+def _sanitized(value: str, pattern: str, fallback: str, max_len: int = None) -> str:
+    value = re.sub(r"[^A-Za-z0-9.,\-/]", "", value or "")
+    if max_len is not None:
+        value = value[:max_len]
+    return value if re.fullmatch(pattern, value or "") else fallback
+
+
+def _codice_ditta(d: Dichiarazione) -> str:
+    return _sanitized(d.titolare.codice_ditta.upper(), r"[A-Z]{3}[0-9]{5}[A-Z]", "AAA00000A")
+
+
+def _matricola(d: Dichiarazione, tipo: str, fallback: str) -> str:
+    for contatore in d.contatori:
+        if contatore.tipo.upper() == tipo or contatore.tipo.lower() == tipo.lower():
+            return _sanitized(contatore.matricola, r"[A-Za-z0-9.,\-/]{1,15}", fallback, max_len=15)
+    return fallback
+
+
+def _pod(d: Dichiarazione) -> str:
+    return _sanitized(d.impianto.pod, r"[A-Za-z0-9]{1,20}", "PODFITTIZIO0001", max_len=20)
+
+
+def _add_contatori_type(parent: ET.Element, matr: str, kwh: float) -> None:
+    contatore = ET.SubElement(parent, _qname("Contatore"))
+    _sub(contatore, "Matr", matr)
+    _sub(contatore, "Kwh", _int_kwh(kwh))
+    _sub(contatore, "LettA", "0")
+    _sub(contatore, "LettP", _int_kwh(kwh))
+    _sub(contatore, "DiffLett", _decimal_8_4(kwh))
+    _sub(contatore, "CostLett", _decimal_7_2("1"))
+    _sub(parent, "Totale", _int_kwh(kwh))
+
+
+def _add_g(parent: ET.Element, d: Dichiarazione) -> None:
+    contatore = ET.SubElement(parent, _qname("Contatore"))
+    immessa = d.tot_immessa
+    _sub(contatore, "Matr", _matricola(d, "M2", "M2FITTIZIO"))
+    _sub(contatore, "Tipo", "A")
+    _sub(contatore, "Id", _pod(d))
+    _sub(contatore, "Kwh", _int_kwh(immessa))
+    _sub(contatore, "LettA", "0")
+    _sub(contatore, "LettP", _int_kwh(immessa))
+    _sub(contatore, "DiffLett", _decimal_8_4(immessa))
+    _sub(contatore, "CostLett", _decimal_7_2("1"))
+    _sub(contatore, "CodCat", "L219")
+    _sub(parent, "Totale", _int_kwh(immessa))
+
+
+def _add_p(parent: ET.Element, r: RisultatoCalcolo) -> None:
+    _sub(parent, "Prov", "TO")
+    _sub(parent, "Mese", "0")
+    _sub(parent, "Cap", "1411")
+    _sub(parent, "Art", "01")
+    liquid = ET.SubElement(parent, _qname("Liquid"))
+    _sub(liquid, "Progr", "1")
+    _sub(liquid, "TipoR", "0")
+    dettaglio = ET.SubElement(liquid, _qname("Dettaglio"))
+    _sub(dettaglio, "Qta", _int_kwh(r.quota_assoggettata_kwh))
+    _sub(dettaglio, "Aliq", _aliquota_eur_kwh(r.aliquota_eur_mwh))
+    _sub(liquid, "Totale", _money(r.accisa_dovuta_eur))
+
+
+def _add_q(parent: ET.Element, r: RisultatoCalcolo) -> None:
+    _sub(parent, "Ambito", "TO")
+    _sub(parent, "Cap", "1411")
+    _sub(parent, "Art", "01")
+    values = [
+        ("1", r.accisa_dovuta_eur),
+        ("2", r.diritto_licenza_eur),
+        ("3", -Decimal(str(r.acconti_versati_eur))),
+        ("4", r.saldo_eur),
+    ]
+    for progr, amount in values:
+        riep = ET.SubElement(parent, _qname("RiepSaldo"))
+        _sub(riep, "Progr", progr)
+        _sub(riep, "Imp", _money(amount))
+
+
+def _write_pretty(root: ET.Element, path: str) -> str:
+    ET.register_namespace("", ADM_NS)
+    grezzo = ET.tostring(root, encoding="utf-8")
+    pretty = minidom.parseString(grezzo).toprettyxml(indent="  ", encoding="utf-8")
+    with open(path, "wb") as f:
+        f.write(pretty)
+    return path
+
+
+def genera_xml_adm_annuale(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
+    """Genera XML annuale nel tracciato ADM EnergiaElettrica_2021.xsd."""
+    root = ET.Element(_qname("EnergiaElettrica"))
+    root.append(ET.Comment("Vivergia: XML annuale ADM generato da dati seed/API. Identificativi fittizi dove indicato nei dati sorgente."))
+
+    dich = ET.SubElement(root, _qname("Dich"))
+    _sub(dich, "CodDitta", _codice_ditta(d))
+    _sub(dich, "TipoSogg", "L")
+    _sub(dich, "CodAtt", "02")
+    _sub(dich, "ComUffAmm", "Torino")
+    _sub(dich, "ProvUffAmm", "TO")
+    _sub(dich, "IndUffAmm", "Via Fittizia 1")
+    _sub(root, "Anno", d.anno)
+
+    root.append(ET.Comment("Quadro A: produzione totale da contatore produzione."))
+    quadro_a = ET.SubElement(root, _qname("A"))
+    _add_contatori_type(quadro_a, _matricola(d, "M1", "M1FITTIZIO"), d.tot_prodotta)
+
+    root.append(ET.Comment("Quadro E: autoconsumo assoggettato da differenza produzione-immessa."))
+    quadro_e = ET.SubElement(root, _qname("E"))
+    _add_contatori_type(quadro_e, _matricola(d, "M1", "M1FITTIZIO"), r.quota_assoggettata_kwh)
+
+    root.append(ET.Comment("Quadro G: energia ceduta/immessa in rete."))
+    quadro_g = ET.SubElement(root, _qname("G"))
+    _add_g(quadro_g, d)
+
+    root.append(ET.Comment("Quadro P: liquidazione accisa, aliquota espressa in euro/kWh come richiesto dal tracciato."))
+    quadro_p = ET.SubElement(root, _qname("P"))
+    _add_p(quadro_p, r)
+
+    root.append(ET.Comment("Quadro Q: riepilogo saldo accisa per ambito."))
+    quadro_q = ET.SubElement(root, _qname("Q"))
+    _add_q(quadro_q, r)
+
+    return _write_pretty(root, path)
+
+
+def genera_xml_semestrale_provvisorio(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
+    """Genera XML semestrale provvisorio non validato contro XSD ADM 2021."""
+    root = ET.Element("DichiarazioneConsumoEEProvvisoria", {
         "anno": str(d.anno),
         "periodo": d.periodo,
-        "schema": "bozza-vivergia-0.2",   # <-- sostituire con EnergiaElettrica.xsd ADM
+        "schema": "provvisorio-vivergia-semestrale-2026",
+        "validazione_xsd": "non_forzata",
     })
+
+    nota = ET.SubElement(root, "Nota")
+    nota.text = "Semestrale 2026 provvisorio: XSD specifico da recuperare da Area Riservata ADM o inDogana."
 
     tit = ET.SubElement(root, "Titolare")
     ET.SubElement(tit, "CodiceDitta").text = d.titolare.codice_ditta
@@ -35,21 +203,19 @@ def genera_xml(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
     ET.SubElement(imp, "DataAttivazione").text = d.impianto.data_attivazione
     ET.SubElement(imp, "Regime").text = d.impianto.regime
 
-    cont = ET.SubElement(root, "Contatori")
-    for c in d.contatori:
-        ET.SubElement(cont, "Contatore", {"tipo": c.tipo, "matricola": c.matricola})
-
-    quadri = ET.SubElement(root, "Quadri")
+    quadri = ET.SubElement(root, "QuadriProvvisori")
     for nome, dati in r.quadri.items():
         q = ET.SubElement(quadri, "Quadro", {"id": nome})
         for k, v in dati.items():
             ET.SubElement(q, "Voce", {"nome": str(k)}).text = f"{v}"
 
-    grezzo = ET.tostring(root, encoding="utf-8")
-    pretty = minidom.parseString(grezzo).toprettyxml(indent="  ", encoding="utf-8")
-    with open(path, "wb") as f:
-        f.write(pretty)
-    return path
+    return _write_pretty(root, path)
+
+
+def genera_xml(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
+    if d.periodo == "ANNO":
+        return genera_xml_adm_annuale(d, r, path)
+    return genera_xml_semestrale_provvisorio(d, r, path)
 
 
 def _html_dichiarazione(d: Dichiarazione, r: RisultatoCalcolo) -> str:
