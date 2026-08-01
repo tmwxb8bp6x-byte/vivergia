@@ -139,8 +139,9 @@ Copertura attuale:
   fallback temporaneo da produzione annua.
 - Stress test larga scala: `backend/stress_cases.py` genera casi deterministici
   da 5 a 600 kWp con periodi `ANNO`/`SEM1`/`SEM2`, FV esente, quota
-  assoggettati e casi limite. Il file reale delle ancore Claude e'
-  `backend/fixtures/officina_ancore_reali.json` ed e' ignorato da git.
+  assoggettati, casi limite, fuzzer avversariale e property runner. Il file
+  reale delle ancore Claude e' `backend/fixtures/officina_ancore_reali.json` ed
+  e' ignorato da git.
 - Staging/demo: `VIVERGIA_SEED_MODE=demo` carica solo dati sintetici
   (caso assoggettato + officine FV demo), escludendo le fixture sotto soglia
   derivate dai PDF reali. Docker/Render config preparati.
@@ -148,9 +149,14 @@ Copertura attuale:
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `50 passed`
-- `.venv/bin/python -m backend.stress_cases --cases 10000 --seed 20260801`
-  -> `10000/10000` ok, `0` falliti, `3` blocchi attesi
+- `.venv/bin/python -m pytest -q tests` -> `52 passed`
+- `.venv/bin/python -m backend.stress_cases --mode fuzzer --cases 10000 --seed 20260801`
+  -> `10000/10000` ok, `0` falliti
+- `.venv/bin/python -m backend.stress_cases --mode property --cases 10000 --seed 20260801`
+  -> `10000/10000` ok, `0` falliti
+- `caffeinate -i .venv/bin/python -m backend.stress_cases --cases 1000000 --seed 20260801`
+  -> `1000000/1000000` ok, `0` falliti, `4` blocchi attesi,
+  `anchors_loaded=8`
 
 ## Modello dati
 

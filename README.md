@@ -71,8 +71,9 @@ Implementato:
 - Generatore + stress test larga scala: `backend/stress_cases.py` crea casi
   deterministici da 5 a 600 kWp, include casi limite, quota assoggettati,
   periodi `ANNO`/`SEM1`/`SEM2`, valida XML annuale contro XSD 2021 e marca il
-  semestrale come provvisorio. Run del 2026-08-01: `10000/10000` ok, `0`
-  falliti, `3` blocchi attesi.
+  semestrale come provvisorio. Run del 2026-08-01: `1000000/1000000` ok, `0`
+  falliti, `4` blocchi attesi, `anchors_loaded=8`. Fuzzer e property-based
+  verdi a `10000/10000`.
 - Staging/demo predisposto solo sintetico: `Dockerfile`, `.dockerignore`,
   `render.yaml`, `.env.staging.example` e seed mode `VIVERGIA_SEED_MODE=demo`.
   Il deploy esterno richiede ancora repo GitHub privato e credenziali
@@ -83,11 +84,11 @@ Verifica:
 ```bash
 .venv/bin/python motore-dogane/test_calcolo.py
 .venv/bin/python -m pytest -q tests
-.venv/bin/python -m backend.stress_cases --cases 10000 --seed 20260801
+caffeinate -i .venv/bin/python -m backend.stress_cases --cases 1000000 --seed 20260801
 ```
 
-Ultimo esito: motore `12 passed`; suite completa `50 passed`; stress
-`10000/10000` ok.
+Ultimo esito: motore `12 passed`; suite completa `52 passed`; stress
+`1000000/1000000` ok.
 
 Seed locale:
 

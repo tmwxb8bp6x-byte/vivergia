@@ -192,9 +192,12 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 50 passed;
-  `.venv/bin/python -m backend.stress_cases --cases 10000 --seed 20260801`
-  -> 10000/10000 ok, 0 falliti, 3 blocchi attesi.
+  `.venv/bin/python -m pytest -q tests` -> 52 passed;
+  fuzzer `10000/10000` ok, 0 falliti;
+  property `10000/10000` ok, 0 falliti;
+  stress `100000/100000` ok in 208.839 s, 0 falliti, 4 blocchi attesi;
+  stress `1000000/1000000` ok in 2431.797 s, 0 falliti, 4 blocchi attesi,
+  `anchors_loaded=8`.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.

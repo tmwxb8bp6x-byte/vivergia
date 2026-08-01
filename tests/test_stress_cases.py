@@ -1,6 +1,8 @@
 from backend.stress_cases import (
     PA_BUILDING_TYPES,
     generate_stress_cases,
+    run_adversarial_fuzzer,
+    run_property_tests,
     run_stress_test,
 )
 
@@ -43,3 +45,21 @@ def test_stress_runner_verifica_motore_xml_invarianti_e_blocchi(tmp_path):
     assert report.sotto_soglia_non_dovuta > 0
     assert set(report.by_tipo_edificio_pa) >= {profile.name for profile in PA_BUILDING_TYPES}
     assert all(stats["generated"] == stats["passed"] + stats["blocked_attesi"] for stats in report.by_tipo_edificio_pa.values())
+
+
+def test_fuzzer_avversariale_blocca_input_malformati_senza_crash(tmp_path):
+    report = run_adversarial_fuzzer(120, seed=20260801, xml_dir=tmp_path)
+
+    assert report.failed == 0
+    assert report.ok_totale == 120
+    assert report.blocked > 0
+
+
+def test_property_runner_verifica_invarianti_su_input_arbitrari_validi(tmp_path):
+    report = run_property_tests(120, seed=20260801, xml_dir=tmp_path)
+
+    assert report.failed == 0
+    assert report.ok_totale == 120
+    assert report.valid_calculated == 120
+    assert report.annual_xml_validated > 0
+    assert report.semestrale_xml_provvisorio > 0

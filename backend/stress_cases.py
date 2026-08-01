@@ -6,11 +6,12 @@ import random
 import sys
 import tempfile
 import time
+import traceback
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from typing import Iterable, List, Optional, Sequence
+from typing import Any, Iterator, List, Optional, Sequence
 
 from .config import BASE_DIR, MOTORE_DOGANE_DIR
 from .officina_fixtures import FV_MONTHLY_PROFILE
@@ -150,6 +151,38 @@ class StressReport:
     @property
     def ok_totale(self) -> int:
         return self.passed + self.blocked_attesi
+
+    def to_dict(self) -> dict:
+        data = asdict(self)
+        data["ok_totale"] = self.ok_totale
+        return data
+
+
+@dataclass
+class RobustnessFailure:
+    key: str
+    reason: str
+    input_payload: Any
+    stacktrace: str
+
+
+@dataclass
+class RobustnessReport:
+    kind: str
+    seed: int
+    requested_cases: int
+    ok: int = 0
+    blocked: int = 0
+    failed: int = 0
+    valid_calculated: int = 0
+    annual_xml_validated: int = 0
+    semestrale_xml_provvisorio: int = 0
+    duration_seconds: float = 0.0
+    failures: List[RobustnessFailure] = field(default_factory=list)
+
+    @property
+    def ok_totale(self) -> int:
+        return self.ok + self.blocked
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -614,13 +647,21 @@ def load_anchor_cases(
     return cases
 
 
-def generate_stress_cases(count: int, seed: int = 20260801, anchors_path: Path = ANCHORS_PATH) -> List[StressCase]:
+def iter_stress_cases(count: int, seed: int = 20260801, anchors_path: Path = ANCHORS_PATH) -> Iterator[StressCase]:
     rng = random.Random(seed)
-    cases = _edge_cases()
-    cases.extend(load_anchor_cases(anchors_path, start_index=900000))
-    while len(cases) < count:
-        cases.append(_random_case(len(cases), rng))
-    return cases[:count]
+    produced = 0
+    for case in [*_edge_cases(), *load_anchor_cases(anchors_path, start_index=900000)]:
+        if produced >= count:
+            return
+        yield case
+        produced += 1
+    while produced < count:
+        yield _random_case(produced, rng)
+        produced += 1
+
+
+def generate_stress_cases(count: int, seed: int = 20260801, anchors_path: Path = ANCHORS_PATH) -> List[StressCase]:
+    return list(iter_stress_cases(count, seed=seed, anchors_path=anchors_path))
 
 
 def business_validation_errors(case: StressCase) -> List[str]:
@@ -685,6 +726,208 @@ def _check_xml(case: StressCase, result, xml_dir: Path, annual_schema) -> Option
     return None
 
 
+def _case_payload(case: StressCase) -> dict:
+    return {
+        "key": case.key,
+        "fonte": case.fonte,
+        "periodo": case.periodo,
+        "anno_imposta": case.anno_imposta,
+        "regime_fiscale": case.regime_fiscale,
+        "hardware": asdict(case.hardware),
+        "titolare": asdict(case.dichiarazione.titolare) if case.dichiarazione and case.dichiarazione.titolare else None,
+        "impianto": asdict(case.dichiarazione.impianto) if case.dichiarazione and case.dichiarazione.impianto else None,
+        "mesi": [
+            asdict(mese) if hasattr(mese, "__dataclass_fields__") else repr(mese)
+            for mese in (case.dichiarazione.mesi if case.dichiarazione else [])
+        ] if isinstance(case.dichiarazione.mesi if case.dichiarazione else [], list) else repr(case.dichiarazione.mesi),
+    }
+
+
+def _run_safe_pipeline(case: StressCase, xml_dir: Path, annual_schema) -> tuple[str, str]:
+    errors = business_validation_errors(case)
+    if errors:
+        return "blocked", "; ".join(errors[:6])
+
+    diritto = 0 if case.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE else None
+    quota_esente = case.dichiarazione.tot_autoconsumo if case.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE else None
+    result = calcola(case.dichiarazione, quota_esente_kwh=quota_esente, diritto_licenza_eur=diritto)
+
+    invariant_error = _check_invariants(case, result)
+    if invariant_error:
+        return "failed", invariant_error
+
+    xml_error = _check_xml(case, result, xml_dir, annual_schema)
+    if xml_error:
+        return "failed", xml_error
+    return "ok", ""
+
+
+def _record_robustness_failure(
+    report: RobustnessReport,
+    key: str,
+    reason: str,
+    input_payload: Any,
+    *,
+    max_failures: int,
+) -> None:
+    report.failed += 1
+    if len(report.failures) < max_failures:
+        report.failures.append(
+            RobustnessFailure(
+                key=key,
+                reason=reason,
+                input_payload=input_payload,
+                stacktrace=traceback.format_exc(),
+            )
+        )
+
+
+def _mutate_adversarial_case(case: StressCase, index: int, rng: random.Random) -> None:
+    d = case.dichiarazione
+    mutation = index % 18
+    if mutation == 0:
+        d.impianto.potenza_kw = -abs(d.impianto.potenza_kw)
+    elif mutation == 1:
+        d.impianto.potenza_kw = "ottanta"
+    elif mutation == 2:
+        d.impianto.potenza_kw = 10**12
+    elif mutation == 3:
+        d.mesi = d.mesi[:-1]
+    elif mutation == 4:
+        d.mesi = [*d.mesi, d.mesi[-1]]
+    elif mutation == 5:
+        d.mesi[0].mese = rng.choice((0, 13, "luglio"))
+    elif mutation == 6:
+        d.mesi[0].prodotta_kwh = -100.0
+    elif mutation == 7:
+        d.mesi[0].immessa_kwh = "non-numero"
+    elif mutation == 8:
+        d.mesi[0].prodotta_kwh = None
+    elif mutation == 9:
+        d.mesi[0].immessa_kwh = d.mesi[0].prodotta_kwh + 10.0
+    elif mutation == 10:
+        d.titolare = None
+    elif mutation == 11:
+        d.impianto = None
+    elif mutation == 12:
+        d.impianto.data_attivazione = "31/02/2099"
+    elif mutation == 13:
+        d.titolare.ragione_sociale = "Comune 測試 🚧"
+        d.impianto.ubicazione = "Localita' con unicode 測試"
+    elif mutation == 14:
+        d.mesi = "mesi-non-lista"
+    elif mutation == 15:
+        d.mesi[0] = {"mese": 1, "prodotta_kwh": 10, "immessa_kwh": 5}
+    elif mutation == 16:
+        d.mesi[0].prodotta_kwh = 10**18
+    elif mutation == 17:
+        d.titolare.codice_ditta = ""
+
+
+def _adversarial_case(index: int, rng: random.Random) -> StressCase:
+    case = _random_case(index + 50_000, rng)
+    case.key = f"fuzz-{index:06d}"
+    case.fonte = "fuzzer"
+    _mutate_adversarial_case(case, index, rng)
+    return case
+
+
+def run_adversarial_fuzzer(
+    count: int,
+    seed: int = 20260801,
+    *,
+    xml_dir: Optional[Path] = None,
+    max_failures: int = 50,
+) -> RobustnessReport:
+    start = time.perf_counter()
+    rng = random.Random(seed)
+    report = RobustnessReport(kind="fuzzer", seed=seed, requested_cases=count)
+    annual_schema = load_energia_elettrica_schema()
+    temp_context = tempfile.TemporaryDirectory(prefix="vivergia-fuzzer-xml-") if xml_dir is None else None
+    target_dir = Path(temp_context.name) if temp_context is not None else xml_dir
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    broken_json_inputs = ("{", '{"anno": 2025,', "[1, 2,", '{"mese": "\\uD800"')
+    try:
+        for index in range(count):
+            if index % 23 == 0:
+                raw = broken_json_inputs[(index // 23) % len(broken_json_inputs)]
+                try:
+                    json.loads(raw)
+                except Exception:
+                    report.blocked += 1
+                    continue
+                _record_robustness_failure(report, f"fuzz-json-{index}", "JSON rotto non rifiutato", raw, max_failures=max_failures)
+                continue
+
+            case = _adversarial_case(index, rng)
+            try:
+                status, reason = _run_safe_pipeline(case, target_dir, annual_schema)
+                if status == "blocked":
+                    report.blocked += 1
+                elif status == "ok":
+                    report.ok += 1
+                    report.valid_calculated += 1
+                    if case.periodo == "ANNO":
+                        report.annual_xml_validated += 1
+                    else:
+                        report.semestrale_xml_provvisorio += 1
+                else:
+                    _record_robustness_failure(report, case.key, reason, _case_payload(case), max_failures=max_failures)
+            except Exception as exc:  # noqa: BLE001 - il fuzzer deve catturare ogni crash.
+                _record_robustness_failure(report, case.key, str(exc), _case_payload(case), max_failures=max_failures)
+    finally:
+        if temp_context is not None:
+            temp_context.cleanup()
+
+    report.duration_seconds = round(time.perf_counter() - start, 3)
+    return report
+
+
+def run_property_tests(
+    count: int,
+    seed: int = 20260801,
+    *,
+    xml_dir: Optional[Path] = None,
+    max_failures: int = 50,
+) -> RobustnessReport:
+    start = time.perf_counter()
+    rng = random.Random(seed)
+    report = RobustnessReport(kind="property", seed=seed, requested_cases=count)
+    annual_schema = load_energia_elettrica_schema()
+    temp_context = tempfile.TemporaryDirectory(prefix="vivergia-property-xml-") if xml_dir is None else None
+    target_dir = Path(temp_context.name) if temp_context is not None else xml_dir
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    anchors = load_anchor_cases(ANCHORS_PATH, periodi=("ANNO", "SEM1"))
+    try:
+        for index in range(count):
+            case = anchors[index] if index < len(anchors) else _random_case(index + 70_000, rng)
+            case.key = f"property-{index:06d}-{case.key}"
+            case.fonte = "property"
+            try:
+                status, reason = _run_safe_pipeline(case, target_dir, annual_schema)
+                if status == "blocked":
+                    report.blocked += 1
+                elif status == "ok":
+                    report.ok += 1
+                    report.valid_calculated += 1
+                    if case.periodo == "ANNO":
+                        report.annual_xml_validated += 1
+                    else:
+                        report.semestrale_xml_provvisorio += 1
+                else:
+                    _record_robustness_failure(report, case.key, reason, _case_payload(case), max_failures=max_failures)
+            except Exception as exc:  # noqa: BLE001 - property runner deve riportare stacktrace.
+                _record_robustness_failure(report, case.key, str(exc), _case_payload(case), max_failures=max_failures)
+    finally:
+        if temp_context is not None:
+            temp_context.cleanup()
+
+    report.duration_seconds = round(time.perf_counter() - start, 3)
+    return report
+
+
 def run_stress_test(
     count: int,
     seed: int = 20260801,
@@ -694,12 +937,12 @@ def run_stress_test(
     max_failures: int = 50,
 ) -> StressReport:
     start = time.perf_counter()
-    cases = generate_stress_cases(count, seed=seed, anchors_path=anchors_path)
+    anchors_loaded = len(load_anchor_cases(anchors_path))
     report = StressReport(
         seed=seed,
         requested_cases=count,
-        generated_cases=len(cases),
-        anchors_loaded=len(load_anchor_cases(anchors_path)),
+        generated_cases=0,
+        anchors_loaded=anchors_loaded,
     )
     annual_schema = load_energia_elettrica_schema()
 
@@ -708,7 +951,8 @@ def run_stress_test(
     target_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        for case in cases:
+        for case in iter_stress_cases(count, seed=seed, anchors_path=anchors_path):
+            report.generated_cases += 1
             tipo_stats = _tipo_stats(report, case.hardware.tipo_edificio_pa)
             tipo_stats["generated"] += 1
             try:
@@ -776,6 +1020,7 @@ def _print_report(report: StressReport) -> None:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Stress test deterministico del motore Dogane Vivergia.")
+    parser.add_argument("--mode", choices=("stress", "fuzzer", "property"), default="stress")
     parser.add_argument("--cases", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20260801)
     parser.add_argument("--xml-dir", type=Path, default=None)
@@ -783,13 +1028,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--report", type=Path, default=None)
     args = parser.parse_args(argv)
 
-    report = run_stress_test(args.cases, seed=args.seed, xml_dir=args.xml_dir, anchors_path=args.anchors)
+    if args.mode == "fuzzer":
+        report = run_adversarial_fuzzer(args.cases, seed=args.seed, xml_dir=args.xml_dir)
+    elif args.mode == "property":
+        report = run_property_tests(args.cases, seed=args.seed, xml_dir=args.xml_dir)
+    else:
+        report = run_stress_test(args.cases, seed=args.seed, xml_dir=args.xml_dir, anchors_path=args.anchors)
     payload = json.dumps(report.to_dict(), ensure_ascii=False, indent=2)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(payload + "\n", encoding="utf-8")
     print(payload)
-    return 0 if report.failed == 0 and report.ok_totale == report.generated_cases else 1
+    expected = report.generated_cases if isinstance(report, StressReport) else report.requested_cases
+    return 0 if report.failed == 0 and report.ok_totale == expected else 1
 
 
 if __name__ == "__main__":
