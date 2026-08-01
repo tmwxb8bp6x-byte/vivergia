@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Contatto & Trattativa</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:#eaf5ee;min-height:100vh;
+ background:#06140e;background-image:radial-gradient(1100px 600px at 80% -10%,rgba(47,191,113,.20),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(60,180,200,.14),transparent 55%),linear-gradient(180deg,#07190f,#05100b);-webkit-font-smoothing:antialiased}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:15px 24px}
+.logo{font-weight:800;font-size:15pt;color:#fff}.logo span{background:linear-gradient(135deg,#2FBF71,#8fe0c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar .u{font-size:10.5px;color:#7fa393}
+.wrap{max-width:1000px;margin:8px auto 60px;padding:0 18px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:840px){.wrap{grid-template-columns:1fr}}
+.rail{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.rail .s{flex:1;min-width:90px;text-align:center;font-size:10px;color:#7fa393;padding:8px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:.25s}
+.rail .s.on{color:#04140d;background:linear-gradient(135deg,#2FBF71,#37b98f);border-color:transparent;font-weight:800}
+.rail .s .n{display:block;font-size:13px;font-weight:800}
+.glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.parties{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:14px}
+.who{display:flex;align-items:center;gap:9px;flex:1}
+.av{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#04140d}
+.av.a{background:linear-gradient(135deg,#2FBF71,#8fe0c4)}.av.b{background:linear-gradient(135deg,#5cc7e0,#8fd0e6)}
+.who .nm{font-size:12.5px;font-weight:700;color:#fff}.who .rl{font-size:10px;color:#8fa89b}
+.arrw{color:#6f9583;font-size:15px}
+.stage{min-height:210px}
+.msg{display:flex;gap:9px;margin:9px 0;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .b{max-width:80%;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:12px}
+.msg.l .b{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px 12px 12px 3px}
+.msg.r{flex-direction:row-reverse}.msg.r .b{background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.25);border-radius:12px 12px 3px 12px}
+.note{display:flex;gap:9px;align-items:flex-start;background:rgba(231,180,90,.1);border:1px solid rgba(231,180,90,.28);border-radius:11px;padding:11px 13px;font-size:12px;color:#f0d9a8;line-height:1.5;margin-top:6px}
+.note b{color:#f4c869}
+.masked{display:inline-block;background:rgba(255,255,255,.08);border-radius:5px;color:#7fa393;padding:0 8px;letter-spacing:1px;font-size:11px}
+.prev{background:rgba(255,255,255,.05);border:1px solid rgba(143,224,196,.25);border-radius:13px;padding:14px;margin-top:4px}
+.prev .h{display:flex;justify-content:space-between;align-items:baseline}
+.prev .h .t{font-weight:800;color:#fff;font-size:13.5px}.prev .h .pr{font-size:18px;font-weight:800;background:linear-gradient(135deg,#2FBF71,#9fe8cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prev .g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.prev .k{background:rgba(255,255,255,.04);border-radius:8px;padding:7px 9px}.prev .k .l{font-size:9px;color:#7fbfa0;font-weight:700;letter-spacing:.3px}.prev .k .v{font-size:12px;color:#fff;font-weight:600}
+.efield{display:flex;gap:8px;margin-top:11px}
+.efield input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:10px 12px;color:#eaf5ee;font-size:12.5px;font-family:inherit}
+.efield input:focus{outline:0;border-color:#2FBF71}
+.lock{font-size:11px;color:#8fa89b;margin-top:8px;display:flex;gap:6px;align-items:center}
+.closed{text-align:center;padding:16px 10px;animation:rise .4s ease}
+.closed .ic{font-size:34px}
+.closed .t{font-size:17px;font-weight:800;color:#fff;margin-top:4px}
+.closed .t span{background:linear-gradient(135deg,#2FBF71,#9fe8cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pay{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(47,191,113,.13);border:1px solid rgba(47,191,113,.32);border-radius:11px;padding:10px 15px;font-size:12.5px;color:#c7ede0}
+.pay b{color:#8fe0c4}
+.act{margin-top:16px;display:flex;gap:10px;align-items:center}
+.act button{background:linear-gradient(135deg,#2FBF71,#37b98f);color:#04140d;border:0;border-radius:11px;padding:12px 18px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(47,191,113,.32)}
+.act button:hover{filter:brightness(1.06)}
+.act .re{color:#8aa89a;font-size:11.5px;cursor:pointer;background:none;border:0}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:15px}
+.card h3{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#8fe0c4;font-weight:800;margin-bottom:9px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.card li{font-size:11.7px;line-height:1.45;color:#cfe3d8;padding-left:16px;position:relative}
+.card li:before{content:"→";position:absolute;left:0;color:#2FBF71;font-weight:800}
+.card .lim{margin-top:10px;font-size:10.8px;color:#8a9a91;font-style:italic;line-height:1.45;border-top:1px solid rgba(255,255,255,.08);padding-top:9px}
+.ledger{font-family:ui-monospace,Menlo,monospace;font-size:10.6px;line-height:1.7;color:#bfe6d2;background:rgba(0,0,0,.25);border-radius:9px;padding:11px;opacity:.4;transition:.4s}
+.ledger.on{opacity:1}
+.ledger .hl{color:#8fe0c4;font-weight:700}
+.key{background:rgba(47,191,113,.08);border:1px solid rgba(47,191,113,.22);border-radius:11px;padding:12px 13px;font-size:12px;color:#dcece4;line-height:1.5}
+.key b{color:#fff}
+.foot{grid-column:1/-1;text-align:center;color:#6f9583;font-size:10.5px;margin-top:6px;line-height:1.6}
+</style></head><body>
+<div class="bar"><div class="logo">Viverg<span>ia</span> · Contatti &amp; Trattative</div><div class="u">esempio di contatto tra due utenti</div></div>
+
+<div class="wrap">
+  <div>
+    <div class="rail" id="rail">
+      <div class="s on"><span class="n">1</span>Contatto</div>
+      <div class="s"><span class="n">2</span>Messaggi</div>
+      <div class="s"><span class="n">3</span>Preventivo</div>
+      <div class="s"><span class="n">4</span>Accettazione</div>
+      <div class="s"><span class="n">5</span>Chiuso · paga</div>
+    </div>
+
+    <div class="glass">
+      <div class="parties">
+        <div class="who"><div class="av a">R</div><div><div class="nm">Rossi Impianti S.r.l.</div><div class="rl">installatore · offre</div></div></div>
+        <div class="arrw">⇄</div>
+        <div class="who" style="justify-content:flex-end;text-align:right"><div><div class="nm">Bianchi Logistica S.r.l.</div><div class="rl">cliente · richiede</div></div><div class="av b">B</div></div>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="act" id="act"></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h3>Cosa decide il "chiuso"</h3>
+      <div class="key">Il contatto è <b>CHIUSO</b> quando il <b>preventivo strutturato viene accettato sul portale</b> — non quando si scrivono in chat. È un evento netto, databile e provabile → è lì che parte il pagamento.</div>
+    </div>
+    <div class="card">
+      <h3>Come evitiamo che ci aggirino</h3>
+      <ul>
+        <li>Il passo vincolante è sul portale: un impianto da €50k non si chiude in chat — serve il preventivo + l'accettazione, e li ospitiamo noi.</li>
+        <li>Recapiti (email, telefono, P.IVA) <b>mascherati</b> finché la trattativa non parte.</li>
+        <li>Preventivo e accettazione passano da Vivergia → è la <b>prova</b> del "chiuso".</li>
+        <li>Dopo, il lavoro resta sul portale (pratiche, Dogane, documenti) → conviene restare.</li>
+        <li>Nelle T&amp;C: la trattativa si gestisce in piattaforma; badge e reputazione Vivergia premiano chi gioca pulito.</li>
+      </ul>
+      <div class="lim">Limite onesto: nessun sistema ferma al 100% chi vuole sparire fuori. L'obiettivo è rendere il portale la strada più facile e catturare il primo passo vincolante (l'accettazione).</div>
+    </div>
+    <div class="card">
+      <h3>Cosa registra Vivergia</h3>
+      <div class="ledger" id="ledger">Contatto #A-1042<br>Rossi ⇄ Bianchi<br>aperto&nbsp;&nbsp;— · —<br>preventivo — · —<br>accettato — · —<br>stato&nbsp;&nbsp;&nbsp;<span class="hl">in corso</span></div>
+    </div>
+  </div>
+
+  <div class="foot">Prototipo — serve a decidere QUANDO un contatto è chiuso e come non farci scavalcare. Nomi e importi sono d'esempio.</div>
+</div>
+
+<script>
+var i=0;
+var stage=document.getElementById('stage'), act=document.getElementById('act'), ledger=document.getElementById('ledger');
+var steps=[
+ // 0 — contatto
+ {rail:0, html:function(){return '<div class="msg l"><div class="b">Vivergia mette in contatto <b>Bianchi Logistica</b> (cerca un impianto FV per il capannone) con <b>Rossi Impianti</b>.</div></div>'
+   +'<div class="lock">🔒 Recapiti nascosti: <span class="masked">email ••••</span> <span class="masked">P.IVA ••••</span> — si aprono quando la trattativa parte.</div>';},
+  cta:'Apri il contatto →'},
+ // 1 — messaggi
+ {rail:1, html:function(){return '<div class="msg r"><div class="b">Buongiorno, abbiamo un capannone a Torino, ~100 kW. Ci fate una proposta?</div></div>'
+   +'<div class="msg l"><div class="b">Certo. Vi preparo il preventivo con resa e tempi.</div></div>'
+   +'<div class="note">⚠️ <div><b>In chat non si chiude.</b> Non si può mostrare un progetto FV né mandare un preventivo vero via chat: serve il passo strutturato. È proprio questo che tiene la trattativa dentro Vivergia.</div></div>';},
+  cta:'Prepara il preventivo →'},
+ // 2 — preventivo inviato
+ {rail:2, html:function(){return '<div class="prev"><div class="h"><div class="t">Preventivo — Impianto FV</div><div class="pr">€50.000</div></div>'
+   +'<div class="g"><div class="k"><div class="l">POTENZA</div><div class="v">100 kWp</div></div>'
+   +'<div class="k"><div class="l">PRODUZIONE</div><div class="v">~120.000 kWh/anno</div></div>'
+   +'<div class="k"><div class="l">RIENTRO</div><div class="v">~4 anni</div></div>'
+   +'<div class="k"><div class="l">VALIDITÀ</div><div class="v">30 giorni</div></div></div></div>'
+   +'<div class="note" style="background:rgba(92,199,224,.1);border-color:rgba(92,199,224,.28);color:#cdeaf2">📩 <div>Per <b>ricevere</b> il preventivo, Bianchi lascia la sua email e i dati. Il documento non passa in chat: glielo consegna Vivergia.</div></div>'
+   +'<div class="efield"><input value="amministrazione@bianchilogistica.it" readonly><span style="align-self:center;color:#7fa393;font-size:11px">P.IVA 0987654321</span></div>';},
+  cta:'Bianchi apre il preventivo →'},
+ // 3 — in valutazione
+ {rail:3, html:function(){return '<div class="prev"><div class="h"><div class="t">Preventivo ricevuto — €50.000</div><div class="pr">in valutazione</div></div>'
+   +'<div class="g"><div class="k"><div class="l">CLIENTE</div><div class="v">Bianchi Logistica S.r.l.</div></div>'
+   +'<div class="k"><div class="l">IMPIANTO</div><div class="v">100 kWp · Torino</div></div></div></div>'
+   +'<div class="note" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#cfe3d8">Il cliente accetta un preventivo per un impianto che <b>non ha ancora visto</b> (il progetto FV arriva dopo): l\'<b>accettazione formale</b> è il momento che conta — è netta e tracciabile.</div>';},
+  cta:'Il cliente ACCETTA il preventivo →'},
+ // 4 — chiuso
+ {rail:4, html:function(){return '<div class="closed"><div class="ic">🤝</div><div class="t">Trattativa <span>CHIUSA</span></div>'
+   +'<div style="color:#9fc2b2;font-size:12px;margin-top:6px">Preventivo €50.000 accettato da Bianchi Logistica. Ora i recapiti si sbloccano e parte il lavoro (progetto, pratiche, Dogane) — dentro il portale.</div>'
+   +'<div class="pay">💳 Pagamento avviato — <b>contatto chiuso: €150</b> a chi ha ricevuto il contatto <span style="color:#7fa393">(qui l\'installatore; altrove perito / Alberto / fornitore)</span></div></div>';},
+  cta:null}
+];
+function setRail(k){var r=document.getElementById('rail').children;for(var j=0;j<r.length;j++)r[j].className='s'+(j<=k?' on':'');}
+function render(){
+ var st=steps[i];
+ setRail(st.rail);
+ stage.innerHTML=st.html();
+ if(i===4){
+   ledger.classList.add('on');
+   ledger.innerHTML='Contatto <span class="hl">#A-1042</span><br>Rossi ⇄ Bianchi<br>aperto&nbsp;&nbsp;12:04<br>preventivo €50.000 · 12:11<br>accettato 12:19<br>stato&nbsp;&nbsp;&nbsp;<span class="hl">CHIUSO</span> → addebito €150';
+ } else if(i>=1){
+   ledger.classList.remove('on');
+   ledger.innerHTML='Contatto <span class="hl">#A-1042</span><br>Rossi ⇄ Bianchi<br>aperto&nbsp;&nbsp;12:04<br>preventivo '+(i>=2?'€50.000 · 12:11':'— · —')+'<br>accettato '+(i>=4?'12:19':'— · —')+'<br>stato&nbsp;&nbsp;&nbsp;<span class="hl">in corso</span>';
+ }
+ act.innerHTML = st.cta ? '<button onclick="next()">'+st.cta+'</button>' : '<button class="re" onclick="reset()">↺ ricomincia</button>';
+}
+function next(){ if(i<steps.length-1){i++;render();} }
+function reset(){ i=0; ledger.classList.remove('on'); render(); }
+render();
+</script>
+</body></html>

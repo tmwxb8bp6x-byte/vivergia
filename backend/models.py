@@ -1,0 +1,136 @@
+from datetime import datetime
+
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import relationship
+
+from .db import Base
+
+
+class Utente(Base):
+    __tablename__ = "utenti"
+
+    id = Column(Integer, primary_key=True)
+    email = Column(String, unique=True, nullable=False, index=True)
+    ruolo = Column(String, nullable=False)  # cliente | operatore
+    hash_pw = Column(String, nullable=True)
+    titolare_id = Column(Integer, ForeignKey("titolari.id"), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class SessionToken(Base):
+    __tablename__ = "session_tokens"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=False)
+    token_hash = Column(String, unique=True, nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente")
+
+
+class Titolare(Base):
+    __tablename__ = "titolari"
+
+    id = Column(Integer, primary_key=True)
+    denominazione = Column(String, nullable=False)
+    cf_piva = Column(String, nullable=False)
+    codice_ditta_adm = Column(String, nullable=False)
+    sede = Column(String, nullable=False)
+    referente = Column(String, nullable=True)
+    email = Column(String, nullable=False)
+    ufficio_adm = Column(String, nullable=True)
+
+    impianti = relationship("Impianto", back_populates="titolare")
+
+
+class Impianto(Base):
+    __tablename__ = "impianti"
+
+    id = Column(Integer, primary_key=True)
+    titolare_id = Column(Integer, ForeignKey("titolari.id"), nullable=False)
+    pod = Column(String, nullable=False, index=True)
+    potenza_kw = Column(Float, nullable=False)
+    tipo = Column(String, nullable=False, default="FV")
+    ubicazione = Column(String, nullable=False)
+    data_attivazione = Column(String, nullable=False)
+    officina_elettrica = Column(Boolean, nullable=False, default=True)
+    regime = Column(String, nullable=False, default="autoconsumo+cessione")
+
+    titolare = relationship("Titolare", back_populates="impianti")
+    contatori = relationship("Contatore", back_populates="impianto", cascade="all, delete-orphan")
+
+
+class Contatore(Base):
+    __tablename__ = "contatori"
+
+    id = Column(Integer, primary_key=True)
+    impianto_id = Column(Integer, ForeignKey("impianti.id"), nullable=False)
+    matricola = Column(String, nullable=False)
+    tipo = Column(String, nullable=False)  # M1 | M2 | generale | produzione | scambio
+    note = Column(Text, nullable=True)
+
+    impianto = relationship("Impianto", back_populates="contatori")
+
+
+class Dichiarazione(Base):
+    __tablename__ = "dichiarazioni"
+
+    id = Column(Integer, primary_key=True)
+    titolare_id = Column(Integer, ForeignKey("titolari.id"), nullable=False)
+    impianto_id = Column(Integer, ForeignKey("impianti.id"), nullable=False)
+    anno_imposta = Column(Integer, nullable=False)
+    periodo = Column(String, nullable=False, default="ANNO")  # ANNO | SEM1 | SEM2
+    acconti_versati_eur = Column(Float, nullable=False, default=0.0)
+    stato = Column(String, nullable=False, default="BOZZA")
+    canale_invio = Column(String, nullable=False, default="spid_cliente")
+    risultato_snapshot = Column(Text, nullable=True)
+    pdf_ref = Column(String, nullable=True)
+    xml_ref = Column(String, nullable=True)
+    protocollo_adm = Column(String, nullable=True)
+    ricevuta_ref = Column(String, nullable=True)
+    id_trasmissione = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    titolare = relationship("Titolare")
+    impianto = relationship("Impianto")
+    letture = relationship("LetturaMese", back_populates="dichiarazione", cascade="all, delete-orphan")
+    blocchi = relationship("ValidazioneBloccante", back_populates="dichiarazione", cascade="all, delete-orphan")
+
+
+class LetturaMese(Base):
+    __tablename__ = "letture_mese"
+
+    id = Column(Integer, primary_key=True)
+    dichiarazione_id = Column(Integer, ForeignKey("dichiarazioni.id"), nullable=False)
+    mese = Column(Integer, nullable=False)
+    prodotta_kwh = Column(Float, nullable=False)
+    immessa_kwh = Column(Float, nullable=False)
+
+    dichiarazione = relationship("Dichiarazione", back_populates="letture")
+
+
+class ValidazioneBloccante(Base):
+    __tablename__ = "validazioni_bloccanti"
+
+    id = Column(Integer, primary_key=True)
+    dichiarazione_id = Column(Integer, ForeignKey("dichiarazioni.id"), nullable=False)
+    tipo = Column(String, nullable=False)
+    messaggio = Column(Text, nullable=False)
+    risolta = Column(Boolean, nullable=False, default=False)
+
+    dichiarazione = relationship("Dichiarazione", back_populates="blocchi")
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+
+    id = Column(Integer, primary_key=True)
+    entita = Column(String, nullable=False)
+    entita_id = Column(Integer, nullable=False)
+    azione = Column(String, nullable=False)
+    attore_utente_id = Column(Integer, nullable=True)
+    timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
+    payload_json = Column(Text, nullable=False)

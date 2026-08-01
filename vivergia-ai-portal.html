@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivergia AI Operating Portal</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --ink: #10221a;
+      --muted: #61706a;
+      --line: #dfe8e3;
+      --green: #22965f;
+      --green-dark: #0b5034;
+      --blue: #2f68c7;
+      --amber: #b87412;
+      --red: #b33d35;
+      --violet: #6d55bd;
+      --soft-green: #e8f5ee;
+      --soft-blue: #eaf1ff;
+      --soft-amber: #fff5df;
+      --soft-red: #fff0ee;
+      --soft-violet: #f0edff;
+      --shadow: 0 20px 50px rgba(15, 35, 26, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, #fbfcfb 0, var(--bg) 360px, #eef3f0 100%);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 8px;
+      min-height: 38px;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #0a1d15;
+      color: #d9ebe2;
+      padding: 18px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #27ad6d, #74c6ff);
+      color: #04140d;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .brand strong {
+      display: block;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      color: #91b9a7;
+      font-size: 11px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .nav button {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      color: #cce1d7;
+      background: transparent;
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #153c2b;
+      color: #fff;
+    }
+
+    .nav .ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .08);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .nav .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #304e41;
+    }
+
+    .nav button.active .dot { background: #49d28d; }
+
+    .side-box {
+      margin: 18px 8px 0;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .side-box .k { color: #8fb8a6; font-size: 11px; }
+    .side-box .v { color: #fff; font-size: 24px; font-weight: 900; margin-top: 2px; }
+    .side-box .s { color: #8fb8a6; font-size: 11px; line-height: 1.35; margin-top: 4px; }
+
+    main {
+      min-width: 0;
+      padding: 18px 22px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      background: var(--green-dark);
+      color: #fff;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn.warn { background: var(--amber); }
+    .btn.blue { background: var(--blue); }
+
+    .mini-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .18);
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .btn.secondary .mini-icon { background: var(--soft-green); color: var(--green-dark); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.main-split { grid-template-columns: minmax(0, 1.4fr) minmax(360px, .8fr); align-items: start; }
+    .grid.practice-split { grid-template-columns: 360px minmax(0, 1fr); align-items: start; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-pad { padding: 16px; }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .panel-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .metric {
+      padding: 14px;
+      min-height: 112px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric .num {
+      margin-top: 10px;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .metric .foot {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .tone-green { background: linear-gradient(180deg, #fff, var(--soft-green)); }
+    .tone-blue { background: linear-gradient(180deg, #fff, var(--soft-blue)); }
+    .tone-amber { background: linear-gradient(180deg, #fff, var(--soft-amber)); }
+    .tone-red { background: linear-gradient(180deg, #fff, var(--soft-red)); }
+    .tone-violet { background: linear-gradient(180deg, #fff, var(--soft-violet)); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status.ok { color: var(--green-dark); background: var(--soft-green); }
+    .status.ai { color: var(--blue); background: var(--soft-blue); }
+    .status.wait { color: var(--amber); background: var(--soft-amber); }
+    .status.block { color: var(--red); background: var(--soft-red); }
+    .status.human { color: var(--violet); background: var(--soft-violet); }
+
+    .status:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .ai-console {
+      background: #081a13;
+      color: #e7f5ef;
+      border-color: #173a2a;
+      box-shadow: none;
+    }
+
+    .ai-console .panel-head {
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .ai-console h2 { color: #fff; }
+    .ai-console p { color: #93b8a7; }
+
+    .ai-log {
+      padding: 12px 16px 16px;
+      display: grid;
+      gap: 9px;
+      max-height: 380px;
+      overflow: auto;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+
+    .log-row .tag {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #35c37b, #6fb5ff);
+      color: #06110c;
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .log-row .bubble {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .11);
+      border-radius: 8px;
+      padding: 10px 11px;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .log-row .bubble b { color: #fff; }
+    .log-row .bubble span { color: #8ee0bb; }
+
+    .pipeline {
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px 16px;
+    }
+
+    .pipe-step {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .pipe-step .n {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--soft-green);
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    .pipe-step .t { font-weight: 800; }
+    .pipe-step .d { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.35; }
+
+    .case-list {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .case-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 6px;
+    }
+
+    .case-btn.active {
+      border-color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .case-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      font-weight: 900;
+    }
+
+    .case-meta {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .detail-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kv {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      min-height: 68px;
+    }
+
+    .kv .k {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .kv .v {
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .doc-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .doc {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      min-height: 76px;
+    }
+
+    .doc .type {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .doc .name {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .doc .meta {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .asset-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .asset {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .asset img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #f7faf8;
+    }
+
+    .asset .cap {
+      padding: 9px 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .compare-col {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .compare-col h3 {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+      background: #f9fbfa;
+    }
+
+    .compare-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 10px 12px 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .compare-col li {
+      display: grid;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .compare-col li b {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .section-label {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 9px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: #fff;
+    }
+
+    .check .box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--soft-green);
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .check .t { font-weight: 800; }
+    .check .d { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.35; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      margin: 0 0 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 38px;
+      padding: 8px 10px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .field textarea { min-height: 88px; resize: vertical; }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .range-row input { accent-color: var(--green); }
+
+    .toggle-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .toggle {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+    }
+
+    .toggle .t { font-weight: 800; }
+    .toggle .d { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.35; }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px 16px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .time-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .time-row .date { color: var(--muted); font-size: 12px; font-weight: 800; }
+    .time-row .event { font-weight: 800; }
+    .time-row .desc { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    .blueprint {
+      min-height: 220px;
+      border: 1px solid #b8c8d6;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(47,104,199,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,104,199,.08) 1px, transparent 1px),
+        #f7fbff;
+      background-size: 22px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blueprint .line {
+      position: absolute;
+      height: 3px;
+      border-radius: 6px;
+      background: var(--blue);
+      transform-origin: left center;
+      opacity: .8;
+    }
+
+    .blueprint .box {
+      position: absolute;
+      border: 2px solid var(--green);
+      background: rgba(34,150,95,.08);
+      border-radius: 6px;
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .notice {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      color: #4b3a19;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .notice.red { border-left-color: var(--red); color: #55211d; }
+    .notice.green { border-left-color: var(--green); color: #173b29; }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #e4ece8;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      border-radius: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      background: #0a1d15;
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+      display: none;
+      max-width: 360px;
+      line-height: 1.35;
+    }
+
+    .toast.show { display: block; }
+
+    @media (max-width: 1180px) {
+      .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.main-split,
+      .grid.practice-split { grid-template-columns: 1fr; }
+      .doc-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-bottom: 1px solid #173a2a;
+      }
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      main { padding: 14px 12px 28px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .grid.cols-4,
+      .grid.cols-3,
+      .grid.cols-2,
+      .kv-grid,
+      .form-grid,
+      .compare,
+      .asset-row { grid-template-columns: 1fr; }
+      .doc-strip { grid-template-columns: 1fr; }
+      .time-row { grid-template-columns: 1fr; gap: 4px; }
+      .metric { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">V</div>
+        <div>
+          <strong>Vivergia</strong>
+          <span>AI operating portal</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigazione principale">
+        <button class="active" data-view="dashboard"><span class="ico">01</span><span>Home operativa</span><span class="dot"></span></button>
+        <button data-view="intake"><span class="ico">AI</span><span>AI intake</span><span class="dot"></span></button>
+        <button data-view="practices"><span class="ico">FV</span><span>Pratiche FV</span><span class="dot"></span></button>
+        <button data-view="divergences"><span class="ico">!</span><span>Divergenze</span><span class="dot"></span></button>
+        <button data-view="dogane"><span class="ico">DG</span><span>Dogane</span><span class="dot"></span></button>
+        <button data-view="insun"><span class="ico">IS</span><span>inSun</span><span class="dot"></span></button>
+        <button data-view="signers"><span class="ico">RT</span><span>Firmatari</span><span class="dot"></span></button>
+        <button data-view="automation"><span class="ico">97</span><span>Automazioni</span><span class="dot"></span></button>
+      </nav>
+
+      <div class="side-box">
+        <div class="k">Target automazione</div>
+        <div class="v">97%</div>
+        <div class="s">AI completa tutto cio' che non richiede scelta legale, firma professionale o conferma cliente.</div>
+      </div>
+      <div class="side-box">
+        <div class="k">Nuove pratiche</div>
+        <div class="v">10-200</div>
+        <div class="s">kW da chiedere all'ingegnere. I casi 6-7 kW gia' ricevuti restano fixture tecniche.</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">Home operativa</h1>
+          <div class="sub" id="pageSub">Console unica Vivergia: AI intake, pratiche FV, Dogane, inSun, firmatari e controlli di coerenza.</div>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" id="loadScali"><span class="mini-icon">!</span>Apri caso Scali</button>
+          <button class="btn" id="runAi"><span class="mini-icon">AI</span>Avvia AI completa</button>
+        </div>
+      </div>
+
+      <section class="view active" id="view-dashboard">
+        <div class="grid cols-4">
+          <div class="panel metric tone-green">
+            <div class="label">Automazione operativa</div>
+            <div class="num">95-97%</div>
+            <div class="foot">Completa fino a pratica pronta, lasciando firma al professionista e conferma al cliente.</div>
+          </div>
+          <div class="panel metric tone-blue">
+            <div class="label">Casi tecnici caricati</div>
+            <div class="num">7</div>
+            <div class="foot">Fixture reali per allenare estrazione, checklist e anomalie.</div>
+          </div>
+          <div class="panel metric tone-amber">
+            <div class="label">Campo operativo</div>
+            <div class="num">10-200</div>
+            <div class="foot">kW per le prossime pratiche; priorita' guidata da complessita' e rischio errore.</div>
+          </div>
+          <div class="panel metric tone-red">
+            <div class="label">Blocchi automatici</div>
+            <div class="num">1</div>
+            <div class="foot">Scali: schema e regolamento non concordano su inverter e accumulo.</div>
+          </div>
+        </div>
+
+        <div class="grid main-split" style="margin-top:14px">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>AI operating flow</h2>
+                <p>Il portale non e' una homepage: la prima schermata e' il lavoro vero.</p>
+              </div>
+              <span class="status ai">AI-first</span>
+            </div>
+            <div class="pipeline">
+              <div class="pipe-step">
+                <div class="n">1</div>
+                <div><div class="t">Carica documenti o foto</div><div class="d">PDF, DWG, immagini, bollette, autotest, regolamenti, schema unifilare.</div></div>
+                <span class="status ok">auto</span>
+              </div>
+              <div class="pipe-step">
+                <div class="n">2</div>
+                <div><div class="t">Estrazione dati AI</div><div class="d">POD, potenze, moduli, inverter, accumulo, M2, Dogane, GSE, stato documentale.</div></div>
+                <span class="status ok">auto</span>
+              </div>
+              <div class="pipe-step">
+                <div class="n">3</div>
+                <div><div class="t">Controllo coerenza</div><div class="d">Confronto tra schema, relazione, regolamento, autotest, modello unico e fascicolo.</div></div>
+                <span class="status ai">AI</span>
+              </div>
+              <div class="pipe-step">
+                <div class="n">4</div>
+                <div><div class="t">Generazione pratica</div><div class="d">Cartella cliente, checklist, inDogana API, inSun API/connettore, pacchetto tecnico per professionista.</div></div>
+                <span class="status ok">auto</span>
+              </div>
+              <div class="pipe-step">
+                <div class="n">5</div>
+                <div><div class="t">Validazione dove serve</div><div class="d">Vivergia non firma nulla. Il professionista gestisce e firma la pratica tecnica; il cliente resta dichiarante Dogane.</div></div>
+                <span class="status human">umano</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel ai-console">
+            <div class="panel-head">
+              <div>
+                <h2>Vivergia AI control room</h2>
+                <p>Azioni pronte, audit e blocchi quando i dati non tornano.</p>
+              </div>
+              <span class="status ai">live demo</span>
+            </div>
+            <div class="ai-log" id="aiLog">
+              <div class="log-row">
+                <div class="tag">AI</div>
+                <div class="bubble"><b>Dataset pronto.</b> Ho indicizzato i casi Dossena, Nata, Vercelli, Zoagli, Teatro, Scali e Segrate.</div>
+              </div>
+              <div class="log-row">
+                <div class="tag">AI</div>
+                <div class="bubble"><b>Blocco reale trovato.</b> Scali: <span>schema V-TAC/SUN-6K</span> contro <span>regolamento Huawei SUN2000/LUNA2000</span>.</div>
+              </div>
+              <div class="log-row">
+                <div class="tag">AI</div>
+                <div class="bubble"><b>Prossima automazione.</b> OCR/visione sulle tavole, inDogana via API e inSun via API o connettore dedicato.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid cols-3" style="margin-top:14px">
+          <div class="panel panel-pad">
+            <p class="section-label">Primo prodotto vendibile</p>
+            <h2 style="margin:0 0 8px;font-size:16px">Nuovo dataset 10-200 kW</h2>
+            <p class="sub">Gli esempi piccoli sono gia' arrivati. Ora servono pratiche piu' grandi e complesse per modellare il prodotto reale.</p>
+          </div>
+          <div class="panel panel-pad">
+            <p class="section-label">Motore differenziante</p>
+            <h2 style="margin:0 0 8px;font-size:16px">Controllo divergenze</h2>
+            <p class="sub">Il portale non archivia soltanto: intercetta errori tra documenti prima che arrivino al cliente o al professionista.</p>
+          </div>
+          <div class="panel panel-pad">
+            <p class="section-label">Parte professionale</p>
+            <h2 style="margin:0 0 8px;font-size:16px">Firmatario autore</h2>
+            <p class="sub">L'AI lavora come strumento del professionista, con validazioni 30/50/100 e audit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-intake">
+        <div class="grid main-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>AI intake pratica</h2>
+                <p>Demo zero-input: scegli una pratica reale e l'AI compila il fascicolo.</p>
+              </div>
+              <span class="status ai">tutto AI</span>
+            </div>
+            <div class="detail-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Modalita'</label>
+                  <select id="intakeMode">
+                    <option>PDF + immagini</option>
+                    <option>Foto telefono</option>
+                    <option>Cartella progetto</option>
+                    <option>Email installatore</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Caso demo</label>
+                  <select id="intakeCase"></select>
+                </div>
+                <div class="field">
+                  <label>Livello AI</label>
+                  <select>
+                    <option>Autopilota 97%</option>
+                    <option>Solo suggerimenti</option>
+                    <option>Modalita' professionista</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Input grezzo</label>
+                <textarea id="rawInput">Caricati schema unifilare, relazione tecnica, autotest, regolamento e immagini. L'AI deve estrarre i campi, creare il fascicolo e bloccare divergenze.</textarea>
+              </div>
+              <div class="actions" style="justify-content:flex-start">
+                <button class="btn blue" id="simulateIntake"><span class="mini-icon">AI</span>Simula lettura AI</button>
+                <button class="btn secondary" id="phoneBridge"><span class="mini-icon">QR</span>Telefono / foto</button>
+              </div>
+              <div class="notice green" id="intakeResult">
+                Seleziona un caso e avvia la lettura. Il risultato popola pratiche, controlli e checklist.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Campi che l'AI compila</h2>
+                <p>Questi diventano database pratica e input per inSun / Dogane.</p>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div class="checklist">
+                <div class="check"><div class="box">1</div><div><div class="t">Anagrafica e sito</div><div class="d">Cliente, cantiere, POD, distributore, comune, provincia.</div></div><span class="status ok">auto</span></div>
+                <div class="check"><div class="box">2</div><div><div class="t">Dati elettrici</div><div class="d">Potenza DC/AC, tensione, fasi, rete, protezioni, SPI/DDI/DG.</div></div><span class="status ok">auto</span></div>
+                <div class="check"><div class="box">3</div><div><div class="t">Componenti</div><div class="d">Moduli, inverter, accumulo, stringhe, cavi e quadri.</div></div><span class="status ok">auto</span></div>
+                <div class="check"><div class="box">4</div><div><div class="t">Obblighi</div><div class="d">M2, accise, Dogane, modello unico, GSE, Gaudi.</div></div><span class="status ai">AI</span></div>
+                <div class="check"><div class="box">5</div><div><div class="t">Divergenze</div><div class="d">Fonti discordanti, campi assenti, immagini senza OCR.</div></div><span class="status block">blocco</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-practices">
+        <div class="grid practice-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Pratiche demo reali</h2>
+                <p>Dataset locale per costruire Vivergia.</p>
+              </div>
+            </div>
+            <div class="case-list" id="caseList"></div>
+          </div>
+
+          <div class="panel" id="caseDetail"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-divergences">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Divergenza Scali</h2>
+              <p>Questo e' il caso che dimostra il valore del portale: l'AI non deve far passare fonti discordanti.</p>
+            </div>
+            <span class="status block">da verificare</span>
+          </div>
+          <div class="detail-body">
+            <div class="compare">
+              <div class="compare-col">
+                <h3>Schema immagine</h3>
+                <ul>
+                  <li><b>Moduli</b>V-TAC VT-AU450, 6 + 8 da 450 Wp</li>
+                  <li><b>Inverter</b>SUN-6K, 6 kWp</li>
+                  <li><b>Accumulo</b>2 batterie da 5 kWh</li>
+                  <li><b>Potenza DC</b>6300 Wp</li>
+                </ul>
+              </div>
+              <div class="compare-col">
+                <h3>Regolamento DRF</h3>
+                <ul>
+                  <li><b>Inverter</b>Huawei SUN2000-6KTL-L1</li>
+                  <li><b>Accumulo</b>Huawei LUNA2000-5KW-C0</li>
+                  <li><b>Capacita'</b>10 kWh</li>
+                  <li><b>CENSIMP</b>IM_2730122</li>
+                </ul>
+              </div>
+              <div class="compare-col">
+                <h3>Autotest</h3>
+                <ul>
+                  <li><b>Esito</b>Verifica automatica riuscita</li>
+                  <li><b>Matricola</b>102528363739</li>
+                  <li><b>Coerenza</b>Matricola compatibile con DRF Huawei</li>
+                  <li><b>Stato AI</b>Schema da chiarire</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="asset-row">
+              <div class="asset">
+                <img src="/Users/lorisflorio/Documents/Vivergia/schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/Progetto_Scali_esempio_6/Schema elettrico.jpg" alt="Schema elettrico Scali">
+                <div class="cap">Fonte visiva Scali: schema con moduli V-TAC, inverter SUN-6K e accumulo 2 x 5 kWh.</div>
+              </div>
+              <div class="asset">
+                <img src="/Users/lorisflorio/Documents/Vivergia/schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/Progetto_Zoagli_esempio_4/Autotest_OK.jpg" alt="Autotest OK Zoagli">
+                <div class="cap">Esempio fonte fotografica: Zoagli, autotest OK su apparato SAJ.</div>
+              </div>
+            </div>
+
+            <div class="notice red">
+              Azione AI proposta: non generare fascicolo definitivo. Aprire ticket a tecnico responsabile, chiedere fonte master, rigenerare schema o aggiornare regolamento prima della validazione 100%.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-dogane">
+        <div class="grid main-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Dogane autopilot</h2>
+                <p>inDogana e' trattata come integrazione API iperautomatizzata: Vivergia prepara, invia dati e conserva ricevute.</p>
+              </div>
+              <span class="status ok">vendibile</span>
+            </div>
+            <div class="detail-body">
+              <div class="form-grid">
+                <div class="field"><label>Cliente dichiarante</label><input value="Rossi Energia S.r.l."></div>
+                <div class="field"><label>Potenza impianto</label><input value="45 kW"></div>
+                <div class="field"><label>Periodo</label><select><option>Dichiarazione annuale</option><option>Semestrale 1</option><option>Semestrale 2</option></select></div>
+                <div class="field"><label>Energia prodotta</label><input value="50100 kWh"></div>
+                <div class="field"><label>Energia immessa</label><input value="35070 kWh"></div>
+                <div class="field"><label>Autoconsumo</label><input value="15030 kWh"></div>
+              </div>
+              <div class="checklist">
+                <div class="check"><div class="box">A</div><div><div class="t">Calcolo quadri</div><div class="d">A/E/G/P/Q calcolati dal motore locale, con parametri fiscali configurabili.</div></div><span class="status ok">auto</span></div>
+                <div class="check"><div class="box">B</div><div><div class="t">API inDogana</div><div class="d">Invio dati strutturati verso inDogana e recupero ricevute nel fascicolo Vivergia.</div></div><span class="status ai">API</span></div>
+                <div class="check"><div class="box">C</div><div><div class="t">Conferma cliente</div><div class="d">Il cliente resta dichiarante: rivede, conferma, adotta e invia o delega canale validato.</div></div><span class="status human">umano</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Scadenziario</h2>
+                <p>Rendita ricorrente: rinnovi annuali/semestrali e ricevute.</p>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="time-row"><div class="date">oggi</div><div><div class="event">Dati importati</div><div class="desc">POD, energia, licenza, anagrafica.</div></div><span class="status ok">ok</span></div>
+              <div class="time-row"><div class="date">+1 g</div><div><div class="event">Bozza dichiarazione</div><div class="desc">PDF/XML pronti per controllo.</div></div><span class="status ai">AI</span></div>
+              <div class="time-row"><div class="date">+2 g</div><div><div class="event">Conferma cliente</div><div class="desc">Conferma dati e responsabilita' dichiarante.</div></div><span class="status human">ok cliente</span></div>
+              <div class="time-row"><div class="date">annuale</div><div><div class="event">Rinnovo</div><div class="desc">Nuovo ciclo automatico con dati aggiornati.</div></div><span class="status ok">ricorrente</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-insun">
+        <div class="grid cols-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Adapter inSun</h2>
+                <p>Il portale prepara input puliti, chiama inSun via API se disponibile o tramite connettore, e salva output a marchio Vivergia.</p>
+              </div>
+              <span class="status ai">API/connettore</span>
+            </div>
+            <div class="detail-body">
+              <div class="blueprint" aria-label="Schema visuale generato">
+                <div class="box" style="left:8%;top:18%;width:30%;height:24%">Falda A</div>
+                <div class="box" style="left:52%;top:16%;width:34%;height:26%">Falda B</div>
+                <div class="box" style="left:18%;top:62%;width:22%;height:18%">Quadro DC</div>
+                <div class="box" style="left:60%;top:62%;width:20%;height:18%">Inverter</div>
+                <div class="line" style="left:34%;top:40%;width:210px;transform:rotate(18deg)"></div>
+                <div class="line" style="left:40%;top:71%;width:150px"></div>
+              </div>
+              <div class="checklist">
+                <div class="check"><div class="box">1</div><div><div class="t">Input normalizzati</div><div class="d">POD, falde, moduli, stringhe, inverter, accumulo, quadri e protezioni.</div></div><span class="status ok">pronto</span></div>
+                <div class="check"><div class="box">2</div><div><div class="t">Output attesi</div><div class="d">Layout, unifilare, relazione, BOM, simulazione, distinta strutture, DWG/PDF.</div></div><span class="status ai">mappato</span></div>
+                <div class="check"><div class="box">3</div><div><div class="t">Connettore se API manca</div><div class="d">Programma/RPA controllato da Vivergia per usare inSun quando non esiste endpoint diretto.</div></div><span class="status ai">connettore</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Output Segrate</h2>
+                <p>Fixture gia' disponibile per progetto industriale.</p>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div class="kv-grid">
+                <div class="kv"><div class="k">Potenza DC</div><div class="v">119.11 kWp</div></div>
+                <div class="kv"><div class="k">Potenza AC</div><div class="v">110.00 kW</div></div>
+                <div class="kv"><div class="k">Moduli</div><div class="v">277 Jinko</div></div>
+                <div class="kv"><div class="k">Inverter</div><div class="v">ZCS 110KTL-LV</div></div>
+                <div class="kv"><div class="k">Produzione</div><div class="v">136.237 MWh/anno</div></div>
+                <div class="kv"><div class="k">Documenti</div><div class="v">11 PDF</div></div>
+              </div>
+              <div class="notice">
+                Architettura target: inSun esegue il progetto, Vivergia orchestra e presenta l'esperienza white-label. Se l'API non basta, serve un connettore operativo dedicato.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-signers">
+        <div class="grid cols-3">
+          <div class="panel panel-pad">
+            <p class="section-label">Regola legale</p>
+            <h2 style="margin:0 0 8px;font-size:16px">Autore dall'inizio</h2>
+            <p class="sub">Il professionista avvia la pratica, guida l'AI, modifica e firma. Non e' revisore cieco.</p>
+          </div>
+          <div class="panel panel-pad">
+            <p class="section-label">Validazioni</p>
+            <h2 style="margin:0 0 8px;font-size:16px">30 / 50 / 100</h2>
+            <p class="sub">Ogni passaggio lascia audit trail: dati, scelte, modifiche, responsabilita'.</p>
+          </div>
+          <div class="panel panel-pad">
+            <p class="section-label">Ricavi</p>
+            <h2 style="margin:0 0 8px;font-size:16px">Zero percentuali</h2>
+            <p class="sub">Il professionista fattura la sua prestazione; Vivergia fattura software e amministrativo.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <div>
+              <h2>Queue firmatari</h2>
+              <p>Interfaccia per assegnare pratiche senza confondere ruoli e fatture.</p>
+            </div>
+          </div>
+          <div class="detail-body">
+            <table class="table">
+              <thead><tr><th>Pratica</th><th>Stato</th><th>Autore</th><th>Prossimo step</th></tr></thead>
+              <tbody>
+                <tr><td>Scali</td><td><span class="status block">bloccata</span></td><td>Domenico Repetto</td><td>Confermare fonte master inverter/accumulo</td></tr>
+                <tr><td>Teatro</td><td><span class="status wait">OCR richiesto</span></td><td>Da assegnare</td><td>Lettura CAD/PDF tavole grafiche</td></tr>
+                <tr><td>Zoagli</td><td><span class="status ok">pronta</span></td><td>Firmatario da scegliere</td><td>Report autotest numerico</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-automation">
+        <div class="grid main-split">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Autopilota 95-97%</h2>
+                <p>Controlli attivabili per portare la pratica fino al punto massimo automatizzabile.</p>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div class="toggle-list">
+                <label class="toggle"><input type="checkbox" checked><div><div class="t">AI OCR e visione tavole</div><div class="d">Legge layout, schemi immagine, foto autotest e cartigli.</div></div><span class="status ai">AI</span></label>
+                <label class="toggle"><input type="checkbox" checked><div><div class="t">Matching documenti</div><div class="d">Allinea schema, relazione, autotest, regolamento, modello unico, GSE.</div></div><span class="status ok">auto</span></label>
+                <label class="toggle"><input type="checkbox" checked><div><div class="t">Divergence gate</div><div class="d">Blocca fascicolo se marca/modello/potenza/POD non tornano.</div></div><span class="status block">gate</span></label>
+                <label class="toggle"><input type="checkbox" checked><div><div class="t">Dogane autopilot</div><div class="d">Calcolo, PDF/XML, scadenze e pacchetto per conferma cliente.</div></div><span class="status ok">auto</span></label>
+                <label class="toggle"><input type="checkbox" checked><div><div class="t">inSun adapter</div><div class="d">Prepara payload e importa output via API o connettore/RPA dedicato.</div></div><span class="status ai">API/RPA</span></label>
+                <label class="toggle"><input type="checkbox"><div><div class="t">Firma Vivergia</div><div class="d">Sempre disattiva: Vivergia non firma nulla. Firma il professionista quando serve.</div></div><span class="status human">mai</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Completamento portale</h2>
+                <p>Stima interna per demo/prodotto.</p>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div>
+                <div class="range-row">
+                  <strong>UI gestionale</strong><strong>96%</strong>
+                </div>
+                <div class="progress"><span style="width:96%"></span></div>
+              </div>
+              <div>
+                <div class="range-row">
+                  <strong>Workflow pratiche</strong><strong>95%</strong>
+                </div>
+                <div class="progress"><span style="width:95%"></span></div>
+              </div>
+              <div>
+                <div class="range-row">
+                  <strong>Automazione reale locale</strong><strong>72%</strong>
+                </div>
+                <div class="progress"><span style="width:72%"></span></div>
+              </div>
+              <div>
+                <div class="range-row">
+                  <strong>Invio ufficiale</strong><strong>35%</strong>
+                </div>
+                <div class="progress"><span style="width:35%"></span></div>
+              </div>
+              <div class="notice">
+                Per arrivare al 95-97% reale servono altre pratiche miste e i dettagli tecnici dei collegamenti: endpoint inDogana, API inSun oppure connettore/RPA. La responsabilita' finale resta separata.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const cases = [
+      {
+        id: "segrate",
+        name: "Segrate inSun",
+        kind: "Industriale",
+        status: "ok",
+        statusText: "fixture completa",
+        power: "119.11 kWp DC / 110 kW AC",
+        pod: "non estratto",
+        place: "Segrate MI",
+        value: "Output inSun completo: simulazione, BOM, distinta, layout, unifilari.",
+        components: "277 Jinko JKM430N-54HL4-V, inverter ZCS 3PH 110KTL-LV",
+        docs: [
+          ["PDF", "simulazione 2", "6 pagine"],
+          ["PDF", "Bom 3", "1 pagina"],
+          ["PDF", "distinta strutture 3", "1 pagina"],
+          ["PDF", "layout / unifilari", "8 tavole"]
+        ],
+        checks: ["Produzione 136.237 MWh/anno", "PR 85.16%", "Output tecnico completo"],
+        missing: "Endpoint/API o connettore inSun, licenza white-label, conferma depositabilita'."
+      },
+      {
+        id: "dossena",
+        name: "Dossena",
+        kind: "Storico utile",
+        status: "ok",
+        statusText: "relazione leggibile",
+        power: "7.44 kWp",
+        pod: "non estratto",
+        place: "Celle Ligure SV",
+        value: "Relazione tecnica + 4 allegati grafici, utile per estrazione relazione/tavole.",
+        components: "26 moduli 270 Wp, 6 moduli 70 Wp, 3 inverter",
+        docs: [
+          ["PDF", "Relazione tecnica", "33 pagine"],
+          ["PDF", "All_Prog 1", "3 pagine"],
+          ["PDF", "All_Prog 2", "3 pagine"],
+          ["PDF", "All_Prog 3/4", "2 pagine"]
+        ],
+        checks: ["Sotto soglia Dogane", "Schema multi-inverter", "Caso storico"],
+        missing: "OCR tavole e conferma stato pratica."
+      },
+      {
+        id: "nata",
+        name: "Nata / Natalino",
+        kind: "Storico utile",
+        status: "ok",
+        statusText: "schema leggibile",
+        power: "6.34 kWp",
+        pod: "non estratto",
+        place: "Lugano CH",
+        value: "Relazione 2014, schema unifilare e cablaggio stringhe.",
+        components: "22 Brandoni 250 Wp, 12 Beghelli 70 Wp, 5 inverter Beghelli",
+        docs: [
+          ["PDF", "Relazione tecnica", "34 pagine"],
+          ["PDF", "Schema unifilare", "1 pagina"],
+          ["PDF", "Dettaglio cablaggio", "1 pagina"],
+          ["PDF", "Layout installativo", "1 pagina"]
+        ],
+        checks: ["5 sottocampi", "5 inverter", "Vendita totale energia"],
+        missing: "OCR layout e validita' normativa attuale."
+      },
+      {
+        id: "vercelli",
+        name: "Vercelli",
+        kind: "Recente utile",
+        status: "wait",
+        statusText: "regolamento da OCR",
+        power: "6.56 kWp DC / 6 kW AC",
+        pod: "IT001E10432648",
+        place: "non estratto",
+        value: "DWG + schema + autotest. Buon caso per gestione file editabile.",
+        components: "8 DCH Energy 410 Wp + 8 FuturaSun 410 Wp, SUN2000 6KTL-L1",
+        docs: [
+          ["DWG", "Schema sorgente", "AutoCAD"],
+          ["PDF", "Schema unifilare", "1 pagina"],
+          ["PDF", "AUTOTEST", "2 pagine"],
+          ["PDF", "Regolamento", "19 pagine scansione"]
+        ],
+        checks: ["Autotest riuscito", "Nota M2 361/2023", "DWG conservato"],
+        missing: "OCR regolamento e anagrafica completa."
+      },
+      {
+        id: "zoagli",
+        name: "Zoagli / Cammarata",
+        kind: "Recente utile",
+        status: "ok",
+        statusText: "pratica recente",
+        power: "7.04 kW picco / 6 kW inverter",
+        pod: "IT001E11302647",
+        place: "Zoagli GE",
+        value: "Modello unico, GSE/connessione, M2/non accise e foto autotest OK.",
+        components: "16 moduli 440 Wp, SAJ HS2-6K-T2, accumulo SAJ 10.24 kWh",
+        docs: [
+          ["JPG", "Autotest OK", "foto"],
+          ["PDF", "Schema unifilare", "1 pagina"],
+          ["PDF", "DRF", "8 pagine"],
+          ["PDF", "Scambio sul posto", "6 pagine"]
+        ],
+        checks: ["Non accise dichiarato", "M2 361/2023", "Accumulo presente"],
+        missing: "Report autotest numerico e conferma scelta GSE."
+      },
+      {
+        id: "teatro",
+        name: "Teatro",
+        kind: "Terziario / grafico",
+        status: "wait",
+        statusText: "OCR/CAD richiesto",
+        power: "da estrarre",
+        pod: "da estrarre",
+        place: "Genova GE",
+        value: "Planimetria, schema grafico e allegato ABB CM-UFD.M22.",
+        components: "Componenti ABB/Schneider visibili, potenza da OCR",
+        docs: [
+          ["PDF", "ABB CM-UFD.M22", "2 pagine"],
+          ["PDF", "Planimetria", "1 tavola"],
+          ["PDF", "Schema unifilare", "4 pagine"],
+          ["IMG", "Anteprima locale", "verificata"]
+        ],
+        checks: ["Interfaccia CEI 0-21", "Quadro QE-FV", "Caso grafico complesso"],
+        missing: "Potenza, POD, moduli, inverter da OCR/CAD."
+      },
+      {
+        id: "scali",
+        name: "Scali",
+        kind: "Divergenza reale",
+        status: "block",
+        statusText: "bloccata da AI",
+        power: "6.3 kWp schema / 6 kW DRF",
+        pod: "IT001E43562687",
+        place: "Castagneto Carducci LI",
+        value: "Caso chiave per blocco automatico: fonti discordanti su inverter e accumulo.",
+        components: "Schema: V-TAC + SUN-6K. DRF/autotest: Huawei SUN2000 + LUNA2000.",
+        docs: [
+          ["JPG", "Schema elettrico", "immagine"],
+          ["PDF", "AUTOTEST", "2 pagine"],
+          ["PDF", "DRF", "21 pagine"],
+          ["PDF", "Schema PDF", "1 pagina"]
+        ],
+        checks: ["POD coerente", "Autotest riuscito", "Divergenza inverter/accumulo"],
+        missing: "Fonte master e rigenerazione documento sbagliato."
+      }
+    ];
+
+    const titles = {
+      dashboard: ["Home operativa", "Console unica Vivergia: AI intake, pratiche FV, Dogane, inSun, firmatari e controlli di coerenza."],
+      intake: ["AI intake", "Caricamento documenti e compilazione automatica del fascicolo pratica."],
+      practices: ["Pratiche FV", "Dataset reale per demo, controlli e automazione."],
+      divergences: ["Divergenze", "Gate automatico per impedire fascicoli tecnici incoerenti."],
+      dogane: ["Dogane", "Modulo amministrativo ricorrente: calcolo, PDF/XML, scadenze e conferma cliente."],
+      insun: ["inSun", "Adapter tecnico per elaborati FV: API se disponibile, altrimenti connettore/RPA dedicato."],
+      signers: ["Firmatari", "Flusso corretto: professionista autore dall'inizio, validazioni e firma propria."],
+      automation: ["Automazioni", "Mappa del 95-97% automatizzabile e dei limiti da non superare."]
+    };
+
+    const statusClass = { ok: "ok", wait: "wait", block: "block" };
+
+    function qs(sel) { return document.querySelector(sel); }
+    function qsa(sel) { return Array.from(document.querySelectorAll(sel)); }
+
+    function showView(view) {
+      qsa(".view").forEach(v => v.classList.remove("active"));
+      qs("#view-" + view).classList.add("active");
+      qsa(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      qs("#pageTitle").textContent = titles[view][0];
+      qs("#pageSub").textContent = titles[view][1];
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCases(activeId = "scali") {
+      const list = qs("#caseList");
+      const intake = qs("#intakeCase");
+      list.innerHTML = "";
+      intake.innerHTML = "";
+      cases.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name;
+        intake.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.className = "case-btn" + (c.id === activeId ? " active" : "");
+        btn.dataset.id = c.id;
+        btn.innerHTML = `
+          <div class="case-title">
+            <span>${c.name}</span>
+            <span class="status ${statusClass[c.status]}">${c.statusText}</span>
+          </div>
+          <div class="case-meta">${c.kind} - ${c.power}<br>${c.value}</div>
+        `;
+        btn.addEventListener("click", () => renderCases(c.id));
+        list.appendChild(btn);
+      });
+      renderCaseDetail(cases.find(c => c.id === activeId));
+      intake.value = activeId;
+    }
+
+    function renderCaseDetail(c) {
+      const detail = qs("#caseDetail");
+      detail.innerHTML = `
+        <div class="panel-head">
+          <div>
+            <h2>${c.name}</h2>
+            <p>${c.value}</p>
+          </div>
+          <span class="status ${statusClass[c.status]}">${c.statusText}</span>
+        </div>
+        <div class="detail-body">
+          <div class="kv-grid">
+            <div class="kv"><div class="k">Tipo</div><div class="v">${c.kind}</div></div>
+            <div class="kv"><div class="k">Potenza</div><div class="v">${c.power}</div></div>
+            <div class="kv"><div class="k">POD</div><div class="v">${c.pod}</div></div>
+            <div class="kv"><div class="k">Luogo</div><div class="v">${c.place}</div></div>
+            <div class="kv"><div class="k">Componenti</div><div class="v">${c.components}</div></div>
+            <div class="kv"><div class="k">Dati mancanti</div><div class="v">${c.missing}</div></div>
+          </div>
+          <div>
+            <p class="section-label">Documenti</p>
+            <div class="doc-strip">
+              ${c.docs.map(d => `<div class="doc"><div class="type">${d[0]}</div><div class="name">${d[1]}</div><div class="meta">${d[2]}</div></div>`).join("")}
+            </div>
+          </div>
+          <div>
+            <p class="section-label">Controlli AI</p>
+            <div class="checklist">
+              ${c.checks.map((x, i) => `<div class="check"><div class="box">${i + 1}</div><div><div class="t">${x}</div><div class="d">Controllo salvato nel fascicolo pratica.</div></div><span class="status ${c.status === "block" && i === c.checks.length - 1 ? "block" : "ok"}">${c.status === "block" && i === c.checks.length - 1 ? "blocca" : "ok"}</span></div>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toast(text) {
+      const t = qs("#toast");
+      t.textContent = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3400);
+    }
+
+    function runAi() {
+      const log = qs("#aiLog");
+      const rows = [
+        "Leggo PDF, DWG e immagini e normalizzo i campi pratica.",
+        "Compilo fascicolo: anagrafica, POD, potenze, moduli, inverter, accumulo, M2 e Dogane.",
+        "Eseguo gate divergenze: Scali resta bloccata, Zoagli pronta con richiesta report autotest numerico.",
+        "Genero task: OCR Teatro, fonte master Scali, dettagli endpoint inDogana e API/connettore inSun."
+      ];
+      rows.forEach((r, i) => {
+        setTimeout(() => {
+          const node = document.createElement("div");
+          node.className = "log-row";
+          node.innerHTML = `<div class="tag">AI</div><div class="bubble"><b>Step ${i + 1}.</b> ${r}</div>`;
+          log.prepend(node);
+        }, i * 420);
+      });
+      toast("AI completa avviata: fascicolo, controlli e task aggiornati.");
+    }
+
+    qsa(".nav button").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.view)));
+    qs("#runAi").addEventListener("click", runAi);
+    qs("#loadScali").addEventListener("click", () => { showView("divergences"); toast("Caso Scali aperto: pratica bloccata per divergenza tecnica."); });
+    qs("#simulateIntake").addEventListener("click", () => {
+      const c = cases.find(x => x.id === qs("#intakeCase").value);
+      const blocked = c.status === "block";
+      qs("#intakeResult").className = "notice " + (blocked ? "red" : "green");
+      qs("#intakeResult").innerHTML = `<b>${c.name} letto dall'AI.</b> Campi estratti: ${c.power}, POD ${c.pod}, ${c.components}. Stato: ${blocked ? "blocco automatico per divergenza" : c.statusText}. Dati mancanti: ${c.missing}`;
+      toast("AI intake completato per " + c.name + ".");
+    });
+    qs("#phoneBridge").addEventListener("click", () => toast("Demo: il telefono carica foto e bollette nella stessa coda AI."));
+
+    renderCases("scali");
+  </script>
+</body>
+</html>

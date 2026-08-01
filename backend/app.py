@@ -1,0 +1,1106 @@
+import json
+from contextlib import asynccontextmanager
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, RedirectResponse
+from sqlalchemy.orm import Session
+
+from . import models, schemas
+from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
+from .audit import audit_event
+from .config import BASE_DIR, CANALE_INVIO_DEFAULT, MOTORE_DOGANE_DIR
+from .db import get_session, init_db
+from .motore_bridge import run_calculation, validation_errors
+from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
+from .seed import seed_initial_data
+from .storage import storage
+
+import sys
+
+if str(MOTORE_DOGANE_DIR) not in sys.path:
+    sys.path.insert(0, str(MOTORE_DOGANE_DIR))
+
+from parametri_fiscali import (  # noqa: E402
+    ALIQUOTA_ACCISA_EUR_MWH,
+    DIRITTO_LICENZA_ANNUO_EUR,
+    ESENZIONE_AUTOCONSUMO_KWH,
+    NOTA_PARAMETRI_FISCALI,
+    PARAMETRI_FISCALI_PLACEHOLDER,
+)
+
+
+def schema_data(payload) -> Dict[str, Any]:
+    if hasattr(payload, "model_dump"):
+        return payload.model_dump()
+    return payload.dict()
+
+
+def period_months(periodo: str) -> List[int]:
+    if periodo == "SEM1":
+        return list(range(1, 7))
+    if periodo == "SEM2":
+        return list(range(7, 13))
+    return list(range(1, 13))
+
+
+def startup_db() -> None:
+    init_db()
+    session = next(get_session())
+    try:
+        seed_initial_data(session)
+    finally:
+        session.close()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    startup_db()
+    yield
+
+
+app = FastAPI(title="Vivergia Dogane API", version="0.1.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def current_user(
+    session: Session = Depends(get_session),
+    authorization: Optional[str] = Header(default=None, alias="Authorization"),
+    x_user_id: Optional[int] = Header(default=None, alias="X-User-Id"),
+    x_user_role: Optional[str] = Header(default=None, alias="X-User-Role"),
+) -> models.Utente:
+    return get_current_user(
+        session=session,
+        authorization=authorization,
+        x_user_id=x_user_id,
+        x_user_role=x_user_role,
+    )
+
+
+def user_from_headers(
+    session: Session,
+    x_user_id: Optional[int],
+    x_user_role: Optional[str],
+    authorization: Optional[str] = None,
+) -> models.Utente:
+    return get_current_user(
+        session=session,
+        authorization=authorization,
+        x_user_id=x_user_id,
+        x_user_role=x_user_role,
+    )
+
+
+def get_record(session: Session, model, record_id: int):
+    item = session.get(model, record_id)
+    if not item:
+        raise HTTPException(status_code=404, detail="Record non trovato.")
+    return item
+
+
+def parse_snapshot(record: models.Dichiarazione) -> Optional[Dict[str, Any]]:
+    if not record.risultato_snapshot:
+        return None
+    return json.loads(record.risultato_snapshot)
+
+
+def blocking_open(record: models.Dichiarazione) -> bool:
+    return any(not b.risolta for b in record.blocchi)
+
+
+def declaration_payload(record: models.Dichiarazione) -> Dict[str, Any]:
+    return {
+        "id": record.id,
+        "titolare_id": record.titolare_id,
+        "impianto_id": record.impianto_id,
+        "anno_imposta": record.anno_imposta,
+        "periodo": record.periodo,
+        "acconti_versati_eur": record.acconti_versati_eur,
+        "stato": "BLOCCATA" if blocking_open(record) else record.stato,
+        "canale_invio": record.canale_invio,
+        "risultato_snapshot": parse_snapshot(record),
+        "pdf_ref": record.pdf_ref,
+        "xml_ref": record.xml_ref,
+        "protocollo_adm": record.protocollo_adm,
+        "ricevuta_ref": record.ricevuta_ref,
+        "created_at": record.created_at.isoformat(),
+        "updated_at": record.updated_at.isoformat(),
+        "titolare": titolare_payload(record.titolare),
+        "impianto": impianto_payload(record.impianto),
+        "letture": [
+            {
+                "mese": item.mese,
+                "prodotta_kwh": item.prodotta_kwh,
+                "immessa_kwh": item.immessa_kwh,
+                "autoconsumo_kwh": max(0.0, item.prodotta_kwh - item.immessa_kwh),
+            }
+            for item in sorted(record.letture, key=lambda item: item.mese)
+        ],
+        "blocchi": [
+            {"id": b.id, "tipo": b.tipo, "messaggio": b.messaggio, "risolta": b.risolta}
+            for b in record.blocchi
+        ],
+    }
+
+
+def titolare_payload(titolare: models.Titolare) -> Dict[str, Any]:
+    return {
+        "id": titolare.id,
+        "denominazione": titolare.denominazione,
+        "cf_piva": titolare.cf_piva,
+        "codice_ditta_adm": titolare.codice_ditta_adm,
+        "sede": titolare.sede,
+        "referente": titolare.referente,
+        "email": titolare.email,
+        "ufficio_adm": titolare.ufficio_adm,
+    }
+
+
+def impianto_payload(impianto: models.Impianto) -> Dict[str, Any]:
+    return {
+        "id": impianto.id,
+        "titolare_id": impianto.titolare_id,
+        "pod": impianto.pod,
+        "potenza_kw": impianto.potenza_kw,
+        "tipo": impianto.tipo,
+        "ubicazione": impianto.ubicazione,
+        "data_attivazione": impianto.data_attivazione,
+        "officina_elettrica": impianto.officina_elettrica,
+        "regime": impianto.regime,
+    }
+
+
+def ensure_titolare_access(user: models.Utente, titolare_id: int) -> None:
+    if user.ruolo == "operatore":
+        return
+    if user.ruolo == "cliente" and user.titolare_id == titolare_id:
+        return
+    raise HTTPException(status_code=403, detail="Accesso non autorizzato al cliente.")
+
+
+def ensure_declaration_access(user: models.Utente, record: models.Dichiarazione) -> None:
+    ensure_titolare_access(user, record.titolare_id)
+
+
+def state_change(
+    session: Session,
+    record: models.Dichiarazione,
+    new_state: str,
+    user: models.Utente,
+    action: str,
+    extra: Optional[Dict[str, Any]] = None,
+) -> None:
+    before = record.stato
+    record.stato = new_state
+    record.updated_at = datetime.utcnow()
+    audit_event(
+        session,
+        "Dichiarazione",
+        record.id,
+        action,
+        user.id,
+        {"stato_prima": before, "stato_dopo": new_state, **(extra or {})},
+    )
+
+
+@app.get("/")
+def root():
+    return RedirectResponse("/area-clienti.html")
+
+
+@app.get("/area-clienti.html")
+def area_clienti():
+    return FileResponse(BASE_DIR / "area-clienti.html")
+
+
+@app.get("/beachhead-dogane.html")
+def beachhead_dogane():
+    return FileResponse(BASE_DIR / "beachhead-dogane.html")
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "service": "vivergia-dogane", "channel": CANALE_INVIO_DEFAULT}
+
+
+@app.get("/parametri-fiscali")
+def parametri_fiscali():
+    return {
+        "aliquota_accisa_eur_mwh": float(ALIQUOTA_ACCISA_EUR_MWH),
+        "diritto_licenza_annuo_eur": float(DIRITTO_LICENZA_ANNUO_EUR),
+        "esenzione_autoconsumo_kwh": float(ESENZIONE_AUTOCONSUMO_KWH),
+        "placeholder": PARAMETRI_FISCALI_PLACEHOLDER,
+        "nota": NOTA_PARAMETRI_FISCALI,
+    }
+
+
+@app.post("/auth/login")
+def login(payload: schemas.AuthLoginInput, session: Session = Depends(get_session)):
+    user = session.query(models.Utente).filter(models.Utente.email == payload.email).first()
+    if not user or not user.hash_pw or not verify_password(payload.password, user.hash_pw):
+        raise HTTPException(status_code=401, detail="Credenziali non valide.")
+    raw_token, token = create_session_token(session, user)
+    session.commit()
+    return {
+        "access_token": raw_token,
+        "token_type": "bearer",
+        "expires_at": token.expires_at.isoformat(),
+        "user": {"id": user.id, "email": user.email, "ruolo": user.ruolo, "titolare_id": user.titolare_id},
+    }
+
+
+@app.post("/auth/logout")
+def logout(
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+    authorization: Optional[str] = Header(default=None, alias="Authorization"),
+):
+    if not authorization:
+        return {"ok": True}
+    raw = authorization.split(" ", 1)[1] if " " in authorization else authorization
+    token = session.query(models.SessionToken).filter(models.SessionToken.token_hash == token_digest(raw)).first()
+    if token and token.user_id == user.id:
+        token.revoked_at = datetime.utcnow()
+        audit_event(session, "Utente", user.id, "LOGOUT", user.id, {"token_id": token.id})
+        session.commit()
+    return {"ok": True}
+
+
+@app.post("/auth/users")
+def create_user(
+    payload: schemas.UtenteCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    if payload.ruolo not in {"cliente", "operatore"}:
+        raise HTTPException(status_code=422, detail="Ruolo non valido.")
+    if payload.titolare_id:
+        get_record(session, models.Titolare, payload.titolare_id)
+    existing = session.query(models.Utente).filter(models.Utente.email == payload.email).first()
+    if existing:
+        raise HTTPException(status_code=409, detail="Email gia' registrata.")
+    item = models.Utente(
+        email=payload.email,
+        ruolo=payload.ruolo,
+        titolare_id=payload.titolare_id,
+        hash_pw=hash_password(payload.password),
+    )
+    session.add(item)
+    session.flush()
+    audit_event(session, "Utente", item.id, "CREA_UTENTE", user.id, {"email": item.email, "ruolo": item.ruolo, "titolare_id": item.titolare_id})
+    session.commit()
+    return {"id": item.id, "email": item.email, "ruolo": item.ruolo, "titolare_id": item.titolare_id}
+
+
+@app.post("/intake/dogane")
+def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends(get_session)):
+    if payload.periodo not in {"ANNO", "SEM1", "SEM2"}:
+        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    if session.query(models.Utente).filter(models.Utente.email == payload.email).first():
+        raise HTTPException(status_code=409, detail="Email gia' registrata.")
+
+    titolare = models.Titolare(
+        denominazione=payload.denominazione,
+        cf_piva=payload.cf_piva,
+        codice_ditta_adm=payload.codice_ditta_adm,
+        sede=payload.sede,
+        referente=payload.referente,
+        email=payload.email,
+        ufficio_adm=payload.ufficio_adm,
+    )
+    session.add(titolare)
+    session.flush()
+
+    user = models.Utente(
+        email=payload.email,
+        ruolo="cliente",
+        hash_pw=hash_password(payload.password),
+        titolare_id=titolare.id,
+    )
+    session.add(user)
+    session.flush()
+
+    impianto = models.Impianto(
+        titolare_id=titolare.id,
+        pod=payload.pod,
+        potenza_kw=payload.potenza_kw,
+        tipo="FV",
+        ubicazione=payload.ubicazione,
+        data_attivazione=payload.data_attivazione,
+        officina_elettrica=payload.potenza_kw > 20,
+        regime="autoconsumo+cessione",
+    )
+    session.add(impianto)
+    session.flush()
+
+    dichiarazione = models.Dichiarazione(
+        titolare_id=titolare.id,
+        impianto_id=impianto.id,
+        anno_imposta=payload.anno_imposta,
+        periodo=payload.periodo,
+        acconti_versati_eur=payload.acconti_versati_eur,
+        stato="BOZZA",
+        canale_invio="spid_cliente",
+    )
+    session.add(dichiarazione)
+    session.flush()
+
+    months = period_months(payload.periodo)
+    prod_mese = payload.prodotta_kwh / len(months)
+    imm_mese = payload.immessa_kwh / len(months)
+    for month in months:
+        session.add(
+            models.LetturaMese(
+                dichiarazione_id=dichiarazione.id,
+                mese=month,
+                prodotta_kwh=prod_mese,
+                immessa_kwh=imm_mese,
+            )
+        )
+    session.flush()
+    session.expire(dichiarazione, ["letture"])
+
+    errors = validation_errors(dichiarazione)
+    if errors:
+        for error in errors:
+            session.add(
+                models.ValidazioneBloccante(
+                    dichiarazione_id=dichiarazione.id,
+                    tipo="VALIDAZIONE_MOTORE",
+                    messaggio=error,
+                    risolta=False,
+                )
+            )
+        dichiarazione.stato = "BLOCCATA"
+        audit_event(session, "Dichiarazione", dichiarazione.id, "INTAKE_BLOCCATO", user.id, {"errori": errors})
+    else:
+        snapshot, pdf_ref, xml_ref = run_calculation(dichiarazione)
+        dichiarazione.risultato_snapshot = json.dumps(snapshot, ensure_ascii=False)
+        dichiarazione.pdf_ref = pdf_ref
+        dichiarazione.xml_ref = xml_ref
+        dichiarazione.stato = "IN_REVISIONE_CLIENTE"
+        audit_event(
+            session,
+            "Dichiarazione",
+            dichiarazione.id,
+            "INTAKE_CALCOLATO_IN_REVISIONE_CLIENTE",
+            user.id,
+            {"pdf_ref": pdf_ref, "xml_ref": xml_ref, "snapshot": snapshot},
+        )
+
+    raw_token, token = create_session_token(session, user)
+    session.commit()
+    session.refresh(dichiarazione)
+    return {
+        "access_token": raw_token,
+        "token_type": "bearer",
+        "expires_at": token.expires_at.isoformat(),
+        "user": {"id": user.id, "email": user.email, "ruolo": user.ruolo, "titolare_id": user.titolare_id},
+        "dichiarazione": declaration_payload(dichiarazione),
+    }
+
+
+@app.get("/titolari")
+def list_titolari(
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    if user.ruolo == "cliente":
+        return [titolare_payload(get_record(session, models.Titolare, user.titolare_id))]
+    return [titolare_payload(item) for item in session.query(models.Titolare).order_by(models.Titolare.id).all()]
+
+
+@app.get("/titolari/{titolare_id}")
+def get_titolare(
+    titolare_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    ensure_titolare_access(user, titolare_id)
+    return titolare_payload(get_record(session, models.Titolare, titolare_id))
+
+
+@app.post("/titolari")
+def create_titolare(
+    payload: schemas.TitolareCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    data = schema_data(payload)
+    item = models.Titolare(**data)
+    session.add(item)
+    session.flush()
+    audit_event(session, "Titolare", item.id, "CREA_TITOLARE", user.id, data)
+    session.commit()
+    session.refresh(item)
+    return titolare_payload(item)
+
+
+@app.put("/titolari/{titolare_id}")
+def update_titolare(
+    titolare_id: int,
+    payload: schemas.TitolareUpdate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Titolare, titolare_id)
+    data = {k: v for k, v in schema_data(payload).items() if v is not None}
+    before = titolare_payload(item)
+    for key, value in data.items():
+        setattr(item, key, value)
+    audit_event(session, "Titolare", item.id, "AGGIORNA_TITOLARE", user.id, {"prima": before, "dopo": data})
+    session.commit()
+    session.refresh(item)
+    return titolare_payload(item)
+
+
+@app.delete("/titolari/{titolare_id}")
+def delete_titolare(
+    titolare_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Titolare, titolare_id)
+    has_imp = session.query(models.Impianto).filter(models.Impianto.titolare_id == titolare_id).first()
+    has_dic = session.query(models.Dichiarazione).filter(models.Dichiarazione.titolare_id == titolare_id).first()
+    if has_imp or has_dic:
+        raise HTTPException(status_code=409, detail="Titolare collegato a impianti o dichiarazioni: cancellazione bloccata.")
+    audit_event(session, "Titolare", item.id, "ELIMINA_TITOLARE", user.id, titolare_payload(item))
+    session.delete(item)
+    session.commit()
+    return {"ok": True}
+
+
+@app.get("/impianti")
+def list_impianti(
+    titolare_id: Optional[int] = None,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    if user.ruolo == "cliente":
+        titolare_id = user.titolare_id
+    query = session.query(models.Impianto)
+    if titolare_id is not None:
+        ensure_titolare_access(user, titolare_id)
+        query = query.filter(models.Impianto.titolare_id == titolare_id)
+    return [impianto_payload(item) for item in query.order_by(models.Impianto.id).all()]
+
+
+@app.get("/impianti/{impianto_id}")
+def get_impianto(
+    impianto_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    item = get_record(session, models.Impianto, impianto_id)
+    ensure_titolare_access(user, item.titolare_id)
+    return impianto_payload(item)
+
+
+@app.post("/impianti")
+def create_impianto(
+    payload: schemas.ImpiantoCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    get_record(session, models.Titolare, payload.titolare_id)
+    data = schema_data(payload)
+    item = models.Impianto(**data)
+    session.add(item)
+    session.flush()
+    audit_event(session, "Impianto", item.id, "CREA_IMPIANTO", user.id, data)
+    session.commit()
+    session.refresh(item)
+    return impianto_payload(item)
+
+
+@app.put("/impianti/{impianto_id}")
+def update_impianto(
+    impianto_id: int,
+    payload: schemas.ImpiantoUpdate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Impianto, impianto_id)
+    data = {k: v for k, v in schema_data(payload).items() if v is not None}
+    if "titolare_id" in data:
+        get_record(session, models.Titolare, data["titolare_id"])
+    before = impianto_payload(item)
+    for key, value in data.items():
+        setattr(item, key, value)
+    audit_event(session, "Impianto", item.id, "AGGIORNA_IMPIANTO", user.id, {"prima": before, "dopo": data})
+    session.commit()
+    session.refresh(item)
+    return impianto_payload(item)
+
+
+@app.delete("/impianti/{impianto_id}")
+def delete_impianto(
+    impianto_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Impianto, impianto_id)
+    has_dic = session.query(models.Dichiarazione).filter(models.Dichiarazione.impianto_id == impianto_id).first()
+    if has_dic:
+        raise HTTPException(status_code=409, detail="Impianto collegato a dichiarazioni: cancellazione bloccata.")
+    audit_event(session, "Impianto", item.id, "ELIMINA_IMPIANTO", user.id, impianto_payload(item))
+    session.delete(item)
+    session.commit()
+    return {"ok": True}
+
+
+@app.get("/contatori")
+def list_contatori(
+    impianto_id: Optional[int] = None,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    query = session.query(models.Contatore)
+    if impianto_id is not None:
+        imp = get_record(session, models.Impianto, impianto_id)
+        ensure_titolare_access(user, imp.titolare_id)
+        query = query.filter(models.Contatore.impianto_id == impianto_id)
+    elif user.ruolo == "cliente":
+        ids = [i.id for i in session.query(models.Impianto).filter(models.Impianto.titolare_id == user.titolare_id).all()]
+        query = query.filter(models.Contatore.impianto_id.in_(ids))
+    return [{"id": c.id, "impianto_id": c.impianto_id, "matricola": c.matricola, "tipo": c.tipo, "note": c.note} for c in query.order_by(models.Contatore.id).all()]
+
+
+@app.get("/contatori/{contatore_id}")
+def get_contatore(
+    contatore_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    item = get_record(session, models.Contatore, contatore_id)
+    ensure_titolare_access(user, item.impianto.titolare_id)
+    return {"id": item.id, "impianto_id": item.impianto_id, "matricola": item.matricola, "tipo": item.tipo, "note": item.note}
+
+
+@app.post("/contatori")
+def create_contatore(
+    payload: schemas.ContatoreCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    get_record(session, models.Impianto, payload.impianto_id)
+    data = schema_data(payload)
+    item = models.Contatore(**data)
+    session.add(item)
+    session.flush()
+    audit_event(session, "Contatore", item.id, "CREA_CONTATORE", user.id, data)
+    session.commit()
+    return {"id": item.id, **data}
+
+
+@app.put("/contatori/{contatore_id}")
+def update_contatore(
+    contatore_id: int,
+    payload: schemas.ContatoreUpdate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Contatore, contatore_id)
+    data = {k: v for k, v in schema_data(payload).items() if v is not None}
+    if "impianto_id" in data:
+        get_record(session, models.Impianto, data["impianto_id"])
+    before = {"id": item.id, "impianto_id": item.impianto_id, "matricola": item.matricola, "tipo": item.tipo, "note": item.note}
+    for key, value in data.items():
+        setattr(item, key, value)
+    audit_event(session, "Contatore", item.id, "AGGIORNA_CONTATORE", user.id, {"prima": before, "dopo": data})
+    session.commit()
+    return {"id": item.id, "impianto_id": item.impianto_id, "matricola": item.matricola, "tipo": item.tipo, "note": item.note}
+
+
+@app.delete("/contatori/{contatore_id}")
+def delete_contatore(
+    contatore_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    item = get_record(session, models.Contatore, contatore_id)
+    before = {"id": item.id, "impianto_id": item.impianto_id, "matricola": item.matricola, "tipo": item.tipo, "note": item.note}
+    audit_event(session, "Contatore", item.id, "ELIMINA_CONTATORE", user.id, before)
+    session.delete(item)
+    session.commit()
+    return {"ok": True}
+
+
+@app.post("/dichiarazioni")
+def create_dichiarazione(
+    payload: schemas.DichiarazioneCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    if payload.periodo not in {"ANNO", "SEM1", "SEM2"}:
+        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    get_record(session, models.Titolare, payload.titolare_id)
+    get_record(session, models.Impianto, payload.impianto_id)
+    data = schema_data(payload)
+    item = models.Dichiarazione(**data)
+    session.add(item)
+    session.flush()
+    audit_event(session, "Dichiarazione", item.id, "CREA_BOZZA", user.id, data)
+    session.commit()
+    session.refresh(item)
+    return declaration_payload(item)
+
+
+@app.get("/dichiarazioni")
+def list_dichiarazioni(
+    titolare_id: Optional[int] = None,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    if user.ruolo == "cliente":
+        titolare_id = user.titolare_id
+    query = session.query(models.Dichiarazione)
+    if titolare_id is not None:
+        ensure_titolare_access(user, titolare_id)
+        query = query.filter(models.Dichiarazione.titolare_id == titolare_id)
+    return [declaration_payload(item) for item in query.order_by(models.Dichiarazione.id.desc()).all()]
+
+
+@app.put("/dichiarazioni/{dichiarazione_id}")
+def update_dichiarazione(
+    dichiarazione_id: int,
+    payload: schemas.DichiarazioneUpdate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    if record.stato not in {"BOZZA", "BLOCCATA", "CALCOLATA"}:
+        raise HTTPException(status_code=409, detail="Dichiarazione gia' in revisione/invio: modifica bloccata.")
+    data = {k: v for k, v in schema_data(payload).items() if v is not None}
+    if "periodo" in data and data["periodo"] not in {"ANNO", "SEM1", "SEM2"}:
+        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    before = declaration_payload(record)
+    for key, value in data.items():
+        setattr(record, key, value)
+    if data:
+        record.risultato_snapshot = None
+        record.pdf_ref = None
+        record.xml_ref = None
+        record.stato = "BOZZA"
+    record.updated_at = datetime.utcnow()
+    audit_event(session, "Dichiarazione", record.id, "AGGIORNA_DICHIARAZIONE", user.id, {"prima": before, "dopo": data})
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/annulla")
+def annulla_dichiarazione(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    state_change(session, record, "ANNULLATA", user, "ANNULLA_DICHIARAZIONE")
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/letture")
+def upsert_letture(
+    dichiarazione_id: int,
+    payload: schemas.LettureUpsert,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    existing = {item.mese: item for item in record.letture}
+    for item in payload.letture:
+        data = schema_data(item)
+        if item.mese in existing:
+            existing[item.mese].prodotta_kwh = item.prodotta_kwh
+            existing[item.mese].immessa_kwh = item.immessa_kwh
+        else:
+            session.add(models.LetturaMese(dichiarazione_id=record.id, **data))
+    record.updated_at = datetime.utcnow()
+    audit_event(session, "Dichiarazione", record.id, "UPSERT_LETTURE", user.id, schema_data(payload))
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/calcola")
+def calcola_dichiarazione(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+
+    for block in record.blocchi:
+        block.risolta = True
+    errors = validation_errors(record)
+    if errors:
+        for error in errors:
+            session.add(
+                models.ValidazioneBloccante(
+                    dichiarazione_id=record.id,
+                    tipo="VALIDAZIONE_MOTORE",
+                    messaggio=error,
+                    risolta=False,
+                )
+            )
+        state_change(session, record, "BLOCCATA", user, "CALCOLO_BLOCCATO", {"errori": errors})
+        session.commit()
+        session.refresh(record)
+        return declaration_payload(record)
+
+    snapshot, pdf_ref, xml_ref = run_calculation(record)
+    record.risultato_snapshot = json.dumps(snapshot, ensure_ascii=False)
+    record.pdf_ref = pdf_ref
+    record.xml_ref = xml_ref
+    state_change(
+        session,
+        record,
+        "CALCOLATA",
+        user,
+        "CALCOLA_GENERA_ARTEFATTI",
+        {"pdf_ref": pdf_ref, "xml_ref": xml_ref, "snapshot": snapshot},
+    )
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/validazioni/{validazione_id}/risolvi")
+def risolvi_validazione(
+    validazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    block = get_record(session, models.ValidazioneBloccante, validazione_id)
+    record = get_record(session, models.Dichiarazione, block.dichiarazione_id)
+    block.risolta = True
+    if not blocking_open(record) and record.stato == "BLOCCATA":
+        record.stato = "BOZZA"
+    record.updated_at = datetime.utcnow()
+    audit_event(
+        session,
+        "Dichiarazione",
+        record.id,
+        "RISOLVI_VALIDAZIONE_BLOCCANTE",
+        user.id,
+        {"validazione_id": block.id, "messaggio": block.messaggio},
+    )
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/invia-al-cliente")
+def invia_al_cliente(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    if record.stato != "CALCOLATA":
+        raise HTTPException(status_code=409, detail="La dichiarazione deve essere CALCOLATA.")
+    state_change(session, record, "IN_REVISIONE_CLIENTE", user, "INVIA_AL_CLIENTE")
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/conferma")
+def conferma_cliente(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"cliente"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if record.stato != "IN_REVISIONE_CLIENTE":
+        raise HTTPException(status_code=409, detail="La dichiarazione deve essere IN_REVISIONE_CLIENTE.")
+    state_change(session, record, "CONFERMATA", user, "CONFERMA_CLIENTE")
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/segna-inviata")
+async def segna_inviata_spid(
+    dichiarazione_id: int,
+    request: Request,
+    protocollo_adm: Optional[str] = None,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"cliente"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if record.canale_invio != "spid_cliente":
+        raise HTTPException(status_code=409, detail="Canale invio non SPID cliente.")
+    if record.stato != "CONFERMATA":
+        raise HTTPException(status_code=409, detail="La dichiarazione deve essere CONFERMATA.")
+    body = await request.body()
+    if not body and not protocollo_adm:
+        raise HTTPException(status_code=400, detail="Caricare ricevuta o indicare protocollo ADM.")
+    if body:
+        ref = storage.ref_for(record.id, "ricevuta-spid-cliente.bin")
+        storage.path(ref).write_bytes(body)
+        record.ricevuta_ref = ref
+    if protocollo_adm:
+        record.protocollo_adm = protocollo_adm
+    state_change(
+        session,
+        record,
+        "INVIATA",
+        user,
+        "SEGNA_INVIATA_SPID_CLIENTE",
+        {"protocollo_adm": protocollo_adm, "ricevuta_ref": record.ricevuta_ref},
+    )
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/ricevuta")
+async def upload_ricevuta(
+    dichiarazione_id: int,
+    file: UploadFile = File(...),
+    protocollo_adm: Optional[str] = None,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if record.stato not in {"CONFERMATA", "INVIATA", "RICEVUTA_SCARTO"}:
+        raise HTTPException(status_code=409, detail="Ricevuta caricabile solo dopo conferma o invio.")
+    suffix = Path(file.filename or "ricevuta.bin").suffix or ".bin"
+    safe_name = f"ricevuta-adm{suffix}"
+    ref = storage.ref_for(record.id, safe_name)
+    content = await file.read()
+    storage.path(ref).write_bytes(content)
+    record.ricevuta_ref = ref
+    if protocollo_adm:
+        record.protocollo_adm = protocollo_adm
+    if record.stato == "CONFERMATA":
+        state_change(
+            session,
+            record,
+            "INVIATA",
+            user,
+            "UPLOAD_RICEVUTA_E_SEGNA_INVIATA",
+            {"filename": file.filename, "ricevuta_ref": ref, "protocollo_adm": protocollo_adm},
+        )
+    else:
+        record.updated_at = datetime.utcnow()
+        audit_event(
+            session,
+            "Dichiarazione",
+            record.id,
+            "UPLOAD_RICEVUTA",
+            user.id,
+            {"filename": file.filename, "ricevuta_ref": ref, "protocollo_adm": protocollo_adm},
+        )
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.get("/dichiarazioni/{dichiarazione_id}/ricevuta")
+def get_ricevuta(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if not record.ricevuta_ref:
+        raise HTTPException(status_code=404, detail="Ricevuta non caricata.")
+    return FileResponse(storage.path(record.ricevuta_ref), filename=Path(record.ricevuta_ref).name)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/trasmetti")
+def trasmetti_s2s(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    if record.canale_invio != "s2s":
+        raise HTTPException(status_code=409, detail="Dichiarazione configurata per canale SPID cliente.")
+    if record.stato != "CONFERMATA":
+        raise HTTPException(status_code=409, detail="La dichiarazione deve essere CONFERMATA.")
+    if not record.xml_ref:
+        raise HTTPException(status_code=409, detail="XML non generato.")
+    adapter = adapter_for_channel("s2s")
+    meta = DichiarazioneMeta(
+        dichiarazione_id=record.id,
+        anno_imposta=record.anno_imposta,
+        periodo=record.periodo,
+        titolare_denominazione=record.titolare.denominazione,
+        codice_ditta_adm=record.titolare.codice_ditta_adm,
+        canale_invio=record.canale_invio,
+    )
+    try:
+        outcome = adapter.trasmetti(storage.path(record.xml_ref).read_bytes(), meta)
+    except NotImplementedError as exc:
+        raise HTTPException(status_code=501, detail=str(exc))
+    record.id_trasmissione = outcome.id_trasmissione
+    state_change(session, record, "INVIATA", user, "TRASMETTI_S2S", outcome.__dict__)
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.post("/dichiarazioni/{dichiarazione_id}/esito")
+def registra_esito(
+    dichiarazione_id: int,
+    payload: schemas.EsitoInput,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore", "cliente"})
+    if payload.esito not in {"RICEVUTA_OK", "RICEVUTA_SCARTO"}:
+        raise HTTPException(status_code=422, detail="Esito non valido.")
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if record.stato != "INVIATA":
+        raise HTTPException(status_code=409, detail="La dichiarazione deve essere INVIATA.")
+    record.protocollo_adm = payload.protocollo_adm or record.protocollo_adm
+    record.ricevuta_ref = payload.ricevuta_ref or record.ricevuta_ref
+    state_change(session, record, payload.esito, user, "REGISTRA_ESITO_ADM", schema_data(payload))
+    session.commit()
+    session.refresh(record)
+    return declaration_payload(record)
+
+
+@app.get("/dichiarazioni/{dichiarazione_id}")
+def get_dichiarazione(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    return declaration_payload(record)
+
+
+@app.get("/dichiarazioni/{dichiarazione_id}/pdf")
+def get_pdf(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if not record.pdf_ref:
+        raise HTTPException(status_code=404, detail="PDF non generato.")
+    return FileResponse(storage.path(record.pdf_ref), media_type="application/pdf", filename=Path(record.pdf_ref).name)
+
+
+@app.get("/dichiarazioni/{dichiarazione_id}/xml")
+def get_xml(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if not record.xml_ref:
+        raise HTTPException(status_code=404, detail="XML non generato.")
+    return FileResponse(storage.path(record.xml_ref), media_type="application/xml", filename=Path(record.xml_ref).name)
+
+
+@app.get("/dichiarazioni/{dichiarazione_id}/audit")
+def get_audit(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    events = (
+        session.query(models.AuditEvent)
+        .filter(models.AuditEvent.entita == "Dichiarazione", models.AuditEvent.entita_id == dichiarazione_id)
+        .order_by(models.AuditEvent.timestamp.asc(), models.AuditEvent.id.asc())
+        .all()
+    )
+    return [
+        {
+            "id": e.id,
+            "azione": e.azione,
+            "attore_utente_id": e.attore_utente_id,
+            "timestamp": e.timestamp.isoformat(),
+            "payload": json.loads(e.payload_json),
+        }
+        for e in events
+    ]
+
+
+@app.get("/clienti/{titolare_id}/scadenzario")
+def scadenzario(
+    titolare_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    ensure_titolare_access(user, titolare_id)
+    get_record(session, models.Titolare, titolare_id)
+    year = date.today().year
+    return {
+        "titolare_id": titolare_id,
+        "scadenze": [
+            {"tipo": "dichiarazione_annuale", "anno_imposta": year - 1, "scadenza": f"31/03/{year}"},
+            {"tipo": "dichiarazione_semestrale", "anno_imposta": year, "periodo": "SEM1", "scadenza": "30/09/2026"},
+        ],
+    }
+
+
+@app.get("/clienti/{titolare_id}/dashboard")
+def cliente_dashboard(
+    titolare_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    ensure_titolare_access(user, titolare_id)
+    titolare = get_record(session, models.Titolare, titolare_id)
+    impianti = session.query(models.Impianto).filter(models.Impianto.titolare_id == titolare_id).all()
+    dichiarazioni = (
+        session.query(models.Dichiarazione)
+        .filter(models.Dichiarazione.titolare_id == titolare_id)
+        .order_by(models.Dichiarazione.anno_imposta.desc(), models.Dichiarazione.id.desc())
+        .all()
+    )
+    return {
+        "titolare": titolare_payload(titolare),
+        "impianti": [impianto_payload(item) for item in impianti],
+        "dichiarazioni": [declaration_payload(item) for item in dichiarazioni],
+        "parametri_fiscali": parametri_fiscali(),
+    }

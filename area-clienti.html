@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Area cliente Dogane</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f0;color:#16241d;line-height:1.5}
+.top{background:#07190F;color:#eef5f1;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.top .logo{font-weight:800;font-size:16pt;color:#fff}.top .logo span{color:#2FBF71}
+.top .user{font-size:9.5pt;color:#bfe6d2}
+.wrap{max-width:720px;margin:22px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e0e9e4;border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tag{display:inline-block;background:#eaf5ee;color:#0E5137;font-size:8pt;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:.3px}
+.tag.warn{background:#fbf3e3;color:#8a5a00}.tag.ok{background:#eaf5ee;color:#0E5137}
+h1{font-size:16.5pt;color:#07190F;margin:8px 0 2px}
+h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
+.sub{color:#5f6f67;font-size:9.5pt}
+.imp{display:flex;gap:16px;flex-wrap:wrap;font-size:9.4pt;color:#3a4a42;margin-top:6px}
+.imp b{color:#07190F}
+.scad{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.scad .big{font-size:15pt;font-weight:800;color:#07190F}
+.scad .d{font-size:9pt;color:#5f6f67}
+.grid{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.kpi{flex:1;min-width:120px;background:#f5f9f7;border:1px solid #e6ece9;border-radius:9px;padding:10px 12px;text-align:center}
+.kpi .n{font-size:14pt;font-weight:800;color:#0E5137}.kpi .l{font-size:8pt;color:#5f6f67;margin-top:2px}
+.kpi.debito .n{color:#b0521f}
+.liq{background:#f5f9f7;border:1px solid #e6ece9;border-radius:9px;padding:12px 14px;font-size:9.4pt;margin:6px 0}
+.liq .r{display:flex;justify-content:space-between;padding:3px 0}.liq .r b{color:#07190F}
+.liq .tot{border-top:1px solid #d8e2dc;margin-top:5px;padding-top:7px;font-weight:800;font-size:10.4pt}
+.liq .tot.debito{color:#b0521f}.liq .tot.credito{color:#0E5137}
+.files{display:flex;gap:10px;margin:10px 0 2px;flex-wrap:wrap}
+.file{flex:1;min-width:190px;display:flex;align-items:center;gap:10px;border:1px solid #e0e9e4;border-radius:9px;padding:11px 13px;cursor:pointer;background:#fff}
+.file:hover{border-color:#2FBF71;background:#f7fbf9}
+.file .ic{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9pt;font-weight:800;color:#fff}
+.ic.pdf{background:#c0392b}.ic.xml{background:#0E5137}
+.file .t{font-weight:700;font-size:9.7pt}.file .d{font-size:8pt;color:#5f6f67}
+.arch{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef3f0;font-size:9.4pt}
+.arch:last-child{border-bottom:0}
+.arch .ico{width:30px;height:30px;border-radius:7px;background:#eaf5ee;color:#0E5137;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.arch .b{flex:1}.arch .b .h{font-weight:700}.arch .b .p{font-size:8.4pt;color:#5f6f67}
+.arch .r{font-size:8.6pt;color:#0E5137;font-weight:700;text-align:right}
+.steps{list-style:none}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #eef3f0}.step:last-child{border-bottom:0}
+.dot{width:26px;height:26px;border-radius:50%;background:#e6ece9;color:#8a9a91;font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step.done .dot{background:#2FBF71;color:#06251a}.step.active .dot{background:#0E5137;color:#fff}
+.step .h{font-weight:700;font-size:10pt}.step .p{font-size:8.8pt;color:#5f6f67}
+.chk{display:flex;align-items:flex-start;gap:9px;background:#f5f9f7;border:1px solid #e6ece9;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:9.2pt;cursor:pointer}
+.chk input{margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#0E5137;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:10.5pt;font-weight:700;cursor:pointer;margin-top:12px}
+.btn:disabled{background:#c3d2ca;color:#eef5f1;cursor:not-allowed}
+.btn.spid{background:#06c}.btn.spid:disabled{background:#b9c6d6}
+.btn.ghost{background:#fff;color:#5f6f67;border:1px solid #d8e2dc;margin-top:0}
+.link{color:#0E5137;font-weight:700;cursor:pointer;font-size:9.4pt}
+.done-box{display:none;background:#eaf5ee;border:1px solid #bfe0cd;border-radius:9px;padding:14px 16px;margin-top:12px}
+.done-box .h{font-weight:800;color:#0E5137;font-size:11pt}
+.warnbox{font-size:8pt;color:#9a6b12;background:#fbf3e3;border-radius:7px;padding:7px 10px;margin-top:10px}
+.note{font-size:8pt;color:#8a9a91;text-align:center;margin-top:10px}
+.hidden{display:none}
+.login-grid{display:grid;gap:10px;margin-top:12px}
+.login-grid input{width:100%;min-height:40px;border:1px solid #d8e2dc;border-radius:8px;padding:9px 10px;font:inherit}
+.err{display:none;color:#9f332d;background:#fae9e7;border-radius:8px;padding:9px 10px;font-size:9pt;margin-top:10px}
+.cta{background:linear-gradient(180deg,#0E5137,#0a3f2b);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.cta .tag{background:rgba(255,255,255,.14);color:#cdeecc}
+.cta h1{color:#fff}.cta .sub{color:#bfe0cd}
+.cta .btn{background:#2FBF71;color:#06251a}
+</style></head><body>
+
+<div class="top">
+  <div class="logo">Viverg<span>ia</span></div>
+  <div class="user" id="user">Area Dogane</div>
+</div>
+
+<div class="wrap">
+  <!-- ===== LOGIN ===== -->
+  <div id="vLogin" class="card">
+    <span class="tag">ACCESSO CLIENTE</span>
+    <h1>Entra nell'area Dogane</h1>
+    <div class="sub">Accesso protetto con email e password. Vivergia non gestisce SPID: quello resta del cliente sul PUDM.</div>
+    <div class="login-grid">
+      <input id="loginEmail" autocomplete="username" placeholder="email">
+      <input id="loginPassword" autocomplete="current-password" type="password" placeholder="password">
+    </div>
+    <button class="btn" onclick="login()">Entra</button>
+    <div id="loginError" class="err"></div>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="vDash" class="hidden">
+    <div class="card">
+      <span class="tag">LA TUA OFFICINA ELETTRICA</span>
+      <h1 id="dRs">—</h1>
+      <div class="imp" id="dImp"></div>
+    </div>
+    <div id="dDaFare"></div>
+    <div class="card">
+      <h2>Archivio dichiarazioni</h2>
+      <div id="dArch"></div>
+    </div>
+    <p class="note">Area cliente Dogane. Vivergia prepara al 100%, <b>il cliente conferma e invia</b> col suo SPID. Calcolo, PDF/XML e audit sono gestiti dall'API locale.</p>
+  </div>
+
+  <!-- ===== DICHIARAZIONE ===== -->
+  <div id="vDich" class="hidden">
+    <div style="margin-bottom:12px"><span class="link" onclick="toDash()">‹ Torna all'area</span></div>
+    <div class="card">
+      <span class="tag">DOGANE · DICHIARAZIONE DI CONSUMO</span>
+      <h1 id="xTitle">—</h1>
+      <div class="sub" id="xSub">—</div>
+      <div class="grid">
+        <div class="kpi"><div class="n" id="xAutoc">–</div><div class="l">kWh autoconsumo</div></div>
+        <div class="kpi"><div class="n" id="xAccisa">–</div><div class="l">accisa dovuta</div></div>
+        <div class="kpi" id="xSaldoBox"><div class="n" id="xSaldo">–</div><div class="l" id="xSaldoL">saldo</div></div>
+      </div>
+      <div class="liq" id="xLiq"></div>
+      <div class="files">
+        <div class="file" id="pdfFile"><div class="ic pdf">PDF</div><div><div class="t">Dichiarazione (leggi)</div><div class="d">la tua copia da controllare</div></div></div>
+        <div class="file" id="xmlFile"><div class="ic xml">XML</div><div><div class="t">File tecnico</div><div class="d">quello che si invia</div></div></div>
+      </div>
+      <div class="warnbox">Aliquota e diritto di licenza provvisori (da confermare col doganalista). Il calcolo è reale.</div>
+    </div>
+    <div class="card">
+      <h2>Conferma e invia — in 3 passi</h2>
+      <ul class="steps">
+        <li class="step done"><div class="dot">✓</div><div><div class="h">1 · Preparata</div><div class="p">Vivergia ha compilato la dichiarazione dai dati del tuo impianto.</div></div></li>
+        <li class="step active" id="s2"><div class="dot">2</div><div style="flex:1"><div class="h">2 · Rivedi e conferma</div><div class="p">Apri il PDF, controlla i dati, poi conferma.</div>
+          <label class="chk"><input type="checkbox" id="conf" onchange="toggleConf()"> Ho letto la dichiarazione e confermo che i dati sono corretti.</label></div></li>
+        <li class="step" id="s3"><div class="dot">3</div><div style="flex:1"><div class="h">3 · Firma e invia</div><div class="p">Invii tu, con SPID. La responsabilità resta tua, come dev'essere.</div>
+          <div class="login-grid" style="margin-top:10px">
+            <input id="protocolloAdm" placeholder="Protocollo ADM (se disponibile)">
+            <input id="receiptUpload" type="file">
+          </div>
+          <button class="btn spid" id="send" disabled onclick="invia()">Registro invio/ricevuta</button>
+          <div class="done-box" id="ok"><div class="h">✓ Inviata alla Dogana</div><div style="font-size:9pt;color:#333;margin-top:4px" id="okTxt"></div>
+            <button class="btn ghost" style="margin-top:10px" onclick="toDash()">Torna all'area clienti</button></div>
+        </div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+var API=new URLSearchParams(location.search).get('api') || (location.protocol.indexOf('http')===0 ? location.origin : 'http://127.0.0.1:8000');
+var TITOLARE_ID=+(new URLSearchParams(location.search).get('cliente') || 0);
+var PLABEL={ANNO:'Anno intero',SEM1:'1° semestre',SEM2:'2° semestre'};
+var dashboard=null, cur=null, auth=null;
+
+function eu(x){return '€'+(+x||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function kwh(x){return (+x||0).toLocaleString('it-IT');}
+function label(p){return (PLABEL[p.periodo]||p.periodo)+' '+p.anno_imposta;}
+function snapshot(p){return p.risultato_snapshot || {};}
+function firstImpianto(){return dashboard && dashboard.impianti.length ? dashboard.impianti[0] : null;}
+function authHeaders(extra){var h=extra||{};if(auth&&auth.access_token)h.Authorization='Bearer '+auth.access_token;return h;}
+function saveAuth(next){auth=next;localStorage.setItem('vivergia_dogane_auth',JSON.stringify(next));}
+function restoreAuth(){try{auth=JSON.parse(localStorage.getItem('vivergia_dogane_auth')||'null');}catch(e){auth=null;}}
+async function req(path,opt){opt=opt||{};opt.headers=authHeaders(opt.headers||{});var res=await fetch(API+path,opt);if(!res.ok)throw new Error(await res.text());return res.json();}
+function showLogin(msg){document.getElementById('vLogin').classList.remove('hidden');document.getElementById('vDash').classList.add('hidden');document.getElementById('vDich').classList.add('hidden');if(msg){var e=document.getElementById('loginError');e.textContent=msg;e.style.display='block';}}
+async function login(){try{var res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPassword').value})});if(!res.ok)throw new Error('Credenziali non valide.');saveAuth(await res.json());TITOLARE_ID=TITOLARE_ID||auth.user.titolare_id||1;document.getElementById('loginError').style.display='none';await loadDash();}catch(e){showLogin(e.message);}}
+function logout(){localStorage.removeItem('vivergia_dogane_auth');auth=null;showLogin();}
+
+async function ensureReady(p){
+  if(!auth || auth.user.ruolo!=='operatore')return p;
+  if(p.stato==='BOZZA' || p.stato==='BLOCCATA')p=await req('/dichiarazioni/'+p.id+'/calcola',{method:'POST',headers:{'Content-Type':'application/json'}});
+  if(p.stato==='CALCOLATA')p=await req('/dichiarazioni/'+p.id+'/invia-al-cliente',{method:'POST',headers:{'Content-Type':'application/json'}});
+  return p;
+}
+async function loadDash(){
+  if(!auth || !auth.access_token){showLogin();return;}
+  TITOLARE_ID=TITOLARE_ID||auth.user.titolare_id||1;
+  try{dashboard=await req('/clienti/'+TITOLARE_ID+'/dashboard');document.getElementById('vLogin').classList.add('hidden');document.getElementById('vDash').classList.remove('hidden');renderDash();}catch(e){showLogin('Sessione scaduta o API non disponibile. Rientra.');}
+}
+
+function renderDash(){
+  var t=dashboard.titolare, imp=firstImpianto();
+  document.getElementById('user').innerHTML=t.denominazione+' · <span class="link" onclick="logout()">esci</span>';
+  document.getElementById('dRs').textContent=t.denominazione;
+  document.getElementById('dImp').innerHTML=imp?'Impianto FV <b>'+imp.potenza_kw+' kW</b> &nbsp;·&nbsp; POD <b>'+imp.pod+'</b> &nbsp;·&nbsp; '+imp.ubicazione+' &nbsp;·&nbsp; codice ditta <b>'+t.codice_ditta_adm+'</b>':'Nessun impianto collegato.';
+  var statiCliente=['IN_REVISIONE_CLIENTE','CONFERMATA','INVIATA','RICEVUTA_SCARTO'];
+  var statiOperatore=['BOZZA','BLOCCATA','CALCOLATA','IN_REVISIONE_CLIENTE','CONFERMATA'];
+  var aperte=dashboard.dichiarazioni.filter(function(p){return (auth.user.ruolo==='operatore'?statiOperatore:statiCliente).indexOf(p.stato)>=0;});
+  var host=document.getElementById('dDaFare');
+  if(aperte.length){
+    host.innerHTML=aperte.map(function(p){var title=p.stato==='BLOCCATA'?'Dichiarazione bloccata':'Dichiarazione '+label(p)+' pronta';var sub=p.stato==='BLOCCATA'?'Serve correggere dati incoerenti prima del calcolo.':'Controlla PDF/XML, conferma i dati e archivia la ricevuta dopo invio PUDM.';return '<div class="cta"><span class="tag">DA FARE ORA · '+p.stato+'</span><h1>'+title+'</h1><div class="sub">'+sub+'</div><button class="btn" onclick="openDich('+p.id+')">Controlla pratica</button></div>';}).join('');
+  }else{
+    host.innerHTML='<div class="card"><span class="tag ok">TUTTO IN REGOLA</span><h1>Nessuna dichiarazione in sospeso</h1><div class="sub">Ti avvisiamo noi alla prossima scadenza.</div></div>';
+  }
+  var archivio=dashboard.dichiarazioni.filter(function(p){return ['INVIATA','RICEVUTA_OK','RICEVUTA_SCARTO'].indexOf(p.stato)>=0;});
+  document.getElementById('dArch').innerHTML=archivio.length?archivio.map(function(p){var s=snapshot(p);return '<div class="arch"><div class="ico">✓</div><div class="b"><div class="h">'+label(p)+'</div><div class="p">Stato '+p.stato+' · protocollo '+(p.protocollo_adm||'da archiviare')+' · saldo '+eu(s.saldo_eur||0)+'</div></div><div class="r" onclick="openDich('+p.id+')">Apri</div></div>';}).join(''):'<div class="sub">Ancora nessuna dichiarazione inviata.</div>';
+}
+
+async function openDich(id){
+  var p=dashboard.dichiarazioni.filter(function(x){return x.id===id;})[0];
+  try{
+    p=await ensureReady(p);cur=p;var s=snapshot(cur), imp=cur.impianto;
+    if(!s.tot_autoconsumo_kwh){alert('La dichiarazione non e ancora calcolata o non e pronta per il cliente.');return;}
+    document.getElementById('xTitle').textContent='Dichiarazione - '+label(cur);
+    document.getElementById('xSub').textContent='Officina '+imp.potenza_kw+' kW · POD '+imp.pod+' · canale '+cur.canale_invio;
+    document.getElementById('xAutoc').textContent=kwh(s.tot_autoconsumo_kwh);
+    document.getElementById('xAccisa').textContent=eu(s.accisa_dovuta_eur);
+    document.getElementById('xSaldo').textContent=eu(Math.abs(s.saldo_eur||0));
+    var box=document.getElementById('xSaldoBox');box.className='kpi'+((s.saldo_eur||0)>0?' debito':'');
+    document.getElementById('xSaldoL').textContent=(s.saldo_eur||0)>0?'saldo a debito':((s.saldo_eur||0)<0?'saldo a credito':'saldo');
+    var st=(s.saldo_eur||0)>0?'Saldo a debito (da versare)':((s.saldo_eur||0)<0?'Saldo a credito':'Saldo'),cl=(s.saldo_eur||0)>0?'debito':'credito';
+    document.getElementById('xLiq').innerHTML='<div class="r"><span>Autoconsumo assoggettato</span><b>'+kwh(s.quota_assoggettata_kwh)+' kWh</b></div><div class="r"><span>Aliquota accisa</span><b>'+eu(s.aliquota_eur_mwh)+'/MWh</b></div><div class="r"><span>Accisa dovuta</span><b>'+eu(s.accisa_dovuta_eur)+'</b></div><div class="r"><span>Diritto di licenza</span><b>'+eu(s.diritto_licenza_eur)+'</b></div><div class="r"><span>Acconti gia versati</span><b>'+eu(s.acconti_versati_eur)+'</b></div><div class="r tot '+cl+'"><span>'+st+'</span><span>'+eu(Math.abs(s.saldo_eur||0))+'</span></div>';
+    document.getElementById('pdfFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/pdf','dichiarazione-'+cur.id+'.pdf');};
+    document.getElementById('xmlFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/xml','dichiarazione-'+cur.id+'.xml');};
+    document.getElementById('conf').checked=cur.stato==='CONFERMATA';document.getElementById('send').disabled=cur.stato!=='CONFERMATA';document.getElementById('send').style.display=cur.stato==='INVIATA'?'none':'';
+    document.getElementById('ok').style.display=cur.stato==='INVIATA'?'block':'none';document.getElementById('okTxt').innerHTML=cur.protocollo_adm?'Protocollo <b>'+cur.protocollo_adm+'</b> archiviato.':'Ricevuta archiviata.';
+    document.getElementById('s2').className='step '+(cur.stato==='IN_REVISIONE_CLIENTE'?'active':'done');document.getElementById('s3').className='step '+(cur.stato==='CONFERMATA'?'active':(cur.stato==='INVIATA'?'done':''));document.getElementById('s3').querySelector('.dot').textContent=cur.stato==='INVIATA'?'✓':'3';
+    document.getElementById('vDash').classList.add('hidden');document.getElementById('vDich').classList.remove('hidden');window.scrollTo(0,0);
+  }catch(e){alert('Errore pratica: '+e.message);}
+}
+async function toggleConf(){var c=document.getElementById('conf').checked;if(!cur)return;if(c&&cur.stato==='IN_REVISIONE_CLIENTE')cur=await req('/dichiarazioni/'+cur.id+'/conferma',{method:'POST',headers:{'Content-Type':'application/json'}});document.getElementById('send').disabled=cur.stato!=='CONFERMATA';document.getElementById('s2').className='step '+(cur.stato==='CONFERMATA'?'done':'active');document.getElementById('s3').className='step '+(cur.stato==='CONFERMATA'?'active':'');}
+async function invia(){if(!cur)return;var proto=document.getElementById('protocolloAdm').value.trim();var file=document.getElementById('receiptUpload').files[0];if(!proto&&!file){alert('Inserisci il protocollo ADM oppure carica la ricevuta scaricata dal PUDM.');return;}if(file){var fd=new FormData();fd.append('file',file);cur=await fetch(API+'/dichiarazioni/'+cur.id+'/ricevuta'+(proto?'?protocollo_adm='+encodeURIComponent(proto):''),{method:'POST',headers:authHeaders({}),body:fd}).then(function(r){if(!r.ok)throw new Error('Ricevuta non caricata');return r.json();});}else{cur=await fetch(API+'/dichiarazioni/'+cur.id+'/segna-inviata?protocollo_adm='+encodeURIComponent(proto),{method:'POST',headers:authHeaders({})}).then(function(r){if(!r.ok)throw new Error('Invio non registrato');return r.json();});}document.getElementById('okTxt').innerHTML=cur.protocollo_adm?'Protocollo <b>'+cur.protocollo_adm+'</b> acquisito e archiviato.':'Ricevuta acquisita e archiviata.';document.getElementById('ok').style.display='block';document.getElementById('send').style.display='none';var s3=document.getElementById('s3');s3.className='step done';s3.querySelector('.dot').textContent='✓';}
+async function downloadFile(path,name){var r=await fetch(API+path,{headers:authHeaders({})});if(!r.ok){alert('File non disponibile.');return;}var blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+async function toDash(){document.getElementById('vDich').classList.add('hidden');document.getElementById('vDash').classList.remove('hidden');await loadDash();window.scrollTo(0,0);}
+restoreAuth();loadDash();
+</script>
+</body></html>

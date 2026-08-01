@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Gestionale</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f0;color:#16241d;font-size:13px}
+.app{display:flex;min-height:100vh}
+.side{width:198px;background:#07190F;color:#cfe4d8;padding:14px 10px;flex-shrink:0}
+.side .logo{font-weight:800;font-size:15pt;color:#fff;padding:4px 8px 14px}.side .logo span{color:#2FBF71}
+.nav a{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:8px;color:#cfe4d8;text-decoration:none;font-size:12.5px;margin-bottom:2px}
+.nav a.on,.nav a:hover{background:#123a29;color:#fff}
+.nav .ai{color:#8fe0b0}
+.main{flex:1;padding:16px 20px;overflow:auto}
+.head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.head h1{font-size:16pt;color:#07190F}.head .m{font-size:12px;color:#5f6f67;margin-top:2px}
+.tags span{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;background:#eaf5ee;color:#0E5137;margin-right:4px}
+.tags .gold{background:#fbf3e3;color:#8a5a00}
+.stepper{display:flex;gap:4px;margin:10px 0 14px;overflow:auto}
+.stp{flex:1;min-width:96px;background:#fff;border:1px solid #e0e9e4;border-radius:8px;padding:8px 9px;cursor:pointer;font-size:11px}
+.stp.done{border-color:#bfe0cd;background:#f3faf6}.stp.cur{border-color:#0E5137;background:#eaf5ee}
+.stp .n{font-weight:800;color:#0E5137}.stp .t{color:#5f6f67;margin-top:1px}
+.cols{display:flex;gap:14px;align-items:flex-start}
+.panel{flex:1;background:#fff;border:1px solid #e0e9e4;border-radius:11px;padding:16px 18px}
+.panel h2{font-size:13pt;color:#0E5137;margin-bottom:2px}.panel .sub{font-size:11.5px;color:#5f6f67;margin-bottom:12px}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:10.5px;color:#5f6f67;font-weight:700;margin-bottom:3px}
+.fld .val{border:1px solid #e3ebe7;border-radius:7px;padding:8px 10px;font-size:12.5px;background:#fafcfb}
+.fld.two{display:flex;gap:10px}.fld.two>div{flex:1}
+.media{display:flex;gap:8px;flex-wrap:wrap}
+.ph{width:70px;height:52px;border-radius:7px;background:#f0f4f2;border:1px dashed #cdd9d3;display:flex;align-items:center;justify-content:center;font-size:9px;color:#8a9a91;text-align:center;cursor:pointer}
+.ph:hover{border-color:#2FBF71;color:#0E5137}
+.aibtn{background:#eaf5ee;color:#0E5137;border:1px solid #bfe0cd;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer;margin:2px 4px 2px 0;display:inline-flex;gap:6px;align-items:center}
+.aibtn:hover{background:#dff0e6}.aibtn .s{font-size:12px}
+.airesult{display:none;background:#f5f9f7;border-left:3px solid #2FBF71;border-radius:0 7px 7px 0;padding:10px 12px;margin-top:9px;font-size:12px}
+.airesult.show{display:block}
+.aiside{width:290px;flex-shrink:0;background:#0E5137;color:#eaf5ee;border-radius:11px;padding:15px 16px}
+.aiside .t{font-size:11px;font-weight:800;letter-spacing:.5px;color:#8fe0b0;margin-bottom:7px}
+.aiside h3{font-size:12.5pt;color:#fff;margin-bottom:8px}
+.aiside .box{background:#0a2a1c;border-radius:8px;padding:11px 12px;font-size:12px;line-height:1.5;margin-bottom:10px}
+.aiside .next{background:#2FBF71;color:#06251a;border-radius:8px;padding:11px 12px;font-size:12px;font-weight:600}
+.aiside .next b{display:block;font-size:10px;letter-spacing:.4px;margin-bottom:3px;color:#08361f}
+.aiside button{width:100%;background:#123a29;color:#cfe4d8;border:1px solid #1d5138;border-radius:8px;padding:9px;font-size:11.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.aiside button:hover{background:#1a4a34;color:#fff}
+.note{font-size:10.5px;color:#8a9a91;margin-top:12px}
+</style></head><body>
+<div class="app">
+  <div class="side">
+    <div class="logo">Viverg<span>ia</span></div>
+    <div class="nav">
+      <a class="on">▤ Commesse</a><a>◳ Pratiche</a><a>€ Preventivi</a>
+      <a class="ai">✦ Catalogo AI</a><a>▦ Calendario</a><a>▸ Dashboard</a>
+    </div>
+    <div style="margin-top:16px;font-size:10px;color:#6f9583;padding:0 8px">Sintesi optiFlow + Reonic<br>+ AI Vivergia</div>
+  </div>
+
+  <div class="main">
+    <div class="head">
+      <div><h1>Capannone 100 kW — Rossi Energia S.r.l.</h1><div class="m">Torino · commessa #1042 · valore €118.000</div></div>
+      <div class="tags"><span class="gold">Transizione 5.0</span><span>B2B</span><span>Accumulo</span></div>
+    </div>
+
+    <div class="stepper" id="stepper"></div>
+
+    <div class="cols">
+      <div class="panel" id="panel"></div>
+      <div class="aiside">
+        <div class="t">VIVERGIA AI · DEAL-COACH</div>
+        <h3 id="aih">Fase corrente</h3>
+        <div class="box" id="aisum">–</div>
+        <div class="next"><b>PROSSIMA AZIONE CONSIGLIATA</b><span id="ainext">–</span></div>
+        <button onclick="alert('(Demo) Riassunto completo della commessa generato dall\\'AI, come il \\'Riassumi workflow\\' di Reonic.')">✦ Riassumi tutta la commessa</button>
+        <button onclick="alert('(Demo) Catalogo AI: interroga i datasheet dei componenti (COP, garanzie, compatibilità) — come l\\'IA Componenti di Reonic.')">✦ Chiedi al catalogo AI</button>
+      </div>
+    </div>
+    <p class="note">Prototipo — gestionale Vivergia sulla struttura reale optiFlow (7 fasi/204 campi) + funzioni AI ispirate a Reonic (deal-coach, ROI, catalogo). L'AI è integrata in ogni fase; la <b>generazione</b> di progetto e pratiche si aggancia a Insun e inDogana.</p>
+  </div>
+</div>
+
+<script>
+var PH=[
+ {t:"Dati & Preventivo",body:function(){return grp("Cliente",[f("Ragione sociale","Rossi Energia S.r.l."),f2("P.IVA","01234567890","POD","IT001E00123456")])
+   +grp("Consumi & fornitura",[f2("Consumi F1/F2/F3 (kWh)","48.000 / 22.000 / 9.000","Potenza desiderata","100 kW"),f2("Accumulo","Sì","Colonnina","No")])
+   +grp("Bolletta",[media(["bolletta.pdf"])])
+   +aiRow("Genera preventivo + ROI con AI","preventivo",
+     "<b>Preventivo suggerito: €118.000.</b> Break-even <b>4,1 anni</b> · rendimento <b>19,3%/anno</b> · risparmio a 20 anni ~€410k. Quote SAL: 30% / 30% / 30% / 10%. <span style='color:#5f6f67'>(dai consumi F1/F2/F3 + potenza — motore ROI stile Reonic)</span>");},
+  sum:"Nuova commessa B2B, 100 kW con accumulo, incentivo Transizione 5.0. Dati cliente e consumi raccolti; manca il preventivo.",
+  next:"Genera il preventivo con l'AI e invialo al cliente per l'accettazione."},
+ {t:"Sopralluogo",body:function(){return grp("Rilievo",[f("Data sopralluogo","12/08 · Pianifica ▸"),f("Responsabile tecnico","M. Bianchi")])
+   +grp("Foto (telefono / drone)",[media(["contatore","quadro","tetto/copertura","prospetto capannone"])])
+   +grp("Copertura",[f2("Tipo tetto","Lamiera grecata","Accessibilità","Buona"),f("CPI (prevenzione incendi)","Non richiesto")])
+   +aiRow("Estrai dati dalle foto (bolletta/contatore)","foto",
+     "<b>Estratto dalle foto:</b> POD IT001E00123456 · potenza contatore 100 kW · F1 48.000 kWh. Campi compilati in automatico. <span style='color:#5f6f67'>(visione AI su foto contatore + bolletta)</span>");},
+  sum:"Sopralluogo pianificato. Le foto di contatore, quadro e copertura alimentano l'AI che precompila i dati tecnici. Da capannone, non abitazione.",
+  next:"Carica le foto dal telefono (anche offline) e lascia che l'AI estragga POD, potenza e consumi."},
+ {t:"Contratto",body:function(){return grp("Riepilogo economico",[f("Totale","€118.000"),f2("Quote SAL","30/30/30/10","Stato firma","In attesa")])
+   +grp("Contratto",[media(["contratto-definitivo.pdf"])]);},
+  sum:"Preventivo accettato. Contratto generato con le 4 quote SAL. In attesa di firma del cliente.",
+  next:"Invia il contratto alla firma digitale; alla firma parte la Fase 3 e, se scelto, il noleggio operativo (Alberto)."},
+ {t:"Progettazione & Pratiche",body:function(){return grp("Progetto",[f2("Numero stringhe","8","Iter allaccio","Modello Unico ≤200 kW"),f2("Distributore","Ireti","POD","IT001E00123456")])
+   +grp("Elaborati",[media(["schema unifilare","tavole progetto","disegno struttura"])])
+   +aiRow("Genera progetto (Insun) + pratiche (Connessione/Dogane)","gen",
+     "<b>Generati:</b> schema unifilare + relazione + calcoli CEI <span style='color:#5f6f67'>(via Insun)</span>; bozza Modello Unico/connessione (Ireti) e pratica Dogane <span style='color:#5f6f67'>(via inDogana)</span>, con mandato allegato. Pronti per la firma del perito.");},
+  sum:"Cuore delle pratiche. L'AI precompila progetto ed elaborati; il perito verifica e firma; il deposito è automatizzato.",
+  next:"Genera gli elaborati (Insun) e le pratiche (inDogana), poi mandale al perito per la verifica e firma."},
+ {t:"Cantiere",body:function(){return grp("Avanzamento",[f2("Inizio","20/09","Fine prevista","28/09")])
+   +grp("Foto cantiere",[media(["strutture","moduli","inverter","quadro"])])
+   +grp("Conformità",[media(["DiCo — Dichiarazione di Conformità"])]);},
+  sum:"Installazione in corso. Foto di strutture, moduli e inverter tracciate; la DiCo la firma l'installatore.",
+  next:"Chiudi il cantiere con la DiCo e le foto, poi passa alle pratiche di allaccio."},
+ {t:"Post-cantiere",body:function(){return grp("Allaccio & GSE",[f2("Connessione","Accettata ✓","Doc. 361","allegato"),f("Contratto GSE","in lavorazione")])
+   +grp("Materiali & collaudo",[f2("Pannelli","Trina 450W ×222","Inverter","Huawei SUN2000 100K"),f("Accumulo","Huawei LUNA2000")])
+   +aiRow("Genera pratica GSE / allaccio con AI","gse",
+     "<b>Predisposta:</b> pratica GSE e comunicazione di allaccio, con matricole e dati materiali già inseriti dai campi. <span style='color:#5f6f67'>(precompilazione AI)</span>");},
+  sum:"Allaccio accettato dal distributore. Restano GSE e collaudo; poi la pratica è completata e parte la rendita Dogane annuale.",
+  next:"Completa la pratica GSE e attiva il promemoria della dichiarazione Dogane annuale."},
+ {t:"Completato",body:function(){return grp("Valutazione cliente",[f("Voto","★★★★★"),f("Note","Cliente soddisfatto; possibile referral.")]);},
+  sum:"Commessa chiusa. Il cliente entra nel ricorrente (Dogane annuale) e nella directory recensioni.",
+  next:"Chiedi la recensione e imposta il rinnovo Dogane per il prossimo anno."}
+];
+var cur=3;
+function f(l,v){return '<div class="fld"><label>'+l+'</label><div class="val">'+v+'</div></div>';}
+function f2(l1,v1,l2,v2){return '<div class="fld two"><div><label>'+l1+'</label><div class="val">'+v1+'</div></div><div><label>'+l2+'</label><div class="val">'+v2+'</div></div></div>';}
+function media(arr){return '<div class="media">'+arr.map(function(x){return '<div class="ph" onclick="alert(\'(Demo) '+x+'\')">'+x+'</div>'}).join('')+'</div>';}
+function grp(t,rows){return '<div style="margin-bottom:14px"><div style="font-size:10px;font-weight:800;letter-spacing:.4px;color:#8a9a91;margin-bottom:6px">'+t.toUpperCase()+'</div>'+rows.join('')+'</div>';}
+function aiRow(label,id,res){return '<button class="aibtn" onclick="document.getElementById(\'air-'+id+'\').classList.add(\'show\')"><span class="s">✦</span>'+label+'</button><div class="airesult" id="air-'+id+'">'+res+'</div>';}
+function render(){
+ var sp=document.getElementById('stepper');sp.innerHTML='';
+ PH.forEach(function(p,i){var c='stp '+(i<cur?'done':'')+(i===cur?' cur':'');
+  sp.innerHTML+='<div class="'+c+'" onclick="cur='+i+';render()"><div class="n">'+(i<cur?'✓ ':'')+i+'</div><div class="t">'+p.t+'</div></div>';});
+ document.getElementById('panel').innerHTML='<h2>'+cur+' · '+PH[cur].t+'</h2><div class="sub">Fase '+cur+' di 6 · gestionale Vivergia</div>'+PH[cur].body();
+ document.getElementById('aih').textContent=PH[cur].t;
+ document.getElementById('aisum').textContent=PH[cur].sum;
+ document.getElementById('ainext').textContent=PH[cur].next;
+}
+render();
+</script>
+</body></html>

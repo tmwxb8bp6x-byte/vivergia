@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Portale pratica FV + ecosistema (A→Z)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f0;color:#16241d;line-height:1.5}
+.top{background:#07190F;color:#eef5f1;padding:13px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:15pt;color:#fff}.logo span{color:#2FBF71}
+.top .u{font-size:9pt;color:#bfe6d2}
+.wrap{max-width:960px;margin:20px auto;padding:0 16px}
+.sechead{font-size:8.5pt;font-weight:800;letter-spacing:.6px;color:#5f6f67;margin:6px 2px 8px}
+.head{background:#fff;border:1px solid #e0e9e4;border-radius:12px;padding:16px 20px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.head h1{font-size:15pt;color:#07190F}.head .m{font-size:9pt;color:#5f6f67;margin-top:2px}
+.head .badge{background:#eaf5ee;color:#0E5137;font-weight:700;font-size:8pt;padding:4px 11px;border-radius:10px;align-self:center}
+.layout{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rail{flex:1;min-width:290px;background:#fff;border:1px solid #e0e9e4;border-radius:12px;padding:8px}
+.ph{display:flex;gap:11px;padding:11px 12px;border-radius:9px;cursor:pointer;align-items:flex-start}
+.ph:hover{background:#f5f9f7}.ph.sel{background:#eaf5ee}
+.ph .n{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9pt;background:#e6ece9;color:#5f6f67}
+.ph.done .n{background:#2FBF71;color:#06251a}.ph.cur .n{background:#0E5137;color:#fff}
+.ph .t{font-weight:700;font-size:10pt}.ph .s{font-size:8.3pt;color:#5f6f67}
+.ph .eng{display:inline-block;font-size:7.2pt;font-weight:700;padding:1px 7px;border-radius:7px;margin-top:3px;margin-right:3px}
+.e-viv{background:#e7f0ec;color:#0E5137}.e-insun{background:#e6eefb;color:#1a3a7a}.e-perito{background:#fbf0e9;color:#9a6b12}
+.e-dog{background:#f3e2ef;color:#7a1a5e}.e-fatt{background:#fdecea;color:#a3271b}.e-fin{background:#eaf3e0;color:#4a6b12}
+.detail{flex:1.1;min-width:300px;background:#fff;border:1px solid #e0e9e4;border-radius:12px;padding:18px 20px}
+.detail h2{font-size:13pt;color:#0E5137;margin-bottom:2px}
+.detail .who{font-size:8.5pt;font-weight:700;padding:2px 9px;border-radius:8px;display:inline-block;margin-bottom:10px}
+.detail p{font-size:9.6pt;margin-bottom:10px}
+.detail .lbl{font-size:8pt;color:#8a9a91;font-weight:700;letter-spacing:.4px;margin:12px 0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#f5f9f7;border:1px solid #e6ece9;border-radius:7px;padding:5px 9px;font-size:8.5pt}
+.out{background:#f5f9f7;border-left:3px solid #2FBF71;border-radius:0 7px 7px 0;padding:9px 12px;font-size:9pt;margin-top:6px}
+.eco{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.ecoc{flex:1;min-width:210px;background:#fff;border:1px solid #e0e9e4;border-radius:11px;padding:13px 15px}
+.ecoc.ad{background:#fffaf0;border-color:#eBd39a}
+.ecoc h3{font-size:10.4pt;color:#07190F;margin-bottom:2px}
+.ecoc .d{font-size:8.7pt;color:#5f6f67;margin-bottom:7px}
+.ecoc .rev{font-size:8pt;font-weight:700;color:#0E5137;background:#eaf5ee;display:inline-block;padding:2px 9px;border-radius:8px}
+.ecoc.ad .rev{color:#8a5a00;background:#fbf3e3}
+.tagline{font-size:8.3pt;color:#8a9a91;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;font-size:7.8pt}
+.legend span{padding:2px 8px;border-radius:7px;font-weight:700}
+.note{font-size:8pt;color:#8a9a91;text-align:center;margin-top:8px}
+</style></head><body>
+
+<div class="top"><div class="logo">Viverg<span>ia</span> · Portale</div><div class="u">Blu S.r.l. — installatore · esci</div></div>
+
+<div class="wrap">
+  <div class="sechead">LA PRATICA — DALLA A ALLA Z</div>
+  <div class="head">
+    <div><h1>Pratica FV — Rossi Energia S.r.l.</h1><div class="m">Impianto 45 kW · Torino · connessione BT · noleggio operativo</div></div>
+    <div class="badge">In lavorazione · Fase 4/7</div>
+  </div>
+
+  <div class="layout">
+    <div class="rail" id="rail"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <div class="legend">
+    <span class="e-viv">Vivergia</span><span class="e-fin">Partner finanziario</span>
+    <span class="e-insun">Insun (disegni)</span><span class="e-perito">Perito (firma)</span>
+    <span class="e-dog">inDogana (Dogane)</span><span class="e-fatt">Fattura24</span>
+  </div>
+
+  <div class="sechead" style="margin-top:20px">L'ECOSISTEMA — I RICAVI OLTRE LA PRATICA (lo strato delle società)</div>
+  <div class="eco">
+    <div class="ecoc"><h3>Partner finanziari — noleggio operativo</h3><div class="d">Il cliente prende l'impianto in noleggio invece di comprarlo. Il mediatore (Alberto / mediocredito) lavora sul portale; la pratica finanziaria entra nel pacchetto all'offerta.</div><span class="rev">fee fissa a pratica finanziata</span></div>
+    <div class="ecoc"><h3>Fornitori & produttori</h3><div class="d">Moduli, inverter, pompe, accumuli: vetrina prodotti e ordini in piattaforma. L'installatore compra dove già lavora.</div><span class="rev">canone / fee sull'ordine</span></div>
+    <div class="ecoc"><h3>Fornitori di energia</h3><div class="d">Offerte confrontabili dal cliente; in prospettiva la vendita diretta. Ogni contratto passa di qui.</div><span class="rev">referral a contratto</span></div>
+    <div class="ecoc ad"><h3>Pubblicità</h3><div class="d">Le società comprano spazi pubblicitari verso installatori e clienti. Si accende quando c'è pubblico — il rubinetto col tetto più alto.</div><span class="rev">spazi a pagamento · coi numeri</span></div>
+  </div>
+  <p class="tagline">Gestione società = un'area a sé (Area Fornitori/Partner), sopra la pratica: ognuno ha il suo profilo, la sua vetrina, i suoi spazi. La pratica è il cuore; questo strato è dove Vivergia monetizza il resto.</p>
+  <p class="note">Prototipo — la pratica FV (7 fasi) + lo strato ecosistema/monetizzazione. Clicca le fasi per vedere chi fa cosa; il noleggio operativo è dentro la Fase 1 (offerta).</p>
+</div>
+
+<script>
+var F=[
+ {t:"1 · Offerta & Finanziamento",s:"Preventivo + scelta acquisto/noleggio",eng:["viv","fin"],who:"Vivergia + partner finanziario",
+  d:"Si apre la pratica e si prepara il preventivo. Qui il cliente sceglie COME paga: acquisto oppure NOLEGGIO OPERATIVO. Col noleggio, il partner finanziario (Alberto/mediocredito) lavora sul portale e la pratica finanziaria confluisce nel pacchetto — Vivergia incassa una fee fissa a pratica finanziata.",
+  in:["Anagrafica cliente","Potenza / tipo impianto","Preventivo","Acquisto vs noleggio operativo","Pratica finanziaria (se noleggio)"],out:"Offerta pronta, con o senza noleggio"},
+ {t:"2 · Incarico & Procura",s:"Mandato e delega firmati",eng:["viv"],who:"Vivergia + firma cliente",
+  d:"Il cliente firma il mandato e la delega per il deposito. È l'aggancio legale che ci autorizza a operare per suo conto. Se ha scelto il noleggio, qui si chiude anche la pratica finanziaria.",
+  in:["Mandato","Delega deposito","Firma cliente"],out:"Incarico attivo"},
+ {t:"3 · Dati impianto",s:"Sopralluogo e dati tecnici",eng:["viv"],who:"Vivergia — raccolta dati",
+  d:"Dati tecnici: moduli, inverter, stringhe, layout, POD. Molti importabili; l'AI compila e verifica la coerenza.",
+  in:["Moduli / inverter","Stringhe","POD","Layout falda","Protezioni"],out:"Scheda impianto completa"},
+ {t:"4 · Progetto & Elaborati",s:"Unifilare, layout, relazione, calcoli",eng:["insun"],who:"Insun (motore disegni CEI)",
+  d:"I dati vanno a Insun via API: schema unifilare, layout, relazione tecnica e calcoli a norma CEI 0-21/0-16 — deposit-grade.",
+  in:["Dati impianto → Insun"],out:"Elaborati CEI generati"},
+ {t:"5 · Verifica & Firma",s:"Il perito valida e firma",eng:["perito"],who:"Perito (Repetto)",
+  d:"Il perito verifica, modifica dove serve (potere reale) e firma come autore, sotto la sua responsabilità (art. 14 CNI, RC attiva). Checklist di validazione tracciata.",
+  in:["Revisione","Modifica","Firma digitale del perito"],out:"Progetto firmato e depositabile"},
+ {t:"6 · Deposito",s:"Connessione, GSE, Dogane, ENEA",eng:["dog"],who:"DSO + GSE + inDogana",
+  d:"Deposito automatizzato: Modello Unico/connessione (DSO), GSE, ENEA e — per >20 kW — la pratica Dogane via inDogana (il cliente conferma con SPID).",
+  in:["Modello Unico / DSO","GSE","Dogane → inDogana","ENEA"],out:"Depositate + ricevute archiviate"},
+ {t:"7 · Fattura & Archivio",s:"Fatturazione e rinnovi",eng:["fatt"],who:"Fattura24 / Aruba",
+  d:"Fattura elettronica via Fattura24/Aruba, archiviazione del dossier e promemoria dei rinnovi (Dogane annuale/semestrale).",
+  in:["Fattura elettronica","Archivio dossier","Rinnovo Dogane"],out:"Pratica chiusa · rendita attiva"},
+];
+var cur=3;
+function render(sel){
+ var rail=document.getElementById('rail');rail.innerHTML='';
+ F.forEach(function(f,i){
+  var cls='ph '+(i<cur?'done':'')+(i===cur?' cur':'')+(i===sel?' sel':'');
+  var mark=i<cur?'✓':(i+1);
+  var engs=f.eng.map(function(e){return '<span class="eng e-'+e+'">'+(e==='viv'?'Vivergia':e==='fin'?'Finanza':e==='insun'?'Insun':e==='perito'?'Perito':e==='dog'?'inDogana':'Fattura24')+'</span>'}).join('');
+  rail.innerHTML+='<div class="'+cls+'" onclick="render('+i+')"><div class="n">'+mark+'</div>'+
+   '<div><div class="t">'+f.t.replace(/^\d+ · /,'')+'</div><div class="s">'+f.s+'</div>'+engs+'</div></div>';
+ });
+ var f=F[sel],dt=document.getElementById('detail');
+ dt.innerHTML='<h2>'+f.t+'</h2><span class="who e-'+f.eng[0]+'">'+f.who+'</span>'+
+  '<p>'+f.d+'</p><div class="lbl">DATI / AZIONI</div><div class="chips">'+
+  f.in.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>'+
+  '<div class="lbl">RISULTATO</div><div class="out">'+f.out+'</div>';
+}
+render(0);
+</script>
+</body></html>

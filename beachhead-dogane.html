@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Dogane: la tua pratica</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f0;color:#16241d;line-height:1.5}
+.top{background:#07190F;color:#eef5f1;padding:13px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:15pt;color:#fff}.logo span{color:#2FBF71}
+.top .u{font-size:9pt;color:#bfe6d2}
+.wrap{max-width:640px;margin:20px auto;padding:0 16px}
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps div{flex:1;height:5px;border-radius:3px;background:#dce6e0}
+.steps div.on{background:#2FBF71}
+.card{background:#fff;border:1px solid #e0e9e4;border-radius:12px;padding:22px;display:none}
+.card.show{display:block}
+.tag{display:inline-block;background:#eaf5ee;color:#0E5137;font-size:8pt;font-weight:700;padding:3px 11px;border-radius:10px;letter-spacing:.3px;margin-bottom:8px}
+h1{font-size:16pt;color:#07190F;margin-bottom:4px}
+.sub{font-size:9.4pt;color:#5f6f67;margin-bottom:16px}
+.q{font-size:10.6pt;font-weight:600;margin:14px 0 7px}
+.opts{display:flex;gap:9px}
+.opt{flex:1;border:1.5px solid #e0e9e4;border-radius:9px;padding:11px;text-align:center;cursor:pointer;font-weight:600;font-size:9.6pt}
+.opt.sel{border-color:#2FBF71;background:#eaf5ee;color:#0E5137}
+.esito{margin-top:16px;padding:12px 14px;border-radius:9px;font-size:9.6pt;display:none}
+.esito.ok{background:#eaf5ee;border-left:4px solid #2FBF71;display:block}
+.esito.no{background:#fbf0e9;border-left:4px solid #E8A93A;display:block}
+label{display:block;font-size:8.4pt;color:#5f6f67;font-weight:700;margin:11px 0 3px;letter-spacing:.2px}
+input{width:100%;border:1px solid #d8e2dc;border-radius:8px;padding:10px 11px;font-size:10pt;font-family:inherit}
+input:focus{outline:0;border-color:#2FBF71}
+input[readonly]{background:#f5f9f7;color:#5f6f67}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.kpis{display:flex;gap:8px;margin:14px 0}
+.kpi{flex:1;background:#f5f9f7;border:1px solid #e6ece9;border-radius:9px;padding:11px;text-align:center}
+.kpi .n{font-size:14pt;font-weight:800;color:#0E5137}.kpi .l{font-size:7.8pt;color:#5f6f67;margin-top:2px}
+.kpi.saldo .n{color:#0E5137}.kpi.saldo.debito .n{color:#b0521f}
+.liq{background:#f5f9f7;border:1px solid #e6ece9;border-radius:9px;padding:12px 14px;font-size:9.4pt;margin:6px 0}
+.liq .r{display:flex;justify-content:space-between;padding:3px 0}
+.liq .r b{color:#07190F}
+.liq .tot{border-top:1px solid #d8e2dc;margin-top:5px;padding-top:7px;font-weight:800;font-size:10.4pt}
+.liq .tot.debito{color:#b0521f}.liq .tot.credito{color:#0E5137}
+.files{display:flex;gap:9px;margin:8px 0}
+.file{flex:1;display:flex;align-items:center;gap:9px;border:1px solid #e0e9e4;border-radius:9px;padding:10px 12px;cursor:pointer;background:#fff}
+.file:hover{border-color:#2FBF71}
+.file .ic{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:8.4pt;font-weight:800;color:#fff}
+.ic.pdf{background:#c0392b}.ic.xml{background:#0E5137}
+.file .t{font-weight:700;font-size:9.4pt}.file .d{font-size:7.8pt;color:#5f6f67}
+.chk{display:flex;gap:9px;align-items:flex-start;background:#f5f9f7;border:1px solid #e6ece9;border-radius:8px;padding:11px;margin:14px 0;font-size:9.3pt;cursor:pointer}
+.chk input{width:auto;margin-top:2px}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.btn{background:#0E5137;color:#fff;border:0;border-radius:9px;padding:11px 22px;font-size:10pt;font-weight:700;cursor:pointer}
+.btn:disabled{background:#c3d2ca;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#5f6f67;border:1px solid #d8e2dc}
+.btn.spid{background:#06c}.btn.spid:disabled{background:#b9c6d6}
+.done{display:none;background:#eaf5ee;border:1px solid #bfe0cd;border-radius:9px;padding:15px;margin-top:14px}
+.done .h{font-weight:800;color:#0E5137;font-size:12pt}
+.note{font-size:8pt;color:#8a9a91;text-align:center;margin-top:12px}
+.warnbox{font-size:8pt;color:#9a6b12;background:#fbf3e3;border-radius:7px;padding:7px 10px;margin-top:10px}
+</style></head><body>
+
+<div class="top"><div class="logo">Viverg<span>ia</span> · Dogane</div><div class="u">pratica officina elettrica</div></div>
+
+<div class="wrap">
+  <div class="steps"><div id="p0" class="on"></div><div id="p1"></div><div id="p2"></div><div id="p3"></div></div>
+
+  <!-- STEP 1 -->
+  <div class="card show" id="c0">
+    <span class="tag">1 · VERIFICA OBBLIGO</span>
+    <h1>Sei obbligato alla dichiarazione?</h1>
+    <div class="sub">Due domande e lo sappiamo subito.</div>
+    <div class="q">L'impianto ha potenza superiore a 20 kW?</div>
+    <div class="opts"><div class="opt" onclick="v('kw',1,this)">Sì</div><div class="opt" onclick="v('kw',0,this)">No</div></div>
+    <div class="q">Autoconsumi almeno una parte dell'energia?</div>
+    <div class="opts"><div class="opt" onclick="v('ac',1,this)">Sì</div><div class="opt" onclick="v('ac',0,this)">No</div></div>
+    <div class="esito" id="es0"></div>
+    <div class="nav"><span></span><button class="btn" id="n0" disabled onclick="go(1)">Avanti</button></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card" id="c1">
+    <span class="tag">2 · DATI</span>
+    <h1>I dati della pratica</h1>
+    <div class="sub">Inserisci i dati disponibili: l'API crea cliente, pratica, calcolo, PDF/XML e audit.</div>
+    <label>Periodo della dichiarazione</label>
+    <div class="opts">
+      <div class="opt sel" onclick="vp('ANNO',this)">Anno intero</div>
+      <div class="opt" onclick="vp('SEM1',this)">1° sem 2026</div>
+      <div class="opt" onclick="vp('SEM2',this)">2° sem 2026</div>
+    </div>
+    <label>Ragione sociale</label><input id="rs" value="Rossi Energia S.r.l.">
+    <div class="row"><div><label>Email accesso cliente</label><input id="email" autocomplete="username" value=""></div><div><label>Password accesso cliente</label><input id="pwd" autocomplete="new-password" type="password" value=""></div></div>
+    <div class="row"><div><label>Partita IVA</label><input id="piva" value="01234567890"></div><div><label>Codice ditta (licenza)</label><input id="cd" value="00123A45"></div></div>
+    <div class="row"><div><label>POD</label><input id="pod" value="IT001E00123456"></div><div><label>Potenza (kW)</label><input id="pot" value="45"></div></div>
+    <div class="row"><div><label id="lprod">Energia prodotta (kWh/anno)</label><input id="prod" value="50100"></div><div><label id="limm">Immessa in rete (kWh/anno)</label><input id="imm" value="35070"></div></div>
+    <div class="row"><div><label>Acconti già versati (€)</label><input id="acconti" value="0"></div><div><label>Aliquota accisa (€/MWh)</label><input id="aliq" value="da API" readonly></div></div>
+    <div class="nav"><button class="btn ghost" onclick="go(0)">Indietro</button><button class="btn" onclick="calcApi()">Genera la dichiarazione</button></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card" id="c2">
+    <span class="tag">3 · DICHIARAZIONE PRONTA</span>
+    <h1 id="h3">Ecco la tua dichiarazione</h1>
+    <div class="sub">Calcolata dai dati dell'impianto. Controllala prima di inviarla.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kac">–</div><div class="l">kWh autoconsumo</div></div>
+      <div class="kpi"><div class="n" id="kacc">–</div><div class="l">accisa dovuta</div></div>
+      <div class="kpi saldo" id="ksaldobox"><div class="n" id="ksaldo">–</div><div class="l" id="ksaldol">saldo</div></div>
+    </div>
+    <div class="liq" id="liq"></div>
+    <div class="files">
+      <div class="file" id="pdfFile"><div class="ic pdf">PDF</div><div><div class="t">Dichiarazione (leggi)</div><div class="d">la tua copia da controllare</div></div></div>
+      <div class="file" id="xmlFile"><div class="ic xml">XML</div><div><div class="t">File tecnico</div><div class="d">quello che si invia</div></div></div>
+    </div>
+    <div class="warnbox">Aliquota e diritto di licenza provvisori (da confermare col doganalista per l'anno d'imposta). Il calcolo è reale.</div>
+    <div class="nav"><button class="btn ghost" onclick="go(1)">Indietro</button><button class="btn" onclick="go(3)">Vai all'invio</button></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card" id="c3">
+    <span class="tag">4 · CONFERMA E INVIA</span>
+    <h1>La invii tu, con SPID</h1>
+    <div class="sub">Noi abbiamo preparato tutto. L'atto finale è tuo: confermi e invii con la tua identità digitale.</div>
+    <label class="chk"><input type="checkbox" id="conf" onchange="document.getElementById('send').disabled=!this.checked"> Ho letto la dichiarazione e confermo che i dati sono corretti.</label>
+    <div class="row">
+      <div><label>Protocollo ADM</label><input id="proto" placeholder="se disponibile"></div>
+      <div><label>Ricevuta PUDM/ADM</label><input id="receipt" type="file"></div>
+    </div>
+    <button class="btn spid" id="send" disabled onclick="send()">Registro invio/ricevuta</button>
+    <div class="done" id="ok"><div class="h">✓ Inviata alla Dogana</div><div style="font-size:9pt;color:#333;margin-top:4px" id="okMsg"></div></div>
+    <div class="nav"><button class="btn ghost" onclick="go(2)">Indietro</button><span></span></div>
+  </div>
+
+  <p class="note">Beachhead Dogane collegato all'API locale: calcolo, PDF/XML, conferma e audit sono reali. L'invio resta a cura del cliente via SPID/PUDM.</p>
+</div>
+
+<script>
+var API=new URLSearchParams(location.search).get('api') || (location.protocol.indexOf('http')===0 ? location.origin : 'http://127.0.0.1:8000');
+var PLABEL={ANNO:"Anno intero",SEM1:"1° semestre 2026",SEM2:"2° semestre 2026"};
+var st={kw:null,ac:null,periodo:"ANNO"},step=0,cur=null,auth=null,parametri=null;
+function v(k,val,el){st[k]=val;el.parentNode.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');var es=document.getElementById('es0');if(st.kw!==null&&st.ac!==null){if(st.kw&&st.ac){es.className='esito ok';es.innerHTML='<b>Sì, sei obbligato.</b> Officina elettrica &gt;20 kW con autoconsumo: va fatta la dichiarazione di consumo. Procediamo.';}else{es.className='esito no';es.innerHTML='<b>Forse non sei obbligato</b> (sotto 20 kW o senza autoconsumo). Verifichiamo il tuo caso: puoi comunque proseguire.';}document.getElementById('n0').disabled=false;}}
+function vp(p,el){st.periodo=p;el.parentNode.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');var suf=p==='ANNO'?'/anno':' nel semestre';document.getElementById('lprod').textContent='Energia prodotta (kWh'+suf+')';document.getElementById('limm').textContent='Immessa in rete (kWh'+suf+')';}
+function go(s){document.getElementById('c'+step).classList.remove('show');document.getElementById('c'+s).classList.add('show');for(var i=0;i<4;i++)document.getElementById('p'+i).className=i<=s?'on':'';step=s;window.scrollTo(0,0);}
+function eu(x){return '€'+(+x||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function kwh(x){return (+x||0).toLocaleString('it-IT');}
+function num(id){return +((document.getElementById(id).value||'0').replace(',','.'))||0;}
+function authHeaders(extra){var h=extra||{};if(auth&&auth.access_token)h.Authorization='Bearer '+auth.access_token;return h;}
+async function api(path,opt){opt=opt||{};opt.headers=authHeaders(opt.headers||{});var r=await fetch(API+path,opt);if(!r.ok)throw new Error(await r.text());return r.json();}
+async function downloadFile(path,name){var r=await fetch(API+path,{headers:authHeaders({})});if(!r.ok){alert('File non disponibile.');return;}var blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+function renderResult(d){var s=d.risultato_snapshot,per=d.periodo,saldo=s.saldo_eur||0;document.getElementById('h3').textContent='Ecco la tua dichiarazione - '+PLABEL[per];document.getElementById('kac').textContent=kwh(s.tot_autoconsumo_kwh||0);document.getElementById('kacc').textContent=eu(s.accisa_dovuta_eur||0);document.getElementById('ksaldo').textContent=eu(Math.abs(saldo));var box=document.getElementById('ksaldobox');if(saldo>0){box.className='kpi saldo debito';document.getElementById('ksaldol').textContent='saldo a debito';}else if(saldo<0){box.className='kpi saldo';document.getElementById('ksaldol').textContent='saldo a credito';}else{box.className='kpi saldo';document.getElementById('ksaldol').textContent='saldo (pareggio)';}var saldoTxt=saldo>0?'Saldo a debito (da versare)':(saldo<0?'Saldo a credito':'Saldo'),saldoCls=saldo>0?'debito':'credito';document.getElementById('liq').innerHTML='<div class="r"><span>Autoconsumo assoggettato</span><b>'+kwh(s.quota_assoggettata_kwh||0)+' kWh</b></div><div class="r"><span>Aliquota accisa</span><b>'+eu(s.aliquota_eur_mwh||0)+'/MWh</b></div><div class="r"><span>Accisa dovuta</span><b>'+eu(s.accisa_dovuta_eur||0)+'</b></div><div class="r"><span>Diritto di licenza</span><b>'+eu(s.diritto_licenza_eur||0)+'</b></div><div class="r"><span>Acconti gia versati</span><b>'+eu(s.acconti_versati_eur||0)+'</b></div><div class="r tot '+saldoCls+'"><span>'+saldoTxt+'</span><span>'+eu(Math.abs(saldo))+'</span></div>';document.getElementById('pdfFile').onclick=function(){downloadFile('/dichiarazioni/'+d.id+'/pdf','dichiarazione-'+d.id+'.pdf');};document.getElementById('xmlFile').onclick=function(){downloadFile('/dichiarazioni/'+d.id+'/xml','dichiarazione-'+d.id+'.xml');};}
+async function calcApi(){try{var email=document.getElementById('email').value.trim();var pwd=document.getElementById('pwd').value;if(!email||!pwd){alert('Inserisci email e password del cliente prima di creare la pratica.');return;}var res=await fetch(API+'/intake/dogane',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({denominazione:document.getElementById('rs').value,cf_piva:document.getElementById('piva').value,codice_ditta_adm:document.getElementById('cd').value,email:email,password:pwd,sede:'Sede da completare',referente:'Referente da completare',ufficio_adm:'ADM da assegnare',pod:document.getElementById('pod').value,potenza_kw:num('pot'),ubicazione:'Ubicazione da completare',data_attivazione:'01/01/2026',anno_imposta:2026,periodo:st.periodo,prodotta_kwh:num('prod'),immessa_kwh:num('imm'),acconti_versati_eur:num('acconti')})});if(!res.ok)throw new Error(await res.text());var out=await res.json();auth=out;cur=out.dichiarazione;if(cur.stato==='BLOCCATA'){alert('Dati bloccanti: '+cur.blocchi.map(function(b){return b.messaggio;}).join(' | '));return;}renderResult(cur);go(2);}catch(e){alert('API non disponibile o dato non valido: '+e.message);}}
+async function send(){if(!cur)return;if(cur.stato==='IN_REVISIONE_CLIENTE')cur=await api('/dichiarazioni/'+cur.id+'/conferma',{method:'POST',headers:{'Content-Type':'application/json'}});var proto=document.getElementById('proto').value.trim();var file=document.getElementById('receipt').files[0];if(!proto&&!file){alert('Inserisci il protocollo ADM oppure carica la ricevuta scaricata dal PUDM.');return;}if(file){var fd=new FormData();fd.append('file',file);cur=await fetch(API+'/dichiarazioni/'+cur.id+'/ricevuta'+(proto?'?protocollo_adm='+encodeURIComponent(proto):''),{method:'POST',headers:authHeaders({}),body:fd}).then(function(r){if(!r.ok)throw new Error('Ricevuta non caricata');return r.json();});}else{cur=await fetch(API+'/dichiarazioni/'+cur.id+'/segna-inviata?protocollo_adm='+encodeURIComponent(proto),{method:'POST',headers:authHeaders({})}).then(function(r){if(!r.ok)throw new Error('Invio non registrato');return r.json();});}document.getElementById('okMsg').innerHTML=cur.protocollo_adm?'Protocollo <b>'+cur.protocollo_adm+'</b> acquisito e archiviato.':'Ricevuta acquisita e archiviata.';document.getElementById('ok').style.display='block';document.getElementById('send').style.display='none';document.getElementById('conf').parentNode.style.display='none';}
+api('/parametri-fiscali').then(function(p){parametri=p;document.getElementById('aliq').value=(+p.aliquota_accisa_eur_mwh).toLocaleString('it-IT',{minimumFractionDigits:2});}).catch(function(){});
+</script>
+</body></html>

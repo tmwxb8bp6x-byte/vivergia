@@ -1,0 +1,67 @@
+# =============================================================
+#  Vivergia — .gitignore
+#  Regola d'oro: nel repo va SOLO il software.
+#  MAI dati dei clienti, MAI scansioni/PDF, MAI segreti, MAI DB.
+# =============================================================
+
+# ── Pratiche reali e dati dei clienti (PII / GDPR) ───────────
+schemi-tecnici-ingegnere/
+pdf-da-whatsapp-reali/
+demo-projects-inSun-full-output-docs/
+fonti-reonic-optiflow-claude/
+
+# ── Binari, scansioni, disegni (possibili dati personali) ────
+*.pdf
+*.dwg
+*.dxf
+*.p7m
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mp4
+*.zip
+
+# ── Email e comunicazioni (nomi e trattative di terzi) ───────
+Email-*.txt
+
+# ── Dati applicativi generati ────────────────────────────────
+backend/storage/
+storage/
+*.sqlite
+*.sqlite3
+*.db
+dichiarazione_*.xml
+motore-dogane/dichiarazione_*.xml
+
+# ── Segreti e certificati ────────────────────────────────────
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+certs/
+
+# ── Riferimenti ADM: tieni lo XSD in schema/, non i PDF/JAR ────
+backend/riferimenti-adm/*.pdf
+backend/riferimenti-adm/*.zip
+backend/riferimenti-adm/*.jar
+backend/riferimenti-adm/*.jnlp
+riferimenti-adm/*.pdf
+riferimenti-adm/*.zip
+riferimenti-adm/*.jar
+riferimenti-adm/*.jnlp
+
+# ── Ambiente Python / OS ─────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# ── Asset UI dell'app: esplicitamente permessi ───────────────
+!backend/static/
+!backend/static/**

@@ -1,0 +1,2474 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivergia - Area installatore</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --panel: #ffffff;
+      --ink: #14221b;
+      --muted: #68776f;
+      --soft: #eef3f0;
+      --line: #dce6e0;
+      --green: #159466;
+      --green-soft: #e3f5ec;
+      --blue: #235c9f;
+      --blue-soft: #e7eef9;
+      --amber: #a96800;
+      --amber-soft: #fff0d5;
+      --red: #b23a33;
+      --red-soft: #fae4e2;
+      --dark: #0b1712;
+      --shadow: 0 12px 32px rgba(14, 32, 24, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      min-width: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 18px 14px;
+      color: #dbeee5;
+      background: var(--dark);
+      border-right: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .brand {
+      padding: 2px 8px 8px;
+    }
+
+    .brand strong {
+      display: block;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 880;
+    }
+
+    .brand strong span {
+      color: #5ad397;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 8px;
+      color: #8eaa9e;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .menu {
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .menu button {
+      min-width: 0;
+      min-height: 40px;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 9px;
+      border: 0;
+      border-radius: 8px;
+      color: #bfd7cd;
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .menu button span {
+      min-width: 0;
+    }
+
+    .menu button span:nth-child(2) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .menu button.active,
+    .menu button:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .ico {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      color: #082218;
+      background: #70d9a2;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .menu .num {
+      min-width: 22px;
+      padding: 2px 6px;
+      text-align: center;
+      color: #9fc4b3;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .sidebar-note {
+      min-width: 0;
+      margin-top: auto;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .sidebar-note b {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .sidebar-note span {
+      display: block;
+      margin-top: 7px;
+      color: #9fbfb1;
+      font-size: 11px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      min-width: 0;
+      padding: 20px 24px 28px;
+    }
+
+    .topbar {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      color: #102018;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1;
+      font-weight: 880;
+    }
+
+    .topbar p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .top-actions {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .voice-panel {
+      display: grid;
+      grid-template-columns: minmax(280px, .92fr) minmax(0, 1.08fr);
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 14px;
+      border: 1px solid #b7dfcc;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(21, 148, 102, .08), transparent 50%),
+        #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .voice-main {
+      min-width: 0;
+      display: grid;
+      gap: 11px;
+    }
+
+    .voice-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .voice-title h2 {
+      color: #102018;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 870;
+    }
+
+    .voice-title p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .voice-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #0e5138;
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .voice-state:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .voice-state.listening:before {
+      background: var(--red);
+      box-shadow: 0 0 0 5px rgba(178, 58, 51, .12);
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .voice-dictation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .voice-dictation textarea {
+      min-width: 0;
+      min-height: 108px;
+      resize: vertical;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fbfdfc;
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .voice-dictation textarea:focus {
+      outline: 3px solid rgba(21, 148, 102, .18);
+      border-color: #159466;
+    }
+
+    .voice-side-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .voice-fields {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .voice-field {
+      min-height: 66px;
+      padding: 9px;
+      border: 1px solid #d7e4dd;
+      border-radius: 8px;
+      background: #f8fbf9;
+    }
+
+    .voice-field label {
+      display: block;
+      color: #63736b;
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .voice-field strong {
+      display: block;
+      margin-top: 6px;
+      color: #102018;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 790;
+    }
+
+    .survey-panel {
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .survey-head {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdfc;
+    }
+
+    .survey-head h2 {
+      color: #102018;
+      font-size: 17px;
+      line-height: 1.2;
+      font-weight: 870;
+    }
+
+    .survey-head small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .survey-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .survey-body {
+      display: grid;
+      grid-template-columns: minmax(250px, .9fr) minmax(0, 1.1fr) minmax(250px, .95fr);
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .survey-box {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .survey-box h3 {
+      color: #102018;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .survey-box p {
+      margin-top: 6px;
+      color: #687870;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .survey-steps {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .survey-step {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      min-height: 38px;
+      padding: 7px;
+      border: 1px solid #dfe8e3;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .survey-step b {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      color: #0d412d;
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .survey-step span {
+      min-width: 0;
+      color: #25362d;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .survey-step small {
+      color: #718179;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .capture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .capture {
+      min-height: 98px;
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border: 1px dashed #bdcec5;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .capture strong {
+      color: #12231b;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .capture span {
+      color: #6c7b73;
+      font-size: 11px;
+      line-height: 1.28;
+    }
+
+    .capture label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      color: #0d4d35;
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .capture input {
+      display: none;
+    }
+
+    .measure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .measure {
+      display: grid;
+      gap: 5px;
+    }
+
+    .measure label {
+      color: #63736b;
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .measure input,
+    .measure textarea {
+      min-width: 0;
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 9px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .measure textarea {
+      min-height: 78px;
+      resize: vertical;
+      grid-column: 1 / -1;
+    }
+
+    .drone-row {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .drone-row input {
+      min-height: 38px;
+      padding: 8px 9px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .survey-summary {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      color: #0d412d;
+      background: var(--green-soft);
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .model-map {
+      min-height: 252px;
+      display: grid;
+      align-content: end;
+      padding: 12px;
+      border: 1px solid #d7e2dc;
+      border-radius: 8px;
+      background:
+        linear-gradient(45deg, rgba(21, 148, 102, .1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(35, 92, 159, .08) 25%, transparent 25%),
+        linear-gradient(135deg, #f5f8f6, #e9f1ed);
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+
+    .model-map .roof {
+      width: min(100%, 420px);
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      padding: 12px;
+      border: 2px solid #7a8c83;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      transform: skewX(-8deg);
+      box-shadow: 0 14px 28px rgba(14, 32, 24, .1);
+    }
+
+    .module-cell {
+      min-height: 22px;
+      border-radius: 4px;
+      background: #1c7656;
+    }
+
+    .module-cell.empty {
+      background: #dbe5df;
+    }
+
+    .module-cell.blocked {
+      background: #b23a33;
+    }
+
+    .module-cell.warn {
+      background: #d99524;
+    }
+
+    .model-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .model-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 9px;
+      border: 1px solid #dfe8e3;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .model-line strong {
+      color: #102018;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .model-line span {
+      color: #64746c;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .opportunity-grid,
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opportunity,
+    .variant {
+      min-height: 146px;
+      padding: 12px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .opportunity h3,
+    .variant h3 {
+      color: #102018;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .opportunity p,
+    .variant p {
+      margin-top: 7px;
+      color: #66766f;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .variant .variant-status {
+      display: inline-flex;
+      margin-top: 10px;
+      min-height: 22px;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #214f8f;
+      background: var(--blue-soft);
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .workflow-roadmap {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .workflow-card {
+      min-height: 116px;
+      padding: 10px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .workflow-card b {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      color: #0d412d;
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .workflow-card strong {
+      display: block;
+      margin-top: 8px;
+      color: #102018;
+      font-size: 12.5px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .workflow-card span {
+      display: block;
+      margin-top: 6px;
+      color: #66766f;
+      font-size: 11px;
+      line-height: 1.32;
+    }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .ops-card {
+      min-height: 132px;
+      padding: 12px;
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .ops-card h3 {
+      color: #102018;
+      font-size: 13.5px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .ops-card p {
+      margin-top: 7px;
+      color: #66766f;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .source-note {
+      margin-top: 10px;
+      color: #6d7b73;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 780;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      border-color: #128553;
+      color: #fff;
+      background: #159466;
+      box-shadow: 0 10px 22px rgba(21, 148, 102, .18);
+    }
+
+    .btn.dark {
+      border-color: #0f2119;
+      color: #fff;
+      background: #0f2119;
+    }
+
+    .btn .mark {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: #062117;
+      background: #95e3bc;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .grid > *,
+    .panel,
+    .table-wrap {
+      min-width: 0;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      min-height: 92px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 22px rgba(14, 32, 24, .05);
+    }
+
+    .kpi span {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #64746c;
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 8px;
+      color: #0d1d15;
+      font-size: 25px;
+      line-height: 1;
+      font-weight: 890;
+    }
+
+    .kpi small {
+      display: block;
+      margin-top: 7px;
+      color: #74847c;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(21, 148, 102, .1);
+    }
+
+    .dot.warn {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(169, 104, 0, .12);
+    }
+
+    .dot.err {
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(178, 58, 51, .12);
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel + .panel {
+      margin-top: 14px;
+    }
+
+    .panel-head {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .panel-head h2 {
+      color: #102018;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .panel-head small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    .seg {
+      display: inline-grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .seg button {
+      min-height: 30px;
+      padding: 5px 9px;
+      border: 0;
+      border-radius: 6px;
+      color: #63736b;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 780;
+    }
+
+    .seg button.active {
+      color: #0e5138;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(14, 32, 24, .08);
+    }
+
+    .today {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .task {
+      min-height: 122px;
+      padding: 12px;
+      border: 1px solid #dde7e2;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .task .tag {
+      display: inline-flex;
+      min-height: 22px;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #174e38;
+      background: var(--green-soft);
+      font-size: 10px;
+      font-weight: 860;
+      text-transform: uppercase;
+    }
+
+    .task .tag.warn {
+      color: #865600;
+      background: var(--amber-soft);
+    }
+
+    .task .tag.err {
+      color: #98322b;
+      background: var(--red-soft);
+    }
+
+    .task strong {
+      display: block;
+      margin-top: 10px;
+      color: #102018;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .task p {
+      margin-top: 6px;
+      color: #687870;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #e4ece8;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: #65746d;
+      background: #f8fbf9;
+      font-size: 11px;
+      font-weight: 870;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: #233329;
+      font-size: 13px;
+    }
+
+    tr.case-row {
+      cursor: pointer;
+    }
+
+    tr.case-row:hover,
+    tr.case-row.selected {
+      background: #f2faf6;
+    }
+
+    .client {
+      display: grid;
+      gap: 3px;
+    }
+
+    .client strong {
+      color: #102018;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .client span {
+      color: #708078;
+      font-size: 11.5px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #17563c;
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 820;
+      white-space: nowrap;
+    }
+
+    .pill.blue {
+      color: #204f8f;
+      background: var(--blue-soft);
+    }
+
+    .pill.warn {
+      color: #845400;
+      background: var(--amber-soft);
+    }
+
+    .pill.err {
+      color: #95342d;
+      background: var(--red-soft);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #53645b;
+      font-size: 12px;
+      font-weight: 790;
+      white-space: nowrap;
+    }
+
+    .status:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .status.warn:before {
+      background: var(--amber);
+    }
+
+    .status.err:before {
+      background: var(--red);
+    }
+
+    .assistant {
+      background:
+        linear-gradient(160deg, rgba(21, 148, 102, .12), transparent 42%),
+        #102018;
+      color: #dff1e8;
+    }
+
+    .assistant .panel-head {
+      color: #eaf8f0;
+      background: transparent;
+      border-bottom-color: rgba(255, 255, 255, .12);
+    }
+
+    .assistant h2 {
+      color: #fff;
+    }
+
+    .assistant small {
+      color: #9ec4b2;
+    }
+
+    .ai-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ai-answer {
+      min-height: 138px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .ai-answer b {
+      display: block;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .ai-answer p {
+      margin-top: 8px;
+      color: #b7d4c7;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ai-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .assistant .btn {
+      border-color: rgba(255, 255, 255, .14);
+      color: #e3f4ec;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .assistant .btn.primary {
+      border-color: #54c28c;
+      color: #062117;
+      background: #83e0ad;
+      box-shadow: none;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 14px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .field {
+      min-height: 68px;
+      padding: 10px;
+      border: 1px solid #dde7e2;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .field label {
+      display: block;
+      color: #65746d;
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .field strong {
+      display: block;
+      margin-top: 6px;
+      color: #12231b;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(78px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .step {
+      min-height: 58px;
+      padding: 8px;
+      border: 1px solid #dce6e0;
+      border-radius: 8px;
+      color: #607168;
+      background: #f8fbf9;
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 780;
+    }
+
+    .step.done {
+      color: #115036;
+      background: #e6f6ed;
+      border-color: #c5e9d5;
+    }
+
+    .step.active {
+      color: #fff;
+      background: #159466;
+      border-color: #159466;
+    }
+
+    .step.blocked {
+      color: #92362f;
+      background: #fae4e2;
+      border-color: #f0c3bf;
+    }
+
+    .doc-preview {
+      display: grid;
+      gap: 9px;
+    }
+
+    .doc-preview img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid #d7e1dc;
+      border-radius: 8px;
+      background: #eef3f0;
+    }
+
+    .doc-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .doc-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 33px;
+      align-items: center;
+      padding: 7px 8px;
+      border: 1px solid #dfe8e3;
+      border-radius: 8px;
+      color: #54655c;
+      background: #fbfdfc;
+      font-size: 12px;
+    }
+
+    .doc-line b {
+      color: #1b2b23;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check-card {
+      min-height: 122px;
+      padding: 12px;
+      border: 1px solid #dde7e2;
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+
+    .check-card h3 {
+      color: #102018;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .check-card p {
+      margin-top: 7px;
+      color: #66766f;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .check-card .pill {
+      margin-top: 10px;
+    }
+
+    .missing {
+      display: grid;
+      gap: 8px;
+    }
+
+    .missing li {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #65746d;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .missing li:before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      margin-top: 5px;
+      border-radius: 3px;
+      background: var(--amber);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 18px;
+      display: none;
+      max-width: min(420px, calc(100vw - 40px));
+      padding: 12px 13px;
+      border: 1px solid #b9dfcc;
+      border-radius: 8px;
+      color: #0b3524;
+      background: #e9f8f0;
+      box-shadow: 0 16px 34px rgba(14, 32, 24, .18);
+      font-size: 13px;
+      line-height: 1.4;
+      z-index: 10;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 1180px) {
+      .grid,
+      .detail-layout,
+      .model-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpis,
+      .today,
+      .checks,
+      .fields,
+      .voice-panel,
+      .voice-dictation,
+      .survey-body,
+      .opportunity-grid,
+      .variant-grid,
+      .ops-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .voice-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .survey-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+      }
+
+      .menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .menu button {
+        grid-template-columns: 24px minmax(0, 1fr);
+      }
+
+      .menu .num {
+        display: none;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+      }
+
+      .topbar p,
+      .sidebar-note {
+        max-width: calc(100vw - 28px);
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workflow-roadmap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 16px 12px 22px;
+      }
+
+      .kpis,
+      .today,
+      .checks,
+      .fields,
+      .ai-actions,
+      .voice-dictation,
+      .voice-fields,
+      .capture-grid,
+      .measure-grid,
+      .opportunity-grid,
+      .variant-grid,
+      .workflow-roadmap,
+      .ops-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .survey-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .survey-actions,
+      .survey-actions .btn {
+        width: 100%;
+      }
+
+      .panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .seg {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .voice-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .voice-controls .btn,
+      .voice-side-actions .btn {
+        width: 100%;
+        white-space: normal;
+      }
+
+      .voice-dictation textarea {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>Viverg<span>ia</span></strong>
+        <small>Area installatore. Pulita, operativa, riservata.</small>
+      </div>
+
+      <nav class="menu" aria-label="Menu installatore">
+        <button class="active" type="button"><span class="ico">OG</span><span>Oggi</span><span class="num">5</span></button>
+        <button type="button"><span class="ico">SP</span><span>Sopralluogo</span><span class="num">2</span></button>
+        <button type="button"><span class="ico">PR</span><span>Pratiche</span><span class="num">18</span></button>
+        <button type="button"><span class="ico">DC</span><span>Documenti</span><span class="num">7</span></button>
+        <button type="button"><span class="ico">AI</span><span>Assistente</span><span class="num">3</span></button>
+        <button type="button"><span class="ico">CF</span><span>Clienti</span><span class="num">24</span></button>
+        <button type="button"><span class="ico">IM</span><span>Impostazioni</span><span class="num"></span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        <b>Accesso riservato installatore</b>
+        <span>Solo pratiche dell installatore. API e laboratorio restano separati.</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>Oggi</h1>
+          <p>Blu Energia Liguria - pratiche FV e prossime azioni.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn" type="button" onclick="toast('Bozza pratica: carichi bolletta, foto contatore e dati cliente. L AI prepara il resto.')"><span class="mark">+</span>Nuova pratica</button>
+          <button class="btn dark" type="button" onclick="toast('Apertura area documenti: relazione, schema, layout, autotest, DRF e ricevute.')"><span class="mark">DC</span>Carica documenti</button>
+          <button class="btn primary" type="button" onclick="runDailyAi()"><span class="mark">AI</span>Fai lavorare AI</button>
+        </div>
+      </header>
+
+      <section class="voice-panel" aria-label="AI vocale">
+        <div class="voice-main">
+          <div class="voice-title">
+            <div>
+              <h2>AI vocale</h2>
+              <p>Voce per spiegare il caso. Documenti e foto per i dati che devono essere esatti.</p>
+            </div>
+            <span id="voiceState" class="voice-state">pronto</span>
+          </div>
+          <div class="voice-controls">
+            <button class="btn primary" type="button" onclick="startVoiceIntro()"><span class="mark">VO</span>Avvia AI</button>
+            <button class="btn" type="button" onclick="readCurrentScreen()"><span class="mark">LE</span>Leggi tutto</button>
+            <button class="btn dark" type="button" onclick="startDictation()"><span class="mark">MI</span>Attiva microfono</button>
+            <button class="btn" type="button" onclick="stopVoice()"><span class="mark">ST</span>Ferma</button>
+          </div>
+          <div class="voice-dictation">
+            <textarea id="voiceText" placeholder="Detta qui la richiesta: cliente Rossi Energia, capannone a Genova, impianto da 100 kW, accumulo, bolletta e foto contatore caricate."></textarea>
+            <div class="voice-side-actions">
+              <button class="btn primary" type="button" onclick="applyDictation()"><span class="mark">OK</span>Compila campi</button>
+              <button class="btn" type="button" onclick="readBackDictation()"><span class="mark">RI</span>Rileggi</button>
+            </div>
+          </div>
+        </div>
+        <div class="voice-fields" aria-label="Campi compilati dall AI">
+          <div class="voice-field"><label>Cliente</label><strong id="vfClient">da dettato o documento</strong></div>
+          <div class="voice-field"><label>Luogo</label><strong id="vfPlace">da capire</strong></div>
+          <div class="voice-field"><label>Potenza</label><strong id="vfKw">da documento</strong></div>
+          <div class="voice-field"><label>Tipo pratica</label><strong id="vfType">da classificare</strong></div>
+          <div class="voice-field"><label>Dati esatti</label><strong id="vfExact">POD, P.IVA e codici da file</strong></div>
+          <div class="voice-field"><label>Prossima azione</label><strong id="vfNext">attiva microfono o carica file</strong></div>
+        </div>
+      </section>
+
+      <section id="sopralluogo-ai" class="survey-panel" aria-label="Sopralluogo AI offline">
+        <div class="survey-head">
+          <div>
+            <h2>Sopralluogo AI</h2>
+            <small>Rilievo da cantiere: voce, foto, misure, drone, offline e sync.</small>
+          </div>
+          <div class="survey-actions">
+            <span id="offlineState" class="pill">online</span>
+            <button class="btn" type="button" onclick="readSurveyGuide()"><span class="mark">GU</span>Guida</button>
+            <button class="btn dark" type="button" onclick="saveOfflineSurvey()"><span class="mark">OF</span>Salva offline</button>
+            <button class="btn primary" type="button" onclick="syncSurvey()"><span class="mark">SY</span>Sincronizza</button>
+          </div>
+        </div>
+        <div class="survey-body">
+          <div class="survey-box">
+            <h3>Percorso guidato</h3>
+            <p>AI dice cosa fare e blocca l'avanzamento se manca una foto o una misura critica.</p>
+            <div class="survey-steps">
+              <div class="survey-step"><b>1</b><span>Identifica sito e referente</span><small>voce</small></div>
+              <div class="survey-step"><b>2</b><span>Foto bolletta, POD e contatore</span><small>OCR</small></div>
+              <div class="survey-step"><b>3</b><span>Quadro, inverter, accumulo</span><small>foto</small></div>
+              <div class="survey-step"><b>4</b><span>Tetto, ombre, ostacoli, accessi</span><small>drone</small></div>
+              <div class="survey-step"><b>5</b><span>Misure cavi, falda e distanza quadri</span><small>misure</small></div>
+              <div class="survey-step"><b>6</b><span>Rilettura e conferma dati critici</span><small>gate</small></div>
+            </div>
+          </div>
+
+          <div class="survey-box">
+            <h3>Foto e allegati</h3>
+            <p>Il tecnico fotografa, AI classifica e precompila. Video drone: link esterno, non file pesante.</p>
+            <div class="capture-grid">
+              <div class="capture"><strong>Bolletta / POD</strong><span id="capBill">0 file</span><label>Carica<input type="file" accept="image/*,.pdf" multiple onchange="handleSurveyFiles(this,'capBill')"></label></div>
+              <div class="capture"><strong>Contatore</strong><span id="capMeter">0 file</span><label>Carica<input type="file" accept="image/*" multiple onchange="handleSurveyFiles(this,'capMeter')"></label></div>
+              <div class="capture"><strong>Quadro elettrico</strong><span id="capPanel">0 file</span><label>Carica<input type="file" accept="image/*" multiple onchange="handleSurveyFiles(this,'capPanel')"></label></div>
+              <div class="capture"><strong>Tetto / drone foto</strong><span id="capRoof">0 file</span><label>Carica<input type="file" accept="image/*" multiple onchange="handleSurveyFiles(this,'capRoof')"></label></div>
+              <div class="capture"><strong>Planimetria</strong><span id="capPlan">0 file</span><label>Carica<input type="file" accept="image/*,.pdf,.dwg,.dxf" multiple onchange="handleSurveyFiles(this,'capPlan')"></label></div>
+              <div class="capture"><strong>Autotest / collaudo</strong><span id="capTest">0 file</span><label>Carica<input type="file" accept="image/*,.pdf" multiple onchange="handleSurveyFiles(this,'capTest')"></label></div>
+            </div>
+          </div>
+
+          <div class="survey-box">
+            <h3>Misure e drone</h3>
+            <p>Le misure restano modificabili. Quelle decisive vengono rilette e confermate.</p>
+            <div class="measure-grid">
+              <div class="measure"><label>Superficie tetto mq</label><input id="mRoof" inputmode="decimal" placeholder="es. 820"></div>
+              <div class="measure"><label>Altezza falda m</label><input id="mHeight" inputmode="decimal" placeholder="es. 8.5"></div>
+              <div class="measure"><label>Distanza quadro-inverter m</label><input id="mPanelInv" inputmode="decimal" placeholder="es. 18"></div>
+              <div class="measure"><label>Percorso cavi m</label><input id="mCable" inputmode="decimal" placeholder="es. 42"></div>
+              <div class="measure"><label>Potenza contatore kW</label><input id="mMeterKw" inputmode="decimal" placeholder="es. 100"></div>
+              <div class="measure"><label>Spazio accumulo</label><input id="mStorage" placeholder="locale tecnico / parete"></div>
+              <div class="measure"><label>Note accesso, ombre, sicurezza</label><textarea id="mNotes" placeholder="Detta o scrivi qui accessi, ostacoli, ombre, CPI, sicurezza, passaggi cavi."></textarea></div>
+            </div>
+            <div class="drone-row">
+              <input id="droneLink" placeholder="Link video drone / cartella Drive">
+              <button class="btn" type="button" onclick="fillSurveyFromAi()"><span class="mark">AI</span>Precompila dal dettato</button>
+            </div>
+            <div id="surveySummary" class="survey-summary">Nessun rilievo salvato. AI attende voce, foto e misure.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Progettazione e offerte ispirate a Reonic">
+        <div class="panel-head">
+          <div>
+            <h2>Progettazione AI e offerte a varianti</h2>
+            <small>Parte Reonic: drone/satellite, modello tetto, layout moduli, stringhe, inverter, simulazione e 3-5 soluzioni per il cliente.</small>
+          </div>
+          <button class="btn primary" type="button" onclick="generateOfferVariants()"><span class="mark">AI</span>Genera varianti</button>
+        </div>
+        <div class="panel-body">
+          <div class="model-grid">
+            <div class="model-map" aria-label="Modello tetto e layout moduli">
+              <div class="roof">
+                <span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell blocked"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span>
+                <span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell empty"></span><span class="module-cell"></span><span class="module-cell warn"></span><span class="module-cell"></span><span class="module-cell"></span>
+                <span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span>
+                <span class="module-cell empty"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell blocked"></span><span class="module-cell"></span><span class="module-cell"></span><span class="module-cell"></span>
+              </div>
+            </div>
+            <div class="model-card">
+              <div class="model-line"><strong>Fonti rilievo</strong><span>satellite / ortofoto / drone</span></div>
+              <div class="model-line"><strong>Modello tetto</strong><span>falde, bordi, ostacoli, ombre</span></div>
+              <div class="model-line"><strong>Layout moduli</strong><span>automatico + modifica manuale</span></div>
+              <div class="model-line"><strong>Stringhe e inverter</strong><span>dimensionamento da catalogo</span></div>
+              <div class="model-line"><strong>Resa e simulazione</strong><span>da calcolare sui dati reali</span></div>
+              <div class="model-line"><strong>Output</strong><span>offerta, PDF, pratica, task</span></div>
+            </div>
+          </div>
+
+          <div class="variant-grid" style="margin-top:14px">
+            <article class="variant">
+              <h3>Soluzione 1 - Prudente</h3>
+              <p>FV dimensionato sui consumi certi, senza accessori non necessari. Serve per cliente che vuole rischio basso e decisione rapida.</p>
+              <span class="variant-status">base</span>
+            </article>
+            <article class="variant">
+              <h3>Soluzione 2 - Equilibrata</h3>
+              <p>FV con predisposizione accumulo o accumulo calibrato. Usa bolletta, profili F1/F2/F3 e spazio tecnico.</p>
+              <span class="variant-status">consigliata</span>
+            </article>
+            <article class="variant">
+              <h3>Soluzione 3 - Spinta</h3>
+              <p>FV, accumulo, colonnina o carichi futuri. AI evidenzia cosa aumenta il valore e quali dati mancano.</p>
+              <span class="variant-status">upside</span>
+            </article>
+            <article class="variant">
+              <h3>Soluzione 4 - Noleggio</h3>
+              <p>Stessa proposta convertita in percorso a rata tramite partner. Nessuna percentuale Vivergia sul finanziato.</p>
+              <span class="variant-status">finanza</span>
+            </article>
+          </div>
+
+          <div class="opportunity-grid" style="margin-top:14px">
+            <article class="opportunity"><h3>Accumulo</h3><p>Opportunita' proposta solo se consumi, fasce e profilo d'uso la giustificano.</p></article>
+            <article class="opportunity"><h3>Colonnina</h3><p>Proposta se il cliente ha mezzi elettrici o prevede flotta aziendale.</p></article>
+            <article class="opportunity"><h3>Monitoraggio</h3><p>Servizio ricorrente: alert produzione, anomalie e assistenza post-vendita.</p></article>
+            <article class="opportunity"><h3>Pratiche</h3><p>Connessione, GSE, Dogane, Comune e integrazioni diventano lavoro gestito.</p></article>
+          </div>
+
+          <p id="variantSummary" class="source-note">Le varianti non contengono prezzi inventati: AI le prepara, poi usa listini, bollette, catalogo e conferma umana.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Spina dorsale optiFlow">
+        <div class="panel-head">
+          <div>
+            <h2>Spina dorsale optiFlow completa</h2>
+            <small>Parte optiFlow: workflow, campi obbligatori, pratiche come oggetti, SAL, calendario, ruoli, conversazioni, documenti e audit.</small>
+          </div>
+          <button class="btn" type="button" onclick="summarizeWorkflow()"><span class="mark">WF</span>Riassumi workflow</button>
+        </div>
+        <div class="panel-body">
+          <div class="workflow-roadmap">
+            <article class="workflow-card"><b>0</b><strong>Dati e preventivo</strong><span>Lead, cliente, P.IVA, POD, bollette, consumi, quote suggerite.</span></article>
+            <article class="workflow-card"><b>1</b><strong>Sopralluogo</strong><span>AI vocale, offline, foto, misure, drone, CPI, accessi.</span></article>
+            <article class="workflow-card"><b>2</b><strong>Contratto</strong><span>Offerta scelta, SAL, firma cliente, allegati commerciali.</span></article>
+            <article class="workflow-card"><b>3</b><strong>Progetto</strong><span>Connessione, schema, tavole, stringhe, pratiche e referenti.</span></article>
+            <article class="workflow-card"><b>4</b><strong>Cantiere</strong><span>Squadre, date, foto strutture/moduli/inverter/quadro, DiCo.</span></article>
+            <article class="workflow-card"><b>5</b><strong>Post-cantiere</strong><span>Allaccio, GSE, verbali, autotest, materiali, collaudo.</span></article>
+            <article class="workflow-card"><b>6</b><strong>Completato</strong><span>Fascicolo, ricevute, valutazione, ricorrenze e assistenza.</span></article>
+          </div>
+
+          <div class="ops-grid">
+            <article class="ops-card"><h3>Pratiche dedicate</h3><p>Paesaggistica, Comunale, Occupazione suolo, Connessione, Autorizzativa, VIA, Autorizzazione Unica.</p></article>
+            <article class="ops-card"><h3>Campi custom</h3><p>Machine-key stabili: POD, potenza desiderata, bollette, foto contatore, mandatari, allegati.</p></article>
+            <article class="ops-card"><h3>Checklist obbligatorie</h3><p>Una fase non avanza se mancano campi, documenti o conferme critiche.</p></article>
+            <article class="ops-card"><h3>SAL e fatturazione</h3><p>Anticipo, merce pronta, fine lavori, saldo; base per Fattura24 in fase 2.</p></article>
+            <article class="ops-card"><h3>Calendario e squadre</h3><p>Pianificazione sopralluoghi, cantieri, assenze, disponibilita' e sincronizzazione calendari.</p></article>
+            <article class="ops-card"><h3>Conversazioni</h3><p>Thread per commessa, menzioni, note, eccezioni e contesto sempre tracciato.</p></article>
+            <article class="ops-card"><h3>Ruoli e permessi</h3><p>Installatore, ufficio, tecnico, professionista esterno, fornitore, admin Vivergia.</p></article>
+            <article class="ops-card"><h3>Documenti e rapportini</h3><p>Template, allegati, foto integrate, report cantiere e fascicolo scaricabile.</p></article>
+            <article class="ops-card"><h3>Assistenze</h3><p>Post-vendita, manutenzione, ticket, garanzie, monitoraggio e interventi successivi.</p></article>
+            <article class="ops-card"><h3>Audit trail</h3><p>Chi ha modificato cosa, quando, fonte AI/documento/utente e cancelli di validazione.</p></article>
+            <article class="ops-card"><h3>API e webhook</h3><p>Ingest lead, PATCH campi workflow, media, sync offline, export dati, adapter esterni.</p></article>
+            <article class="ops-card"><h3>Vivergia sopra optiFlow</h3><p>Automazione pratiche, inDogana, inSun, gate divergenze e responsabilita' corretta.</p></article>
+          </div>
+
+          <div class="doc-list" style="margin-top:14px">
+            <div class="doc-line"><b>API optiFlow</b><span>lead, workflow, campi, media, thread, export</span></div>
+            <div class="doc-line"><b>Adapter Vivergia</b><span>inDogana, inSun, Fattura24, Drive, monitoraggio</span></div>
+            <div class="doc-line"><b>Gate AI</b><span>non invia se POD, potenza, schema, firma o allegati non tornano</span></div>
+            <div class="doc-line"><b>Responsabilita'</b><span>professionista autore dove serve; cliente dichiarante in Dogana</span></div>
+          </div>
+
+          <p id="workflowSummary" class="source-note">optiFlow fornisce le rotaie operative; Reonic mostra il livello AI commerciale/progettuale; Vivergia deve unire entrambi e aggiungere pratiche, controlli e integrazioni.</p>
+        </div>
+      </section>
+
+      <section class="kpis" aria-label="Sintesi giornata">
+        <article class="kpi"><span>Pratiche aperte<i class="dot"></i></span><strong>18</strong><small>Solo pratiche dell installatore loggato.</small></article>
+        <article class="kpi"><span>Da fare oggi<i class="dot warn"></i></span><strong>5</strong><small>Azioni ordinate per urgenza operativa.</small></article>
+        <article class="kpi"><span>Documenti mancanti<i class="dot warn"></i></span><strong>7</strong><small>Bloccano preventivo, pratica o invio.</small></article>
+        <article class="kpi"><span>Bloccate<i class="dot err"></i></span><strong>1</strong><small>Divergenza tecnica da correggere prima dell invio.</small></article>
+      </section>
+
+      <div class="grid">
+        <section>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Priorita' di lavoro</h2>
+                <small>Tre cose chiare. Il resto resta sotto, non disturba.</small>
+              </div>
+              <div class="seg">
+                <button class="active" type="button">Oggi</button>
+                <button type="button">Scadenze</button>
+                <button type="button">Bloccate</button>
+                <button type="button">Chiuse</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="today">
+                <article class="task">
+                  <span class="tag err">blocco</span>
+                  <strong>Correggere pratica Scali</strong>
+                  <p>Schema, DRF e autotest non coincidono. Vivergia non deve inviare nulla finche' non torna.</p>
+                </article>
+                <article class="task">
+                  <span class="tag warn">manca dato</span>
+                  <strong>Completare Segrate</strong>
+                  <p>Output inSun disponibile. Serve confronto finale con campo potenza e allegati attesi.</p>
+                </article>
+                <article class="task">
+                  <span class="tag">AI pronta</span>
+                  <strong>Preparare Rossi 100 kW</strong>
+                  <p>AI ha letto i dati base. Mancano foto contatore e conferma ruolo professionista.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Pratiche</h2>
+                <small>Lista semplice: cliente, potenza, stato, prossima azione.</small>
+              </div>
+              <div class="seg">
+                <button class="active" type="button" onclick="setFilter('all', this)">Tutte</button>
+                <button type="button" onclick="setFilter('todo', this)">Da fare</button>
+                <button type="button" onclick="setFilter('api', this)">API</button>
+                <button type="button" onclick="setFilter('blocked', this)">Bloccate</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table aria-label="Pratiche installatore">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Potenza</th>
+                    <th>Stato</th>
+                    <th>Prossima azione</th>
+                    <th>Scadenza</th>
+                    <th>Alert</th>
+                  </tr>
+                </thead>
+                <tbody id="caseRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="detailTitle">Pratica selezionata</h2>
+                <small id="detailSub">Dettaglio operativo della pratica scelta.</small>
+              </div>
+              <button class="btn" type="button" onclick="toast('Checklist generata: dati cliente, documenti, API, gate divergenze, validazione professionista.')"><span class="mark">CL</span>Checklist</button>
+            </div>
+            <div class="panel-body">
+              <div class="detail-layout">
+                <div>
+                  <div class="fields" id="detailFields"></div>
+                  <div class="steps" id="steps"></div>
+                </div>
+                <aside class="doc-preview">
+                  <img id="docImage" alt="Documento pratica">
+                  <div class="doc-list" id="docList"></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Controlli nascosti ma attivi</h2>
+                <small>Non devono riempire la home, pero' devono lavorare dietro.</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="checks">
+                <article class="check-card">
+                  <h3>inDogana</h3>
+                  <p>API dichiarata come collegabile. Il test reale richiede endpoint, sandbox, credenziali e schema ricevute.</p>
+                  <span class="pill warn">da verificare</span>
+                </article>
+                <article class="check-card">
+                  <h3>inSun</h3>
+                  <p>Output Segrate gia' utile. Serve API o connettore per generare progetto e confrontare gli allegati.</p>
+                  <span class="pill blue">adapter</span>
+                </article>
+                <article class="check-card">
+                  <h3>Gate divergenze</h3>
+                  <p>Se potenze, modelli, schema, DRF o autotest non coincidono, la pratica resta bloccata.</p>
+                  <span class="pill err">blocco invio</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel assistant">
+            <div class="panel-head">
+              <div>
+                <h2>Assistente AI</h2>
+                <small>Una risposta operativa, non una pagina piena di funzioni.</small>
+              </div>
+            </div>
+            <div class="panel-body ai-card">
+              <div class="ai-answer">
+                <b id="aiTitle">Cosa fare adesso</b>
+                <p id="aiText">Seleziona una pratica: l AI mostrera' la prossima azione concreta e i documenti che mancano.</p>
+              </div>
+              <div class="ai-actions">
+                <button class="btn primary" type="button" onclick="toast('AI: preparo i campi mancanti usando documenti caricati e pratiche simili.')">Compila</button>
+                <button class="btn" type="button" onclick="toast('AI: controllo potenze, modelli, schema, DRF, autotest e ricevute.')">Controlla</button>
+                <button class="btn" type="button" onclick="toast('AI: genero una nota chiara per cliente, installatore o professionista.')">Scrivi nota</button>
+                <button class="btn" type="button" onclick="toast('AI: apro task per professionista solo dove serve firma o responsabilita tecnica.')">Invia al pro</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Dati mancanti</h2>
+                <small>Solo cio' che impedisce al gestionale di lavorare.</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="missing">
+                <li>Endpoint, credenziali e ricevute inDogana per la prova vera.</li>
+                <li>API o connettore inSun per generare e rileggere output progetto.</li>
+                <li>Pratiche 10-200 kW richieste all ingegnere, incluse pratiche con errori.</li>
+                <li>Regole definitive su delega, cliente dichiarante e firma professionista.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Regola operativa</h2>
+                <small>Confine legale sempre visibile internamente.</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <p style="color:#66766f;font-size:12px;line-height:1.5">Vivergia prepara, controlla e orchestra. Il cliente resta dichiarante per Dogane. Dove serve firma o responsabilita' professionale, il professionista e' autore dall inizio, valida a step e firma con firma propria.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var cases = [
+      {
+        id: "scali",
+        group: "blocked",
+        name: "Scali",
+        place: "fixture reale",
+        kw: "6.3 kWp / 6 kW AC",
+        status: "Bloccata",
+        statusClass: "err",
+        action: "Correggere divergenza schema, DRF e autotest",
+        due: "oggi",
+        alert: "Gate",
+        alertClass: "err",
+        aiTitle: "Non inviare Scali",
+        aiText: "La pratica e' utile per testare il blocco: schema V-TAC/SUN-6K, DRF/autotest Huawei SUN2000/LUNA2000. L AI deve fermare tutto e chiedere correzione.",
+        image: "file:///Users/lorisflorio/Documents/Vivergia/schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/Progetto_Scali_esempio_6/Schema%20elettrico.jpg",
+        docs: ["Schema elettrico presente", "DRF presente", "Autotest presente", "Divergenza rilevata"],
+        fields: [
+          ["Tipo", "caso con errore"],
+          ["Fonte", "WhatsApp tecnico"],
+          ["Dogane", "non inviare"],
+          ["Responsabile", "da assegnare"],
+          ["AI", "gate divergenze"],
+          ["Esito", "blocco corretto"]
+        ],
+        step: 5
+      },
+      {
+        id: "segrate",
+        group: "api",
+        name: "Segrate FV",
+        place: "output inSun",
+        kw: "119.11 kWp / 110 kW AC",
+        status: "Da validare",
+        statusClass: "warn",
+        action: "Confrontare output inSun con dati attesi",
+        due: "domani",
+        alert: "inSun",
+        alertClass: "blue",
+        aiTitle: "Validare Segrate come caso 100-200 kW",
+        aiText: "Questo e' il miglior fixture grande gia' disponibile: l AI deve confrontare potenza, moduli, inverter, tavole e distinta materiali prima di usarlo come base.",
+        image: "",
+        docs: ["PDF inSun presenti", "BOM presente", "Simulazione presente", "Ricevute finali mancanti"],
+        fields: [
+          ["Tipo", "azienda / 100-200 kW"],
+          ["Fonte", "output inSun"],
+          ["Dogane", "da valutare"],
+          ["Responsabile", "professionista"],
+          ["AI", "confronto output"],
+          ["Esito", "da validare"]
+        ],
+        step: 3
+      },
+      {
+        id: "rossi",
+        group: "todo",
+        name: "Rossi Energia S.r.l.",
+        place: "capannone demo",
+        kw: "100 kW AC",
+        status: "In preparazione",
+        statusClass: "warn",
+        action: "Caricare foto contatore e confermare professionista",
+        due: "2 giorni",
+        alert: "Dati",
+        alertClass: "warn",
+        aiTitle: "Preparare la commessa Rossi",
+        aiText: "L AI puo' generare fascicolo, checklist e payload tecnico. Prima servono foto contatore, POD confermato e assegnazione del professionista autore.",
+        image: "",
+        docs: ["Bolletta da caricare", "Foto contatore mancante", "Professionista da assegnare", "Delega da definire"],
+        fields: [
+          ["Tipo", "capannone"],
+          ["Fonte", "demo gestionale"],
+          ["Dogane", "se obbligo scatta"],
+          ["Responsabile", "da assegnare"],
+          ["AI", "intake pronto"],
+          ["Esito", "non inviata"]
+        ],
+        step: 1
+      },
+      {
+        id: "zoagli",
+        group: "todo",
+        name: "Zoagli / Cammarata",
+        place: "fixture reale",
+        kw: "7.04 kWp / 6 kW AC",
+        status: "Archivio utile",
+        statusClass: "",
+        action: "Usare come esempio autotest OK",
+        due: "nessuna",
+        alert: "OK",
+        alertClass: "",
+        aiTitle: "Zoagli e' un buon esempio di collaudo",
+        aiText: "Il caso resta piccolo ma utile per insegnare al sistema a riconoscere un autotest valido e allegati coerenti.",
+        image: "file:///Users/lorisflorio/Documents/Vivergia/schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/Progetto_Zoagli_esempio_4/Autotest_OK.jpg",
+        docs: ["Schema unifilare presente", "Autotest OK presente", "DRF presente", "Scambio sul posto presente"],
+        fields: [
+          ["Tipo", "fixture piccola"],
+          ["Fonte", "WhatsApp tecnico"],
+          ["Dogane", "non target principale"],
+          ["Responsabile", "storico"],
+          ["AI", "lettura allegati"],
+          ["Esito", "archivio"]
+        ],
+        step: 6
+      },
+      {
+        id: "dossena",
+        group: "todo",
+        name: "Dossena",
+        place: "fixture reale",
+        kw: "7.44 kWp",
+        status: "Archivio utile",
+        statusClass: "",
+        action: "Usare per relazione e tavole storiche",
+        due: "nessuna",
+        alert: "OK",
+        alertClass: "",
+        aiTitle: "Dossena resta una fixture storica",
+        aiText: "Non serve chiederne altre simili: questi casi piccoli servono solo per documenti base, non per coprire il target 10-200 kW.",
+        image: "",
+        docs: ["Relazione presente", "Tavole presenti", "Potenza estratta", "Nessuna nuova richiesta"],
+        fields: [
+          ["Tipo", "fixture piccola"],
+          ["Fonte", "download tecnico"],
+          ["Dogane", "non target principale"],
+          ["Responsabile", "storico"],
+          ["AI", "training documenti"],
+          ["Esito", "archivio"]
+        ],
+        step: 6
+      }
+    ];
+
+    var selectedId = "scali";
+    var currentFilter = "all";
+    var recognition = null;
+    var isListening = false;
+
+    function setVoiceState(text, listening) {
+      var node = document.getElementById("voiceState");
+      node.textContent = text;
+      node.className = listening ? "voice-state listening" : "voice-state";
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        toast("Lettura vocale non disponibile in questo browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "it-IT";
+      utterance.rate = .96;
+      utterance.pitch = 1;
+      utterance.onstart = function () {
+        setVoiceState("sto parlando", false);
+      };
+      utterance.onend = function () {
+        setVoiceState(isListening ? "ascolto" : "pronto", isListening);
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startVoiceIntro() {
+      var text = "Benvenuto in Vivergia. Questa e' la tua area installatore. Puoi parlare, caricare bollette e foto, e io compilo i campi possibili. I dati critici come POD, partita IVA, potenze, modelli e codici devono essere letti dai documenti originali e poi riletti prima della conferma.";
+      speak(text);
+    }
+
+    function readCurrentScreen() {
+      var item = cases.find(function (entry) {
+        return entry.id === selectedId;
+      }) || cases[0];
+      speak("Oggi hai diciotto pratiche aperte, cinque azioni da fare, sette documenti mancanti e una pratica bloccata. La pratica selezionata e' " + item.name + ". Prossima azione: " + item.action + ".");
+    }
+
+    function startDictation() {
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        toast("Riconoscimento vocale non disponibile qui. Puoi scrivere o incollare il testo nel riquadro.");
+        setVoiceState("scrittura manuale", false);
+        return;
+      }
+
+      if (recognition && isListening) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "it-IT";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onstart = function () {
+        isListening = true;
+        setVoiceState("ascolto", true);
+      };
+
+      recognition.onerror = function () {
+        isListening = false;
+        setVoiceState("microfono bloccato", false);
+        toast("Microfono non attivo. Il browser deve autorizzare il riconoscimento vocale.");
+      };
+
+      recognition.onend = function () {
+        isListening = false;
+        setVoiceState("pronto", false);
+      };
+
+      recognition.onresult = function (event) {
+        var text = "";
+        for (var i = 0; i < event.results.length; i += 1) {
+          text += event.results[i][0].transcript;
+        }
+        document.getElementById("voiceText").value = text.trim();
+        applyDictation(false);
+      };
+
+      recognition.start();
+    }
+
+    function stopVoice() {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      if (recognition && isListening) recognition.stop();
+      isListening = false;
+      setVoiceState("pronto", false);
+    }
+
+    function findTextValue(text, pattern) {
+      var match = text.match(pattern);
+      return match ? match[1].trim() : "";
+    }
+
+    function applyDictation(showMessage) {
+      var text = document.getElementById("voiceText").value.trim();
+      if (!text) {
+        if (showMessage !== false) toast("Detta o scrivi prima una richiesta.");
+        return;
+      }
+
+      var lower = text.toLowerCase();
+      var client = findTextValue(text, /cliente\s+([^,.]+)/i) || findTextValue(text, /societa\s+([^,.]+)/i);
+      var place = findTextValue(text, /(?:a|in)\s+([^,.]+)/i);
+      var power = findTextValue(text, /(\d+(?:[,.]\d+)?)\s*(?:kw|chilowatt|kilowatt)/i);
+      var kind = lower.indexOf("capannone") >= 0 ? "capannone" : lower.indexOf("ufficio") >= 0 ? "uffici" : lower.indexOf("azienda") >= 0 ? "azienda" : "da classificare";
+
+      document.getElementById("vfClient").textContent = client || "da confermare";
+      document.getElementById("vfPlace").textContent = place || "da confermare";
+      document.getElementById("vfKw").textContent = power ? power.replace(",", ".") + " kW" : "da documento";
+      document.getElementById("vfType").textContent = kind;
+      document.getElementById("vfExact").textContent = "POD, P.IVA, modelli e codici solo da file";
+      document.getElementById("vfNext").textContent = "carica bolletta/foto e conferma lettura";
+
+      if (showMessage !== false) {
+        toast("AI: campi precompilati. I dati critici restano da leggere dai documenti originali.");
+      }
+    }
+
+    function readBackDictation() {
+      applyDictation(false);
+      var summary = [
+        "Rileggo quanto ho capito.",
+        "Cliente: " + document.getElementById("vfClient").textContent + ".",
+        "Luogo: " + document.getElementById("vfPlace").textContent + ".",
+        "Potenza: " + document.getElementById("vfKw").textContent + ".",
+        "Tipo pratica: " + document.getElementById("vfType").textContent + ".",
+        "Attenzione: POD, partita IVA, potenze ufficiali, modelli e codici verranno presi dai documenti originali, non solo dalla voce."
+      ].join(" ");
+      speak(summary);
+    }
+
+    function handleSurveyFiles(input, targetId) {
+      var count = input.files ? input.files.length : 0;
+      var target = document.getElementById(targetId);
+      target.textContent = count + (count === 1 ? " file" : " file");
+      target.setAttribute("data-count", String(count));
+      updateSurveySummary("File caricati in " + targetId + ": " + count + ". AI li usera' per OCR, visione e controllo.");
+    }
+
+    function surveyValue(id) {
+      var node = document.getElementById(id);
+      return node ? node.value.trim() : "";
+    }
+
+    function surveyPayload() {
+      return {
+        client: document.getElementById("vfClient").textContent,
+        place: document.getElementById("vfPlace").textContent,
+        power: document.getElementById("vfKw").textContent,
+        roofMq: surveyValue("mRoof"),
+        heightM: surveyValue("mHeight"),
+        panelInverterM: surveyValue("mPanelInv"),
+        cableM: surveyValue("mCable"),
+        meterKw: surveyValue("mMeterKw"),
+        storage: surveyValue("mStorage"),
+        notes: surveyValue("mNotes"),
+        droneLink: surveyValue("droneLink"),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function updateSurveySummary(message) {
+      document.getElementById("surveySummary").textContent = message;
+    }
+
+    function fillSurveyFromAi() {
+      applyDictation(false);
+      var power = document.getElementById("vfKw").textContent.replace(" kW", "");
+      if (power && power !== "da documento") document.getElementById("mMeterKw").value = power;
+      if (!surveyValue("mNotes")) {
+        document.getElementById("mNotes").value = "Rilievo da completare: verificare accessi, ombre, percorso cavi, CPI e spazio accumulo.";
+      }
+      updateSurveySummary("AI ha precompilato le misure disponibili. Potenze e codici restano da confermare dai documenti.");
+      toast("Sopralluogo AI: campi precompilati dove possibile.");
+    }
+
+    function saveOfflineSurvey() {
+      var payload = surveyPayload();
+      try {
+        window.localStorage.setItem("vivergia_survey_draft", JSON.stringify(payload));
+        updateSurveySummary("Rilievo salvato offline alle " + new Date().toLocaleTimeString("it-IT") + ". Sincronizza quando torna rete.");
+        toast("Rilievo salvato offline sul dispositivo.");
+      } catch (error) {
+        toast("Salvataggio offline non disponibile in questo browser.");
+      }
+    }
+
+    function syncSurvey() {
+      if (!navigator.onLine) {
+        updateSurveySummary("Sei offline. Il rilievo resta salvato sul dispositivo e verra' sincronizzato quando torna rete.");
+        toast("Offline: impossibile sincronizzare ora.");
+        return;
+      }
+      updateSurveySummary("Sync simulata: rilievo pronto per invio a optiFlow/Vivergia API con foto, misure e link drone.");
+      toast("Sincronizzazione simulata completata. Nel prodotto reale qui parte l upload API.");
+    }
+
+    function readSurveyGuide() {
+      speak("Sopralluogo AI. Prima identifica cliente, indirizzo e referente. Poi fotografa bolletta, POD, contatore, quadro, tetto, inverter, accumulo, percorsi cavi e ostacoli. Se usi il drone, carica le foto, incolla il link al video e usa il modello tetto per layout moduli, ombre, stringhe e inverter. Infine misura superficie tetto, altezza falda, distanza quadro inverter, percorso cavi, potenza contatore e spazio accumulo. Prima di chiudere rileggo i dati critici.");
+    }
+
+    function generateOfferVariants() {
+      var payload = surveyPayload();
+      var knownPower = payload.power && payload.power !== "da documento" ? payload.power : "potenza da confermare";
+      var missing = [];
+      if (!payload.roofMq) missing.push("superficie tetto");
+      if (!payload.meterKw) missing.push("potenza contatore");
+      if (!payload.droneLink) missing.push("foto o link drone");
+      var note = "AI ha preparato 4 varianti per " + knownPower + ": prudente, equilibrata, spinta e noleggio. ";
+      note += "Le opportunita' sono accumulo, colonnina, monitoraggio e pratiche. ";
+      note += missing.length ? "Dati ancora mancanti: " + missing.join(", ") + "." : "I dati base del rilievo sono presenti; servono listini e conferma professionale prima dell'offerta finale.";
+      document.getElementById("variantSummary").textContent = note;
+      toast("Varianti generate senza prezzi inventati. Numeri finali solo da listini, bollette e rilievo confermato.");
+      speak("Ho preparato quattro soluzioni: prudente, equilibrata, spinta e noleggio. Non inserisco prezzi inventati. Mancano o vanno confermati i dati tecnici e commerciali prima dell'offerta finale.");
+    }
+
+    function summarizeWorkflow() {
+      var item = cases.find(function (entry) {
+        return entry.id === selectedId;
+      }) || cases[0];
+      var summary = [
+        "Workflow selezionato: " + item.name + ".",
+        "Fase attuale: " + (item.step || 0) + " su 6.",
+        "optiFlow gestisce le rotaie: dati cliente, sopralluogo, contratto, progetto, cantiere, post-cantiere e completamento.",
+        "Vivergia aggiunge AI, controlli, adapter inDogana e inSun, validazione delle divergenze e audit.",
+        "Prossima azione: " + item.action + ".",
+        "Nessun invio parte se mancano documento, firma professionista, ruolo cliente dichiarante o coerenza tecnica."
+      ].join(" ");
+      document.getElementById("workflowSummary").textContent = summary;
+      toast("Workflow riassunto: campi, pratiche, responsabilita' e prossime azioni sono allineati.");
+      speak(summary);
+    }
+
+    function updateOnlineState() {
+      var node = document.getElementById("offlineState");
+      if (!node) return;
+      node.textContent = navigator.onLine ? "online" : "offline";
+      node.className = navigator.onLine ? "pill" : "pill warn";
+    }
+
+    function restoreOfflineSurvey() {
+      try {
+        var raw = window.localStorage.getItem("vivergia_survey_draft");
+        if (!raw) return;
+        var payload = JSON.parse(raw);
+        document.getElementById("mRoof").value = payload.roofMq || "";
+        document.getElementById("mHeight").value = payload.heightM || "";
+        document.getElementById("mPanelInv").value = payload.panelInverterM || "";
+        document.getElementById("mCable").value = payload.cableM || "";
+        document.getElementById("mMeterKw").value = payload.meterKw || "";
+        document.getElementById("mStorage").value = payload.storage || "";
+        document.getElementById("mNotes").value = payload.notes || "";
+        document.getElementById("droneLink").value = payload.droneLink || "";
+        updateSurveySummary("Bozza offline recuperata dal dispositivo. Controlla e sincronizza.");
+      } catch (error) {
+        updateSurveySummary("Bozza offline non leggibile. Ricontrollare il rilievo.");
+      }
+    }
+
+    function cls(base, value) {
+      return value ? base + " " + value : base;
+    }
+
+    function renderRows() {
+      var body = document.getElementById("caseRows");
+      var rows = cases.filter(function (item) {
+        return currentFilter === "all" || item.group === currentFilter;
+      });
+
+      body.innerHTML = rows.map(function (item) {
+        return [
+          '<tr class="case-row ' + (item.id === selectedId ? "selected" : "") + '" data-id="' + item.id + '">',
+          '<td><div class="client"><strong>' + item.name + '</strong><span>' + item.place + '</span></div></td>',
+          '<td>' + item.kw + '</td>',
+          '<td><span class="' + cls("status", item.statusClass) + '">' + item.status + '</span></td>',
+          '<td>' + item.action + '</td>',
+          '<td>' + item.due + '</td>',
+          '<td><span class="' + cls("pill", item.alertClass) + '">' + item.alert + '</span></td>',
+          '</tr>'
+        ].join("");
+      }).join("");
+
+      body.querySelectorAll(".case-row").forEach(function (row) {
+        row.addEventListener("click", function () {
+          selectCase(row.getAttribute("data-id"));
+        });
+      });
+    }
+
+    function renderDetail() {
+      var item = cases.find(function (entry) {
+        return entry.id === selectedId;
+      }) || cases[0];
+
+      document.getElementById("detailTitle").textContent = item.name;
+      document.getElementById("detailSub").textContent = item.kw + " - " + item.action;
+      document.getElementById("aiTitle").textContent = item.aiTitle;
+      document.getElementById("aiText").textContent = item.aiText;
+
+      document.getElementById("detailFields").innerHTML = item.fields.map(function (field) {
+        return '<div class="field"><label>' + field[0] + '</label><strong>' + field[1] + '</strong></div>';
+      }).join("");
+
+      var labels = ["Dati", "Preventivo", "Progetto", "API", "Firma", "Gate", "Archivio"];
+      document.getElementById("steps").innerHTML = labels.map(function (label, index) {
+        var state = index < item.step ? "done" : index === item.step ? "active" : "";
+        if (item.id === "scali" && index === 5) state = "blocked";
+        return '<div class="step ' + state + '">' + (index + 1) + ". " + label + '</div>';
+      }).join("");
+
+      var img = document.getElementById("docImage");
+      if (item.image) {
+        img.src = item.image;
+        img.style.display = "block";
+      } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+      }
+
+      document.getElementById("docList").innerHTML = item.docs.map(function (doc) {
+        return '<div class="doc-line"><b>' + doc + '</b><span>doc</span></div>';
+      }).join("");
+    }
+
+    function selectCase(id) {
+      selectedId = id;
+      renderRows();
+      renderDetail();
+    }
+
+    function setFilter(filter, button) {
+      currentFilter = filter;
+      var buttons = button.parentNode.querySelectorAll("button");
+      buttons.forEach(function (item) {
+        item.classList.remove("active");
+      });
+      button.classList.add("active");
+      renderRows();
+    }
+
+    function toast(message) {
+      var node = document.getElementById("toast");
+      node.textContent = message;
+      node.className = "toast show";
+      window.clearTimeout(window.__vivergiaToast);
+      window.__vivergiaToast = window.setTimeout(function () {
+        node.className = "toast";
+      }, 3400);
+    }
+
+    function runDailyAi() {
+      toast("AI: controllo pratiche, aggiorno documenti mancanti e preparo solo le azioni utili all installatore.");
+      readCurrentScreen();
+    }
+
+    renderRows();
+    renderDetail();
+    updateOnlineState();
+    restoreOfflineSurvey();
+    window.addEventListener("online", updateOnlineState);
+    window.addEventListener("offline", updateOnlineState);
+    window.setTimeout(function () {
+      startVoiceIntro();
+    }, 900);
+  </script>
+</body>
+</html>

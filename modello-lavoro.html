@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivergia — Due clienti, due logiche</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:#eaf5ee;min-height:100vh;
+ background:#06140e;background-image:radial-gradient(1100px 600px at 82% -10%,rgba(47,191,113,.18),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(60,180,200,.13),transparent 55%),linear-gradient(180deg,#07190f,#05100b);-webkit-font-smoothing:antialiased}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:15px 26px}
+.logo{font-weight:800;font-size:15pt;color:#fff}.logo span{background:linear-gradient(135deg,#2FBF71,#8fe0c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar .u{font-size:10.5px;color:#7fa393}
+.wrap{max-width:920px;margin:6px auto 60px;padding:0 20px}
+.hero{text-align:center;margin:20px 0 16px}
+.hero h1{font-size:23pt;font-weight:800;letter-spacing:-.6px;color:#fff;line-height:1.14}
+.hero h1 b{background:linear-gradient(135deg,#2FBF71,#9fe8cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#9fc2b2;font-size:13.5px;margin-top:9px;max-width:620px;margin-left:auto;margin-right:auto}
+.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px}
+.chip{font-size:11.5px;padding:7px 13px;border-radius:20px;border:1px solid}
+.chip.no{background:rgba(224,90,90,.08);border-color:rgba(224,90,90,.28);color:#f0a3a3}
+.chip.yes{background:rgba(47,191,113,.09);border-color:rgba(47,191,113,.3);color:#8fe0c4}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.card{border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);position:relative;display:flex;flex-direction:column}
+.card .rl{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card .rl .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.25)}
+.card h2{font-size:14pt;color:#fff;font-weight:800}
+.card .badge{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:7px;margin-left:auto}
+.badge.dorsale{background:rgba(47,191,113,.16);color:#8fe0c4}
+.badge.upside{background:rgba(231,180,90,.14);color:#e7b45a}
+.card .pays{font-size:12.5px;color:#9fc2b2;margin:6px 0 2px}
+.card .pays b{color:#fff}
+.card .body{font-size:12.5px;color:#c7d6ce;line-height:1.5;margin-top:8px;flex:1}
+.card .body b{color:#eaf5ee}
+.card .lock{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.45}
+.card .lock .l{font-size:9px;font-weight:800;letter-spacing:.3px;color:#7fbfa0;text-transform:uppercase}
+.card .lock .v{color:#dcece4;margin-top:2px}
+.card .amt{margin-top:11px;display:inline-block;font-size:11px;font-weight:800;color:#04140d;background:linear-gradient(135deg,#2FBF71,#8fe0c4);padding:6px 12px;border-radius:9px;align-self:flex-start}
+.card.up .amt{background:linear-gradient(135deg,#e7b45a,#f0cd86)}
+.why{background:rgba(47,191,113,.06);border:1px solid rgba(47,191,113,.22);border-radius:16px;padding:18px}
+.why h3{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#8fe0c4;font-weight:800;margin-bottom:11px}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.why li{font-size:12.5px;line-height:1.5;color:#dcece4;padding-left:20px;position:relative}
+.why li:before{content:"✓";position:absolute;left:0;color:#2FBF71;font-weight:800}
+.why li b{color:#fff}
+.note{font-size:11px;color:#8a9a91;font-style:italic;margin-top:12px;line-height:1.5;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.foot{text-align:center;color:#6f9583;font-size:10.5px;margin-top:20px;line-height:1.6}
+</style></head><body>
+<div class="bar"><div class="logo">Viverg<span>ia</span> · modello di ricavo</div><div class="u">due clienti, due logiche</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Il <b>lavoro</b> per gli installatori,<br>i <b>clienti</b> per i professionisti.</h1>
+    <p>Non vendiamo il singolo incontro: si aggira (appena hanno i recapiti chiudono fuori). Due clienti diversi, due modi diversi di incassare.</p>
+  </div>
+
+  <div class="strip">
+    <span class="chip no">✗ il contatto singolo si aggira</span>
+    <span class="chip yes">✓ il lavoro e il flusso di clienti no</span>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="rl"><div class="ic">🏗️</div><h2>Installatore</h2><span class="badge dorsale">spina dorsale</span></div>
+      <div class="pays">paga il <b>LAVORO</b> che gli fa il software</div>
+      <div class="body">Il portale gli fa le pratiche — <b>Dogane</b>, <b>connessione</b>/Modello Unico — e gli dà gli strumenti. A ogni commessa, per sempre. Per lui il nostro software è <b>davvero utile</b>.</div>
+      <div class="lock"><div class="l">perché non ci aggira</div><div class="v">Anche se conosce il cliente da sempre, la pratica gliela genera la macchina — senza, non ce l'ha.</div></div>
+      <div class="amt">a pratica / a lavoro</div>
+    </div>
+    <div class="card up">
+      <div class="rl"><div class="ic">✍️</div><h2>Professionista · Alberto · fornitori</h2><span class="badge upside">upside</span></div>
+      <div class="pays">paga per i <b>CLIENTI</b>, non per i tool</div>
+      <div class="body"><b>Non vuole i nostri strumenti</b>: ha il suo AutoCAD, i suoi connettori, i suoi prodotti — un professionista strutturato non li abbandona. Vuole solo <b>clienti</b>. Paga un <b>canone ricorrente per l'accesso al flusso di clienti</b>.</div>
+      <div class="lock"><div class="l">perché non ci aggira</div><div class="v">Ne vuole sempre di <b>nuovi</b>: paga il rubinetto, non l'incontro — come un recruiter con LinkedIn. Bypassa un cliente, resta per il prossimo.</div></div>
+      <div class="amt">canone · accesso clienti</div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>In chiaro</h3>
+    <ul>
+      <li><b>L'installatore è la spina dorsale:</b> paga il lavoro (Dogane dal giorno 1), non aggirabile perché è la macchina a produrlo.</li>
+      <li><b>Il professionista è upside, più difficile:</b> il pro strutturato non switcha strumenti; lo prendi solo offrendogli <b>clienti</b>, con un canone d'accesso al flusso — non con i nostri software.</li>
+      <li><b>Mai una percentuale, mai soldi sulla pratica firmata.</b> I contatti/marketplace attirano gli utenti (crescita), non sono la cassa.</li>
+    </ul>
+    <div class="note">Non costruiamo il business sul professionista (segmento duro): la base è installatori + Dogane. Il canone-clienti al professionista è upside da testare. Da confermare con l'Avv. Rognoni il confine professione/mediazione e l'OAM per la corsia finanza.</div>
+  </div>
+
+  <div class="foot">Prototipo — modello di ricavo (v. VIVERGIA-REGOLE, regole 2, 3, 7). Importi e nomi d'esempio.</div>
+</div>
+</body></html>

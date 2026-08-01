@@ -1,0 +1,130 @@
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel
+
+
+class TitolareCreate(BaseModel):
+    denominazione: str
+    cf_piva: str
+    codice_ditta_adm: str
+    sede: str
+    referente: Optional[str] = None
+    email: str
+    ufficio_adm: Optional[str] = None
+
+
+class TitolareUpdate(BaseModel):
+    denominazione: Optional[str] = None
+    cf_piva: Optional[str] = None
+    codice_ditta_adm: Optional[str] = None
+    sede: Optional[str] = None
+    referente: Optional[str] = None
+    email: Optional[str] = None
+    ufficio_adm: Optional[str] = None
+
+
+class ImpiantoCreate(BaseModel):
+    titolare_id: int
+    pod: str
+    potenza_kw: float
+    tipo: str = "FV"
+    ubicazione: str
+    data_attivazione: str
+    officina_elettrica: bool = True
+    regime: str = "autoconsumo+cessione"
+
+
+class ImpiantoUpdate(BaseModel):
+    titolare_id: Optional[int] = None
+    pod: Optional[str] = None
+    potenza_kw: Optional[float] = None
+    tipo: Optional[str] = None
+    ubicazione: Optional[str] = None
+    data_attivazione: Optional[str] = None
+    officina_elettrica: Optional[bool] = None
+    regime: Optional[str] = None
+
+
+class ContatoreCreate(BaseModel):
+    impianto_id: int
+    matricola: str
+    tipo: str
+    note: Optional[str] = None
+
+
+class ContatoreUpdate(BaseModel):
+    impianto_id: Optional[int] = None
+    matricola: Optional[str] = None
+    tipo: Optional[str] = None
+    note: Optional[str] = None
+
+
+class DichiarazioneCreate(BaseModel):
+    titolare_id: int
+    impianto_id: int
+    anno_imposta: int
+    periodo: str = "ANNO"
+    acconti_versati_eur: float = 0.0
+    canale_invio: str = "spid_cliente"
+
+
+class DichiarazioneUpdate(BaseModel):
+    anno_imposta: Optional[int] = None
+    periodo: Optional[str] = None
+    acconti_versati_eur: Optional[float] = None
+    canale_invio: Optional[str] = None
+
+
+class LetturaMeseInput(BaseModel):
+    mese: int
+    prodotta_kwh: float
+    immessa_kwh: float
+
+
+class LettureUpsert(BaseModel):
+    letture: List[LetturaMeseInput]
+
+
+class EsitoInput(BaseModel):
+    esito: str
+    protocollo_adm: Optional[str] = None
+    ricevuta_ref: Optional[str] = None
+    note: Optional[str] = None
+
+
+class AuthLoginInput(BaseModel):
+    email: str
+    password: str
+
+
+class UtenteCreate(BaseModel):
+    email: str
+    password: str
+    ruolo: str
+    titolare_id: Optional[int] = None
+
+
+class DoganeIntakeInput(BaseModel):
+    denominazione: str
+    cf_piva: str
+    codice_ditta_adm: str
+    email: str
+    password: str
+    sede: str = "Sede da completare"
+    referente: Optional[str] = None
+    ufficio_adm: Optional[str] = None
+    pod: str
+    potenza_kw: float
+    ubicazione: str = "Ubicazione da completare"
+    data_attivazione: str = "01/01/2026"
+    anno_imposta: int
+    periodo: str = "ANNO"
+    prodotta_kwh: float
+    immessa_kwh: float
+    acconti_versati_eur: float = 0.0
+
+
+class APIMessage(BaseModel):
+    ok: bool
+    message: str
+    data: Optional[Dict[str, Any]] = None
