@@ -16,33 +16,120 @@ def auth_headers(client, email="operatore@vivergia.local", password="demo-operat
     return {"Authorization": "Bearer " + response.json()["access_token"]}
 
 
-def _find_declaration(client, headers, denominazione, pod=None, anno_imposta=None, periodo=None):
-    response = client.get("/dichiarazioni", headers=headers)
+def create_45kw_declaration(client, headers, suffix, periodo="ANNO", acconti=0.0):
+    titolare = client.post(
+        "/titolari",
+        headers=headers,
+        json={
+            "denominazione": f"SINTETICO XML {suffix}",
+            "cf_piva": "12345678901",
+            "codice_ditta_adm": f"TST{suffix:05d}A",
+            "sede": "Via Fittizia 1, Torino",
+            "referente": "Seed XML",
+            "email": f"xml{suffix}@vivergia.local",
+            "ufficio_adm": "ADM Torino",
+        },
+    )
+    assert titolare.status_code == 200
+    impianto = client.post(
+        "/impianti",
+        headers=headers,
+        json={
+            "titolare_id": titolare.json()["id"],
+            "pod": f"IT001EXML{suffix:05d}",
+            "potenza_kw": 45.0,
+            "tipo": "FV",
+            "ubicazione": "Via Fittizia 1, Torino",
+            "data_attivazione": "01/01/2026",
+            "officina_elettrica": True,
+        },
+    )
+    assert impianto.status_code == 200
+    declaration = client.post(
+        "/dichiarazioni",
+        headers=headers,
+        json={
+            "titolare_id": titolare.json()["id"],
+            "impianto_id": impianto.json()["id"],
+            "anno_imposta": 2026,
+            "periodo": periodo,
+            "acconti_versati_eur": acconti,
+        },
+    )
+    assert declaration.status_code == 200
+    readings = [
+        {"mese": 1, "prodotta_kwh": 1800.0, "immessa_kwh": 1260.0},
+        {"mese": 2, "prodotta_kwh": 2400.0, "immessa_kwh": 1680.0},
+        {"mese": 3, "prodotta_kwh": 3600.0, "immessa_kwh": 2520.0},
+        {"mese": 4, "prodotta_kwh": 4800.0, "immessa_kwh": 3360.0},
+        {"mese": 5, "prodotta_kwh": 6000.0, "immessa_kwh": 4200.0},
+        {"mese": 6, "prodotta_kwh": 6600.0, "immessa_kwh": 4620.0},
+        {"mese": 7, "prodotta_kwh": 6900.0, "immessa_kwh": 4830.0},
+        {"mese": 8, "prodotta_kwh": 6300.0, "immessa_kwh": 4410.0},
+        {"mese": 9, "prodotta_kwh": 4800.0, "immessa_kwh": 3360.0},
+        {"mese": 10, "prodotta_kwh": 3300.0, "immessa_kwh": 2310.0},
+        {"mese": 11, "prodotta_kwh": 2100.0, "immessa_kwh": 1470.0},
+        {"mese": 12, "prodotta_kwh": 1500.0, "immessa_kwh": 1050.0},
+    ]
+    if periodo == "SEM1":
+        readings = readings[:6]
+    if periodo == "SEM2":
+        readings = readings[6:]
+    response = client.post(f"/dichiarazioni/{declaration.json()['id']}/letture", headers=headers, json={"letture": readings})
     assert response.status_code == 200
-    for item in response.json():
-        if item["titolare"]["denominazione"] != denominazione:
-            continue
-        if pod is not None and item["impianto"]["pod"] != pod:
-            continue
-        if anno_imposta is not None and item["anno_imposta"] != anno_imposta:
-            continue
-        if periodo is not None and item["periodo"] != periodo:
-            continue
-        return item
-    raise AssertionError(f"Dichiarazione non trovata: {denominazione}")
+    return declaration.json()
+
+
+def create_under_threshold_declaration(client, headers, suffix):
+    titolare = client.post(
+        "/titolari",
+        headers=headers,
+        json={
+            "denominazione": f"XML sotto soglia {suffix}",
+            "cf_piva": "12345678901",
+            "codice_ditta_adm": f"UTS{suffix:05d}A",
+            "sede": "Via Fixture 2, Genova",
+            "referente": "Seed XML",
+            "email": f"xml-under{suffix}@vivergia.local",
+            "ufficio_adm": "ADM Genova",
+        },
+    )
+    assert titolare.status_code == 200
+    impianto = client.post(
+        "/impianti",
+        headers=headers,
+        json={
+            "titolare_id": titolare.json()["id"],
+            "pod": f"IT001EUND{suffix:05d}",
+            "potenza_kw": 7.0,
+            "tipo": "FV",
+            "ubicazione": "Via Fixture 2, Genova",
+            "data_attivazione": "01/01/2026",
+            "officina_elettrica": False,
+        },
+    )
+    assert impianto.status_code == 200
+    declaration = client.post(
+        "/dichiarazioni",
+        headers=headers,
+        json={
+            "titolare_id": titolare.json()["id"],
+            "impianto_id": impianto.json()["id"],
+            "anno_imposta": 2026,
+            "periodo": "ANNO",
+        },
+    )
+    assert declaration.status_code == 200
+    readings = [{"mese": i, "prodotta_kwh": 560.0, "immessa_kwh": 250.0} for i in range(1, 13)]
+    response = client.post(f"/dichiarazioni/{declaration.json()['id']}/letture", headers=headers, json={"letture": readings})
+    assert response.status_code == 200
+    return declaration.json()
 
 
 def test_annuale_45kw_genera_xml_adm_2021_validato_e_regressione():
     with TestClient(app) as client:
         op = auth_headers(client)
-        declaration = _find_declaration(
-            client,
-            op,
-            "SINTETICO - Officina FV 45 kW annuale",
-            "IT001E00SYNTH45",
-            anno_imposta=2026,
-            periodo="ANNO",
-        )
+        declaration = create_45kw_declaration(client, op, 45101)
 
         response = client.post(f"/dichiarazioni/{declaration['id']}/calcola", headers=op)
         assert response.status_code == 200
@@ -69,7 +156,7 @@ def test_annuale_45kw_genera_xml_adm_2021_validato_e_regressione():
 def test_sotto_soglia_non_genera_xml_accise_spurio():
     with TestClient(app) as client:
         op = auth_headers(client)
-        declaration = _find_declaration(client, op, "Fixture Dossena - sotto soglia")
+        declaration = create_under_threshold_declaration(client, op, 70101)
 
         response = client.post(f"/dichiarazioni/{declaration['id']}/calcola", headers=op)
         assert response.status_code == 200
@@ -87,36 +174,8 @@ def test_sotto_soglia_non_genera_xml_accise_spurio():
 def test_semestrale_2026_resta_provvisorio_non_validato_e_regressione():
     with TestClient(app) as client:
         op = auth_headers(client)
-        base = _find_declaration(
-            client,
-            op,
-            "SINTETICO - Officina FV 45 kW annuale",
-            "IT001E00SYNTH45",
-            anno_imposta=2026,
-            periodo="ANNO",
-        )
-        created = client.post(
-            "/dichiarazioni",
-            headers=op,
-            json={
-                "titolare_id": base["titolare_id"],
-                "impianto_id": base["impianto_id"],
-                "anno_imposta": 2026,
-                "periodo": "SEM1",
-                "acconti_versati_eur": 50.0,
-            },
-        )
-        assert created.status_code == 200
-        dichiarazione_id = created.json()["id"]
-        readings = [
-            {"mese": 1, "prodotta_kwh": 1800.0, "immessa_kwh": 1260.0},
-            {"mese": 2, "prodotta_kwh": 2400.0, "immessa_kwh": 1680.0},
-            {"mese": 3, "prodotta_kwh": 3600.0, "immessa_kwh": 2520.0},
-            {"mese": 4, "prodotta_kwh": 4800.0, "immessa_kwh": 3360.0},
-            {"mese": 5, "prodotta_kwh": 6000.0, "immessa_kwh": 4200.0},
-            {"mese": 6, "prodotta_kwh": 6600.0, "immessa_kwh": 4620.0},
-        ]
-        assert client.post(f"/dichiarazioni/{dichiarazione_id}/letture", headers=op, json={"letture": readings}).status_code == 200
+        created = create_45kw_declaration(client, op, 45102, periodo="SEM1", acconti=50.0)
+        dichiarazione_id = created["id"]
 
         response = client.post(f"/dichiarazioni/{dichiarazione_id}/calcola", headers=op)
         assert response.status_code == 200

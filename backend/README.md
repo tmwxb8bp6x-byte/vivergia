@@ -39,6 +39,13 @@ Funzionante in locale:
   - validazione annuale contro `XSD_CORRENTE`;
   - sotto soglia classificato `sotto_soglia_non_dovuta`, senza XML accise;
   - semestrale 2026 provvisorio e non validato contro XSD 2021.
+- Fase 4 stati/audit:
+  - macchina a stati centralizzata in `backend/state_machine.py`;
+  - ogni cambio stato passa da `state_change()` e scrive `stato_prima` /
+    `stato_dopo`;
+  - modifiche, letture e ricalcolo sono bloccati dopo l'invio al cliente;
+  - sul canale `spid_cliente` solo il cliente puo' segnare l'invio/caricare la
+    ricevuta partendo da `CONFERMATA`.
 
 ## Regola legale
 
@@ -100,11 +107,14 @@ Copertura attuale:
   sotto soglia senza accisa e 1 sintetico annuale >20 kW con accisa/diritto.
 - Fase 3 XML: regressione annuale `187.88/211.12`, regressione semestrale
   `94.50/44.50`, XML annuale validato, sotto soglia senza XML.
+- Fase 4 stati/audit: percorso SPID completo con audit ordinato, blocco
+  `immessa > prodotta`, riapertura `BLOCCATA -> BOZZA`, guardie contro salti di
+  stato e modifiche dopo revisione.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`
-- `.venv/bin/python -m pytest -q tests` -> `24 passed`
+- `.venv/bin/python -m pytest -q tests` -> `28 passed`
 
 ## Modello dati
 
@@ -186,6 +196,34 @@ Mapping annuale implementato:
 
 Nota: gli identificativi ADM del caso sintetico sono ben formati ma fittizi,
 etichettati nello snapshot e in commento XML. Non usarli in invio reale.
+
+Punti da validare col doganalista prima dell'uso reale: `TipoSogg=L`,
+`CodAtt=02`, `Cap=1411` / `Art=01`, `CodCat=L219`, collocazione del diritto di
+licenza nel Quadro `Q`, regime annuale-vs-semestrale 2026, aliquota e diritto
+licenza placeholder.
+
+## Macchina a stati
+
+Percorso ordinario:
+
+`BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`
+
+Percorsi trasversali:
+
+- `BOZZA/CALCOLATA -> BLOCCATA` se i dati non passano la validazione.
+- `BLOCCATA -> BOZZA` quando tutte le validazioni bloccanti sono risolte.
+- `INVIATA -> RICEVUTA_SCARTO` se la ricevuta ADM segnala scarto.
+- `ANNULLATA` e' terminale.
+
+Guardie applicative:
+
+- `calcola` solo da `BOZZA`, `BLOCCATA` o `CALCOLATA`.
+- `letture` e modifica dichiarazione solo da `BOZZA`, `BLOCCATA` o
+  `CALCOLATA`.
+- `conferma` solo dal cliente e solo da `IN_REVISIONE_CLIENTE`.
+- `segna-inviata` solo dal cliente, solo canale `spid_cliente`, solo da
+  `CONFERMATA`.
+- `esito` solo da `INVIATA`.
 
 ## Endpoint principali
 

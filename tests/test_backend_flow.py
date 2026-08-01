@@ -106,7 +106,8 @@ def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
 
         audit = client.get(f"/dichiarazioni/{declaration['id']}/audit", headers=token_headers).json()
         actions = [event["azione"] for event in audit]
-        assert "INTAKE_CALCOLATO_IN_REVISIONE_CLIENTE" in actions
+        assert "INTAKE_CALCOLATO" in actions
+        assert "INTAKE_IN_REVISIONE_CLIENTE" in actions
         assert "CONFERMA_CLIENTE" in actions
         assert "UPLOAD_RICEVUTA_E_SEGNA_INVIATA" in actions
 

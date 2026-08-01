@@ -37,3 +37,16 @@ di compilazione piu' recente.
 
 Serve inoltre recuperare l'XSD semestrale 2026 da Area Riservata ADM o da
 inDogana.
+
+## Da validare col doganalista
+
+Punti tecnici oggi usati per generare un XML annuale valido contro lo XSD 2021,
+ma da confermare prima di qualunque uso reale:
+
+- `TipoSogg=L`.
+- `CodAtt=02`.
+- `Cap=1411` / `Art=01`.
+- `CodCat=L219` come placeholder di test.
+- Collocazione del diritto di licenza nel Quadro `Q`.
+- Regime annuale vs semestrale 2026 e relativo tracciato.
+- Aliquota accisa e diritto licenza: restano parametri placeholder.

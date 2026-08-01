@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 19:02 CEST.
+Ultimo aggiornamento: 2026-08-01 19:09 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -191,7 +191,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-  `.venv/bin/python -m pytest -q tests` -> 24 passed.
+  `.venv/bin/python -m pytest -q tests` -> 28 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -219,7 +219,13 @@ Stato reale:
   XML accise no.
 - Semestrale 2026: XML provvisorio etichettato, non validato contro XSD 2021;
   regressione `94.50` accisa e `44.50` saldo.
-- invio SPID/S2S non implementato: e' da definire con inDogana/doganalista
+- Fase 4 completata: macchina a stati in `backend/state_machine.py`, audit
+  `stato_prima/stato_dopo`, percorso
+  `BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`
+  coperto da test, guardie contro salti di stato, ricalcoli/modifiche dopo
+  revisione e invio SPID segnabile solo dal cliente.
+- invio SPID manuale implementato come conferma + caricamento ricevuta; invio
+  S2S reale non implementato: resta da definire con inDogana/doganalista.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare
@@ -265,10 +271,11 @@ Stato richiesta nuove pratiche:
 Il motore Dogane locale esiste e la logica e' divisa correttamente in modello,
 calcolo e generazione. Stato verificato:
 - `dichiarazione_esempio.xml` presente e leggibile.
-- `python3 main.py` non rigenera il PDF nell'ambiente corrente perche' manca
-  `weasyprint`.
-- `requirements.txt` richiede `weasyprint>=60`.
-- XML e PDF restano output demo: non sono ancora allineati a XSD ADM ufficiale.
+- l'ambiente `.venv` contiene WeasyPrint e le dipendenze native macOS sono
+  installate.
+- l'annuale >20 kW genera PDF e XML ADM validato contro
+  `EnergiaElettrica_2021.xsd`.
+- il semestrale 2026 resta provvisorio finche' non arriva lo schema dedicato.
 
 Dal transcript inDogana del 2026-07-28 emerge che:
 - inDogana puo ricevere basi dati strutturate;

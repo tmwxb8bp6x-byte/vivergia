@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 19:02 CEST.
+Stato aggiornato: 2026-08-01 19:09 CEST.
 
 ## Dogane mini-app reale
 
@@ -39,6 +39,9 @@ Implementato:
 - Fase 3 XML: annuale >20 kW generato come `EnergiaElettrica` e validato
   contro `EnergiaElettrica_2021.xsd`; semestrale 2026 provvisorio; sotto soglia
   senza XML accise.
+- Fase 4 stati/audit: transizioni dichiarazione centralizzate con guardie,
+  audit `stato_prima/stato_dopo` su ogni cambio di stato, blocco modifiche dopo
+  invio al cliente, cliente obbligatorio per invio SPID.
 
 Verifica:
 
@@ -47,7 +50,7 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `11 passed`; suite completa `24 passed`.
+Ultimo esito: motore `11 passed`; suite completa `28 passed`.
 
 Seed locale:
 

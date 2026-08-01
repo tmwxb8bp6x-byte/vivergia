@@ -1,6 +1,6 @@
 # Stato operativo Vivergia
 
-Ultimo aggiornamento: 2026-08-01 19:02 CEST.
+Ultimo aggiornamento: 2026-08-01 19:09 CEST.
 
 ## Decisioni ferme
 
@@ -43,7 +43,7 @@ Ultimo aggiornamento: 2026-08-01 19:02 CEST.
   - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-    `.venv/bin/python -m pytest -q tests` -> 24 passed.
+    `.venv/bin/python -m pytest -q tests` -> 28 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
@@ -63,6 +63,10 @@ Ultimo aggiornamento: 2026-08-01 19:02 CEST.
     validato contro `EnergiaElettrica_2021.xsd`; sotto soglia non genera XML
     accise; semestrale 2026 resta provvisorio non validato; regressioni
     `187.88/211.12` e `94.50/44.50` coperte da test.
+  - Fase 4 completata: macchina a stati centralizzata con audit
+    `stato_prima/stato_dopo`, percorso SPID completo testato fino a
+    `RICEVUTA_OK`, guardie contro modifiche/ricalcoli dopo revisione e cliente
+    obbligatorio per segnare l'invio SPID.
 - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,

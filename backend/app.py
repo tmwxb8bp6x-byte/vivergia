@@ -17,6 +17,19 @@ from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
 from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
 from .seed import seed_initial_data
+from .state_machine import (
+    BLOCCATA,
+    BOZZA,
+    CALCOLATA,
+    CONFERMATA,
+    IN_REVISIONE_CLIENTE,
+    INVIATA,
+    RICEVUTA_SCARTO,
+    STATI_CALCOLABILI,
+    STATI_MODIFICABILI,
+    TransizioneStatoNonValida,
+    verifica_transizione,
+)
 from .storage import storage
 
 import sys
@@ -200,6 +213,10 @@ def state_change(
     extra: Optional[Dict[str, Any]] = None,
 ) -> None:
     before = record.stato
+    try:
+        verifica_transizione(before, new_state)
+    except TransizioneStatoNonValida as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
     record.stato = new_state
     record.updated_at = datetime.utcnow()
     audit_event(
@@ -387,22 +404,21 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
                     risolta=False,
                 )
             )
-        dichiarazione.stato = "BLOCCATA"
-        audit_event(session, "Dichiarazione", dichiarazione.id, "INTAKE_BLOCCATO", user.id, {"errori": errors})
+        state_change(session, dichiarazione, BLOCCATA, user, "INTAKE_BLOCCATO", {"errori": errors})
     else:
         snapshot, pdf_ref, xml_ref = run_calculation(dichiarazione)
         dichiarazione.risultato_snapshot = json.dumps(snapshot, ensure_ascii=False)
         dichiarazione.pdf_ref = pdf_ref
         dichiarazione.xml_ref = xml_ref
-        dichiarazione.stato = "IN_REVISIONE_CLIENTE"
-        audit_event(
+        state_change(
             session,
-            "Dichiarazione",
-            dichiarazione.id,
-            "INTAKE_CALCOLATO_IN_REVISIONE_CLIENTE",
-            user.id,
+            dichiarazione,
+            CALCOLATA,
+            user,
+            "INTAKE_CALCOLATO",
             {"pdf_ref": pdf_ref, "xml_ref": xml_ref, "snapshot": snapshot},
         )
+        state_change(session, dichiarazione, IN_REVISIONE_CLIENTE, user, "INTAKE_IN_REVISIONE_CLIENTE")
 
     raw_token, token = create_session_token(session, user)
     session.commit()
@@ -667,7 +683,7 @@ def create_dichiarazione(
     item = models.Dichiarazione(**data)
     session.add(item)
     session.flush()
-    audit_event(session, "Dichiarazione", item.id, "CREA_BOZZA", user.id, data)
+    audit_event(session, "Dichiarazione", item.id, "CREA_BOZZA", user.id, {**data, "stato_dopo": BOZZA})
     session.commit()
     session.refresh(item)
     return declaration_payload(item)
@@ -697,7 +713,7 @@ def update_dichiarazione(
 ):
     require_role(user, {"operatore"})
     record = get_record(session, models.Dichiarazione, dichiarazione_id)
-    if record.stato not in {"BOZZA", "BLOCCATA", "CALCOLATA"}:
+    if record.stato not in STATI_MODIFICABILI:
         raise HTTPException(status_code=409, detail="Dichiarazione gia' in revisione/invio: modifica bloccata.")
     data = {k: v for k, v in schema_data(payload).items() if v is not None}
     if "periodo" in data and data["periodo"] not in {"ANNO", "SEM1", "SEM2"}:
@@ -706,12 +722,26 @@ def update_dichiarazione(
     for key, value in data.items():
         setattr(record, key, value)
     if data:
+        for block in record.blocchi:
+            block.risolta = True
         record.risultato_snapshot = None
         record.pdf_ref = None
         record.xml_ref = None
-        record.stato = "BOZZA"
-    record.updated_at = datetime.utcnow()
-    audit_event(session, "Dichiarazione", record.id, "AGGIORNA_DICHIARAZIONE", user.id, {"prima": before, "dopo": data})
+        if record.stato != BOZZA:
+            state_change(
+                session,
+                record,
+                BOZZA,
+                user,
+                "AGGIORNA_DICHIARAZIONE_RIAPRE_BOZZA",
+                {"prima": before, "dopo": data},
+            )
+        else:
+            record.updated_at = datetime.utcnow()
+            audit_event(session, "Dichiarazione", record.id, "AGGIORNA_DICHIARAZIONE", user.id, {"prima": before, "dopo": data})
+    else:
+        record.updated_at = datetime.utcnow()
+        audit_event(session, "Dichiarazione", record.id, "AGGIORNA_DICHIARAZIONE", user.id, {"prima": before, "dopo": data})
     session.commit()
     session.refresh(record)
     return declaration_payload(record)
@@ -740,6 +770,8 @@ def upsert_letture(
 ):
     require_role(user, {"operatore"})
     record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    if record.stato not in STATI_MODIFICABILI:
+        raise HTTPException(status_code=409, detail="Dichiarazione gia' in revisione/invio: letture bloccate.")
     existing = {item.mese: item for item in record.letture}
     for item in payload.letture:
         data = schema_data(item)
@@ -748,8 +780,23 @@ def upsert_letture(
             existing[item.mese].immessa_kwh = item.immessa_kwh
         else:
             session.add(models.LetturaMese(dichiarazione_id=record.id, **data))
-    record.updated_at = datetime.utcnow()
-    audit_event(session, "Dichiarazione", record.id, "UPSERT_LETTURE", user.id, schema_data(payload))
+    for block in record.blocchi:
+        block.risolta = True
+    record.risultato_snapshot = None
+    record.pdf_ref = None
+    record.xml_ref = None
+    if record.stato != BOZZA:
+        state_change(
+            session,
+            record,
+            BOZZA,
+            user,
+            "UPSERT_LETTURE_RIAPRE_BOZZA",
+            schema_data(payload),
+        )
+    else:
+        record.updated_at = datetime.utcnow()
+        audit_event(session, "Dichiarazione", record.id, "UPSERT_LETTURE", user.id, schema_data(payload))
     session.commit()
     session.refresh(record)
     return declaration_payload(record)
@@ -763,6 +810,8 @@ def calcola_dichiarazione(
 ):
     require_role(user, {"operatore"})
     record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    if record.stato not in STATI_CALCOLABILI:
+        raise HTTPException(status_code=409, detail="Calcolo consentito solo da BOZZA, BLOCCATA o CALCOLATA.")
 
     for block in record.blocchi:
         block.risolta = True
@@ -809,17 +858,12 @@ def risolvi_validazione(
     block = get_record(session, models.ValidazioneBloccante, validazione_id)
     record = get_record(session, models.Dichiarazione, block.dichiarazione_id)
     block.risolta = True
-    if not blocking_open(record) and record.stato == "BLOCCATA":
-        record.stato = "BOZZA"
-    record.updated_at = datetime.utcnow()
-    audit_event(
-        session,
-        "Dichiarazione",
-        record.id,
-        "RISOLVI_VALIDAZIONE_BLOCCANTE",
-        user.id,
-        {"validazione_id": block.id, "messaggio": block.messaggio},
-    )
+    extra = {"validazione_id": block.id, "messaggio": block.messaggio}
+    if not blocking_open(record) and record.stato == BLOCCATA:
+        state_change(session, record, BOZZA, user, "RISOLVI_VALIDAZIONE_BLOCCANTE", extra)
+    else:
+        record.updated_at = datetime.utcnow()
+        audit_event(session, "Dichiarazione", record.id, "RISOLVI_VALIDAZIONE_BLOCCANTE", user.id, extra)
     session.commit()
     session.refresh(record)
     return declaration_payload(record)
@@ -905,8 +949,10 @@ async def upload_ricevuta(
 ):
     record = get_record(session, models.Dichiarazione, dichiarazione_id)
     ensure_declaration_access(user, record)
-    if record.stato not in {"CONFERMATA", "INVIATA", "RICEVUTA_SCARTO"}:
+    if record.stato not in {CONFERMATA, INVIATA, RICEVUTA_SCARTO}:
         raise HTTPException(status_code=409, detail="Ricevuta caricabile solo dopo conferma o invio.")
+    if record.stato == CONFERMATA and record.canale_invio == "spid_cliente" and user.ruolo != "cliente":
+        raise HTTPException(status_code=403, detail="Invio SPID cliente: la ricevuta deve essere caricata dal cliente.")
     suffix = Path(file.filename or "ricevuta.bin").suffix or ".bin"
     safe_name = f"ricevuta-adm{suffix}"
     ref = storage.ref_for(record.id, safe_name)
@@ -915,7 +961,7 @@ async def upload_ricevuta(
     record.ricevuta_ref = ref
     if protocollo_adm:
         record.protocollo_adm = protocollo_adm
-    if record.stato == "CONFERMATA":
+    if record.stato == CONFERMATA:
         state_change(
             session,
             record,

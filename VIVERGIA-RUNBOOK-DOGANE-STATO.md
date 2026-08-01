@@ -1,6 +1,6 @@
 # Vivergia - Runbook Dogane: stato fasi
 
-Ultimo aggiornamento: 2026-08-01 19:02 CEST.
+Ultimo aggiornamento: 2026-08-01 19:09 CEST.
 
 ## FASE 0 - Orientamento e baseline
 
@@ -238,8 +238,67 @@ Commit:
 
 - Chiusura Fase 3: commit `xml annuale ADM validato`.
 
+## FASE 4 - Macchina a stati + audit trail
+
+Stato: completata.
+
+Cosa e' cambiato:
+
+- Aggiunta macchina a stati centralizzata in `backend/state_machine.py`.
+- Ogni cambio di stato della dichiarazione passa da `state_change()` e valida
+  la transizione ammessa.
+- Ogni transizione registra in audit `stato_prima` e `stato_dopo`.
+- L'intake Dogane non salta piu' direttamente da `BOZZA` a
+  `IN_REVISIONE_CLIENTE`: registra `BOZZA -> CALCOLATA` e poi
+  `CALCOLATA -> IN_REVISIONE_CLIENTE`.
+- Modifica dichiarazione, modifica letture e ricalcolo sono consentiti solo da
+  `BOZZA`, `BLOCCATA` o `CALCOLATA`.
+- Se si modificano dati o letture da `CALCOLATA` o `BLOCCATA`, gli artefatti
+  PDF/XML e lo snapshot vengono azzerati e la dichiarazione torna in `BOZZA`.
+- Sul canale `spid_cliente`, l'operatore non puo' caricare ricevuta e segnare
+  inviata una dichiarazione `CONFERMATA`: deve farlo il cliente.
+- Registrati in `backend/riferimenti-adm/README.md` i punti da validare col
+  doganalista: `TipoSogg=L`, `CodAtt=02`, `Cap=1411` / `Art=01`,
+  `CodCat=L219`, diritto licenza in Quadro `Q`, annuale-vs-semestrale 2026,
+  aliquota e diritto licenza placeholder.
+
+Percorso stati verificato:
+
+`BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`
+
+Audit trail atteso e testato:
+
+- `CALCOLA_GENERA_ARTEFATTI`: `BOZZA -> CALCOLATA`
+- `INVIA_AL_CLIENTE`: `CALCOLATA -> IN_REVISIONE_CLIENTE`
+- `CONFERMA_CLIENTE`: `IN_REVISIONE_CLIENTE -> CONFERMATA`
+- `SEGNA_INVIATA_SPID_CLIENTE`: `CONFERMATA -> INVIATA`
+- `REGISTRA_ESITO_ADM`: `INVIATA -> RICEVUTA_OK`
+
+Test:
+
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`.
+- `.venv/bin/python -m pytest -q tests/test_state_machine.py` -> `4 passed`,
+  `1 warning` Starlette/TestClient non bloccante.
+- `.venv/bin/python -m pytest -q tests` -> `28 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend motore-dogane` -> ok.
+
+Validazione XML:
+
+- Nessuna regressione Fase 3: l'annuale 45 kW resta validato contro
+  `EnergiaElettrica_2021.xsd`.
+- Il semestrale 2026 resta provvisorio e non validato contro XSD 2021.
+- I casi sotto soglia restano senza XML accise spurio.
+
+Domande aperte / gap:
+
+- XSD semestrale 2026 da recuperare da Area Riservata ADM o da inDogana.
+- Conferma doganalista sui punti tecnici annotati nei riferimenti ADM.
+- Trasmissione S2S reale non attivata senza credenziali, delega, firma e
+  formato ricevute.
+
 ## Prossima fase
 
-FASE 4 - Macchina a stati + audit trail.
+FASE 5 - Area cliente + flusso SPID pulito.
 
 Da iniziare solo dopo ok esplicito di Loris.
