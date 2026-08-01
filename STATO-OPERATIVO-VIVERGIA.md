@@ -43,7 +43,7 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
   - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-    `.venv/bin/python -m pytest -q tests` -> 30 passed.
+    `.venv/bin/python -m pytest -q tests` -> 34 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
@@ -71,6 +71,10 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
     `rinnovabili_uso_esente` e `assoggettato`; FV >20 kW default esente con
     accisa `0` e soli quadri `A/G`; assoggettato mantenuto con regressione
     `187.88/211.12`; sotto soglia `<=20 kW` resta non dovuta.
+  - Fase 5 completata: `area-clienti.html` usa API reali, separa operatore e
+    cliente, mostra adempimento obbligatorio e scadenza semestrale, blocca la
+    modifica dopo revisione, consente al cliente conferma -> upload ricevuta
+    SPID/PUDM -> esito ADM fino a `RICEVUTA_OK`.
   - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,

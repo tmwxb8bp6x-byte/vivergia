@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from fastapi.testclient import TestClient
 
 from backend.app import app
@@ -59,6 +61,25 @@ def test_endpoint_protetti_richiedono_login():
         assert response.status_code == 401
 
 
+def test_accesso_per_ruolo_area_cliente_e_operatore():
+    with TestClient(app) as client:
+        op = auth_headers(client, "operatore@vivergia.local", "demo-operatore")
+        cliente = auth_headers(client, "cliente.demo@vivergia.local", "demo-cliente")
+
+        dash = client.get("/clienti/1/dashboard", headers=cliente)
+        assert dash.status_code == 200
+        dichiarazione_id = dash.json()["dichiarazioni"][0]["id"]
+
+        assert client.post(f"/dichiarazioni/{dichiarazione_id}/calcola", headers=cliente).status_code == 403
+        assert client.post(
+            "/auth/users",
+            headers=cliente,
+            json={"email": "no-role@vivergia.local", "password": "x", "ruolo": "cliente", "titolare_id": 1},
+        ).status_code == 403
+
+        assert client.get("/clienti/1/dashboard", headers=op).status_code == 200
+
+
 def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
     with TestClient(app) as client:
         payload = {
@@ -110,6 +131,82 @@ def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
         assert "INTAKE_IN_REVISIONE_CLIENTE" in actions
         assert "CONFERMA_CLIENTE" in actions
         assert "UPLOAD_RICEVUTA_E_SEGNA_INVIATA" in actions
+
+
+def test_flusso_area_cliente_spid_upload_ricevuta_ed_esito_cliente():
+    suffix = uuid4().hex[:8]
+    email = f"ui-cliente-{suffix}@vivergia.local"
+    with TestClient(app) as client:
+        op = auth_headers(client, "operatore@vivergia.local", "demo-operatore")
+        response = client.post(
+            "/intake/dogane",
+            json={
+                "denominazione": f"UI FV Esente {suffix}",
+                "cf_piva": "09876543210",
+                "codice_ditta_adm": "GOE12002D",
+                "email": email,
+                "password": "password-ui",
+                "sede": "Via UI 10, Genova",
+                "referente": "Cliente UI",
+                "ufficio_adm": "ADM Genova",
+                "pod": f"IT001E00UI{suffix[:6].upper()}",
+                "potenza_kw": 45.0,
+                "ubicazione": "Via UI 10, Genova",
+                "data_attivazione": "10/01/2026",
+                "anno_imposta": 2026,
+                "periodo": "SEM1",
+                "prodotta_kwh": 30000,
+                "immessa_kwh": 21000,
+                "acconti_versati_eur": 0.0,
+            },
+        )
+        assert response.status_code == 200
+        body = response.json()
+        cliente = {"Authorization": "Bearer " + body["access_token"]}
+        declaration = body["dichiarazione"]
+        dichiarazione_id = declaration["id"]
+
+        assert declaration["stato"] == "IN_REVISIONE_CLIENTE"
+        assert declaration["risultato_snapshot"]["regime_fiscale"] == "rinnovabili_uso_esente"
+        assert declaration["risultato_snapshot"]["accisa_dovuta_eur"] == 0.0
+
+        update_after_review = client.put(
+            f"/dichiarazioni/{dichiarazione_id}",
+            headers=op,
+            json={"acconti_versati_eur": 1.0},
+        )
+        assert update_after_review.status_code == 409
+
+        confirmed = client.post(f"/dichiarazioni/{dichiarazione_id}/conferma", headers=cliente)
+        assert confirmed.status_code == 200
+        assert confirmed.json()["stato"] == "CONFERMATA"
+
+        operator_receipt = client.post(
+            f"/dichiarazioni/{dichiarazione_id}/ricevuta?protocollo_adm=ADM-UI-NO",
+            headers=op,
+            files={"file": ("ricevuta.txt", b"ricevuta operatore", "text/plain")},
+        )
+        assert operator_receipt.status_code == 403
+
+        uploaded = client.post(
+            f"/dichiarazioni/{dichiarazione_id}/ricevuta?protocollo_adm=ADM-UI-OK",
+            headers=cliente,
+            files={"file": ("ricevuta.txt", b"ricevuta adm ok", "text/plain")},
+        )
+        assert uploaded.status_code == 200
+        assert uploaded.json()["stato"] == "INVIATA"
+
+        outcome = client.post(
+            f"/dichiarazioni/{dichiarazione_id}/esito",
+            headers=cliente,
+            json={"esito": "RICEVUTA_OK", "protocollo_adm": "ADM-UI-OK"},
+        )
+        assert outcome.status_code == 200
+        assert outcome.json()["stato"] == "RICEVUTA_OK"
+
+        audit = client.get(f"/dichiarazioni/{dichiarazione_id}/audit", headers=cliente).json()
+        actions = [event["azione"] for event in audit]
+        assert actions[-3:] == ["CONFERMA_CLIENTE", "UPLOAD_RICEVUTA_E_SEGNA_INVIATA", "REGISTRA_ESITO_ADM"]
 
 
 def test_crud_titolare_operatore():

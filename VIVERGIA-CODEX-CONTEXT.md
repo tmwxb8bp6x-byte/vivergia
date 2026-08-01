@@ -192,7 +192,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 30 passed.
+  `.venv/bin/python -m pytest -q tests` -> 34 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -240,6 +240,13 @@ Stato reale:
   `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml`.
 - invio SPID manuale implementato come conferma + caricamento ricevuta; invio
   S2S reale non implementato: resta da definire con inDogana/doganalista.
+- Fase 5 completata: `area-clienti.html` e' agganciata all'API reale, usa ruoli
+  `operatore`/`cliente`, presenta adempimento obbligatorio e scadenza, consente
+  operatore prepara -> cliente conferma -> cliente carica ricevuta SPID/PUDM ->
+  cliente registra esito ADM. UI smoke: percorso fino a conferma completato in
+  Chrome; file upload visuale bloccato dal permesso Chrome extension "Allow
+  access to file URLs", quindi ricevuta/esito verificati via API e stato finale
+  `RICEVUTA_OK` verificato di nuovo in UI.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare

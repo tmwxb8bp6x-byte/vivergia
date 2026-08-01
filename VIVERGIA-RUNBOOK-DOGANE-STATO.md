@@ -357,8 +357,64 @@ Domande aperte / gap:
   riepiloghi da validare col doganalista.
 - XSD semestrale 2026 da Area Riservata ADM o inDogana.
 
-## Prossima fase
+## FASE 5 - Area cliente + flusso SPID pulito
 
-FASE 5 - Area cliente + flusso SPID pulito.
+Stato: completata.
 
-Da iniziare solo dopo ok esplicito di Loris.
+Cosa e' cambiato:
+
+- `area-clienti.html` usa solo API reali: login `/auth/login`, dashboard
+  `/clienti/{id}/dashboard`, calcolo, invio al cliente, conferma, upload
+  ricevuta ed esito.
+- Separazione UI dei ruoli:
+  - operatore: prepara esplicitamente (`BOZZA/BLOCCATA/CALCOLATA` ->
+    `CALCOLATA` -> `IN_REVISIONE_CLIENTE`);
+  - cliente: apre solo pratiche in revisione/confermate/inviate, conferma,
+    carica ricevuta SPID/PUDM e registra esito ADM.
+- Messaggio FV aggiornato secondo §8 di
+  `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`: accisa dovuta `0 EUR`, ma
+  enfasi su `ADEMPIMENTO OBBLIGATORIO`, scadenza e dichiarazione gestita nei
+  termini.
+- Dal 2026 la UI evidenzia la scadenza semestrale:
+  `SEM1 -> 30/09/2026`, `SEM2 -> 31/03/anno successivo`.
+- Aggiunti selettori stabili `data-testid` per smoke test UI.
+- Aggiunti test ruolo/flusso cliente e contratto statico UI.
+
+Percorso verificato:
+
+`operatore prepara -> cliente conferma -> cliente carica ricevuta SPID/PUDM -> cliente registra esito -> RICEVUTA_OK`
+
+Test:
+
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`.
+- `.venv/bin/python -m pytest -q tests` -> `34 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend motore-dogane` -> ok.
+- `node --check` sullo script estratto da `area-clienti.html` -> ok.
+
+Smoke UI:
+
+- Server locale avviato su `127.0.0.1:8765`.
+- Pratica di prova browser: `dichiarazione_id=11`, `SEM1 2026`, FV esente.
+- Chrome UI verificata:
+  - login operatore;
+  - click `Prepara e invia al cliente`;
+  - passaggio a `IN_REVISIONE_CLIENTE`;
+  - login cliente;
+  - messaggio visibile `ADEMPIMENTO OBBLIGATORIO`;
+  - scadenza visibile `SCADENZA 30/09/2026`;
+  - accisa visibile `0 EUR`;
+  - conferma cliente.
+- Limite tecnico dello smoke visuale: Chrome ha bloccato il file upload del
+  test perche' l'estensione non ha `Allow access to file URLs`; l'upload
+  ricevuta e l'esito sono stati quindi verificati via API, poi la UI e' stata
+  ricaricata e ha mostrato `RICEVUTA_OK`, protocollo `ADM-BROWSER-001` e
+  nessuna pratica pendente.
+
+Domande aperte / gap:
+
+- Per smoke UI completamente automatico con upload file: abilitare in Chrome
+  `Allow access to file URLs` sull'estensione ChatGPT oppure installare un
+  runner Playwright/Selenium locale nel progetto.
+- Nessuna trasmissione S2S reale: resta Fase 6/7 con credenziali e documenti
+  inDogana/ADM.

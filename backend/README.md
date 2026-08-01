@@ -119,11 +119,14 @@ Copertura attuale:
   stato e modifiche dopo revisione.
 - Correzione fiscale: FV `45 kW` `rinnovabili_uso_esente` con accisa `0` e XML
   annuale `A/G`; assoggettato `45 kW` con regressione `187.88/211.12`.
+- Fase 5 area cliente: contratto UI reale su `area-clienti.html`, messaggio
+  prodotto centrato su adempimento obbligatorio/scadenza, accesso per ruolo,
+  conferma cliente, upload ricevuta SPID/PUDM e registrazione esito ADM.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `30 passed`
+- `.venv/bin/python -m pytest -q tests` -> `34 passed`
 
 ## Modello dati
 

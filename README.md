@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 19:32 CEST.
+Stato aggiornato: 2026-08-01 20:05 CEST.
 
 ## Dogane mini-app reale
 
@@ -45,6 +45,10 @@ Implementato:
 - Correzione fiscale ADM: due regimi `rinnovabili_uso_esente` e
   `assoggettato`; default FV `>20 kW` esente con accisa `0`, diritto licenza
   non inserito come dovuto; percorso assoggettato mantenuto.
+- Fase 5 area cliente: UI agganciata all'API reale, operatore prepara e invia
+  al cliente, cliente conferma, invia con proprio SPID/PUDM, carica ricevuta e
+  registra esito ADM. Testati accessi per ruolo e flusso cliente fino a
+  `RICEVUTA_OK`.
 
 Verifica:
 
@@ -53,7 +57,7 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `12 passed`; suite completa `30 passed`.
+Ultimo esito: motore `12 passed`; suite completa `34 passed`.
 
 Seed locale:
 
