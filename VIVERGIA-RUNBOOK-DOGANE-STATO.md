@@ -186,7 +186,7 @@ Cosa e' cambiato:
   - periodo `SEM1/SEM2`: XML provvisorio, non validato contro XSD 2021.
 - Il caso sintetico 45 kW annuale usa i dati storici del motore:
   produzione/immessa mensile del demo 45 kW, con accisa `187.88` e saldo
-  `211.12`.
+  `187.88`; il diritto licenza resta informativo separato.
 - Gli identificativi ADM seed sono ben formati ma fittizi; lo snapshot e il
   commento XML li etichettano come placeholder per il caso sintetico.
 - Aggiunto `tests/test_phase3_xml.py`.
@@ -217,7 +217,7 @@ Validazione XML:
   - validazione contro `EnergiaElettrica_2021.xsd`: si';
   - root: `EnergiaElettrica`;
   - ordine elementi validato: `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q`;
-  - regressione: accisa `187.88`, saldo `211.12`.
+  - regressione: accisa `187.88`, saldo `187.88`.
 - Caso semestrale 2026:
   - XML provvisorio generato;
   - validazione XSD 2021 non forzata;
@@ -327,7 +327,7 @@ Cosa e' cambiato:
   - percorso mantenuto;
   - logica accisa attuale preservata con aliquota parametrica `12.50 EUR/MWh`;
   - XML annuale con `A/G/M/P/Q`;
-  - regressione `187.88/211.12` invariata.
+  - regressione `187.88/187.88` con diritto licenza separato.
 - Sotto soglia `<=20 kW`: resta `sotto_soglia_non_dovuta`, senza XML accise.
 - Codice ditta seed adeguato al formato reale `AAE12345C`: `TOE45000C` per
   assoggettato e `TOE45001D` per FV esente.

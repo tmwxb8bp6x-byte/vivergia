@@ -114,13 +114,13 @@ Copertura attuale:
   bozza Vivergia non e' ancora conforme ADM.
 - Seed DB Fase 2: righe SQLAlchemy -> oggetti dominio del motore; 6 fixture
   sotto soglia senza accisa e 1 sintetico annuale >20 kW con accisa/diritto.
-- Fase 3 XML: regressione annuale `187.88/211.12`, regressione semestrale
+- Fase 3 XML: regressione annuale `187.88/187.88`, regressione semestrale
   `94.50/44.50`, XML annuale validato, sotto soglia senza XML.
 - Fase 4 stati/audit: percorso SPID completo con audit ordinato, blocco
   `immessa > prodotta`, riapertura `BLOCCATA -> BOZZA`, guardie contro salti di
   stato e modifiche dopo revisione.
 - Correzione fiscale: FV `45 kW` `rinnovabili_uso_esente` con accisa `0` e XML
-  annuale `A/G`; assoggettato `45 kW` con regressione `187.88/211.12`.
+  annuale `A/G`; assoggettato `45 kW` con regressione `187.88/187.88`.
 - Fase 5 area cliente: contratto UI reale su `area-clienti.html`, messaggio
   prodotto centrato su adempimento obbligatorio/scadenza, accesso per ruolo,
   conferma cliente, upload ricevuta SPID/PUDM e registrazione esito ADM.
@@ -346,7 +346,8 @@ Unica fonte:
 Valori/regimi attuali:
 
 - `ALIQUOTA_ACCISA_EUR_MWH = 12.50`
-- `DIRITTO_LICENZA_ANNUO_EUR = 23.24` con stato `DA_VERIFICARE`
+- `DIRITTO_LICENZA_ANNUO_EUR = 23.24` con stato separato `DA VERIFICARE`;
+  non entra nella liquidazione ne' nel saldo della dichiarazione.
 - `ESENZIONE_AUTOCONSUMO_KWH = 0.0`
 - `REGIME_FISCALE_RINNOVABILI_USO_ESENTE = rinnovabili_uso_esente`
 - `REGIME_FISCALE_ASSOGGETTATO = assoggettato`

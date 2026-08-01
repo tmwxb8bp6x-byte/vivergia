@@ -73,7 +73,9 @@ def test_fv_rinnovabili_uso_esente_accisa_zero():
 
 def test_saldo_con_acconti():
     r = calcola(dichiarazione(acconti=20))
-    assert r.saldo_eur == 48.24
+    assert r.saldo_eur == 25.0
+    assert r.diritto_licenza_eur == 23.24
+    assert r.diritto_licenza_in_liquidazione is False
     assert r.a_debito is True
 
 

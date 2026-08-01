@@ -39,7 +39,7 @@ REALE e funzionante ora:
 - FV >20 kW default `rinnovabili_uso_esente`: accisa `0`, diritto licenza non
   inserito come dovuto.
 - Percorso `assoggettato` mantenuto: fixture 45 kW con regressione
-  `187.88/211.12`.
+  `187.88/187.88` (diritto licenza separato, non nel saldo).
 - Scadenze dichiarative centralizzate in `parametri_fiscali.py`: annuale solo
   fino al 2025; dal 2026 solo `SEM1`/`SEM2`. `SEM1` scade `30/09`, `SEM2`
   scade `31/03` anno successivo.

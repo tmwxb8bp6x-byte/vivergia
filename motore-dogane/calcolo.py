@@ -51,6 +51,7 @@ class RisultatoCalcolo:
     aliquota_eur_mwh: float
     accisa_dovuta_eur: float
     diritto_licenza_eur: float
+    diritto_licenza_in_liquidazione: bool
     acconti_versati_eur: float
     saldo_eur: float
     regime_fiscale: str
@@ -87,7 +88,7 @@ def calcola(d: Dichiarazione,
 
     assoggettata = max(Decimal("0.0"), autoconsumo - quota_esente)
     accisa = assoggettata / Decimal("1000.0") * aliquota   # €/MWh -> €
-    saldo = accisa + diritto - acconti
+    saldo = accisa - acconti
 
     # Mappatura sui quadri della dichiarazione EE (struttura documentata A..Q)
     quadri = {
@@ -102,7 +103,6 @@ def calcola(d: Dichiarazione,
             "quota_assoggettata_kwh": _round_kwh(assoggettata),
             "aliquota_eur_mwh": _round_money(aliquota),
             "accisa_dovuta_eur": _round_money(accisa),
-            "diritto_licenza_eur": _round_money(diritto),
             "acconti_versati_eur": _round_money(acconti),
             "saldo_eur": _round_money(saldo),
             "a_debito": saldo > 0,
@@ -123,6 +123,7 @@ def calcola(d: Dichiarazione,
         aliquota_eur_mwh=_round_money(aliquota),
         accisa_dovuta_eur=_round_money(accisa),
         diritto_licenza_eur=_round_money(diritto),
+        diritto_licenza_in_liquidazione=False,
         acconti_versati_eur=_round_money(acconti),
         saldo_eur=_round_money(saldo),
         regime_fiscale=regime_fiscale,

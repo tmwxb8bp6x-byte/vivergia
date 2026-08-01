@@ -72,6 +72,8 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
         assert snapshot["regime_fiscale"] == REGIME_FISCALE_ASSOGGETTATO
         assert snapshot["accisa_dovuta_eur"] > 0
         assert snapshot["diritto_licenza_eur"] > 0
+        assert snapshot["diritto_licenza_in_liquidazione"] is False
+        assert snapshot["saldo_eur"] == snapshot["accisa_dovuta_eur"] - snapshot["acconti_versati_eur"]
 
         fv_exempt = (
             session.query(models.Dichiarazione)

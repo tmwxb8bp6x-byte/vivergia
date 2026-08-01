@@ -148,9 +148,8 @@ def _add_q(parent: ET.Element, r: RisultatoCalcolo) -> None:
     _sub(parent, "Art", "01")
     values = [
         ("1", r.accisa_dovuta_eur),
-        ("2", r.diritto_licenza_eur),
-        ("3", -Decimal(str(r.acconti_versati_eur))),
-        ("4", r.saldo_eur),
+        ("2", -Decimal(str(r.acconti_versati_eur))),
+        ("3", r.saldo_eur),
     ]
     for progr, amount in values:
         riep = ET.SubElement(parent, _qname("RiepSaldo"))
@@ -387,18 +386,19 @@ def _html_dichiarazione(d: Dichiarazione, r: RisultatoCalcolo) -> str:
         for m in d.mesi
     )
     regime_label = "Rinnovabili uso esente" if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE else "Assoggettato"
-    diritto_label = "Diritto licenza (DA VERIFICARE)" if r.diritto_licenza_eur else "Diritto licenza non inserito come dovuto"
+    diritto_box = (
+        f"<div class=\"box warn\"><b>Diritto licenza separato.</b> €{r.diritto_licenza_eur:.2f} "
+        f"({r.diritto_licenza_stato}). Non entra nella liquidazione ne' nel saldo della dichiarazione.</div>"
+    )
     liquidazione = (
         f"Autoconsumo assoggettato: <b>{r.quota_assoggettata_kwh:,.0f} kWh</b> · "
-        f"aliquota <b>€{r.aliquota_eur_mwh:.2f}/MWh</b> → accisa dovuta <b>€{r.accisa_dovuta_eur:,.2f}</b><br>"
-        f"{diritto_label}: <b>€{r.diritto_licenza_eur:.2f}</b>"
+        f"aliquota <b>€{r.aliquota_eur_mwh:.2f}/MWh</b> → accisa dovuta <b>€{r.accisa_dovuta_eur:,.2f}</b>"
     )
     if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
         liquidazione = (
             f"Regime fiscale: <b>{regime_label}</b><br>"
             f"Autoconsumo per differenza prodotta-ceduta: <b>{r.tot_autoconsumo_kwh:,.0f} kWh</b><br>"
-            f"Accisa dovuta: <b>€{r.accisa_dovuta_eur:,.2f}</b><br>"
-            f"{diritto_label}: <b>€{r.diritto_licenza_eur:.2f}</b>"
+            f"Accisa dovuta: <b>€{r.accisa_dovuta_eur:,.2f}</b>"
         )
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
 @page{{size:A4;margin:16mm}}
@@ -433,6 +433,7 @@ Codice ditta {d.titolare.codice_ditta}<br>{d.titolare.ufficio_adm}</div>
 <div class="box">{liquidazione}</div>
 <div class="box">Acconti versati: <b>€{r.acconti_versati_eur:,.2f}</b> ·
 saldo: <b>€{r.saldo_eur:,.2f}</b></div>
+{diritto_box}
 <div class="box warn"><b>Nota.</b> {r.nota_parametri} Questa e' una bozza
 di lavoro: il cliente rivede, conferma e invia con il proprio SPID.</div>
 </body></html>"""
@@ -462,9 +463,9 @@ def genera_pdf(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
             f"Immessa: {r.tot_immessa_kwh:.2f} kWh",
             f"Autoconsumo: {r.tot_autoconsumo_kwh:.2f} kWh",
             f"Accisa dovuta: EUR {r.accisa_dovuta_eur:.2f}",
-            f"Diritto licenza: EUR {r.diritto_licenza_eur:.2f} ({r.diritto_licenza_stato})",
             f"Acconti: EUR {r.acconti_versati_eur:.2f}",
             f"Saldo: EUR {r.saldo_eur:.2f}",
+            f"Diritto licenza separato: EUR {r.diritto_licenza_eur:.2f} ({r.diritto_licenza_stato}) - non nel saldo",
             "",
             r.nota_parametri,
             "Bozza di lavoro: il cliente rivede, conferma e invia con il proprio SPID.",

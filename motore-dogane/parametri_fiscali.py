@@ -21,7 +21,7 @@ ALIQUOTA_ACCISA_EUR_MWH = Decimal("12.50")
 # DA VERIFICARE: il documento ADM letto cita un canone/abbonamento annuale,
 # non conferma questo importo come dovuto per le officine rinnovabili esenti.
 DIRITTO_LICENZA_ANNUO_EUR = Decimal("23.24")
-DIRITTO_LICENZA_STATO = "DA_VERIFICARE"
+DIRITTO_LICENZA_STATO = "DA VERIFICARE col doganalista - eventuale obbligo separato, non nella liquidazione"
 
 ESENZIONE_AUTOCONSUMO_KWH = Decimal("0.0")
 ESENZIONE_DOMESTICA_RESIDENZA_KWH_MESE = Decimal("150.0")

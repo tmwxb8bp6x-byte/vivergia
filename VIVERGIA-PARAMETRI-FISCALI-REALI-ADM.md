@@ -22,7 +22,7 @@ Default: impianto fotovoltaico → `rinnovabili_uso_esente`.
 
 ## 3. Parametri
 - **Aliquota accisa**: non è un valore fisso nelle istruzioni ("aliquota di accisa vigente"). Per il consumo **assoggettato non domestico** vale `0,0125 €/kWh` (= 12,50 €/MWh). Tienila parametrica in `parametri_fiscali.py`. Per il regime esente è ininfluente (accisa 0).
-- **Diritto di licenza 23,24 €**: **NON confermato** dai documenti ADM letti (si cita solo un "canone di abbonamento annuale"). Tienilo come placeholder marcato "DA VERIFICARE"; per le officine rinnovabili-esenti potrebbe non applicarsi. Non inserirlo come importo dovuto nel caso FV finché non confermato.
+- **Diritto di licenza 23,24 €**: **NON confermato** dai documenti ADM letti (si cita solo un "canone di abbonamento annuale"). Tienilo come placeholder marcato "DA VERIFICARE col doganalista - eventuale obbligo separato, non nella liquidazione"; per le officine rinnovabili-esenti potrebbe non applicarsi. Non inserirlo nella liquidazione o nel saldo della dichiarazione.
 - **Esenzione domestica 150 kWh/mese**: esiste per le abitazioni di residenza con potenza ≤3 kW (quadro L, rigo L9). Non è il caso officina, ma mappala se servirà il residenziale.
 
 ## 4. Periodo 2026 = SEMESTRALE
@@ -39,7 +39,7 @@ Dal 2026 le officine presentano la dichiarazione **semestrale** (nuovi modelli: 
 
 ## 6. Fixture e test da aggiungere
 - **FV rinnovabili uso esente** (es. 45 kW FV): accisa dovuta = **0**, quadri A/G, nessun M/P → nuovo test.
-- **Assoggettato** (45 kW synthetic esistente): regressione **187,88 / 211,12** preservata sul percorso assoggettato.
+- **Assoggettato** (45 kW synthetic esistente): regressione **187,88 / 187,88** sul percorso assoggettato; il diritto licenza resta voce separata informativa.
 - **Sotto soglia ≤20 kW**: resta "non dovuta" (già presente).
 - (Quando pronto) **semestrale 2026**: genera per un caso officina e valida strutturalmente contro il modello (provvisorio, senza XSD).
 

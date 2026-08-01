@@ -35,7 +35,7 @@ Commit "riferimenti e schema ADM".
 Commit "modello dati + seed".
 
 ## Correzione fiscale ADM applicata prima della Fase 5
-Da `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`: FV >20 kW default `rinnovabili_uso_esente`, accisa `0`, diritto licenza non inserito come dovuto, XML annuale con soli quadri A/G e autoconsumo per differenza prodotta-ceduta. Il percorso `assoggettato` resta separato e mantiene la regressione del caso sintetico 45 kW: accisa `187.88`, saldo `211.12`.
+Da `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`: FV >20 kW default `rinnovabili_uso_esente`, accisa `0`, diritto licenza separato e non nella liquidazione/saldo, XML annuale con soli quadri A/G e autoconsumo per differenza prodotta-ceduta. Il percorso `assoggettato` resta separato e mantiene la regressione del caso sintetico 45 kW: accisa `187.88`, saldo `187.88`.
 
 Aggiornamento seed: 6 fixture reali sotto soglia, 1 caso sintetico 45 kW `assoggettato` (`TOE45000C`), 1 caso FV 45 kW `rinnovabili_uso_esente` (`TOE45001D`). Il semestrale 2026 resta predisposto e provvisorio finche' non arriva l'XSD ufficiale.
 
@@ -43,11 +43,11 @@ Aggiornamento seed: 6 fixture reali sotto soglia, 1 caso sintetico 45 kW `assogg
 1. `parametri_fiscali.py` (unica fonte, placeholder etichettati).
 2. `POST /dichiarazioni/{id}/calcola`: costruisci l'oggetto `Dichiarazione` del motore → `calcola(params)` → salva `risultato_snapshot` → genera PDF + XML annuale conforme allo schema corrente → valida l'XML annuale contro `XSD_CORRENTE` (`EnergiaElettrica_2021.xsd`). Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD specifico.
 3. Test di qualità (bloccanti):
-   - i casi noti restano identici via API: annuale **accisa €187,88 / saldo €211,12**; semestrale 2026 **€94,50 / saldo €44,50**;
+   - i casi noti restano identici via API: annuale **accisa €187,88 / saldo €187,88**; semestrale 2026 **€94,50 / saldo €44,50**;
    - l'XML annuale generato **valida** contro `EnergiaElettrica_2021.xsd`;
    - caso ≤20 kW → **nessuna accisa dovuta**, gestito senza errori;
    - caso FV >20 kW `rinnovabili_uso_esente` → **accisa 0**, quadri A/G, XML annuale valido contro `EnergiaElettrica_2021.xsd`;
-   - caso 45 kW `assoggettato` → regressione invariata **187.88 / 211.12**.
+   - caso 45 kW `assoggettato` → regressione **187.88 / 187.88** con diritto licenza separato.
 Commit "motore agganciato + XML conforme".
 
 ## FASE 4 — Macchina a stati + audit trail

@@ -62,7 +62,7 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
   - Fase 3 completata: annuale >20 kW genera XML ADM `EnergiaElettrica`
     validato contro `EnergiaElettrica_2021.xsd`; sotto soglia non genera XML
     accise; semestrale 2026 resta provvisorio non validato; regressioni
-    `187.88/211.12` e `94.50/44.50` coperte da test.
+    `187.88/187.88` e `94.50/44.50` coperte da test.
   - Fase 4 completata: macchina a stati centralizzata con audit
     `stato_prima/stato_dopo`, percorso SPID completo testato fino a
     `RICEVUTA_OK`, guardie contro modifiche/ricalcoli dopo revisione e cliente
@@ -70,7 +70,8 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
   - Correzione fiscale ADM completata: due regimi
     `rinnovabili_uso_esente` e `assoggettato`; FV >20 kW default esente con
     accisa `0` e soli quadri `A/G`; assoggettato mantenuto con regressione
-    `187.88/211.12`; sotto soglia `<=20 kW` resta non dovuta.
+    `187.88/187.88` e diritto licenza separato; sotto soglia `<=20 kW` resta
+    non dovuta.
   - Fase 5 completata: `area-clienti.html` usa API reali, separa operatore e
     cliente, mostra adempimento obbligatorio e scadenza semestrale, blocca la
     modifica dopo revisione, consente al cliente conferma -> upload ricevuta

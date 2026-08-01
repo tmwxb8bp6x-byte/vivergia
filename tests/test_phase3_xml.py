@@ -153,13 +153,18 @@ def test_annuale_45kw_genera_xml_adm_2021_validato_e_regressione():
 
         assert body["stato"] == "CALCOLATA"
         assert snapshot["accisa_dovuta_eur"] == 187.88
-        assert snapshot["saldo_eur"] == 211.12
+        assert snapshot["saldo_eur"] == 187.88
+        assert snapshot["diritto_licenza_eur"] == 23.24
+        assert snapshot["diritto_licenza_in_liquidazione"] is False
         assert snapshot["regime_fiscale"] == REGIME_FISCALE_ASSOGGETTATO
         assert snapshot["schema_version"] == XSD_CORRENTE.name
         assert snapshot["xml_status"] == "XML_ANNUALE_ADM_VALIDATO"
         assert snapshot["xml_validato"] is True
         assert snapshot["identificativi_adm_placeholder"] is True
-        assert "bozza-vivergia-0.2" not in storage.path(body["xml_ref"]).read_text()
+        xml_text = storage.path(body["xml_ref"]).read_text()
+        assert "bozza-vivergia-0.2" not in xml_text
+        assert "23.24" not in xml_text
+        assert "23,24" not in xml_text
         assert is_energia_elettrica_xml_valid(storage.path(body["xml_ref"]))
 
         tree = ET.parse(storage.path(body["xml_ref"]))

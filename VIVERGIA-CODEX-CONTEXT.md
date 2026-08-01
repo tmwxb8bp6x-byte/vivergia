@@ -218,7 +218,7 @@ Stato reale:
 - Seed accise: `SINTETICO - Officina assoggettata 45 kW annuale`, anno
   d'imposta `2025`, periodo `ANNO`, potenza `45.0 kW`, codice fittizio
   `TOE45000C`, regressione annuale
-  `187.88` accisa e `211.12` saldo.
+  `187.88` accisa e `187.88` saldo.
 - Seed FV esente: `FV ESENTE - Officina rinnovabile 45 kW annuale`, periodo
   `ANNO`, anno d'imposta `2025`, potenza `45.0 kW`, codice fittizio
   `TOE45001D`, accisa `0`.
@@ -241,7 +241,7 @@ Stato reale:
 - Correzione fiscale ADM completata da `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`:
   regimi `rinnovabili_uso_esente` e `assoggettato`; FV >20 kW default esente,
   accisa `0`, diritto licenza non inserito come dovuto, XML annuale con soli
-  quadri `A/G`; assoggettato mantenuto con regressione `187.88/211.12`.
+  quadri `A/G`; assoggettato mantenuto con regressione `187.88/187.88`.
 - Seed aggiornati: `SINTETICO - Officina assoggettata 45 kW annuale`
   (`TOE45000C`) e `FV ESENTE - Officina rinnovabile 45 kW annuale`
   (`TOE45001D`).
