@@ -131,12 +131,13 @@ Copertura attuale:
   `semestrale_2026_*`, quadri mensili `A/G`, FV esente con accisa `0`, niente
   XSD 2026 forzato.
 - Scadenzario: API e dashboard cliente espongono prossima scadenza e lista per
-  titolare; annuale `31/03`, `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
+  titolare; annuale solo fino all'anno d'imposta 2025, dal 2026 solo
+  `SEM1`/`SEM2`; `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `40 passed`
+- `.venv/bin/python -m pytest -q tests` -> `41 passed`
 
 ## Modello dati
 
@@ -171,6 +172,7 @@ Fixture sotto soglia:
 Caso accise sintetico assoggettato:
 
 - `SINTETICO - Officina assoggettata 45 kW annuale`
+- `anno_imposta=2025`
 - `periodo=ANNO`
 - `potenza_kw=45.0`
 - `codice_ditta_adm=TOE45000C`
@@ -180,6 +182,7 @@ Caso accise sintetico assoggettato:
 Caso FV esente:
 
 - `FV ESENTE - Officina rinnovabile 45 kW annuale`
+- `anno_imposta=2025`
 - `periodo=ANNO`
 - `potenza_kw=45.0`
 - `codice_ditta_adm=TOE45001D`

@@ -55,7 +55,7 @@ def create_case(client, headers, suffix, potenza_kw=45.0, canale_invio="spid_cli
         json={
             "titolare_id": titolare.json()["id"],
             "impianto_id": impianto.json()["id"],
-            "anno_imposta": 2026,
+            "anno_imposta": 2025,
             "periodo": "ANNO",
             "canale_invio": canale_invio,
         },

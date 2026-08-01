@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 20:31 CEST.
+Ultimo aggiornamento: 2026-08-01 20:47 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -192,7 +192,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 40 passed.
+  `.venv/bin/python -m pytest -q tests` -> 41 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -210,11 +210,13 @@ Stato reale:
   nella conversione verso gli oggetti dominio del motore.
 - Seed sotto soglia: Dossena 7.44 kW, Nata/Natalino 6.34 kW, Vercelli 6.56 kW,
   Zoagli/Cammarata 7.04 kW, Teatro 6.0 kW provvisorio, Scali 6.3 kW.
-- Seed accise: `SINTETICO - Officina assoggettata 45 kW annuale`, periodo
-  `ANNO`, potenza `45.0 kW`, codice fittizio `TOE45000C`, regressione annuale
+- Seed accise: `SINTETICO - Officina assoggettata 45 kW annuale`, anno
+  d'imposta `2025`, periodo `ANNO`, potenza `45.0 kW`, codice fittizio
+  `TOE45000C`, regressione annuale
   `187.88` accisa e `211.12` saldo.
 - Seed FV esente: `FV ESENTE - Officina rinnovabile 45 kW annuale`, periodo
-  `ANNO`, potenza `45.0 kW`, codice fittizio `TOE45001D`, accisa `0`.
+  `ANNO`, anno d'imposta `2025`, potenza `45.0 kW`, codice fittizio
+  `TOE45001D`, accisa `0`.
 - Fase 3 completata: l'XML annuale >20 kW usa root ADM `EnergiaElettrica`;
   per FV esente produce `Dich`, `Anno`, `A`, `G`, mentre il percorso
   assoggettato produce `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q`. L'annuale
@@ -254,10 +256,10 @@ Stato reale:
   genera ZIP PDF/XML/istruzioni e non trasmette; `s2s` resta stub protetto
   `NotImplementedError`; endpoint `/dichiarazioni/{id}/pacchetto-spid` e
   UI cliente scaricano il pacchetto.
-- Scadenzario 2026 completato: scadenze centralizzate in
-  `motore-dogane/parametri_fiscali.py`; `GET /clienti/{id}/scadenzario` e
-  dashboard cliente espongono prossima scadenza + lista. Annuale `31/03`,
-  `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
+- Scadenzario 2026 corretto: scadenze e regola regime centralizzate in
+  `motore-dogane/parametri_fiscali.py`; annuale solo fino al 2025, dal 2026
+  solo `SEM1`/`SEM2`. `GET /clienti/{id}/scadenzario` e dashboard cliente
+  espongono prossima scadenza + lista senza annuali 2026+.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare

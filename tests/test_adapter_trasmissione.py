@@ -170,14 +170,14 @@ def test_endpoint_s2s_stub_resta_protetto_e_non_cambia_stato():
                 "titolare_id": titolare_id,
                 "impianto_id": impianto.json()["id"],
                 "anno_imposta": 2026,
-                "periodo": "ANNO",
+                "periodo": "SEM1",
                 "canale_invio": "s2s",
                 "regime_fiscale": "assoggettato",
             },
         )
         assert declaration.status_code == 200
         declaration_id = declaration.json()["id"]
-        readings = [{"mese": i, "prodotta_kwh": 5000.0, "immessa_kwh": 3500.0} for i in range(1, 13)]
+        readings = [{"mese": i, "prodotta_kwh": 5000.0, "immessa_kwh": 3500.0} for i in range(1, 7)]
         assert client.post(f"/dichiarazioni/{declaration_id}/letture", headers=op, json={"letture": readings}).status_code == 200
         assert client.post(f"/dichiarazioni/{declaration_id}/calcola", headers=op).json()["stato"] == "CALCOLATA"
         assert client.post(f"/dichiarazioni/{declaration_id}/invia-al-cliente", headers=op).json()["stato"] == "IN_REVISIONE_CLIENTE"

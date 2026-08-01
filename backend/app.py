@@ -46,9 +46,12 @@ from parametri_fiscali import (  # noqa: E402
     FONTE_SCADENZE_DICHIARAZIONE,
     NOTA_PARAMETRI_FISCALI,
     PARAMETRI_FISCALI_PLACEHOLDER,
+    PRIMO_ANNO_REGIME_SEMESTRALE,
     REGIME_FISCALE_ASSOGGETTATO,
     REGIME_FISCALE_DEFAULT_FV,
     REGIMI_FISCALI,
+    ULTIMO_ANNO_REGIME_ANNUALE,
+    periodo_previsto_da_regime,
     scadenza_dichiarazione,
     scadenza_dichiarazione_label,
 )
@@ -66,6 +69,19 @@ def period_months(periodo: str) -> List[int]:
     if periodo == "SEM2":
         return list(range(7, 13))
     return list(range(1, 13))
+
+
+def ensure_periodo_dichiarativo(anno_imposta: int, periodo: str) -> None:
+    if periodo not in {"ANNO", "SEM1", "SEM2"}:
+        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    if not periodo_previsto_da_regime(anno_imposta, periodo):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Periodo non coerente col regime dichiarativo: annuale solo fino al 2025; "
+                "dal 2026 solo SEM1/SEM2."
+            ),
+        )
 
 
 def default_regime_fiscale(tipo: str, potenza_kw: float) -> str:
@@ -213,11 +229,19 @@ def build_scadenzario_payload(
         entries.append(payload)
 
     for record in dichiarazioni:
+        if not periodo_previsto_da_regime(record.anno_imposta, record.periodo):
+            continue
         add_entry(record.anno_imposta, record.periodo, "dichiarazione", record)
         seen_calendar.add((record.anno_imposta, record.periodo))
 
-    defaults = [(today.year - 1, "ANNO")]
-    if today.year >= 2026:
+    defaults = []
+    annual_year = today.year - 1
+    if annual_year <= ULTIMO_ANNO_REGIME_ANNUALE:
+        defaults.append((annual_year, "ANNO"))
+    if today.year >= PRIMO_ANNO_REGIME_SEMESTRALE:
+        previous_semester_year = today.year - 1
+        if previous_semester_year >= PRIMO_ANNO_REGIME_SEMESTRALE:
+            defaults.append((previous_semester_year, "SEM2"))
         defaults.extend([(today.year, "SEM1"), (today.year, "SEM2")])
     for anno_imposta, periodo in defaults:
         if (anno_imposta, periodo) not in seen_calendar:
@@ -379,6 +403,10 @@ def parametri_fiscali():
             "sem2": "31/03 anno successivo",
             "fonte": FONTE_SCADENZE_DICHIARAZIONE,
         },
+        "regime_dichiarativo": {
+            "ultimo_anno_annuale": ULTIMO_ANNO_REGIME_ANNUALE,
+            "primo_anno_semestrale": PRIMO_ANNO_REGIME_SEMESTRALE,
+        },
     }
 
 
@@ -443,8 +471,7 @@ def create_user(
 
 @app.post("/intake/dogane")
 def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends(get_session)):
-    if payload.periodo not in {"ANNO", "SEM1", "SEM2"}:
-        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    ensure_periodo_dichiarativo(payload.anno_imposta, payload.periodo)
     if session.query(models.Utente).filter(models.Utente.email == payload.email).first():
         raise HTTPException(status_code=409, detail="Email gia' registrata.")
     regime_fiscale = ensure_regime_fiscale(payload.regime_fiscale) or default_regime_fiscale("FV", payload.potenza_kw)
@@ -800,8 +827,7 @@ def create_dichiarazione(
     user: models.Utente = Depends(current_user),
 ):
     require_role(user, {"operatore"})
-    if payload.periodo not in {"ANNO", "SEM1", "SEM2"}:
-        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    ensure_periodo_dichiarativo(payload.anno_imposta, payload.periodo)
     get_record(session, models.Titolare, payload.titolare_id)
     impianto = get_record(session, models.Impianto, payload.impianto_id)
     data = schema_data(payload)
@@ -843,8 +869,9 @@ def update_dichiarazione(
     if record.stato not in STATI_MODIFICABILI:
         raise HTTPException(status_code=409, detail="Dichiarazione gia' in revisione/invio: modifica bloccata.")
     data = {k: v for k, v in schema_data(payload).items() if v is not None}
-    if "periodo" in data and data["periodo"] not in {"ANNO", "SEM1", "SEM2"}:
-        raise HTTPException(status_code=422, detail="Periodo non valido.")
+    next_anno = data.get("anno_imposta", record.anno_imposta)
+    next_periodo = data.get("periodo", record.periodo)
+    ensure_periodo_dichiarativo(next_anno, next_periodo)
     if "regime_fiscale" in data:
         ensure_regime_fiscale(data["regime_fiscale"])
     if "canale_invio" in data:

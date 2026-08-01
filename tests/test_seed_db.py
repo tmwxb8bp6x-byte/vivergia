@@ -27,6 +27,7 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
         assert len(under_threshold) == 6
         for record in under_threshold:
             assert record.periodo == "ANNO"
+            assert record.anno_imposta <= 2025
             assert record.impianto.potenza_kw <= 20
             assert record.impianto.officina_elettrica is False
             assert len(record.letture) == 12
@@ -50,6 +51,7 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
         )
         assert "SINTETICO" in synthetic.titolare.denominazione
         assert synthetic.periodo == "ANNO"
+        assert synthetic.anno_imposta == 2025
         assert synthetic.regime_fiscale == REGIME_FISCALE_ASSOGGETTATO
         assert synthetic.impianto.potenza_kw > 20
         assert len(synthetic.letture) == 12
@@ -74,6 +76,7 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
             .one()
         )
         assert fv_exempt.impianto.tipo == "FV"
+        assert fv_exempt.anno_imposta == 2025
         assert fv_exempt.impianto.potenza_kw == 45.0
         assert fv_exempt.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
         snapshot, _, _ = run_calculation(fv_exempt)

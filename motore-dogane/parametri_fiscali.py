@@ -42,6 +42,8 @@ SCADENZA_SEM1_MESE = 9
 SCADENZA_SEM1_GIORNO = 30
 SCADENZA_SEM2_MESE = 3
 SCADENZA_SEM2_GIORNO = 31
+ULTIMO_ANNO_REGIME_ANNUALE = 2025
+PRIMO_ANNO_REGIME_SEMESTRALE = 2026
 FONTE_SCADENZE_DICHIARAZIONE = (
     "ADM semestrale 2026: istruzioni officine + chiarimenti circolare 20/2026. "
     "SEM1 entro fine settembre dell'anno corrente; SEM2 entro fine marzo "
@@ -63,3 +65,11 @@ def scadenza_dichiarazione(anno_imposta: int, periodo: str) -> date:
 def scadenza_dichiarazione_label(anno_imposta: int, periodo: str) -> str:
     scadenza = scadenza_dichiarazione(anno_imposta, periodo)
     return scadenza.strftime("%d/%m/%Y")
+
+
+def periodo_previsto_da_regime(anno_imposta: int, periodo: str) -> bool:
+    if anno_imposta <= ULTIMO_ANNO_REGIME_ANNUALE:
+        return periodo == "ANNO"
+    if anno_imposta >= PRIMO_ANNO_REGIME_SEMESTRALE:
+        return periodo in {"SEM1", "SEM2"}
+    return False

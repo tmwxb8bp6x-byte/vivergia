@@ -92,16 +92,36 @@ def test_scadenzario_2026_espone_prossima_scadenza_e_lista_cliente():
         assert body["prossima_scadenza"]["anno_imposta"] == 2026
         assert body["prossima_scadenza"]["scadenza"] == "2026-09-30"
         assert body["prossima_scadenza"]["scadenza_label"] == "30/09/2026"
+        assert not any(item["periodo"] == "ANNO" and item["anno_imposta"] >= 2026 for item in body["scadenze"])
         assert any(
             item["periodo"] == "SEM2" and item["anno_imposta"] == 2026 and item["scadenza"] == "2027-03-31"
             for item in body["scadenze"]
         )
+        response_2027 = client.get("/clienti/1/scadenzario?oggi=2027-02-01", headers=cliente)
+        assert response_2027.status_code == 200
+        body_2027 = response_2027.json()
+        assert body_2027["prossima_scadenza"]["periodo"] == "SEM2"
+        assert body_2027["prossima_scadenza"]["anno_imposta"] == 2026
+        assert body_2027["prossima_scadenza"]["scadenza"] == "2027-03-31"
+        assert not any(item["periodo"] == "ANNO" and item["anno_imposta"] >= 2026 for item in body_2027["scadenze"])
 
         dash = client.get("/clienti/1/dashboard", headers=cliente)
         assert dash.status_code == 200
         payload = dash.json()
         assert payload["scadenzario"]["prossima_scadenza"] is not None
         assert payload["dichiarazioni"][0]["scadenza"]["scadenza_label"]
+
+
+def test_api_rifiuta_annuale_dal_2026():
+    with TestClient(app) as client:
+        op = auth_headers(client, "operatore@vivergia.local", "demo-operatore")
+        response = client.post(
+            "/dichiarazioni",
+            headers=op,
+            json={"titolare_id": 1, "impianto_id": 1, "anno_imposta": 2026, "periodo": "ANNO"},
+        )
+        assert response.status_code == 422
+        assert "annuale solo fino al 2025" in response.json()["detail"]
 
 
 def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
@@ -275,10 +295,10 @@ def test_blocco_dati_incoerenti_non_calcola():
         created = client.post(
             "/dichiarazioni",
             headers=op,
-            json={"titolare_id": 1, "impianto_id": 1, "anno_imposta": 2027, "periodo": "ANNO"},
+            json={"titolare_id": 1, "impianto_id": 1, "anno_imposta": 2026, "periodo": "SEM1"},
         ).json()
         dichiarazione_id = created["id"]
-        readings = [{"mese": i, "prodotta_kwh": 1000, "immessa_kwh": 700} for i in range(1, 13)]
+        readings = [{"mese": i, "prodotta_kwh": 1000, "immessa_kwh": 700} for i in range(1, 7)]
         readings[4]["immessa_kwh"] = 2000
         client.post(f"/dichiarazioni/{dichiarazione_id}/letture", headers=op, json={"letture": readings})
         response = client.post(f"/dichiarazioni/{dichiarazione_id}/calcola", headers=op)
@@ -308,9 +328,9 @@ def test_sotto_soglia_gestito_senza_accisa():
         declaration = client.post(
             "/dichiarazioni",
             headers=op,
-            json={"titolare_id": 1, "impianto_id": impianto["id"], "anno_imposta": 2026, "periodo": "ANNO"},
+            json={"titolare_id": 1, "impianto_id": impianto["id"], "anno_imposta": 2026, "periodo": "SEM1"},
         ).json()
-        readings = [{"mese": i, "prodotta_kwh": 500, "immessa_kwh": 250} for i in range(1, 13)]
+        readings = [{"mese": i, "prodotta_kwh": 500, "immessa_kwh": 250} for i in range(1, 7)]
         client.post(f"/dichiarazioni/{declaration['id']}/letture", headers=op, json={"letture": readings})
         response = client.post(f"/dichiarazioni/{declaration['id']}/calcola", headers=op)
         body = response.json()

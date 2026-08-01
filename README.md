@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 20:31 CEST.
+Stato aggiornato: 2026-08-01 20:47 CEST.
 
 ## Dogane mini-app reale
 
@@ -59,9 +59,10 @@ Implementato:
   `semestrale_2026_*`, frontespizio anno/semestre, quadri mensili `A/G`,
   autoconsumo FV per differenza, accisa `0` per `rinnovabili_uso_esente`;
   nessuna validazione XSD finche' non arriva lo schema 2026.
-- Scadenzario: scadenza annuale `31/03`; semestrale `SEM1` al `30/09`
-  dell'anno e `SEM2` al `31/03` dell'anno successivo, da riferimenti ADM
-  locali; esposto via API e nell'area cliente come prossima scadenza + lista.
+- Scadenzario: annuale solo fino all'anno d'imposta 2025; dal 2026 solo
+  semestrale. `SEM1` scade al `30/09` dell'anno e `SEM2` al `31/03`
+  dell'anno successivo, da riferimenti ADM locali; esposto via API e nell'area
+  cliente come prossima scadenza + lista.
 
 Verifica:
 
@@ -70,16 +71,17 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `12 passed`; suite completa `40 passed`.
+Ultimo esito: motore `12 passed`; suite completa `41 passed`.
 
 Seed locale:
 
 - Fixture sotto soglia: Dossena, Nata/Natalino, Vercelli, Zoagli/Cammarata,
   Teatro, Scali.
 - Caso sintetico accise: `SINTETICO - Officina assoggettata 45 kW annuale`,
-  `periodo=ANNO`, `potenza_kw=45.0`, codice fittizio `TOE45000C`.
+  `anno_imposta=2025`, `periodo=ANNO`, `potenza_kw=45.0`, codice fittizio
+  `TOE45000C`.
 - Caso FV esente: `FV ESENTE - Officina rinnovabile 45 kW annuale`,
-  `periodo=ANNO`, `potenza_kw=45.0`, accisa `0`.
+  `anno_imposta=2025`, `periodo=ANNO`, `potenza_kw=45.0`, accisa `0`.
 - I dati anagrafici sono oscurati; le letture delle fixture sotto soglia sono
   seed tecnici provvisori, non dichiarazioni doganali reali.
 

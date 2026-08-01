@@ -23,10 +23,13 @@ def create_45kw_declaration(
     headers,
     suffix,
     periodo="ANNO",
+    anno_imposta=None,
     acconti=0.0,
     tipo="ASSOGGETTATO",
     regime_fiscale=REGIME_FISCALE_ASSOGGETTATO,
 ):
+    if anno_imposta is None:
+        anno_imposta = 2025 if periodo == "ANNO" else 2026
     titolare = client.post(
         "/titolari",
         headers=headers,
@@ -62,7 +65,7 @@ def create_45kw_declaration(
         json={
             "titolare_id": titolare.json()["id"],
             "impianto_id": impianto.json()["id"],
-            "anno_imposta": 2026,
+            "anno_imposta": anno_imposta,
             "periodo": periodo,
             "acconti_versati_eur": acconti,
             "regime_fiscale": regime_fiscale,
@@ -127,7 +130,7 @@ def create_under_threshold_declaration(client, headers, suffix):
         json={
             "titolare_id": titolare.json()["id"],
             "impianto_id": impianto.json()["id"],
-            "anno_imposta": 2026,
+            "anno_imposta": 2025,
             "periodo": "ANNO",
         },
     )

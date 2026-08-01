@@ -33,11 +33,11 @@ SYNTHETIC_ANNUAL_CASE = {
     "potenza_kw": 45.0,
     "tipo": "ASSOGGETTATO",
     "ubicazione": "Seed tecnico Vivergia - officina sintetica >20 kW",
-    "data_attivazione": "01/01/2026",
+    "data_attivazione": "01/01/2025",
     "officina_elettrica": True,
     "regime": "autoconsumo+cessione",
     "regime_fiscale": REGIME_FISCALE_ASSOGGETTATO,
-    "anno_imposta": 2026,
+    "anno_imposta": 2025,
     "periodo": "ANNO",
     "acconti_versati_eur": 0.0,
     "letture": [
@@ -83,7 +83,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-DOSSENA",
         "potenza_kw": 7.44,
         "ubicazione": "Fixture Dossena - ubicazione oscurata",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (560.0, 250.0),
     },
     {
@@ -98,7 +98,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-NATA",
         "potenza_kw": 6.34,
         "ubicazione": "Fixture Nata Natalino - ubicazione oscurata",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (480.0, 200.0),
     },
     {
@@ -113,7 +113,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-VERCELLI",
         "potenza_kw": 6.56,
         "ubicazione": "Fixture Vercelli - ubicazione oscurata",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (500.0, 260.0),
     },
     {
@@ -128,7 +128,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-ZOAGLI",
         "potenza_kw": 7.04,
         "ubicazione": "Fixture Zoagli Cammarata - ubicazione oscurata",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (540.0, 240.0),
     },
     {
@@ -143,7 +143,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-TEATRO",
         "potenza_kw": 6.0,
         "ubicazione": "Fixture Teatro - dati tecnici provvisori sotto soglia",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (450.0, 225.0),
     },
     {
@@ -158,7 +158,7 @@ UNDER_THRESHOLD_FIXTURES = [
         "pod": "POD-FIXTURE-SCALI",
         "potenza_kw": 6.3,
         "ubicazione": "Fixture Scali - divergenza schema/regolamento",
-        "data_attivazione": "01/01/2026",
+        "data_attivazione": "01/01/2025",
         "letture_mensili": (480.0, 180.0),
     },
 ]
@@ -171,7 +171,7 @@ SEED_CASES = [SYNTHETIC_ANNUAL_CASE, FV_EXEMPT_ANNUAL_CASE] + [
         "officina_elettrica": False,
         "regime": "autoconsumo+cessione",
         "regime_fiscale": REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
-        "anno_imposta": 2026,
+        "anno_imposta": 2025,
         "periodo": "ANNO",
         "acconti_versati_eur": 0.0,
         "letture": [
