@@ -487,6 +487,30 @@ def _anchor_profile_name(payload: dict) -> str:
     return "Municipi/uffici/province/regioni/prefetture/tribunali/Ag.Entrate/INPS/INAIL/CCIAA"
 
 
+def _carico_from_anchor(payload: dict, profile: PABuildingProfile) -> str:
+    profilo_carico = (payload.get("profilo_carico") or "").lower()
+    if profilo_carico == "continuo_24_7":
+        return "costante_247"
+    if profilo_carico == "diurno_stagionale":
+        return "diurno_estate_chiusa"
+    if profilo_carico == "diurno":
+        return "diurno_lavorativo"
+    return profile.carico
+
+
+def _autoconsumo_ratio_from_anchor(payload: dict, profile: PABuildingProfile) -> float:
+    if payload.get("autoconsumo_ratio_sintetico") is not None:
+        return float(payload["autoconsumo_ratio_sintetico"])
+    profilo_carico = (payload.get("profilo_carico") or "").lower()
+    if profilo_carico == "continuo_24_7":
+        return 0.84
+    if profilo_carico == "diurno_stagionale":
+        return 0.34
+    if profilo_carico == "diurno":
+        return 0.52
+    return sum(profile.autoconsumo_range) / 2
+
+
 def _anchor_connection(payload: dict, potenza_kwp_dc: float) -> tuple[str, str, str]:
     raw = payload.get("connessione", "BT")
     if isinstance(raw, dict):
@@ -529,10 +553,11 @@ def _anchor_case(payload: dict, index: int, periodo_override: Optional[str] = No
     trasformatore_kva = _none_float(cabina.get("kva") if cabina else payload.get("trasformatore_kva"))
     accumulo_presente = bool(accumulo.get("presente")) if accumulo else bool(payload.get("accumulo"))
     accumulo_kwh = _none_float(accumulo.get("kwh") if accumulo else payload.get("accumulo_kwh"))
-    autoconsumo_ratio = float(payload.get("autoconsumo_ratio_sintetico") or sum(profile.autoconsumo_range) / 2)
+    carico = _carico_from_anchor(payload, profile)
+    autoconsumo_ratio = _autoconsumo_ratio_from_anchor(payload, profile)
     hardware = StressHardware(
         tipo_edificio_pa=profile.name,
-        carico=profile.carico,
+        carico=carico,
         connessione_tendenza=profile.connessione_tendenza,
         autoconsumo_label=profile.autoconsumo_label,
         fascia_kw=payload.get("fascia_kw", fascia_from_kw(potenza_ac)),
