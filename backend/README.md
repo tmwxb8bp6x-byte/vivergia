@@ -133,11 +133,24 @@ Copertura attuale:
 - Scadenzario: API e dashboard cliente espongono prossima scadenza e lista per
   titolare; annuale solo fino all'anno d'imposta 2025, dal 2026 solo
   `SEM1`/`SEM2`; `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
+- Fixture officine multi-fascia: `backend/officina_fixtures.py` copre
+  `20-50`, `50-100`, `100-200`, `200-500 kW`, BT/MT, cabina/trasformatore,
+  accumulo e campi non pubblici `DA COMPLETARE`. Le letture sintetiche sono
+  fallback temporaneo da produzione annua.
+- Stress test larga scala: `backend/stress_cases.py` genera casi deterministici
+  da 5 a 600 kWp con periodi `ANNO`/`SEM1`/`SEM2`, FV esente, quota
+  assoggettati e casi limite. Il file reale delle ancore Claude e'
+  `backend/fixtures/officina_ancore_reali.json` ed e' ignorato da git.
+- Staging/demo: `VIVERGIA_SEED_MODE=demo` carica solo dati sintetici
+  (caso assoggettato + officine FV demo), escludendo le fixture sotto soglia
+  derivate dai PDF reali. Docker/Render config preparati.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `41 passed`
+- `.venv/bin/python -m pytest -q tests` -> `50 passed`
+- `.venv/bin/python -m backend.stress_cases --cases 10000 --seed 20260801`
+  -> `10000/10000` ok, `0` falliti, `3` blocchi attesi
 
 ## Modello dati
 
@@ -188,6 +201,19 @@ Caso FV esente:
 - `codice_ditta_adm=TOE45001D`
 - `officina_elettrica=True`
 - `regime_fiscale=rinnovabili_uso_esente`
+
+Casi officina FV multi-fascia:
+
+- `20-50 kW`: demo scuola comunale BT, 32.4 kWp DC / 30 kW AC.
+- `50-100 kW`: demo palestra pubblica BT, 86.4 kWp DC / 80 kW AC, accumulo.
+- `100-200 kW`: demo magazzino multiutility MT, 162 kWp DC / 150 kW AC,
+  cabina 250 kVA.
+- `200-500 kW`: demo depuratore consortile MT, 378 kWp DC / 350 kW AC,
+  cabina 630 kVA, accumulo.
+
+Tutti hanno anagrafica accise e letture reali marcate `DA COMPLETARE` nel
+formato fixture; per far girare il motore usano identificativi sintetici e
+letture sintetiche da produzione annua.
 
 I dati anagrafici sono oscurati. Le letture delle sei fixture sotto soglia sono
 letture seed tecniche provvisorie, non dichiarazioni reali.

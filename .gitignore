@@ -28,6 +28,7 @@ Email-*.txt
 # ── Dati applicativi generati ────────────────────────────────
 backend/storage/
 storage/
+backend/fixtures/officina_ancore_reali.json
 *.sqlite
 *.sqlite3
 *.db

@@ -3,7 +3,8 @@ from typing import Dict, Iterable, Optional
 from sqlalchemy.orm import Session
 
 from . import models
-from .config import MOTORE_DOGANE_DIR
+from .config import MOTORE_DOGANE_DIR, SEED_MODE
+from .officina_fixtures import OFFICINA_FV_FIXTURES, fixture_to_seed_case
 from .security import hash_password
 
 import sys
@@ -68,6 +69,16 @@ FV_EXEMPT_ANNUAL_CASE = {
     "ubicazione": "Seed tecnico Vivergia - FV rinnovabile >20 kW uso esente",
     "regime_fiscale": REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
 }
+
+OFFICINA_MULTI_FASCIA_ANNUAL_CASES = [
+    fixture_to_seed_case(fixture, 2025, "ANNO")
+    for fixture in OFFICINA_FV_FIXTURES
+]
+
+OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES = [
+    fixture_to_seed_case(fixture, 2026, "SEM1")
+    for fixture in OFFICINA_FV_FIXTURES
+]
 
 
 UNDER_THRESHOLD_FIXTURES = [
@@ -164,7 +175,7 @@ UNDER_THRESHOLD_FIXTURES = [
 ]
 
 
-SEED_CASES = [SYNTHETIC_ANNUAL_CASE, FV_EXEMPT_ANNUAL_CASE] + [
+LEGACY_UNDER_THRESHOLD_CASES = [
     {
         **fixture,
         "tipo": "FV",
@@ -181,6 +192,26 @@ SEED_CASES = [SYNTHETIC_ANNUAL_CASE, FV_EXEMPT_ANNUAL_CASE] + [
     }
     for fixture in UNDER_THRESHOLD_FIXTURES
 ]
+
+SEED_CASES = [
+    SYNTHETIC_ANNUAL_CASE,
+    FV_EXEMPT_ANNUAL_CASE,
+    *OFFICINA_MULTI_FASCIA_ANNUAL_CASES,
+    *OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES,
+    *LEGACY_UNDER_THRESHOLD_CASES,
+]
+
+DEMO_SEED_CASES = [
+    SYNTHETIC_ANNUAL_CASE,
+    *OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES,
+]
+
+
+def seed_cases_for_mode(mode: Optional[str] = None) -> Iterable[Dict]:
+    selected = (mode or SEED_MODE or "full").strip().lower()
+    if selected in {"demo", "staging"}:
+        return DEMO_SEED_CASES
+    return SEED_CASES
 
 
 def _get_or_create_titolare(session: Session, data: Dict) -> models.Titolare:
@@ -307,17 +338,19 @@ def _ensure_user(session: Session, email: str, ruolo: str, password: str, titola
     return user
 
 
-def seed_initial_data(session: Session) -> None:
+def seed_initial_data(session: Session, mode: Optional[str] = None) -> None:
     _ensure_user(session, SEED_OPERATOR_EMAIL, "operatore", SEED_PASSWORD_OPERATORE)
+    selected_mode = (mode or SEED_MODE or "full").strip().lower()
+    client_case_key = OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES[0]["key"] if selected_mode in {"demo", "staging"} else SYNTHETIC_ANNUAL_CASE["key"]
 
-    for case in SEED_CASES:
+    for case in seed_cases_for_mode(selected_mode):
         titolare = _get_or_create_titolare(session, case)
         impianto = _get_or_create_impianto(session, titolare.id, case)
         _ensure_contatori(session, impianto.id)
         dichiarazione = _get_or_create_dichiarazione(session, titolare.id, impianto.id, case)
         _ensure_letture(session, dichiarazione.id, case["letture"])
 
-        if case["key"] == SYNTHETIC_ANNUAL_CASE["key"]:
+        if case["key"] == client_case_key:
             _ensure_user(session, SEED_CLIENT_EMAIL, "cliente", SEED_PASSWORD_CLIENTE, titolare.id)
 
     session.commit()

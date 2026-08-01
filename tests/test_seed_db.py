@@ -1,7 +1,15 @@
 from backend import models
 from backend.db import SessionLocal, init_db
 from backend.motore_bridge import build_motore_declaration, run_calculation, validation_errors
-from backend.seed import FV_EXEMPT_ANNUAL_CASE, SEED_CASES, SYNTHETIC_ANNUAL_CASE, UNDER_THRESHOLD_FIXTURES, seed_initial_data
+from backend.seed import (
+    FV_EXEMPT_ANNUAL_CASE,
+    OFFICINA_MULTI_FASCIA_ANNUAL_CASES,
+    OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES,
+    SEED_CASES,
+    SYNTHETIC_ANNUAL_CASE,
+    UNDER_THRESHOLD_FIXTURES,
+    seed_initial_data,
+)
 from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
@@ -15,7 +23,7 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
             .filter(models.Titolare.codice_ditta_adm.in_(seed_codes))
             .all()
         )
-        assert len(titolari) == 8
+        assert len(titolari) == len(seed_codes)
 
         under_codes = {case["codice_ditta_adm"] for case in UNDER_THRESHOLD_FIXTURES}
         under_threshold = (
@@ -83,3 +91,21 @@ def test_seed_fase_2_crea_fixture_e_alimenta_motore():
         assert snapshot["classificazione_dogane"] == "rinnovabili_uso_esente"
         assert snapshot["accisa_dovuta_eur"] == 0.0
         assert snapshot["diritto_licenza_eur"] == 0.0
+
+        for case in OFFICINA_MULTI_FASCIA_ANNUAL_CASES + OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES:
+            record = (
+                session.query(models.Dichiarazione)
+                .join(models.Titolare, models.Dichiarazione.titolare_id == models.Titolare.id)
+                .join(models.Impianto, models.Dichiarazione.impianto_id == models.Impianto.id)
+                .filter(models.Titolare.codice_ditta_adm == case["codice_ditta_adm"])
+                .filter(models.Impianto.pod == case["pod"])
+                .filter(models.Dichiarazione.anno_imposta == case["anno_imposta"])
+                .filter(models.Dichiarazione.periodo == case["periodo"])
+                .one()
+            )
+            assert record.impianto.tipo == "FV"
+            assert record.impianto.potenza_kw > 20
+            assert record.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+            snapshot, _, _ = run_calculation(record)
+            assert snapshot["classificazione_dogane"] == "rinnovabili_uso_esente"
+            assert snapshot["accisa_dovuta_eur"] == 0.0

@@ -1,0 +1,38 @@
+{
+  "casi": [
+    {
+      "key": "anchor-demo-da-sostituire",
+      "fascia_kw": "100-200",
+      "ente_edificio": "ENTE/EDIFICIO DA COMPLETARE",
+      "ubicazione": "UBICAZIONE DA COMPLETARE",
+      "potenza_kwp_dc": 150.0,
+      "potenza_kw_ac": 135.0,
+      "produzione_annua_kwh": 180000.0,
+      "connessione": {
+        "tipo": "MT",
+        "tensione": "15 kV / 400 V",
+        "fase": "trifase"
+      },
+      "cabina_trasformatore": {
+        "presente": true,
+        "kva": 250.0
+      },
+      "accumulo": {
+        "presente": false,
+        "kwh": null
+      },
+      "pod": "DA COMPLETARE O PLACEHOLDER",
+      "riferimento_quadri_unifilare": "DA COMPLETARE",
+      "periodo": "ANNO",
+      "anno_imposta": 2025,
+      "regime_fiscale": "rinnovabili_uso_esente",
+      "autoconsumo_ratio_sintetico": 0.40,
+      "campi_non_pubblici": {
+        "letture_mensili_reali": "DA COMPLETARE",
+        "titolare_accise": "DA COMPLETARE",
+        "codice_ditta_adm": "DA COMPLETARE",
+        "licenza_officina": "DA COMPLETARE"
+      }
+    }
+  ]
+}

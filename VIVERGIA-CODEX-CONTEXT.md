@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 20:47 CEST.
+Ultimo aggiornamento: 2026-08-01 23:05 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -192,7 +192,9 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 41 passed.
+  `.venv/bin/python -m pytest -q tests` -> 50 passed;
+  `.venv/bin/python -m backend.stress_cases --cases 10000 --seed 20260801`
+  -> 10000/10000 ok, 0 falliti, 3 blocchi attesi.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -260,6 +262,23 @@ Stato reale:
   `motore-dogane/parametri_fiscali.py`; annuale solo fino al 2025, dal 2026
   solo `SEM1`/`SEM2`. `GET /clienti/{id}/scadenzario` e dashboard cliente
   espongono prossima scadenza + lista senza annuali 2026+.
+- Ingestione casi officina reali preparata: `backend/officina_fixtures.py`
+  definisce fixture multi-fascia `20-50`, `50-100`, `100-200`, `200-500 kW`
+  con BT/MT, cabina/trasformatore, accumulo, POD, riferimento quadri/unifilare,
+  placeholder `DA COMPLETARE` per letture reali e anagrafica accise. Il motore
+  usa letture sintetiche coerenti con produzione annua finche' non arrivano i
+  reali da Claude/ingegnere.
+- Generatore + stress test preparato in `backend/stress_cases.py`: seed
+  deterministico, potenze 5-600 kWp, fasce sotto soglia/20-50/50-100/100-200/
+  200-500/>500, BT/MT, mono/trifase, cabina/trasformatore, accumulo, quota
+  assoggettati, periodi `ANNO`/`SEM1`/`SEM2`, casi limite intenzionali
+  `BLOCCATA`. Le ancore reali Claude si agganciano da
+  `backend/fixtures/officina_ancore_reali.json`, ignorato da git; al run attuale
+  `anchors_loaded=0` perche' non sono ancora state consegnate.
+- Staging/demo predisposto: `Dockerfile`, `.dockerignore`, `render.yaml`,
+  `.env.staging.example`; `VIVERGIA_SEED_MODE=demo` esclude le fixture reali/
+  derivate da PDF e carica solo dati sintetici. Deploy esterno bloccato finche'
+  non esistono repo GitHub privato + credenziali Render/Railway.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare

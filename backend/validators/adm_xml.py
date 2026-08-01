@@ -1,4 +1,5 @@
 from io import BytesIO
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Union
 
@@ -18,6 +19,7 @@ def _source(source: XmlSource):
     return str(source)
 
 
+@lru_cache(maxsize=4)
 def load_energia_elettrica_schema(schema_path: Path = XSD_CORRENTE) -> xmlschema.XMLSchema:
     if not schema_path.exists():
         raise FileNotFoundError(f"Schema ADM non trovato: {schema_path}")

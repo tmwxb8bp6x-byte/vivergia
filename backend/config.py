@@ -11,3 +11,4 @@ CANALE_INVIO_DEFAULT = "spid_cliente" if _CANALE_INVIO_RAW in {"spid_cliente", "
 ALLOW_DEV_AUTH_HEADERS = os.getenv("ALLOW_DEV_AUTH_HEADERS", "false").lower() == "true"
 DEV_HOST = os.getenv("VIVERGIA_DEV_HOST", "127.0.0.1")
 DEV_PORT = int(os.getenv("VIVERGIA_DEV_PORT", "8765"))
+SEED_MODE = os.getenv("VIVERGIA_SEED_MODE", "full").strip().lower()

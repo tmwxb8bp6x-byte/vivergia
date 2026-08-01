@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: vivergia-dogane-staging
+    env: docker
+    plan: starter
+    autoDeploy: false
+    healthCheckPath: /health
+    envVars:
+      - key: VIVERGIA_SEED_MODE
+        value: demo
+      - key: CANALE_INVIO
+        value: manuale
+      - key: VIVERGIA_STORAGE_DIR
+        value: /app/storage
+      - key: VIVERGIA_DATABASE_URL
+        value: sqlite:////app/storage/vivergia_staging.sqlite3
+      - key: ALLOW_DEV_AUTH_HEADERS
+        value: "false"

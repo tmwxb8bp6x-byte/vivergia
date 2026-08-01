@@ -1,0 +1,41 @@
+from backend.stress_cases import (
+    generate_stress_cases,
+    run_stress_test,
+)
+
+
+def test_generatore_stress_deterministico_copre_fasce_periodi_e_casi_limite():
+    cases = generate_stress_cases(120, seed=20260801)
+
+    assert [case.key for case in cases[:6]] == [
+        "edge-potenza-esatta-20",
+        "edge-produzione-zero",
+        "edge-immessa-maggiore-prodotta",
+        "edge-mesi-mancanti",
+        "edge-valori-estremi-600kwp",
+        "edge-accumulo-senza-produzione",
+    ]
+    assert {case.hardware.fascia_kw for case in cases} >= {
+        "sotto_soglia",
+        "20-50",
+        "50-100",
+        "100-200",
+        "200-500",
+        ">500",
+    }
+    assert {case.periodo for case in cases} == {"ANNO", "SEM1", "SEM2"}
+    assert any(case.regime_fiscale == "assoggettato" for case in cases)
+
+
+def test_stress_runner_verifica_motore_xml_invarianti_e_blocchi(tmp_path):
+    report = run_stress_test(180, seed=20260801, xml_dir=tmp_path)
+
+    assert report.generated_cases == 180
+    assert report.failed == 0
+    assert report.ok_totale == 180
+    assert report.blocked_attesi >= 3
+    assert report.annual_xml_validated > 0
+    assert report.semestrale_xml_provvisorio > 0
+    assert report.fv_esente_ok > 0
+    assert report.assoggettati_ok > 0
+    assert report.sotto_soglia_non_dovuta > 0
