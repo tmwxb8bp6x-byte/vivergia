@@ -15,6 +15,7 @@ if str(MOTORE_DOGANE_DIR) not in sys.path:
 from calcolo import calcola  # noqa: E402
 from genera import genera_pdf, genera_xml  # noqa: E402
 from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, Titolare  # noqa: E402
+from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
 
 
 def _period_months(periodo: str) -> List[int]:
@@ -39,6 +40,8 @@ def build_motore_declaration(record: models.Dichiarazione) -> Dichiarazione:
         ubicazione=record.impianto.ubicazione,
         data_attivazione=record.impianto.data_attivazione,
         regime=record.impianto.regime,
+        fonte=record.impianto.tipo,
+        regime_fiscale=record.impianto.regime_fiscale,
     )
     contatori = [
         Contatore(matricola=c.matricola, tipo=c.tipo)
@@ -56,6 +59,7 @@ def build_motore_declaration(record: models.Dichiarazione) -> Dichiarazione:
         mesi=letture,
         periodo=record.periodo,
         acconti_versati_eur=record.acconti_versati_eur,
+        regime_fiscale=record.regime_fiscale or record.impianto.regime_fiscale,
     )
 
 
@@ -78,13 +82,22 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
     if not obbligo_officina:
         quota_esente = declaration.tot_autoconsumo
         diritto = 0
+    elif declaration.regime_fiscale_effettivo == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        quota_esente = declaration.tot_autoconsumo
+        diritto = 0
 
     result = calcola(declaration, quota_esente_kwh=quota_esente, diritto_licenza_eur=diritto)
     snapshot = dataclasses.asdict(result)
     snapshot["a_debito"] = result.a_debito
     snapshot["obbligo_officina"] = obbligo_officina
-    snapshot["classificazione_dogane"] = "officina_elettrica_accise" if obbligo_officina else "sotto_soglia_non_dovuta"
+    if not obbligo_officina:
+        snapshot["classificazione_dogane"] = "sotto_soglia_non_dovuta"
+    elif result.regime_fiscale == REGIME_FISCALE_ASSOGGETTATO:
+        snapshot["classificazione_dogane"] = "officina_elettrica_assoggettata"
+    else:
+        snapshot["classificazione_dogane"] = "rinnovabili_uso_esente"
     snapshot["canale_invio"] = record.canale_invio
+    snapshot["regime_fiscale"] = result.regime_fiscale
 
     pdf_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}.pdf")
     genera_pdf(declaration, result, str(storage.path(pdf_ref)))

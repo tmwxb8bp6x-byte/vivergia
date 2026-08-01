@@ -1,6 +1,6 @@
 # Vivergia - Runbook Dogane: stato fasi
 
-Ultimo aggiornamento: 2026-08-01 19:09 CEST.
+Ultimo aggiornamento: 2026-08-01 19:32 CEST.
 
 ## FASE 0 - Orientamento e baseline
 
@@ -119,8 +119,9 @@ Cosa e' cambiato:
 - Seed Fase 2:
   - 6 fixture sotto soglia: Dossena, Nata/Natalino, Vercelli,
     Zoagli/Cammarata, Teatro, Scali;
-  - 1 caso sintetico >20 kW annuale: `SINTETICO - Officina FV 45 kW annuale`,
-    `periodo=ANNO`, `potenza_kw=45.0`.
+  - 1 caso sintetico >20 kW annuale ora classificato `assoggettato`:
+    `SINTETICO - Officina assoggettata 45 kW annuale`, `periodo=ANNO`,
+    `potenza_kw=45.0`.
 - Le fixture sotto soglia usano dati anagrafici oscurati e letture seed
   tecniche provvisorie, per testare il percorso "nessuna accisa" senza
   versionare pratiche o PDF.
@@ -192,10 +193,11 @@ Cosa e' cambiato:
 
 Mapping XML annuale:
 
-- Ordine elementi da XSD: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`.
-- `A`: produzione totale da contatore produzione.
-- `E`: quota assoggettata/autoconsumo.
+- Ordine elementi da XSD usato ora: `Dich`, `Anno`, `A`, `G` per FV esente;
+  `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q` per assoggettato.
+- `A`: produzione totale.
 - `G`: energia immessa/ceduta in rete.
+- `M`: quota assoggettata per il solo regime `assoggettato`.
 - `P`: liquidazione accisa, capitolo `1411`, articolo `01`, aliquota convertita
   in euro/kWh come richiesto da `decimal1_7`.
 - `Q`: riepilogo saldo accisa per ambito.
@@ -210,11 +212,11 @@ Test:
 
 Validazione XML:
 
-- Caso `SINTETICO - Officina FV 45 kW annuale`:
+- Caso `SINTETICO - Officina assoggettata 45 kW annuale`:
   - XML annuale generato: si';
   - validazione contro `EnergiaElettrica_2021.xsd`: si';
   - root: `EnergiaElettrica`;
-  - ordine elementi validato: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`;
+  - ordine elementi validato: `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q`;
   - regressione: accisa `187.88`, saldo `211.12`.
 - Caso semestrale 2026:
   - XML provvisorio generato;
@@ -258,9 +260,10 @@ Cosa e' cambiato:
 - Sul canale `spid_cliente`, l'operatore non puo' caricare ricevuta e segnare
   inviata una dichiarazione `CONFERMATA`: deve farlo il cliente.
 - Registrati in `backend/riferimenti-adm/README.md` i punti da validare col
-  doganalista: `TipoSogg=L`, `CodAtt=02`, `Cap=1411` / `Art=01`,
-  `CodCat=L219`, diritto licenza in Quadro `Q`, annuale-vs-semestrale 2026,
-  aliquota e diritto licenza placeholder.
+  doganalista: `TipoSogg=L`, `CodAtt=01/02` secondo regime,
+  `Cap=1411` / `Art=01`, `CodCat=L219`, diritto licenza in Quadro `Q` solo
+  per assoggettato, annuale-vs-semestrale 2026, aliquota e diritto licenza
+  placeholder.
 
 Percorso stati verificato:
 
@@ -296,6 +299,63 @@ Domande aperte / gap:
 - Conferma doganalista sui punti tecnici annotati nei riferimenti ADM.
 - Trasmissione S2S reale non attivata senza credenziali, delega, firma e
   formato ricevute.
+
+## Correzione fiscale ADM post Fase 4
+
+Stato: completata.
+
+Fonte applicata:
+
+- `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`.
+- Cache locale ADM in `backend/riferimenti-adm/`, inclusi riferimenti
+  semestrale 2026 e circolare/chiarimenti ADM 20/2026 del 31/07/2026.
+
+Cosa e' cambiato:
+
+- Aggiunti due regimi fiscali: `rinnovabili_uso_esente` e `assoggettato`.
+- Aggiunto `regime_fiscale` su `Impianto` e `Dichiarazione`.
+- Default API: impianto `tipo=FV` con potenza `>20 kW` ->
+  `rinnovabili_uso_esente`.
+- La dichiarazione congela il regime fiscale al momento della creazione.
+- FV rinnovabili uso esente:
+  - accisa `0`;
+  - diritto licenza non inserito come dovuto;
+  - autoconsumo calcolato per differenza `prodotta - ceduta`;
+  - XML annuale validato con soli quadri `A/G`;
+  - niente quadro `L`, niente `M/P` con imposta.
+- Assoggettato:
+  - percorso mantenuto;
+  - logica accisa attuale preservata con aliquota parametrica `12.50 EUR/MWh`;
+  - XML annuale con `A/G/M/P/Q`;
+  - regressione `187.88/211.12` invariata.
+- Sotto soglia `<=20 kW`: resta `sotto_soglia_non_dovuta`, senza XML accise.
+- Codice ditta seed adeguato al formato reale `AAE12345C`: `TOE45000C` per
+  assoggettato e `TOE45001D` per FV esente.
+- Semestrale 2026 resta provvisorio, senza XSD pubblico dedicato.
+- Area cliente e intake aggiornati per parlare di compliance/adempimento, non
+  di imposta da pagare nel caso FV esente.
+
+Test:
+
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`.
+- `.venv/bin/python -m pytest -q tests` -> `30 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend motore-dogane` -> ok.
+
+XML FV esente di esempio:
+
+- `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml`.
+- Validazione contro `EnergiaElettrica_2021.xsd`: si'.
+- Quadri presenti: `A/G`.
+- Accisa: `0.00`.
+
+Domande aperte / gap:
+
+- Diritto licenza `23.24 EUR`: resta `DA_VERIFICARE` e non e' dovuto nel caso
+  FV finche' non confermato.
+- Mapping puntuale `CodCat`, codici attivita' su casi misti/non standard e
+  riepiloghi da validare col doganalista.
+- XSD semestrale 2026 da Area Riservata ADM o inDogana.
 
 ## Prossima fase
 

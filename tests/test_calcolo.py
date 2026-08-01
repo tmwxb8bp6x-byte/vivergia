@@ -7,29 +7,39 @@ sys.path.insert(0, str(MOTORE))
 
 from calcolo import calcola
 from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, Titolare
+from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
 def titolare():
-    return Titolare("00123A45", "Rossi Energia S.r.l.", "01234567890", "01234567890", "ADM Torino")
+    return Titolare("TOE12345C", "Rossi Energia S.r.l.", "01234567890", "01234567890", "ADM Torino")
 
 
-def impianto(potenza=45.0, regime="autoconsumo+cessione"):
-    return Impianto(potenza, "IT001E00123456", "Torino", "15/03/2022", regime)
+def impianto(potenza=45.0, regime="autoconsumo+cessione", tipo="ASSOGGETTATO", regime_fiscale=REGIME_FISCALE_ASSOGGETTATO):
+    return Impianto(potenza, "IT001E00123456", "Torino", "15/03/2022", regime, tipo, regime_fiscale)
 
 
 def mesi_anno(prodotta=1000, immessa=700):
     return [MeseEnergia(i, prodotta, immessa) for i in range(1, 13)]
 
 
-def dichiarazione(periodo="ANNO", mesi=None, acconti=0, potenza=45.0, regime="autoconsumo+cessione"):
+def dichiarazione(
+    periodo="ANNO",
+    mesi=None,
+    acconti=0,
+    potenza=45.0,
+    regime="autoconsumo+cessione",
+    tipo="ASSOGGETTATO",
+    regime_fiscale=REGIME_FISCALE_ASSOGGETTATO,
+):
     return Dichiarazione(
         2025,
         titolare(),
-        impianto(potenza=potenza, regime=regime),
+        impianto(potenza=potenza, regime=regime, tipo=tipo, regime_fiscale=regime_fiscale),
         [Contatore("M1", "produzione")],
         mesi if mesi is not None else mesi_anno(),
         periodo=periodo,
         acconti_versati_eur=acconti,
+        regime_fiscale=regime_fiscale,
     )
 
 
@@ -48,6 +58,17 @@ def test_calcolo_accisa_placeholder():
     r = calcola(dichiarazione())
     assert r.accisa_dovuta_eur == 45.0
     assert r.quota_assoggettata_kwh == 3600.0
+    assert r.regime_fiscale == REGIME_FISCALE_ASSOGGETTATO
+
+
+def test_fv_rinnovabili_uso_esente_accisa_zero():
+    d = dichiarazione(tipo="FV", regime_fiscale=REGIME_FISCALE_RINNOVABILI_USO_ESENTE)
+    r = calcola(d)
+    assert r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+    assert r.accisa_dovuta_eur == 0.0
+    assert r.diritto_licenza_eur == 0.0
+    assert r.quota_assoggettata_kwh == 0.0
+    assert list(r.quadri) == ["A_produzione", "G_energia_ceduta_rete"]
 
 
 def test_saldo_con_acconti():
@@ -91,4 +112,3 @@ def test_blocca_periodo_non_valido():
 def test_sotto_soglia_non_e_blocco_motore():
     d = dichiarazione(potenza=19.5)
     assert d.valida() == []
-

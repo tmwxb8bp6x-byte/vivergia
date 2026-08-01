@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from backend.app import app
 from backend.storage import storage
 from backend.validators.adm_xml import XSD_CORRENTE, is_energia_elettrica_xml_valid
+from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
 ADM_NS = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
@@ -16,14 +17,22 @@ def auth_headers(client, email="operatore@vivergia.local", password="demo-operat
     return {"Authorization": "Bearer " + response.json()["access_token"]}
 
 
-def create_45kw_declaration(client, headers, suffix, periodo="ANNO", acconti=0.0):
+def create_45kw_declaration(
+    client,
+    headers,
+    suffix,
+    periodo="ANNO",
+    acconti=0.0,
+    tipo="ASSOGGETTATO",
+    regime_fiscale=REGIME_FISCALE_ASSOGGETTATO,
+):
     titolare = client.post(
         "/titolari",
         headers=headers,
         json={
             "denominazione": f"SINTETICO XML {suffix}",
             "cf_piva": "12345678901",
-            "codice_ditta_adm": f"TST{suffix:05d}A",
+            "codice_ditta_adm": f"TOE{suffix:05d}C",
             "sede": "Via Fittizia 1, Torino",
             "referente": "Seed XML",
             "email": f"xml{suffix}@vivergia.local",
@@ -38,10 +47,11 @@ def create_45kw_declaration(client, headers, suffix, periodo="ANNO", acconti=0.0
             "titolare_id": titolare.json()["id"],
             "pod": f"IT001EXML{suffix:05d}",
             "potenza_kw": 45.0,
-            "tipo": "FV",
+            "tipo": tipo,
             "ubicazione": "Via Fittizia 1, Torino",
             "data_attivazione": "01/01/2026",
             "officina_elettrica": True,
+            "regime_fiscale": regime_fiscale,
         },
     )
     assert impianto.status_code == 200
@@ -54,6 +64,7 @@ def create_45kw_declaration(client, headers, suffix, periodo="ANNO", acconti=0.0
             "anno_imposta": 2026,
             "periodo": periodo,
             "acconti_versati_eur": acconti,
+            "regime_fiscale": regime_fiscale,
         },
     )
     assert declaration.status_code == 200
@@ -87,7 +98,7 @@ def create_under_threshold_declaration(client, headers, suffix):
         json={
             "denominazione": f"XML sotto soglia {suffix}",
             "cf_piva": "12345678901",
-            "codice_ditta_adm": f"UTS{suffix:05d}A",
+            "codice_ditta_adm": f"TOE{suffix:05d}C",
             "sede": "Via Fixture 2, Genova",
             "referente": "Seed XML",
             "email": f"xml-under{suffix}@vivergia.local",
@@ -139,6 +150,7 @@ def test_annuale_45kw_genera_xml_adm_2021_validato_e_regressione():
         assert body["stato"] == "CALCOLATA"
         assert snapshot["accisa_dovuta_eur"] == 187.88
         assert snapshot["saldo_eur"] == 211.12
+        assert snapshot["regime_fiscale"] == REGIME_FISCALE_ASSOGGETTATO
         assert snapshot["schema_version"] == XSD_CORRENTE.name
         assert snapshot["xml_status"] == "XML_ANNUALE_ADM_VALIDATO"
         assert snapshot["xml_validato"] is True
@@ -150,7 +162,47 @@ def test_annuale_45kw_genera_xml_adm_2021_validato_e_regressione():
         root = tree.getroot()
         assert root.tag == f"{{{ADM_NS}}}EnergiaElettrica"
         element_order = [child.tag.split("}", 1)[-1] for child in root if not callable(child.tag)]
-        assert element_order == ["Dich", "Anno", "A", "E", "G", "P", "Q"]
+        assert element_order == ["Dich", "Anno", "A", "G", "M", "P", "Q"]
+
+
+def test_fv_45kw_rinnovabili_uso_esente_accisa_zero_xml_ag():
+    with TestClient(app) as client:
+        op = auth_headers(client)
+        declaration = create_45kw_declaration(
+            client,
+            op,
+            45201,
+            tipo="FV",
+            regime_fiscale=None,
+        )
+
+        response = client.post(f"/dichiarazioni/{declaration['id']}/calcola", headers=op)
+        assert response.status_code == 200
+        body = response.json()
+        snapshot = body["risultato_snapshot"]
+
+        assert body["stato"] == "CALCOLATA"
+        assert body["regime_fiscale"] == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+        assert snapshot["classificazione_dogane"] == "rinnovabili_uso_esente"
+        assert snapshot["regime_fiscale"] == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+        assert snapshot["accisa_dovuta_eur"] == 0.0
+        assert snapshot["diritto_licenza_eur"] == 0.0
+        assert snapshot["saldo_eur"] == 0.0
+        assert snapshot["quota_assoggettata_kwh"] == 0.0
+        assert list(snapshot["quadri"]) == ["A_produzione", "G_energia_ceduta_rete"]
+        assert snapshot["xml_status"] == "XML_ANNUALE_ADM_VALIDATO"
+        assert is_energia_elettrica_xml_valid(storage.path(body["xml_ref"]))
+
+        tree = ET.parse(storage.path(body["xml_ref"]))
+        root = tree.getroot()
+        element_order = [child.tag.split("}", 1)[-1] for child in root if not callable(child.tag)]
+        assert element_order == ["Dich", "Anno", "A", "G"]
+        tags = [element.tag.split("}", 1)[-1] for element in root.iter() if not callable(element.tag)]
+        assert "L" not in tags
+        assert "M" not in tags
+        assert "P" not in tags
+        assert "Q" not in tags
+        assert root.find(f"{{{ADM_NS}}}Dich/{{{ADM_NS}}}CodAtt").text == "01"
 
 
 def test_sotto_soglia_non_genera_xml_accise_spurio():

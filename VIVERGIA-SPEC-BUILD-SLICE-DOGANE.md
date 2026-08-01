@@ -5,6 +5,7 @@ _Brief operativo da eseguire in terminale (Claude Code / Codex). Obiettivo: tras
 1. Prima di scrivere codice, leggi (sono già nel repo/Drive Vivergia):
    - `VIVERGIA-REGOLE.md` (le 7 regole ferme)
    - `VIVERGIA-CODEX-CONTEXT.md` (stato, vincoli, dati mancanti)
+   - `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md` (correzione fiscale FV esente / assoggettato)
    - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md` (adapter sostituibili, stati pratica)
    - il codice esistente in `motore-dogane/` (`modello.py`, `calcolo.py`, `genera.py`, `test_calcolo.py`)
 2. **Riusa il motore esistente**: NON riscrivere il calcolo. Il backend è un guscio attorno a `motore-dogane`.
@@ -17,7 +18,7 @@ Principio legale di partenza: **il cliente resta il dichiarante**. Vivergia prep
 ## 2. Regole non negoziabili
 - Vivergia è software, non studio tecnico: non firma, non emette parcelle.
 - Dogane = Regime B amministrativo: nessuna firma d'albo richiesta.
-- Parametri fiscali (aliquota, diritto licenza, esenzione autoconsumo) **parametrici**, mai hardcoded: unica fonte in `parametri_fiscali.py`, marcati PLACEHOLDER fino a conferma del doganalista.
+- Parametri fiscali e regimi (`rinnovabili_uso_esente`, `assoggettato`) **parametrici**, mai hardcoded: unica fonte in `parametri_fiscali.py`. FV >20 kW default `rinnovabili_uso_esente`; il diritto licenza resta `DA_VERIFICARE` fino a conferma del doganalista.
 - Arrotondamenti fiscali: `Decimal` con `ROUND_HALF_UP` (già così nel motore).
 - Nessun invio senza **conferma umana** esplicita del cliente.
 - Audit trail su ogni cambio di stato e ogni azione con effetto.
@@ -26,11 +27,11 @@ Principio legale di partenza: **il cliente resta il dichiarante**. Vivergia prep
 ## 3. Cosa esiste già (riusa, non rifare)
 `motore-dogane/`:
 - `modello.py`: dataclass `Titolare`, `Impianto`, `Contatore`, `MeseEnergia`, `Dichiarazione` (con `periodo` ∈ {ANNO, SEM1, SEM2} e `acconti_versati_eur`), e `Dichiarazione.valida()` (soglia 20 kW, coerenza mesi/periodo, immessa ≤ prodotta).
-- `calcolo.py`: `calcola(d, aliquota=12.50, quota_esente_kwh=0.0, diritto_licenza_eur=None) -> RisultatoCalcolo` (autoconsumo, assoggettata, accisa, diritto, acconti, saldo, quadri A/E/G/P/Q, proprietà `a_debito`).
+- `calcolo.py`: `calcola(d, aliquota=12.50, quota_esente_kwh=0.0, diritto_licenza_eur=None) -> RisultatoCalcolo` (autoconsumo, regime fiscale, assoggettata, accisa, diritto, acconti, saldo, quadri A/G per FV esente e A/G/M/P/Q per assoggettato, proprietà `a_debito`).
 - `genera.py`: `genera_xml(...)` annuale ADM `EnergiaElettrica_2021.xsd`
   tramite backend, semestrale 2026 provvisorio etichettato + `genera_pdf(...)`
   (weasyprint).
-- `test_calcolo.py`: 11 test verdi. Mantienili verdi.
+- `test_calcolo.py`: 12 test verdi. Mantienili verdi.
 
 ## 4. Stack (proposto, adattabile)
 - Backend: **Python 3.11 + FastAPI**, con `motore-dogane` importato come package. Crea il backend in una nuova cartella `backend/` accanto a `motore-dogane/`, stesso repo.
@@ -42,10 +43,10 @@ Principio legale di partenza: **il cliente resta il dichiarante**. Vivergia prep
 ## 5. Modello dati (entità principali)
 - **Utente**(id, email, ruolo[cliente|operatore], hash_pw, titolare_id?)
 - **Titolare**(id, denominazione, cf_piva, codice_ditta_adm, sede, referente, email) — intestatario della licenza officina.
-- **Impianto**(id, titolare_id, POD, potenza_kw, tipo, ubicazione, data_attivazione, officina_elettrica[bool])
+- **Impianto**(id, titolare_id, POD, potenza_kw, tipo, regime_fiscale[rinnovabili_uso_esente|assoggettato], ubicazione, data_attivazione, officina_elettrica[bool])
 - **Contatore**(id, impianto_id, matricola, tipo[M1|M2|generale], note)
 - **LetturaMese**(id, dichiarazione_id, mese[1-12], prodotta_kwh, immessa_kwh) — autoconsumo derivato = prodotta − immessa.
-- **Dichiarazione**(id, titolare_id, impianto_id, anno_imposta, periodo[ANNO|SEM1|SEM2], acconti_versati_eur, stato, canale_invio[spid_cliente|s2s], risultato_snapshot[json], pdf_ref, xml_ref, protocollo_adm, ricevuta_ref, created_at, updated_at)
+- **Dichiarazione**(id, titolare_id, impianto_id, anno_imposta, periodo[ANNO|SEM1|SEM2], regime_fiscale[rinnovabili_uso_esente|assoggettato], acconti_versati_eur, stato, canale_invio[spid_cliente|s2s], risultato_snapshot[json], pdf_ref, xml_ref, protocollo_adm, ricevuta_ref, created_at, updated_at)
 - **ValidazioneBloccante**(id, dichiarazione_id, tipo, messaggio, risolta[bool]) — per lo stato BLOCCATA (dati mancanti, incoerenze).
 - **AuditEvent**(id, entita, entita_id, azione, attore_utente_id, timestamp, payload_json)
 
@@ -91,12 +92,15 @@ inDogana ha **confermato l'esistenza dell'API**: progetta l'interfaccia API-firs
 ## 9. Parametri fiscali (config unica, placeholder)
 `parametri_fiscali.py`:
 ```python
-# PLACEHOLDER — confermare con doganalista prima del go-live
+# PLACEHOLDER / DA VERIFICARE — confermare con doganalista prima del go-live
+REGIME_FISCALE_RINNOVABILI_USO_ESENTE = "rinnovabili_uso_esente"
+REGIME_FISCALE_ASSOGGETTATO = "assoggettato"
+REGIME_FISCALE_DEFAULT_FV = REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 ALIQUOTA_ACCISA_EUR_MWH = 12.50
-DIRITTO_LICENZA_ANNUO_EUR = 23.24
-ESENZIONE_AUTOCONSUMO_KWH = 0.0   # regime esenzione FV da confermare
+DIRITTO_LICENZA_ANNUO_EUR = 23.24  # DA_VERIFICARE, non dovuto nel caso FV esente
+ESENZIONE_AUTOCONSUMO_KWH = 0.0
 ```
-Il motore prende i parametri da qui; nessun valore fiscale hardcoded altrove. Mostra in dichiarazione la nota "parametri provvisori" finché non confermati.
+Il motore prende i parametri da qui; nessun valore fiscale hardcoded altrove. Mostra in dichiarazione la nota "parametri provvisori / DA VERIFICARE" finché non confermati. Per `rinnovabili_uso_esente` FV: accisa `0`, diritto non inserito come dovuto, quadri A/G, autoconsumo per differenza prodotta-ceduta. Per `assoggettato`: resta la logica M/P/Q con aliquota `0,0125 €/kWh`.
 
 ## 10. Frontend
 Riusa `area-clienti.html` come area cliente reale: dashboard (impianto + "DA FARE ORA" con scadenza), apertura dichiarazione (3 step: dati → calcolo → conferma), archivio. Sostituisci l'oggetto `pratiche` finto con chiamate all'API. Mostra sempre saldo a debito/credito e la nota parametri provvisori.
@@ -105,7 +109,8 @@ Riusa `area-clienti.html` come area cliente reale: dashboard (impianto + "DA FAR
 Ogni azione con effetto (calcolo, invio al cliente, conferma, invio, esito) scrive un AuditEvent con attore, timestamp, stato prima/dopo. Esposto in `GET /dichiarazioni/{id}/audit`.
 
 ## 12. Test / criteri di "fatto"
-- I 11 test del motore restano verdi.
+- I 12 test del motore restano verdi.
+- Test FV rinnovabili uso esente >20 kW: accisa `0`, diritto `0`, quadri A/G, nessun M/P con imposta.
 - Test macchina a stati: una dichiarazione percorre BOZZA→…→INVIATA(spid)→RICEVUTA_OK con audit completo.
 - Test "sotto soglia": impianto ≤20 kW → nessuna accisa dovuta, gestito senza errori (usa le 6 fixture reali residenziali in `schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/`).
 - Test "blocco": dati incoerenti (es. immessa>prodotta) → stato BLOCCATA, non calcola.
@@ -114,7 +119,7 @@ Ogni azione con effetto (calcolo, invio al cliente, conferma, invio, esito) scri
 
 ## 13. Cosa NON fare adesso
 - Non implementare la trasmissione S2S reale (solo stub + interfaccia).
-- Non inventare l'XSD ADM: tieni lo schema bozza dietro un generatore sostituibile.
+- Non inventare l'XSD ADM: usa `EnergiaElettrica_2021.xsd` per l'annuale; semestrale 2026 resta provvisorio finché non arriva lo schema ufficiale.
 - Non hardcodare parametri fiscali.
 - Non far firmare né fatturare nulla a Vivergia.
 - Non costruire il gestionale installatore (fase successiva).

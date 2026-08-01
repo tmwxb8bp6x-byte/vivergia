@@ -1,7 +1,7 @@
 # Vivergia — Motore Dogane (Blocco 1, v0)
 
-Il cuore del beachhead: prende i dati di un impianto e genera la **dichiarazione
-annuale di consumo di energia elettrica** in due forme:
+Il cuore del beachhead: prende i dati di un impianto e genera la dichiarazione
+di consumo di energia elettrica in due forme:
 - **PDF** — copia leggibile che il cliente rivede, conferma e archivia;
 - **XML** — annuale in tracciato ADM `EnergiaElettrica_2021.xsd`; semestrale
   2026 provvisorio finche' non arriva l'XSD specifico.
@@ -17,22 +17,30 @@ Produce `dichiarazione_esempio.pdf` e `dichiarazione_esempio.xml`.
 
 ## File
 - `modello.py` — struttura dati (titolare, impianto, contatori, energia mensile) + validazioni.
-- `calcolo.py` — autoconsumo, accisa, quadri A..Q. **Aliquote/esenzioni = parametri**, da confermare col doganalista.
+- `calcolo.py` — autoconsumo, regimi fiscali, accisa, quadri. **Aliquota
+  assoggettato e diritto licenza = parametri**, diritto da verificare col
+  doganalista.
 - `genera.py` — generazione XML (tracciato) e PDF (weasyprint).
-- Annuale: root `EnergiaElettrica`, quadri `A/E/G/P/Q`, validabile contro
+- Annuale FV esente: root `EnergiaElettrica`, quadri `A/G`, validabile contro
+  `backend/schema/EnergiaElettrica_2021.xsd` dal backend.
+- Annuale assoggettato: root `EnergiaElettrica`, quadri `A/G/M/P/Q`, validabile contro
   `backend/schema/EnergiaElettrica_2021.xsd` dal backend.
 - Sotto soglia: il backend non genera XML accise.
 - Semestrale 2026: XML provvisorio etichettato, non validato contro XSD 2021.
-- `main.py` — demo con un impianto 45 kW.
+- `main.py` — demo con un impianto FV 45 kW in regime rinnovabili uso esente.
 
 ## Cosa è REALE e cosa è da agganciare
 REALE e funzionante ora:
 - pipeline dati -> calcolo -> PDF + XML annuale ADM validato dal backend, con
   validazioni.
+- FV >20 kW default `rinnovabili_uso_esente`: accisa `0`, diritto licenza non
+  inserito come dovuto.
+- Percorso `assoggettato` mantenuto: fixture 45 kW con regressione
+  `187.88/211.12`.
 
 Da agganciare (serve un input esterno, NON riscrittura):
 - [ ] **XSD semestrale 2026** da Area Riservata ADM o da inDogana.
-- [ ] **Regime accise FV** (aliquota + esenzione autoconsumo) → dal doganalista.
+- [ ] **Diritto licenza e mapping codici/quadri** → dal doganalista.
 - [ ] **Import dati** da GSE/DSO/contatori (oggi inseriti a mano nella demo).
 - [ ] **Area clienti** web + onboarding attorno a questo motore (prossimo blocco).
 - [ ] **Invio**: hand-off al portale ADM col SPID del cliente (o S2S) — chiavi reali lato Vivergia/cliente.

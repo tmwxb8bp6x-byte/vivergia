@@ -46,6 +46,13 @@ Funzionante in locale:
   - modifiche, letture e ricalcolo sono bloccati dopo l'invio al cliente;
   - sul canale `spid_cliente` solo il cliente puo' segnare l'invio/caricare la
     ricevuta partendo da `CONFERMATA`.
+- Correzione fiscale ADM:
+  - impianto e dichiarazione hanno `regime_fiscale`;
+  - regimi ammessi: `rinnovabili_uso_esente`, `assoggettato`;
+  - default `tipo=FV` e potenza `>20 kW`: `rinnovabili_uso_esente`;
+  - FV esente: accisa `0`, diritto licenza non inserito come dovuto, XML
+    annuale con soli quadri `A/G`;
+  - assoggettato: percorso mantenuto con regressione numerica invariata.
 
 ## Regola legale
 
@@ -90,7 +97,7 @@ cd /Users/lorisflorio/Documents/Vivergia
 
 Copertura attuale:
 
-- 11 test motore/calcolo.
+- 12 test motore/calcolo.
 - Auth obbligatoria sugli endpoint protetti.
 - Login token Bearer.
 - Intake Dogane end-to-end con PDF/XML scaricabili.
@@ -110,11 +117,13 @@ Copertura attuale:
 - Fase 4 stati/audit: percorso SPID completo con audit ordinato, blocco
   `immessa > prodotta`, riapertura `BLOCCATA -> BOZZA`, guardie contro salti di
   stato e modifiche dopo revisione.
+- Correzione fiscale: FV `45 kW` `rinnovabili_uso_esente` con accisa `0` e XML
+  annuale `A/G`; assoggettato `45 kW` con regressione `187.88/211.12`.
 
 Ultima verifica:
 
-- `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`
-- `.venv/bin/python -m pytest -q tests` -> `28 passed`
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
+- `.venv/bin/python -m pytest -q tests` -> `30 passed`
 
 ## Modello dati
 
@@ -123,10 +132,11 @@ Tabelle principali:
 - `utenti`: cliente/operatore, password hash e collegamento opzionale al
   titolare.
 - `titolari`: intestatario/licenza officina, codice ditta ADM, sede e contatti.
-- `impianti`: POD, potenza, ubicazione, regime e flag officina elettrica.
+- `impianti`: POD, potenza, ubicazione, regime tecnico, `regime_fiscale` e
+  flag officina elettrica.
 - `contatori`: M1/M2/generale o contatori tecnici collegati all'impianto.
-- `dichiarazioni`: anno, periodo `ANNO|SEM1|SEM2`, stato, canale invio,
-  snapshot calcolo e riferimenti PDF/XML/ricevuta.
+- `dichiarazioni`: anno, periodo `ANNO|SEM1|SEM2`, `regime_fiscale`, stato,
+  canale invio, snapshot calcolo e riferimenti PDF/XML/ricevuta.
 - `letture_mese`: prodotta/immessa per mese; autoconsumo derivato dal motore.
 - `validazioni_bloccanti`: dati mancanti o incoerenti.
 - `audit_events`: log append-only delle azioni con effetto.
@@ -145,12 +155,23 @@ Fixture sotto soglia:
 - Teatro: 6.0 kW provvisorio, da confermare con OCR/CAD.
 - Scali: 6.3 kW, con divergenza tecnica da conservare come fixture.
 
-Caso accise sintetico:
+Caso accise sintetico assoggettato:
 
-- `SINTETICO - Officina FV 45 kW annuale`
+- `SINTETICO - Officina assoggettata 45 kW annuale`
 - `periodo=ANNO`
 - `potenza_kw=45.0`
+- `codice_ditta_adm=TOE45000C`
 - `officina_elettrica=True`
+- `regime_fiscale=assoggettato`
+
+Caso FV esente:
+
+- `FV ESENTE - Officina rinnovabile 45 kW annuale`
+- `periodo=ANNO`
+- `potenza_kw=45.0`
+- `codice_ditta_adm=TOE45001D`
+- `officina_elettrica=True`
+- `regime_fiscale=rinnovabili_uso_esente`
 
 I dati anagrafici sono oscurati. Le letture delle sei fixture sotto soglia sono
 letture seed tecniche provvisorie, non dichiarazioni reali.
@@ -184,23 +205,31 @@ specifico da Area Riservata ADM o da inDogana.
 Mapping annuale implementato:
 
 - root: `EnergiaElettrica`, namespace ADM.
-- ordine XSD: `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q`.
-- `Dich`: `CodDitta`, `TipoSogg=L`, `CodAtt=02`, comune/provincia/indirizzo
-  ADM placeholder validi per i seed.
+- FV `rinnovabili_uso_esente`: ordine `Dich`, `Anno`, `A`, `G`.
+- Assoggettato: ordine `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q`.
+- `Dich`: `CodDitta`, `TipoSogg=L`, `CodAtt=01` per FV esente e `CodAtt=02`
+  per assoggettato; comune/provincia/indirizzo ADM placeholder validi per i
+  seed.
 - `A`: produzione totale.
-- `E`: quota assoggettata/autoconsumo.
 - `G`: energia immessa/ceduta in rete.
+- `M`: consumi assoggettati, solo per percorso `assoggettato`.
 - `P`: liquidazione accisa con capitolo `1411`, articolo `01`, aliquota
-  convertita in euro/kWh per il tipo `decimal1_7`.
-- `Q`: riepilogo saldo accisa per ambito.
+  convertita in euro/kWh per il tipo `decimal1_7`, solo per `assoggettato`.
+- `Q`: riepilogo saldo accisa per ambito, solo per `assoggettato`.
 
 Nota: gli identificativi ADM del caso sintetico sono ben formati ma fittizi,
 etichettati nello snapshot e in commento XML. Non usarli in invio reale.
 
-Punti da validare col doganalista prima dell'uso reale: `TipoSogg=L`,
-`CodAtt=02`, `Cap=1411` / `Art=01`, `CodCat=L219`, collocazione del diritto di
-licenza nel Quadro `Q`, regime annuale-vs-semestrale 2026, aliquota e diritto
-licenza placeholder.
+Punti da validare col doganalista prima dell'uso reale: `TipoSogg=L`, `CodAtt`
+per i casi misti/non standard, `Cap=1411` / `Art=01`, `CodCat=L219`,
+collocazione del diritto di licenza nei riepiloghi, regime semestrale 2026,
+aliquota assoggettato e diritto licenza `DA VERIFICARE`.
+
+XML FV esente di esempio:
+
+- `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml`
+- validazione contro `EnergiaElettrica_2021.xsd`: ok
+- quadri presenti: `A/G`
 
 ## Macchina a stati
 
@@ -263,13 +292,16 @@ Unica fonte:
 
 `motore-dogane/parametri_fiscali.py`
 
-Valori attuali, non definitivi:
+Valori/regimi attuali:
 
 - `ALIQUOTA_ACCISA_EUR_MWH = 12.50`
-- `DIRITTO_LICENZA_ANNUO_EUR = 23.24`
+- `DIRITTO_LICENZA_ANNUO_EUR = 23.24` con stato `DA_VERIFICARE`
 - `ESENZIONE_AUTOCONSUMO_KWH = 0.0`
+- `REGIME_FISCALE_RINNOVABILI_USO_ESENTE = rinnovabili_uso_esente`
+- `REGIME_FISCALE_ASSOGGETTATO = assoggettato`
 
-Non usare questi valori come go-live senza conferma del doganalista.
+Non inserire il diritto licenza come dovuto nel caso FV finche' non e'
+confermato dal doganalista.
 
 ## Dati mancanti
 
@@ -279,7 +311,8 @@ Non usare questi valori come go-live senza conferma del doganalista.
 - XSD semestrale 2026 da Area Riservata ADM o inDogana.
 - Firma XAdES-BES e gestione delega.
 - Ricevute: formato, webhook o polling.
-- Conferma doganalista su aliquota, diritto licenza, esenzione autoconsumo FV.
+- Conferma doganalista su diritto licenza, mapping codici/quadri e dettaglio
+  semestrale 2026.
 - 1-2 dichiarazioni reali >20 kW per taratura.
 
 ## Nota git

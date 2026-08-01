@@ -64,7 +64,7 @@ def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
         payload = {
             "denominazione": "Intake Energia S.r.l.",
             "cf_piva": "09876543210",
-            "codice_ditta_adm": "INTAKE01",
+            "codice_ditta_adm": "GOE12000C",
             "email": "intake.cliente@vivergia.local",
             "password": "password-intake",
             "sede": "Via Test 10, Genova",
@@ -121,7 +121,7 @@ def test_crud_titolare_operatore():
             json={
                 "denominazione": "CRUD Energia S.r.l.",
                 "cf_piva": "11122233344",
-                "codice_ditta_adm": "CRUD001",
+                "codice_ditta_adm": "SVE12001C",
                 "sede": "Via CRUD 1, Savona",
                 "referente": "Referente iniziale",
                 "email": "crud@vivergia.local",

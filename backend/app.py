@@ -40,9 +40,13 @@ if str(MOTORE_DOGANE_DIR) not in sys.path:
 from parametri_fiscali import (  # noqa: E402
     ALIQUOTA_ACCISA_EUR_MWH,
     DIRITTO_LICENZA_ANNUO_EUR,
+    DIRITTO_LICENZA_STATO,
     ESENZIONE_AUTOCONSUMO_KWH,
     NOTA_PARAMETRI_FISCALI,
     PARAMETRI_FISCALI_PLACEHOLDER,
+    REGIME_FISCALE_ASSOGGETTATO,
+    REGIME_FISCALE_DEFAULT_FV,
+    REGIMI_FISCALI,
 )
 
 
@@ -58,6 +62,20 @@ def period_months(periodo: str) -> List[int]:
     if periodo == "SEM2":
         return list(range(7, 13))
     return list(range(1, 13))
+
+
+def default_regime_fiscale(tipo: str, potenza_kw: float) -> str:
+    if (tipo or "").upper() == "FV" and potenza_kw > 20:
+        return REGIME_FISCALE_DEFAULT_FV
+    return REGIME_FISCALE_ASSOGGETTATO
+
+
+def ensure_regime_fiscale(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    if value not in REGIMI_FISCALI:
+        raise HTTPException(status_code=422, detail="Regime fiscale non valido.")
+    return value
 
 
 def startup_db() -> None:
@@ -140,6 +158,7 @@ def declaration_payload(record: models.Dichiarazione) -> Dict[str, Any]:
         "acconti_versati_eur": record.acconti_versati_eur,
         "stato": "BLOCCATA" if blocking_open(record) else record.stato,
         "canale_invio": record.canale_invio,
+        "regime_fiscale": record.regime_fiscale,
         "risultato_snapshot": parse_snapshot(record),
         "pdf_ref": record.pdf_ref,
         "xml_ref": record.xml_ref,
@@ -189,6 +208,7 @@ def impianto_payload(impianto: models.Impianto) -> Dict[str, Any]:
         "data_attivazione": impianto.data_attivazione,
         "officina_elettrica": impianto.officina_elettrica,
         "regime": impianto.regime,
+        "regime_fiscale": impianto.regime_fiscale,
     }
 
 
@@ -260,7 +280,10 @@ def parametri_fiscali():
     return {
         "aliquota_accisa_eur_mwh": float(ALIQUOTA_ACCISA_EUR_MWH),
         "diritto_licenza_annuo_eur": float(DIRITTO_LICENZA_ANNUO_EUR),
+        "diritto_licenza_stato": DIRITTO_LICENZA_STATO,
         "esenzione_autoconsumo_kwh": float(ESENZIONE_AUTOCONSUMO_KWH),
+        "regimi_fiscali": list(REGIMI_FISCALI),
+        "regime_fiscale_default_fv": REGIME_FISCALE_DEFAULT_FV,
         "placeholder": PARAMETRI_FISCALI_PLACEHOLDER,
         "nota": NOTA_PARAMETRI_FISCALI,
     }
@@ -331,6 +354,7 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         raise HTTPException(status_code=422, detail="Periodo non valido.")
     if session.query(models.Utente).filter(models.Utente.email == payload.email).first():
         raise HTTPException(status_code=409, detail="Email gia' registrata.")
+    regime_fiscale = ensure_regime_fiscale(payload.regime_fiscale) or default_regime_fiscale("FV", payload.potenza_kw)
 
     titolare = models.Titolare(
         denominazione=payload.denominazione,
@@ -362,6 +386,7 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         data_attivazione=payload.data_attivazione,
         officina_elettrica=payload.potenza_kw > 20,
         regime="autoconsumo+cessione",
+        regime_fiscale=regime_fiscale,
     )
     session.add(impianto)
     session.flush()
@@ -374,6 +399,7 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         acconti_versati_eur=payload.acconti_versati_eur,
         stato="BOZZA",
         canale_invio="spid_cliente",
+        regime_fiscale=regime_fiscale,
     )
     session.add(dichiarazione)
     session.flush()
@@ -541,6 +567,10 @@ def create_impianto(
     require_role(user, {"operatore"})
     get_record(session, models.Titolare, payload.titolare_id)
     data = schema_data(payload)
+    data["regime_fiscale"] = ensure_regime_fiscale(data.get("regime_fiscale")) or default_regime_fiscale(
+        data.get("tipo", "FV"),
+        data["potenza_kw"],
+    )
     item = models.Impianto(**data)
     session.add(item)
     session.flush()
@@ -562,6 +592,8 @@ def update_impianto(
     data = {k: v for k, v in schema_data(payload).items() if v is not None}
     if "titolare_id" in data:
         get_record(session, models.Titolare, data["titolare_id"])
+    if "regime_fiscale" in data:
+        ensure_regime_fiscale(data["regime_fiscale"])
     before = impianto_payload(item)
     for key, value in data.items():
         setattr(item, key, value)
@@ -678,8 +710,9 @@ def create_dichiarazione(
     if payload.periodo not in {"ANNO", "SEM1", "SEM2"}:
         raise HTTPException(status_code=422, detail="Periodo non valido.")
     get_record(session, models.Titolare, payload.titolare_id)
-    get_record(session, models.Impianto, payload.impianto_id)
+    impianto = get_record(session, models.Impianto, payload.impianto_id)
     data = schema_data(payload)
+    data["regime_fiscale"] = ensure_regime_fiscale(data.get("regime_fiscale")) or impianto.regime_fiscale
     item = models.Dichiarazione(**data)
     session.add(item)
     session.flush()
@@ -718,6 +751,8 @@ def update_dichiarazione(
     data = {k: v for k, v in schema_data(payload).items() if v is not None}
     if "periodo" in data and data["periodo"] not in {"ANNO", "SEM1", "SEM2"}:
         raise HTTPException(status_code=422, detail="Periodo non valido.")
+    if "regime_fiscale" in data:
+        ensure_regime_fiscale(data["regime_fiscale"])
     before = declaration_payload(record)
     for key, value in data.items():
         setattr(record, key, value)

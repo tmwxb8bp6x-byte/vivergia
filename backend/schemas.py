@@ -32,6 +32,7 @@ class ImpiantoCreate(BaseModel):
     data_attivazione: str
     officina_elettrica: bool = True
     regime: str = "autoconsumo+cessione"
+    regime_fiscale: Optional[str] = None
 
 
 class ImpiantoUpdate(BaseModel):
@@ -43,6 +44,7 @@ class ImpiantoUpdate(BaseModel):
     data_attivazione: Optional[str] = None
     officina_elettrica: Optional[bool] = None
     regime: Optional[str] = None
+    regime_fiscale: Optional[str] = None
 
 
 class ContatoreCreate(BaseModel):
@@ -66,6 +68,7 @@ class DichiarazioneCreate(BaseModel):
     periodo: str = "ANNO"
     acconti_versati_eur: float = 0.0
     canale_invio: str = "spid_cliente"
+    regime_fiscale: Optional[str] = None
 
 
 class DichiarazioneUpdate(BaseModel):
@@ -73,6 +76,7 @@ class DichiarazioneUpdate(BaseModel):
     periodo: Optional[str] = None
     acconti_versati_eur: Optional[float] = None
     canale_invio: Optional[str] = None
+    regime_fiscale: Optional[str] = None
 
 
 class LetturaMeseInput(BaseModel):
@@ -122,6 +126,7 @@ class DoganeIntakeInput(BaseModel):
     prodotta_kwh: float
     immessa_kwh: float
     acconti_versati_eur: float = 0.0
+    regime_fiscale: Optional[str] = None
 
 
 class APIMessage(BaseModel):

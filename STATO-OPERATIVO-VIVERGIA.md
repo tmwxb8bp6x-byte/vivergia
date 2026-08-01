@@ -1,6 +1,6 @@
 # Stato operativo Vivergia
 
-Ultimo aggiornamento: 2026-08-01 19:09 CEST.
+Ultimo aggiornamento: 2026-08-01 19:32 CEST.
 
 ## Decisioni ferme
 
@@ -42,8 +42,8 @@ Ultimo aggiornamento: 2026-08-01 19:09 CEST.
   - intake cliente: `http://127.0.0.1:8765/beachhead-dogane.html`
   - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
-    `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-    `.venv/bin/python -m pytest -q tests` -> 28 passed.
+    `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
+    `.venv/bin/python -m pytest -q tests` -> 30 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
@@ -67,7 +67,11 @@ Ultimo aggiornamento: 2026-08-01 19:09 CEST.
     `stato_prima/stato_dopo`, percorso SPID completo testato fino a
     `RICEVUTA_OK`, guardie contro modifiche/ricalcoli dopo revisione e cliente
     obbligatorio per segnare l'invio SPID.
-- Gestionale installatori AI-first:
+  - Correzione fiscale ADM completata: due regimi
+    `rinnovabili_uso_esente` e `assoggettato`; FV >20 kW default esente con
+    accisa `0` e soli quadri `A/G`; assoggettato mantenuto con regressione
+    `187.88/211.12`; sotto soglia `<=20 kW` resta non dovuta.
+  - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,
     documenti mancanti, AI vocale, sopralluogo offline, foto/allegati, misure,

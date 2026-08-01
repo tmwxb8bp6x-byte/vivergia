@@ -38,15 +38,33 @@ di compilazione piu' recente.
 Serve inoltre recuperare l'XSD semestrale 2026 da Area Riservata ADM o da
 inDogana.
 
+## Correzione fiscale applicata
+
+Riferimento locale: `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`, basato sui
+documenti ADM in questa cache, incluse istruzioni annuali EE 2025, istruzioni
+officine semestrale 2026, determinazioni 217477/217479-RU del 09/04/2026 e
+circolare ADM 20/2026 del 31/07/2026.
+
+Regole implementate:
+
+- FV >20 kW in uso proprio: `rinnovabili_uso_esente`.
+- Accisa FV esente: `0`.
+- XML annuale FV esente: quadri `A` e `G`; niente `L`, niente `M/P` con
+  imposta.
+- Autoconsumo FV: per differenza `prodotta - ceduta`.
+- Assoggettato: percorso separato mantenuto con `M/P/Q` e aliquota parametrica.
+- Codice ditta placeholder adeguato al formato `AAE12345C`
+  (`TOE45000C`, `TOE45001D` nei seed).
+- Semestrale 2026: modello provvisorio, senza XSD pubblico 2026.
+
 ## Da validare col doganalista
 
-Punti tecnici oggi usati per generare un XML annuale valido contro lo XSD 2021,
-ma da confermare prima di qualunque uso reale:
+Punti tecnici ancora da confermare prima di qualunque uso reale:
 
 - `TipoSogg=L`.
-- `CodAtt=02`.
+- `CodAtt=01/02` nei casi misti o non standard.
 - `Cap=1411` / `Art=01`.
 - `CodCat=L219` come placeholder di test.
-- Collocazione del diritto di licenza nel Quadro `Q`.
-- Regime annuale vs semestrale 2026 e relativo tracciato.
-- Aliquota accisa e diritto licenza: restano parametri placeholder.
+- Collocazione del diritto di licenza nei riepiloghi, se dovuto.
+- Regime semestrale 2026 e relativo tracciato definitivo.
+- Aliquota assoggettato e diritto licenza: il diritto resta `DA_VERIFICARE`.

@@ -113,7 +113,7 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
         <div class="file" id="pdfFile"><div class="ic pdf">PDF</div><div><div class="t">Dichiarazione (leggi)</div><div class="d">la tua copia da controllare</div></div></div>
         <div class="file" id="xmlFile"><div class="ic xml">XML</div><div><div class="t">File tecnico</div><div class="d">quello che si invia</div></div></div>
       </div>
-      <div class="warnbox">Aliquota e diritto di licenza provvisori (da confermare col doganalista). Il calcolo è reale.</div>
+      <div class="warnbox">Per il FV in regime rinnovabili uso esente l'accisa e' zero; il diritto di licenza resta da verificare col doganalista.</div>
     </div>
     <div class="card">
       <h2>Conferma e invia — in 3 passi</h2>
@@ -136,7 +136,7 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
 </div>
 
 <script>
-var API=new URLSearchParams(location.search).get('api') || (location.protocol.indexOf('http')===0 ? location.origin : 'http://127.0.0.1:8000');
+var API=new URLSearchParams(location.search).get('api') || (location.protocol.indexOf('http')===0 ? location.origin : 'http://127.0.0.1:8765');
 var TITOLARE_ID=+(new URLSearchParams(location.search).get('cliente') || 0);
 var PLABEL={ANNO:'Anno intero',SEM1:'1° semestre',SEM2:'2° semestre'};
 var dashboard=null, cur=null, auth=null;
@@ -145,6 +145,7 @@ function eu(x){return '€'+(+x||0).toLocaleString('it-IT',{minimumFractionDigit
 function kwh(x){return (+x||0).toLocaleString('it-IT');}
 function label(p){return (PLABEL[p.periodo]||p.periodo)+' '+p.anno_imposta;}
 function snapshot(p){return p.risultato_snapshot || {};}
+function regimeLabel(x){return x==='rinnovabili_uso_esente'?'FV rinnovabili uso esente':(x==='assoggettato'?'Assoggettato':'Da classificare');}
 function firstImpianto(){return dashboard && dashboard.impianti.length ? dashboard.impianti[0] : null;}
 function authHeaders(extra){var h=extra||{};if(auth&&auth.access_token)h.Authorization='Bearer '+auth.access_token;return h;}
 function saveAuth(next){auth=next;localStorage.setItem('vivergia_dogane_auth',JSON.stringify(next));}
@@ -170,13 +171,13 @@ function renderDash(){
   var t=dashboard.titolare, imp=firstImpianto();
   document.getElementById('user').innerHTML=t.denominazione+' · <span class="link" onclick="logout()">esci</span>';
   document.getElementById('dRs').textContent=t.denominazione;
-  document.getElementById('dImp').innerHTML=imp?'Impianto FV <b>'+imp.potenza_kw+' kW</b> &nbsp;·&nbsp; POD <b>'+imp.pod+'</b> &nbsp;·&nbsp; '+imp.ubicazione+' &nbsp;·&nbsp; codice ditta <b>'+t.codice_ditta_adm+'</b>':'Nessun impianto collegato.';
+  document.getElementById('dImp').innerHTML=imp?'Impianto '+imp.tipo+' <b>'+imp.potenza_kw+' kW</b> &nbsp;·&nbsp; '+regimeLabel(imp.regime_fiscale)+' &nbsp;·&nbsp; POD <b>'+imp.pod+'</b> &nbsp;·&nbsp; '+imp.ubicazione+' &nbsp;·&nbsp; codice ditta <b>'+t.codice_ditta_adm+'</b>':'Nessun impianto collegato.';
   var statiCliente=['IN_REVISIONE_CLIENTE','CONFERMATA','INVIATA','RICEVUTA_SCARTO'];
   var statiOperatore=['BOZZA','BLOCCATA','CALCOLATA','IN_REVISIONE_CLIENTE','CONFERMATA'];
   var aperte=dashboard.dichiarazioni.filter(function(p){return (auth.user.ruolo==='operatore'?statiOperatore:statiCliente).indexOf(p.stato)>=0;});
   var host=document.getElementById('dDaFare');
   if(aperte.length){
-    host.innerHTML=aperte.map(function(p){var title=p.stato==='BLOCCATA'?'Dichiarazione bloccata':'Dichiarazione '+label(p)+' pronta';var sub=p.stato==='BLOCCATA'?'Serve correggere dati incoerenti prima del calcolo.':'Controlla PDF/XML, conferma i dati e archivia la ricevuta dopo invio PUDM.';return '<div class="cta"><span class="tag">DA FARE ORA · '+p.stato+'</span><h1>'+title+'</h1><div class="sub">'+sub+'</div><button class="btn" onclick="openDich('+p.id+')">Controlla pratica</button></div>';}).join('');
+    host.innerHTML=aperte.map(function(p){var title=p.stato==='BLOCCATA'?'Dichiarazione bloccata':'Adempimento '+label(p)+' pronto';var sub=p.stato==='BLOCCATA'?'Serve correggere dati incoerenti prima del calcolo.':'Controlla PDF/XML, conferma i dati e archivia la ricevuta dopo invio PUDM.';return '<div class="cta"><span class="tag">DA FARE ORA · '+p.stato+'</span><h1>'+title+'</h1><div class="sub">'+sub+'</div><button class="btn" onclick="openDich('+p.id+')">Controlla pratica</button></div>';}).join('');
   }else{
     host.innerHTML='<div class="card"><span class="tag ok">TUTTO IN REGOLA</span><h1>Nessuna dichiarazione in sospeso</h1><div class="sub">Ti avvisiamo noi alla prossima scadenza.</div></div>';
   }
@@ -190,14 +191,15 @@ async function openDich(id){
     p=await ensureReady(p);cur=p;var s=snapshot(cur), imp=cur.impianto;
     if(!s.tot_autoconsumo_kwh){alert('La dichiarazione non e ancora calcolata o non e pronta per il cliente.');return;}
     document.getElementById('xTitle').textContent='Dichiarazione - '+label(cur);
-    document.getElementById('xSub').textContent='Officina '+imp.potenza_kw+' kW · POD '+imp.pod+' · canale '+cur.canale_invio;
+    document.getElementById('xSub').textContent='Officina '+imp.potenza_kw+' kW · '+regimeLabel(s.regime_fiscale||cur.regime_fiscale)+' · POD '+imp.pod+' · canale '+cur.canale_invio;
     document.getElementById('xAutoc').textContent=kwh(s.tot_autoconsumo_kwh);
     document.getElementById('xAccisa').textContent=eu(s.accisa_dovuta_eur);
     document.getElementById('xSaldo').textContent=eu(Math.abs(s.saldo_eur||0));
     var box=document.getElementById('xSaldoBox');box.className='kpi'+((s.saldo_eur||0)>0?' debito':'');
-    document.getElementById('xSaldoL').textContent=(s.saldo_eur||0)>0?'saldo a debito':((s.saldo_eur||0)<0?'saldo a credito':'saldo');
+    var esente=(s.regime_fiscale||cur.regime_fiscale)==='rinnovabili_uso_esente';
+    document.getElementById('xSaldoL').textContent=(s.saldo_eur||0)>0?'saldo a debito':((s.saldo_eur||0)<0?'saldo a credito':(esente?'adempimento senza accisa':'saldo'));
     var st=(s.saldo_eur||0)>0?'Saldo a debito (da versare)':((s.saldo_eur||0)<0?'Saldo a credito':'Saldo'),cl=(s.saldo_eur||0)>0?'debito':'credito';
-    document.getElementById('xLiq').innerHTML='<div class="r"><span>Autoconsumo assoggettato</span><b>'+kwh(s.quota_assoggettata_kwh)+' kWh</b></div><div class="r"><span>Aliquota accisa</span><b>'+eu(s.aliquota_eur_mwh)+'/MWh</b></div><div class="r"><span>Accisa dovuta</span><b>'+eu(s.accisa_dovuta_eur)+'</b></div><div class="r"><span>Diritto di licenza</span><b>'+eu(s.diritto_licenza_eur)+'</b></div><div class="r"><span>Acconti gia versati</span><b>'+eu(s.acconti_versati_eur)+'</b></div><div class="r tot '+cl+'"><span>'+st+'</span><span>'+eu(Math.abs(s.saldo_eur||0))+'</span></div>';
+    document.getElementById('xLiq').innerHTML='<div class="r"><span>Regime fiscale</span><b>'+regimeLabel(s.regime_fiscale||cur.regime_fiscale)+'</b></div><div class="r"><span>Autoconsumo per differenza</span><b>'+kwh(s.tot_autoconsumo_kwh||0)+' kWh</b></div><div class="r"><span>Autoconsumo assoggettato</span><b>'+kwh(s.quota_assoggettata_kwh) +' kWh</b></div><div class="r"><span>Aliquota assoggettato</span><b>'+eu(s.aliquota_eur_mwh)+'/MWh</b></div><div class="r"><span>Accisa dovuta</span><b>'+eu(s.accisa_dovuta_eur)+'</b></div><div class="r"><span>Diritto di licenza</span><b>'+eu(s.diritto_licenza_eur)+' · '+(s.diritto_licenza_stato||'DA VERIFICARE')+'</b></div><div class="r"><span>Acconti gia versati</span><b>'+eu(s.acconti_versati_eur)+'</b></div><div class="r tot '+cl+'"><span>'+st+'</span><span>'+eu(Math.abs(s.saldo_eur||0))+'</span></div>';
     document.getElementById('pdfFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/pdf','dichiarazione-'+cur.id+'.pdf');};
     document.getElementById('xmlFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/xml','dichiarazione-'+cur.id+'.xml');};
     document.getElementById('conf').checked=cur.stato==='CONFERMATA';document.getElementById('send').disabled=cur.stato!=='CONFERMATA';document.getElementById('send').style.display=cur.stato==='INVIATA'?'none':'';

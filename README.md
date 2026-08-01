@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 19:09 CEST.
+Stato aggiornato: 2026-08-01 19:32 CEST.
 
 ## Dogane mini-app reale
 
@@ -42,6 +42,9 @@ Implementato:
 - Fase 4 stati/audit: transizioni dichiarazione centralizzate con guardie,
   audit `stato_prima/stato_dopo` su ogni cambio di stato, blocco modifiche dopo
   invio al cliente, cliente obbligatorio per invio SPID.
+- Correzione fiscale ADM: due regimi `rinnovabili_uso_esente` e
+  `assoggettato`; default FV `>20 kW` esente con accisa `0`, diritto licenza
+  non inserito come dovuto; percorso assoggettato mantenuto.
 
 Verifica:
 
@@ -50,14 +53,16 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `11 passed`; suite completa `28 passed`.
+Ultimo esito: motore `12 passed`; suite completa `30 passed`.
 
 Seed locale:
 
 - Fixture sotto soglia: Dossena, Nata/Natalino, Vercelli, Zoagli/Cammarata,
   Teatro, Scali.
-- Caso sintetico accise: `SINTETICO - Officina FV 45 kW annuale`,
-  `periodo=ANNO`, `potenza_kw=45.0`.
+- Caso sintetico accise: `SINTETICO - Officina assoggettata 45 kW annuale`,
+  `periodo=ANNO`, `potenza_kw=45.0`, codice fittizio `TOE45000C`.
+- Caso FV esente: `FV ESENTE - Officina rinnovabile 45 kW annuale`,
+  `periodo=ANNO`, `potenza_kw=45.0`, accisa `0`.
 - I dati anagrafici sono oscurati; le letture delle fixture sotto soglia sono
   seed tecnici provvisori, non dichiarazioni doganali reali.
 
@@ -83,6 +88,8 @@ Ambiente locale:
   recente.
 - `bozza-vivergia-0.2` e' ritirato per l'annuale. Resta solo il tracciato
   provvisorio semestrale 2026, etichettato.
+- XML annuale FV esente di esempio generato e validato:
+  `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml` con soli quadri `A/G`.
 
 ## Blocchi esterni non inventabili
 
@@ -90,7 +97,8 @@ Ambiente locale:
 - Conferma schema ADM piu' recente via Area Riservata/Toolbox.
 - XSD semestrale 2026 da Area Riservata ADM o da inDogana.
 - Firma XAdES-BES, delega, formato ricevute, webhook/polling.
-- Conferma doganalista su aliquota, diritto licenza ed esenzione FV.
+- Conferma doganalista su diritto licenza, codici/mapping e dettaglio
+  semestrale 2026; l'esenzione FV e' applicata dal riferimento ADM locale.
 - 1-2 dichiarazioni reali di officine `>20 kW` per taratura.
 
 ## Nota git

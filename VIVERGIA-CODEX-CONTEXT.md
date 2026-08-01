@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 19:09 CEST.
+Ultimo aggiornamento: 2026-08-01 19:32 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -170,10 +170,11 @@ Esiste un prototipo funzionante in:
 - `/Users/lorisflorio/Documents/Vivergia/motore-dogane`
 
 File principali:
-- `modello.py`: dataclass per titolare, impianto, contatori, energia mensile e
-  validazioni minime
-- `calcolo.py`: autoconsumo, accisa, diritto licenza e quadri A/E/G/P/Q
-- `genera.py`: generazione XML provvisorio e PDF leggibile
+- `modello.py`: dataclass per titolare, impianto, contatori, energia mensile,
+  regime fiscale e validazioni minime
+- `calcolo.py`: autoconsumo, regime fiscale, accisa, diritto licenza e quadri
+  coerenti per FV esente o assoggettato
+- `genera.py`: generazione XML annuale ADM, semestrale provvisorio e PDF leggibile
 - `main.py`: demo su impianto 45 kW
 
 Stato reale:
@@ -190,8 +191,8 @@ Stato reale:
   Python in `backend/requirements.txt`, librerie native Homebrew
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
-  `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-  `.venv/bin/python -m pytest -q tests` -> 28 passed.
+  `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
+  `.venv/bin/python -m pytest -q tests` -> 30 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -209,11 +210,15 @@ Stato reale:
   nella conversione verso gli oggetti dominio del motore.
 - Seed sotto soglia: Dossena 7.44 kW, Nata/Natalino 6.34 kW, Vercelli 6.56 kW,
   Zoagli/Cammarata 7.04 kW, Teatro 6.0 kW provvisorio, Scali 6.3 kW.
-- Seed accise: `SINTETICO - Officina FV 45 kW annuale`, periodo `ANNO`,
-  potenza `45.0 kW`, regressione annuale `187.88` accisa e `211.12` saldo.
-- Fase 3 completata: l'XML annuale >20 kW usa root ADM `EnergiaElettrica`,
-  ordine `Dich`, `Anno`, `A`, `E`, `G`, `P`, `Q` e valida contro
-  `EnergiaElettrica_2021.xsd`.
+- Seed accise: `SINTETICO - Officina assoggettata 45 kW annuale`, periodo
+  `ANNO`, potenza `45.0 kW`, codice fittizio `TOE45000C`, regressione annuale
+  `187.88` accisa e `211.12` saldo.
+- Seed FV esente: `FV ESENTE - Officina rinnovabile 45 kW annuale`, periodo
+  `ANNO`, potenza `45.0 kW`, codice fittizio `TOE45001D`, accisa `0`.
+- Fase 3 completata: l'XML annuale >20 kW usa root ADM `EnergiaElettrica`;
+  per FV esente produce `Dich`, `Anno`, `A`, `G`, mentre il percorso
+  assoggettato produce `Dich`, `Anno`, `A`, `G`, `M`, `P`, `Q`. L'annuale
+  valida contro `EnergiaElettrica_2021.xsd`.
 - `bozza-vivergia-0.2` e' ritirato per l'annuale.
 - Sotto soglia `<=20 kW`: classificazione `sotto_soglia_non_dovuta`, PDF si',
   XML accise no.
@@ -224,6 +229,15 @@ Stato reale:
   `BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`
   coperto da test, guardie contro salti di stato, ricalcoli/modifiche dopo
   revisione e invio SPID segnabile solo dal cliente.
+- Correzione fiscale ADM completata da `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`:
+  regimi `rinnovabili_uso_esente` e `assoggettato`; FV >20 kW default esente,
+  accisa `0`, diritto licenza non inserito come dovuto, XML annuale con soli
+  quadri `A/G`; assoggettato mantenuto con regressione `187.88/211.12`.
+- Seed aggiornati: `SINTETICO - Officina assoggettata 45 kW annuale`
+  (`TOE45000C`) e `FV ESENTE - Officina rinnovabile 45 kW annuale`
+  (`TOE45001D`).
+- XML FV esente di esempio generato e validato:
+  `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml`.
 - invio SPID manuale implementato come conferma + caricamento ricevuta; invio
   S2S reale non implementato: resta da definire con inDogana/doganalista.
 
@@ -463,7 +477,8 @@ Insun:
 Non risultano letti o confermati:
 - schema tecnico ADM successivo al 2024 tramite Area Riservata/Toolbox
 - XSD semestrale 2026 da Area Riservata ADM o da inDogana
-- aliquote e regime esenzione autoconsumo FV per l'anno d'imposta
+- diritto licenza, mapping codici/quadri e dettagli operativi del semestrale
+  2026
 - parere scritto dell'Avv. Rognoni
 - risposte tecniche definitive di inDogana
 - risposte tecniche definitive di Insun

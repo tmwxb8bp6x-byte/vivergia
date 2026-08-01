@@ -16,7 +16,7 @@ def create_case(client, headers, suffix, potenza_kw=45.0, canale_invio="spid_cli
         json={
             "denominazione": f"STATO TEST {suffix}",
             "cf_piva": "12345678901",
-            "codice_ditta_adm": f"STM{suffix:05d}A",
+            "codice_ditta_adm": f"TOE{suffix:05d}C",
             "sede": "Via Stati 1, Genova",
             "referente": "Test Stati",
             "email": f"stati{suffix}@vivergia.local",

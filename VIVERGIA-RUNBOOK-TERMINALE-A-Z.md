@@ -3,14 +3,14 @@ _Come costruire, nell'ordine giusto e con qualità. Questo runbook dà la sequen
 
 ## Principi di lavoro (validi per ogni fase)
 - Lavora a **piccoli commit**, una fase per volta. Non passare alla fase successiva se i test della fase corrente non sono verdi.
-- **Nessun parametro fiscale hardcoded**: unica fonte `parametri_fiscali.py`, valori marcati PLACEHOLDER.
+- **Nessun parametro fiscale hardcoded**: unica fonte `parametri_fiscali.py`, regimi `rinnovabili_uso_esente` / `assoggettato`, diritto licenza `DA_VERIFICARE`.
 - **Ogni cambio di stato** scrive un AuditEvent. Nessun invio senza conferma umana.
 - **Onestà tecnica**: se un dato non è verificabile (es. un file ADM è in area riservata), documenta il gap nel README, non inventarlo.
 - A fine di ogni fase produci: cosa è cambiato, esito dei test, esito validazione XML, domande aperte. Poi **fermati** e aspetta l'ok prima della fase dopo.
 
 ## FASE 0 — Orientamento e baseline
 1. Leggi: `VIVERGIA-SPEC-BUILD-SLICE-DOGANE.md`, `VIVERGIA-REGOLE.md`, `VIVERGIA-CODEX-CONTEXT.md`, `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`, e il codice in `motore-dogane/`.
-2. Esegui i test del motore: `python3 motore-dogane/test_calcolo.py` → devono essere **11/11 verdi**. Questa è la baseline: non rompere questi numeri.
+2. Esegui i test del motore: `python3 motore-dogane/test_calcolo.py` → devono essere verdi. Stato corrente dopo correzione fiscale: **12/12 verdi**. Questa è la baseline: non rompere questi numeri.
 3. Scaffold: crea `backend/` accanto a `motore-dogane/`, venv Python 3.11, dipendenze (`fastapi`, `uvicorn`, `sqlmodel`, `weasyprint`, `xmlschema`, `pytest`, `argon2-cffi`/`passlib`). Commit "scaffold backend".
 
 ## FASE 1 — Schema ufficiale ADM (l'aggancio ai dati veri)
@@ -34,13 +34,20 @@ Commit "riferimenti e schema ADM".
 3. Test: le entità si costruiscono dalle righe DB e alimentano gli oggetti dominio del motore.
 Commit "modello dati + seed".
 
+## Correzione fiscale ADM applicata prima della Fase 5
+Da `VIVERGIA-PARAMETRI-FISCALI-REALI-ADM.md`: FV >20 kW default `rinnovabili_uso_esente`, accisa `0`, diritto licenza non inserito come dovuto, XML annuale con soli quadri A/G e autoconsumo per differenza prodotta-ceduta. Il percorso `assoggettato` resta separato e mantiene la regressione del caso sintetico 45 kW: accisa `187.88`, saldo `211.12`.
+
+Aggiornamento seed: 6 fixture reali sotto soglia, 1 caso sintetico 45 kW `assoggettato` (`TOE45000C`), 1 caso FV 45 kW `rinnovabili_uso_esente` (`TOE45001D`). Il semestrale 2026 resta predisposto e provvisorio finche' non arriva l'XSD ufficiale.
+
 ## FASE 3 — Motore agganciato dietro API
 1. `parametri_fiscali.py` (unica fonte, placeholder etichettati).
 2. `POST /dichiarazioni/{id}/calcola`: costruisci l'oggetto `Dichiarazione` del motore → `calcola(params)` → salva `risultato_snapshot` → genera PDF + XML annuale conforme allo schema corrente → valida l'XML annuale contro `XSD_CORRENTE` (`EnergiaElettrica_2021.xsd`). Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD specifico.
 3. Test di qualità (bloccanti):
    - i casi noti restano identici via API: annuale **accisa €187,88 / saldo €211,12**; semestrale 2026 **€94,50 / saldo €44,50**;
    - l'XML annuale generato **valida** contro `EnergiaElettrica_2021.xsd`;
-   - caso ≤20 kW → **nessuna accisa dovuta**, gestito senza errori.
+   - caso ≤20 kW → **nessuna accisa dovuta**, gestito senza errori;
+   - caso FV >20 kW `rinnovabili_uso_esente` → **accisa 0**, quadri A/G, XML annuale valido contro `EnergiaElettrica_2021.xsd`;
+   - caso 45 kW `assoggettato` → regressione invariata **187.88 / 211.12**.
 Commit "motore agganciato + XML conforme".
 
 ## FASE 4 — Macchina a stati + audit trail

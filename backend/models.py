@@ -6,6 +6,9 @@ from sqlalchemy.orm import relationship
 from .db import Base
 
 
+REGIME_FISCALE_RINNOVABILI_USO_ESENTE = "rinnovabili_uso_esente"
+
+
 class Utente(Base):
     __tablename__ = "utenti"
 
@@ -57,6 +60,7 @@ class Impianto(Base):
     data_attivazione = Column(String, nullable=False)
     officina_elettrica = Column(Boolean, nullable=False, default=True)
     regime = Column(String, nullable=False, default="autoconsumo+cessione")
+    regime_fiscale = Column(String, nullable=False, default=REGIME_FISCALE_RINNOVABILI_USO_ESENTE)
 
     titolare = relationship("Titolare", back_populates="impianti")
     contatori = relationship("Contatore", back_populates="impianto", cascade="all, delete-orphan")
@@ -85,6 +89,7 @@ class Dichiarazione(Base):
     acconti_versati_eur = Column(Float, nullable=False, default=0.0)
     stato = Column(String, nullable=False, default="BOZZA")
     canale_invio = Column(String, nullable=False, default="spid_cliente")
+    regime_fiscale = Column(String, nullable=False, default=REGIME_FISCALE_RINNOVABILI_USO_ESENTE)
     risultato_snapshot = Column(Text, nullable=True)
     pdf_ref = Column(String, nullable=True)
     xml_ref = Column(String, nullable=True)

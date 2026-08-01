@@ -3,7 +3,15 @@ from typing import Dict, Iterable, Optional
 from sqlalchemy.orm import Session
 
 from . import models
+from .config import MOTORE_DOGANE_DIR
 from .security import hash_password
+
+import sys
+
+if str(MOTORE_DOGANE_DIR) not in sys.path:
+    sys.path.insert(0, str(MOTORE_DOGANE_DIR))
+
+from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
 
 
 SEED_OPERATOR_EMAIL = "operatore@vivergia.local"
@@ -14,20 +22,21 @@ SEED_PASSWORD_CLIENTE = "demo-cliente"
 
 SYNTHETIC_ANNUAL_CASE = {
     "key": "sintetico-45kw-annuale",
-    "denominazione": "SINTETICO - Officina FV 45 kW annuale",
+    "denominazione": "SINTETICO - Officina assoggettata 45 kW annuale",
     "cf_piva": "00000000000",
-    "codice_ditta_adm": "SYN45000A",
+    "codice_ditta_adm": "TOE45000C",
     "sede": "Seed tecnico Vivergia - dati non reali",
     "referente": "Seed Vivergia",
     "email": SEED_CLIENT_EMAIL,
     "ufficio_adm": "ADM Seed",
     "pod": "IT001E00SYNTH45",
     "potenza_kw": 45.0,
-    "tipo": "FV",
+    "tipo": "ASSOGGETTATO",
     "ubicazione": "Seed tecnico Vivergia - officina sintetica >20 kW",
     "data_attivazione": "01/01/2026",
     "officina_elettrica": True,
     "regime": "autoconsumo+cessione",
+    "regime_fiscale": REGIME_FISCALE_ASSOGGETTATO,
     "anno_imposta": 2026,
     "periodo": "ANNO",
     "acconti_versati_eur": 0.0,
@@ -45,6 +54,19 @@ SYNTHETIC_ANNUAL_CASE = {
         {"mese": 11, "prodotta_kwh": 2100.0, "immessa_kwh": 1470.0},
         {"mese": 12, "prodotta_kwh": 1500.0, "immessa_kwh": 1050.0},
     ],
+}
+
+
+FV_EXEMPT_ANNUAL_CASE = {
+    **SYNTHETIC_ANNUAL_CASE,
+    "key": "fv-45kw-rinnovabili-uso-esente",
+    "denominazione": "FV ESENTE - Officina rinnovabile 45 kW annuale",
+    "codice_ditta_adm": "TOE45001D",
+    "email": "fixture.fv-esente@vivergia.local",
+    "pod": "IT001E00FVEX45",
+    "tipo": "FV",
+    "ubicazione": "Seed tecnico Vivergia - FV rinnovabile >20 kW uso esente",
+    "regime_fiscale": REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
 }
 
 
@@ -142,12 +164,13 @@ UNDER_THRESHOLD_FIXTURES = [
 ]
 
 
-SEED_CASES = [SYNTHETIC_ANNUAL_CASE] + [
+SEED_CASES = [SYNTHETIC_ANNUAL_CASE, FV_EXEMPT_ANNUAL_CASE] + [
     {
         **fixture,
         "tipo": "FV",
         "officina_elettrica": False,
         "regime": "autoconsumo+cessione",
+        "regime_fiscale": REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
         "anno_imposta": 2026,
         "periodo": "ANNO",
         "acconti_versati_eur": 0.0,
@@ -181,6 +204,7 @@ def _get_or_create_titolare(session: Session, data: Dict) -> models.Titolare:
 def _get_or_create_impianto(session: Session, titolare_id: int, data: Dict) -> models.Impianto:
     item = session.query(models.Impianto).filter(models.Impianto.pod == data["pod"]).first()
     if item:
+        item.regime_fiscale = data["regime_fiscale"]
         return item
     item = models.Impianto(
         titolare_id=titolare_id,
@@ -191,6 +215,7 @@ def _get_or_create_impianto(session: Session, titolare_id: int, data: Dict) -> m
         data_attivazione=data["data_attivazione"],
         officina_elettrica=data["officina_elettrica"],
         regime=data["regime"],
+        regime_fiscale=data["regime_fiscale"],
     )
     session.add(item)
     session.flush()
@@ -230,6 +255,7 @@ def _get_or_create_dichiarazione(session: Session, titolare_id: int, impianto_id
         .first()
     )
     if item:
+        item.regime_fiscale = data["regime_fiscale"]
         return item
     item = models.Dichiarazione(
         titolare_id=titolare_id,
@@ -239,6 +265,7 @@ def _get_or_create_dichiarazione(session: Session, titolare_id: int, impianto_id
         acconti_versati_eur=data["acconti_versati_eur"],
         stato="BOZZA",
         canale_invio="spid_cliente",
+        regime_fiscale=data["regime_fiscale"],
     )
     session.add(item)
     session.flush()

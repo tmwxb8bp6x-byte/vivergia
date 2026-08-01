@@ -13,6 +13,7 @@ from xml.dom import minidom
 
 from modello import Dichiarazione
 from calcolo import RisultatoCalcolo
+from parametri_fiscali import REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
 ADM_NS = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
@@ -101,6 +102,32 @@ def _add_g(parent: ET.Element, d: Dichiarazione) -> None:
     _sub(parent, "Totale", _int_kwh(immessa))
 
 
+def _add_g_per_differenza(parent: ET.Element, d: Dichiarazione) -> None:
+    contatore = ET.SubElement(parent, _qname("Contatore"))
+    immessa = d.tot_immessa
+    _sub(contatore, "Matr", "")
+    _sub(contatore, "Tipo", "A")
+    _sub(contatore, "Id", _pod(d))
+    _sub(contatore, "Kwh", _int_kwh(immessa))
+    _sub(contatore, "LettA", "")
+    _sub(contatore, "LettP", "")
+    _sub(contatore, "DiffLett", "")
+    _sub(contatore, "CostLett", "")
+    _sub(contatore, "CodCat", "L219")
+    _sub(parent, "Totale", _int_kwh(immessa))
+
+
+def _add_m(parent: ET.Element, r: RisultatoCalcolo) -> None:
+    _sub(parent, "Prov", "TO")
+    _sub(parent, "CodCat", "L219")
+    _sub(parent, "Mese", "0")
+    consumi = ET.SubElement(parent, _qname("Consumi"))
+    _sub(consumi, "Progr", "1")
+    _sub(consumi, "QtaUP", "0")
+    _sub(consumi, "NumUt", "1")
+    _sub(consumi, "QtaUC", _int_kwh(r.quota_assoggettata_kwh))
+
+
 def _add_p(parent: ET.Element, r: RisultatoCalcolo) -> None:
     _sub(parent, "Prov", "TO")
     _sub(parent, "Mese", "0")
@@ -148,7 +175,7 @@ def genera_xml_adm_annuale(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> 
     dich = ET.SubElement(root, _qname("Dich"))
     _sub(dich, "CodDitta", _codice_ditta(d))
     _sub(dich, "TipoSogg", "L")
-    _sub(dich, "CodAtt", "02")
+    _sub(dich, "CodAtt", "01" if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE else "02")
     _sub(dich, "ComUffAmm", "Torino")
     _sub(dich, "ProvUffAmm", "TO")
     _sub(dich, "IndUffAmm", "Via Fittizia 1")
@@ -158,13 +185,20 @@ def genera_xml_adm_annuale(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> 
     quadro_a = ET.SubElement(root, _qname("A"))
     _add_contatori_type(quadro_a, _matricola(d, "M1", "M1FITTIZIO"), d.tot_prodotta)
 
-    root.append(ET.Comment("Quadro E: autoconsumo assoggettato da differenza produzione-immessa."))
-    quadro_e = ET.SubElement(root, _qname("E"))
-    _add_contatori_type(quadro_e, _matricola(d, "M1", "M1FITTIZIO"), r.quota_assoggettata_kwh)
-
     root.append(ET.Comment("Quadro G: energia ceduta/immessa in rete."))
     quadro_g = ET.SubElement(root, _qname("G"))
-    _add_g(quadro_g, d)
+    if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        _add_g_per_differenza(quadro_g, d)
+    else:
+        _add_g(quadro_g, d)
+
+    if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        root.append(ET.Comment("Regime rinnovabili uso esente: autoconsumo calcolato per differenza produzione-ceduta; quadro L non richiesto; nessun M/P con imposta."))
+        return _write_pretty(root, path)
+
+    root.append(ET.Comment("Quadro M: consumi assoggettati ad accisa."))
+    quadro_m = ET.SubElement(root, _qname("M"))
+    _add_m(quadro_m, r)
 
     root.append(ET.Comment("Quadro P: liquidazione accisa, aliquota espressa in euro/kWh come richiesto dal tracciato."))
     quadro_p = ET.SubElement(root, _qname("P"))
@@ -224,6 +258,20 @@ def _html_dichiarazione(d: Dichiarazione, r: RisultatoCalcolo) -> str:
         f"<td class='n'>{m.immessa_kwh:,.0f}</td><td class='n'>{m.autoconsumo_kwh:,.0f}</td></tr>"
         for m in d.mesi
     )
+    regime_label = "Rinnovabili uso esente" if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE else "Assoggettato"
+    diritto_label = "Diritto licenza (DA VERIFICARE)" if r.diritto_licenza_eur else "Diritto licenza non inserito come dovuto"
+    liquidazione = (
+        f"Autoconsumo assoggettato: <b>{r.quota_assoggettata_kwh:,.0f} kWh</b> · "
+        f"aliquota <b>€{r.aliquota_eur_mwh:.2f}/MWh</b> → accisa dovuta <b>€{r.accisa_dovuta_eur:,.2f}</b><br>"
+        f"{diritto_label}: <b>€{r.diritto_licenza_eur:.2f}</b>"
+    )
+    if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        liquidazione = (
+            f"Regime fiscale: <b>{regime_label}</b><br>"
+            f"Autoconsumo per differenza prodotta-ceduta: <b>{r.tot_autoconsumo_kwh:,.0f} kWh</b><br>"
+            f"Accisa dovuta: <b>€{r.accisa_dovuta_eur:,.2f}</b><br>"
+            f"{diritto_label}: <b>€{r.diritto_licenza_eur:.2f}</b>"
+        )
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
 @page{{size:A4;margin:16mm}}
 body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#16241d;font-size:10pt}}
@@ -245,7 +293,7 @@ tr:nth-child(even) td{{background:#f5f9f7}}
 <div><h2>Titolare</h2>{d.titolare.ragione_sociale}<br>P.IVA {d.titolare.partita_iva}<br>
 Codice ditta {d.titolare.codice_ditta}<br>{d.titolare.ufficio_adm}</div>
 <div><h2>Impianto</h2>{d.impianto.potenza_kw:.0f} kW · {d.impianto.regime}<br>POD {d.impianto.pod}<br>
-{d.impianto.ubicazione}<br>Attivo dal {d.impianto.data_attivazione}</div>
+{d.impianto.ubicazione}<br>Regime fiscale: {regime_label}<br>Attivo dal {d.impianto.data_attivazione}</div>
 </div>
 <h2>Energia (kWh)</h2>
 <table><tr><th>Mese</th><th class="n">Prodotta</th><th class="n">Immessa in rete</th><th class="n">Autoconsumo</th></tr>
@@ -254,9 +302,7 @@ Codice ditta {d.titolare.codice_ditta}<br>{d.titolare.ufficio_adm}</div>
 <td class="n">{r.tot_immessa_kwh:,.0f}</td><td class="n">{r.tot_autoconsumo_kwh:,.0f}</td></tr>
 </table>
 <h2>Liquidazione</h2>
-<div class="box">Autoconsumo assoggettato: <b>{r.quota_assoggettata_kwh:,.0f} kWh</b> ·
-aliquota <b>€{r.aliquota_eur_mwh:.2f}/MWh</b> → accisa dovuta <b>€{r.accisa_dovuta_eur:,.2f}</b><br>
-Diritto di licenza annuale: <b>€{r.diritto_licenza_eur:.2f}</b></div>
+<div class="box">{liquidazione}</div>
 <div class="box">Acconti versati: <b>€{r.acconti_versati_eur:,.2f}</b> ·
 saldo: <b>€{r.saldo_eur:,.2f}</b></div>
 <div class="box warn"><b>Nota.</b> {r.nota_parametri} Questa e' una bozza
@@ -283,11 +329,12 @@ def genera_pdf(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
             f"P.IVA/CF: {d.titolare.partita_iva} / {d.titolare.codice_fiscale}",
             f"Codice ditta ADM: {d.titolare.codice_ditta}",
             f"Impianto: {d.impianto.potenza_kw:.2f} kW - POD {d.impianto.pod}",
+            f"Regime fiscale: {r.regime_fiscale}",
             f"Prodotta: {r.tot_prodotta_kwh:.2f} kWh",
             f"Immessa: {r.tot_immessa_kwh:.2f} kWh",
             f"Autoconsumo: {r.tot_autoconsumo_kwh:.2f} kWh",
             f"Accisa dovuta: EUR {r.accisa_dovuta_eur:.2f}",
-            f"Diritto licenza: EUR {r.diritto_licenza_eur:.2f}",
+            f"Diritto licenza: EUR {r.diritto_licenza_eur:.2f} ({r.diritto_licenza_stato})",
             f"Acconti: EUR {r.acconti_versati_eur:.2f}",
             f"Saldo: EUR {r.saldo_eur:.2f}",
             "",

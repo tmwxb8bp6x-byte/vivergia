@@ -6,11 +6,12 @@ Esegui:  python3 main.py
 from modello import Titolare, Impianto, Contatore, MeseEnergia, Dichiarazione
 from calcolo import calcola
 from genera import genera_pdf, genera_xml
+from parametri_fiscali import REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
 def dichiarazione_esempio() -> Dichiarazione:
     tit = Titolare(
-        codice_ditta="00123A45",
+        codice_ditta="TOE45001D",
         ragione_sociale="Rossi Energia S.r.l.",
         partita_iva="01234567890",
         codice_fiscale="01234567890",
@@ -22,6 +23,8 @@ def dichiarazione_esempio() -> Dichiarazione:
         ubicazione="Via Roma 1, 10121 Torino (TO)",
         data_attivazione="15/03/2022",
         regime="autoconsumo+cessione",
+        fonte="FV",
+        regime_fiscale=REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
     )
     contatori = [
         Contatore("PROD-778812", "produzione"),
@@ -52,7 +55,8 @@ def main():
     print(f"  Prodotta      : {r.tot_prodotta_kwh:>10,.0f} kWh")
     print(f"  Immessa       : {r.tot_immessa_kwh:>10,.0f} kWh")
     print(f"  Autoconsumo   : {r.tot_autoconsumo_kwh:>10,.0f} kWh")
-    print(f"  Accisa dovuta : €{r.accisa_dovuta_eur:>9,.2f}  (aliquota €{r.aliquota_eur_mwh}/MWh, placeholder)")
+    print(f"  Regime fiscale: {r.regime_fiscale}")
+    print(f"  Accisa dovuta : €{r.accisa_dovuta_eur:>9,.2f}  (aliquota assoggettato €{r.aliquota_eur_mwh}/MWh)")
     print(f"  Diritto licenza: €{r.diritto_licenza_eur:>8,.2f}")
     print(f"  Saldo          : €{r.saldo_eur:>9,.2f}")
     print("\nGenerati:  dichiarazione_esempio.pdf  +  dichiarazione_esempio.xml")
