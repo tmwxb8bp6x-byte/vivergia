@@ -17,6 +17,11 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
 .scad{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .scad .big{font-size:15pt;font-weight:800;color:#07190F}
 .scad .d{font-size:9pt;color:#5f6f67}
+.scad-list{margin-top:12px;border-top:1px solid #eef3f0}
+.scad-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eef3f0;font-size:9.2pt}
+.scad-row:last-child{border-bottom:0}
+.scad-row .h{font-weight:700;color:#07190F}.scad-row .p{font-size:8.2pt;color:#5f6f67}
+.scad-row .d{font-weight:800;color:#0E5137;text-align:right;white-space:nowrap}
 .deadline{margin-top:10px;background:#fbf3e3;border:1px solid #efdcb2;border-radius:9px;padding:10px 12px;font-size:9.1pt;color:#6f4a00}
 .deadline b{color:#07190F}
 .statusline{margin-top:10px;background:#eaf5ee;border:1px solid #cfe6d8;border-radius:9px;padding:10px 12px;font-size:9.1pt;color:#0E5137}
@@ -93,6 +98,14 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
       <h1 id="dRs">—</h1>
       <div class="imp" id="dImp"></div>
     </div>
+    <div class="card" data-testid="schedule-card">
+      <span class="tag warn">PROSSIMA SCADENZA</span>
+      <div class="scad" style="margin-top:8px">
+        <div class="big" id="dNextDue">—</div>
+        <div class="d" id="dNextTitle">Scadenzario in caricamento</div>
+      </div>
+      <div class="scad-list" id="dScadList" data-testid="schedule-list"></div>
+    </div>
     <div id="dDaFare"></div>
     <div class="card">
       <h2>Archivio dichiarazioni</h2>
@@ -155,6 +168,7 @@ var dashboard=null, cur=null, auth=null;
 
 function eu(x){return '€'+(+x||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function kwh(x){return (+x||0).toLocaleString('it-IT');}
+function dateLabel(x){if(!x)return '—';if((''+x).indexOf('-')>0){var p=(''+x).split('-');return p[2]+'/'+p[1]+'/'+p[0];}return x;}
 function label(p){return (PLABEL[p.periodo]||p.periodo)+' '+p.anno_imposta;}
 function snapshot(p){return p.risultato_snapshot || {};}
 function regimeLabel(x){return x==='rinnovabili_uso_esente'?'FV rinnovabili uso esente':(x==='assoggettato'?'Assoggettato':'Da classificare');}
@@ -173,6 +187,7 @@ function replaceDich(next){if(!dashboard||!next)return;dashboard.dichiarazioni=d
 function canPrepare(p){return isOperatore()&&['BOZZA','BLOCCATA','CALCOLATA'].indexOf(p.stato)>=0;}
 function canClienteOpen(p){return isCliente()&&['IN_REVISIONE_CLIENTE','CONFERMATA','INVIATA','RICEVUTA_OK','RICEVUTA_SCARTO'].indexOf(p.stato)>=0;}
 function scadenza(p){
+  if(p.scadenza)return 'SCADENZA '+p.scadenza.scadenza_label+' · '+p.scadenza.titolo;
   var y=+p.anno_imposta;
   if(y>=2026){
     if(p.periodo==='SEM1')return 'SCADENZA 30/09/'+y+' · dichiarazione semestrale 1° semestre';
@@ -180,6 +195,12 @@ function scadenza(p){
     return 'DAL 2026 A REGIME SEMESTRALE · annuale provvisorio da riallineare quando arriva il modello definitivo';
   }
   return 'SCADENZA 31/03/'+(y+1)+' · dichiarazione annuale';
+}
+function renderScadenzario(){
+  var s=dashboard.scadenzario||{},next=s.prossima_scadenza,list=s.scadenze||[];
+  document.getElementById('dNextDue').textContent=next?dateLabel(next.scadenza):'—';
+  document.getElementById('dNextTitle').textContent=next?(next.titolo+' · '+(next.giorni_mancanti>=0?next.giorni_mancanti+' giorni':'scaduta')):'Nessuna scadenza disponibile';
+  document.getElementById('dScadList').innerHTML=list.slice(0,6).map(function(x){var stato=x.stato?(' · '+x.stato):'';return '<div class="scad-row"><div><div class="h">'+x.titolo+'</div><div class="p">'+(x.origine==='dichiarazione'?'pratica '+x.dichiarazione_id:'calendario ADM')+stato+'</div></div><div class="d">'+dateLabel(x.scadenza)+'</div></div>';}).join('');
 }
 function ctaText(p){
   if(p.stato==='BLOCCATA')return ['Dichiarazione bloccata','Serve correggere dati incoerenti prima del calcolo.'];
@@ -201,6 +222,7 @@ function renderDash(){
   document.getElementById('user').innerHTML=t.denominazione+' · '+auth.user.ruolo+' · <span class="link" onclick="logout()">esci</span>';
   document.getElementById('dRs').textContent=t.denominazione;
   document.getElementById('dImp').innerHTML=imp?'Impianto '+imp.tipo+' <b>'+imp.potenza_kw+' kW</b> &nbsp;·&nbsp; '+regimeLabel(imp.regime_fiscale)+' &nbsp;·&nbsp; POD <b>'+imp.pod+'</b> &nbsp;·&nbsp; '+imp.ubicazione+' &nbsp;·&nbsp; codice ditta <b>'+t.codice_ditta_adm+'</b>':'Nessun impianto collegato.';
+  renderScadenzario();
   var statiCliente=['IN_REVISIONE_CLIENTE','CONFERMATA','INVIATA','RICEVUTA_SCARTO'];
   var statiOperatore=['BOZZA','BLOCCATA','CALCOLATA','IN_REVISIONE_CLIENTE','CONFERMATA'];
   var aperte=dashboard.dichiarazioni.filter(function(p){return (auth.user.ruolo==='operatore'?statiOperatore:statiCliente).indexOf(p.stato)>=0;});

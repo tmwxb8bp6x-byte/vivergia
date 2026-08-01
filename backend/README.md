@@ -127,11 +127,16 @@ Copertura attuale:
 - Fase 6 adapter trasmissione: pacchetto SPID manuale testato, factory canale
   `CANALE_INVIO`, endpoint `/dichiarazioni/{id}/pacchetto-spid`, stub S2S
   protetto che non avanza lo stato.
+- Semestrale 2026 buildabile: XML provvisorio su modello officine
+  `semestrale_2026_*`, quadri mensili `A/G`, FV esente con accisa `0`, niente
+  XSD 2026 forzato.
+- Scadenzario: API e dashboard cliente espongono prossima scadenza e lista per
+  titolare; annuale `31/03`, `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `38 passed`
+- `.venv/bin/python -m pytest -q tests` -> `40 passed`
 
 ## Modello dati
 
@@ -208,7 +213,9 @@ conferma definitiva del tracciato semestrale 2026.
 
 Regola Fase 3: validare l'XML annuale contro `EnergiaElettrica_2021.xsd`.
 Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD
-specifico da Area Riservata ADM o da inDogana.
+specifico da Area Riservata ADM o da inDogana, ma ora segue la struttura del
+modello officine 2026: frontespizio anno/semestre, `A` produzione mensile,
+`G` energia ceduta mensile, autoconsumo FV per differenza e riepilogo regime.
 
 Mapping annuale implementato:
 

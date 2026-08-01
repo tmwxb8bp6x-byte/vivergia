@@ -80,6 +80,30 @@ def test_accesso_per_ruolo_area_cliente_e_operatore():
         assert client.get("/clienti/1/dashboard", headers=op).status_code == 200
 
 
+def test_scadenzario_2026_espone_prossima_scadenza_e_lista_cliente():
+    with TestClient(app) as client:
+        cliente = auth_headers(client, "cliente.demo@vivergia.local", "demo-cliente")
+
+        response = client.get("/clienti/1/scadenzario?oggi=2026-08-01", headers=cliente)
+        assert response.status_code == 200
+        body = response.json()
+
+        assert body["prossima_scadenza"]["periodo"] == "SEM1"
+        assert body["prossima_scadenza"]["anno_imposta"] == 2026
+        assert body["prossima_scadenza"]["scadenza"] == "2026-09-30"
+        assert body["prossima_scadenza"]["scadenza_label"] == "30/09/2026"
+        assert any(
+            item["periodo"] == "SEM2" and item["anno_imposta"] == 2026 and item["scadenza"] == "2027-03-31"
+            for item in body["scadenze"]
+        )
+
+        dash = client.get("/clienti/1/dashboard", headers=cliente)
+        assert dash.status_code == 200
+        payload = dash.json()
+        assert payload["scadenzario"]["prossima_scadenza"] is not None
+        assert payload["dichiarazioni"][0]["scadenza"]["scadenza_label"]
+
+
 def test_intake_dogane_crea_pratica_cliente_pdf_xml_e_ricevuta():
     with TestClient(app) as client:
         payload = {

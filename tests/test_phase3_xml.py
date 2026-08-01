@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from backend.app import app
 from backend.storage import storage
 from backend.validators.adm_xml import XSD_CORRENTE, is_energia_elettrica_xml_valid
+from genera import SEMESTRALE_2026_SCHEMA_PROVVISORIO
 from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
@@ -236,9 +237,61 @@ def test_semestrale_2026_resta_provvisorio_non_validato_e_regressione():
 
         assert snapshot["accisa_dovuta_eur"] == 94.5
         assert snapshot["saldo_eur"] == 44.5
-        assert snapshot["schema_version"] == "provvisorio-vivergia-semestrale-2026"
+        assert snapshot["schema_version"] == SEMESTRALE_2026_SCHEMA_PROVVISORIO
         assert snapshot["xml_status"] == "SEMESTRALE_2026_PROVVISORIO_NON_VALIDATO"
         assert snapshot["xml_validato"] is False
         xml_text = storage.path(body["xml_ref"]).read_text()
-        assert "provvisorio-vivergia-semestrale-2026" in xml_text
+        assert SEMESTRALE_2026_SCHEMA_PROVVISORIO in xml_text
+        assert "DichiarazioneSemestraleEnergiaElettricaProvvisoria" in xml_text
         assert not is_energia_elettrica_xml_valid(storage.path(body["xml_ref"]))
+
+        root = ET.parse(storage.path(body["xml_ref"])).getroot()
+        assert root.attrib["validazione_xsd"] == "NON_ESEGUITA_XSD_2026_NON_PUBBLICO"
+        assert root.find("Frontespizio/Periodo/Semestre").text == "1"
+        assert [int(row.attrib["mese"]) for row in root.findall("QuadroA/RigaMensile")] == [1, 2, 3, 4, 5, 6]
+        assert root.find("QuadriLiquidazioneProvvisori") is not None
+
+
+def test_fv_45kw_semestrale_2026_esente_xml_modello_provvisorio_ag():
+    with TestClient(app) as client:
+        op = auth_headers(client)
+        created = create_45kw_declaration(
+            client,
+            op,
+            45202,
+            periodo="SEM1",
+            tipo="FV",
+            regime_fiscale=None,
+        )
+
+        response = client.post(f"/dichiarazioni/{created['id']}/calcola", headers=op)
+        assert response.status_code == 200
+        body = response.json()
+        snapshot = body["risultato_snapshot"]
+
+        assert snapshot["regime_fiscale"] == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+        assert snapshot["accisa_dovuta_eur"] == 0.0
+        assert snapshot["saldo_eur"] == 0.0
+        assert snapshot["quota_assoggettata_kwh"] == 0.0
+        assert snapshot["schema_version"] == SEMESTRALE_2026_SCHEMA_PROVVISORIO
+        assert snapshot["xml_status"] == "SEMESTRALE_2026_PROVVISORIO_NON_VALIDATO"
+        assert snapshot["xml_validato"] is False
+
+        root = ET.parse(storage.path(body["xml_ref"])).getroot()
+        assert root.tag == "DichiarazioneSemestraleEnergiaElettricaProvvisoria"
+        assert root.attrib["schema"] == SEMESTRALE_2026_SCHEMA_PROVVISORIO
+        assert root.find("Frontespizio/Periodo/Anno").text == "2026"
+        assert root.find("Frontespizio/Periodo/Semestre").text == "1"
+        assert root.find("Frontespizio/Impianto/RegimeFiscale").text == REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+        assert root.find("QuadroA") is not None
+        assert root.find("QuadroG") is not None
+        assert root.find("AutoconsumoUsoProprioEsente") is not None
+        assert root.find("RiepilogoRegime/AccisaDovutaEUR").text == "0.00"
+        assert root.find("RiepilogoRegime/LNonRichiesto").text == "true"
+        assert [int(row.attrib["mese"]) for row in root.findall("QuadroG/RigaMensile")] == [1, 2, 3, 4, 5, 6]
+        tags = [element.tag for element in root.iter()]
+        assert "QuadroL" not in tags
+        assert "QuadroM" not in tags
+        assert "QuadroP" not in tags
+        assert "QuadroQ" not in tags
+        assert root.find("QuadriLiquidazioneProvvisori") is None

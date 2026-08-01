@@ -43,11 +43,14 @@ from parametri_fiscali import (  # noqa: E402
     DIRITTO_LICENZA_ANNUO_EUR,
     DIRITTO_LICENZA_STATO,
     ESENZIONE_AUTOCONSUMO_KWH,
+    FONTE_SCADENZE_DICHIARAZIONE,
     NOTA_PARAMETRI_FISCALI,
     PARAMETRI_FISCALI_PLACEHOLDER,
     REGIME_FISCALE_ASSOGGETTATO,
     REGIME_FISCALE_DEFAULT_FV,
     REGIMI_FISCALI,
+    scadenza_dichiarazione,
+    scadenza_dichiarazione_label,
 )
 
 
@@ -169,6 +172,68 @@ def blocking_open(record: models.Dichiarazione) -> bool:
     return any(not b.risolta for b in record.blocchi)
 
 
+def scadenza_payload(anno_imposta: int, periodo: str) -> Dict[str, Any]:
+    due = scadenza_dichiarazione(anno_imposta, periodo)
+    tipo = "dichiarazione_semestrale" if periodo in {"SEM1", "SEM2"} else "dichiarazione_annuale"
+    if periodo == "SEM1":
+        titolo = f"Dichiarazione semestrale 1° semestre {anno_imposta}"
+    elif periodo == "SEM2":
+        titolo = f"Dichiarazione semestrale 2° semestre {anno_imposta}"
+    else:
+        titolo = f"Dichiarazione annuale {anno_imposta}"
+    return {
+        "tipo": tipo,
+        "titolo": titolo,
+        "anno_imposta": anno_imposta,
+        "periodo": periodo,
+        "scadenza": due.isoformat(),
+        "scadenza_label": scadenza_dichiarazione_label(anno_imposta, periodo),
+        "fonte": FONTE_SCADENZE_DICHIARAZIONE,
+    }
+
+
+def build_scadenzario_payload(
+    titolare_id: int,
+    dichiarazioni: List[models.Dichiarazione],
+    oggi: Optional[date] = None,
+) -> Dict[str, Any]:
+    today = oggi or date.today()
+    entries: List[Dict[str, Any]] = []
+    seen_calendar = set()
+
+    def add_entry(anno_imposta: int, periodo: str, origine: str, record: Optional[models.Dichiarazione] = None) -> None:
+        payload = scadenza_payload(anno_imposta, periodo)
+        due = date.fromisoformat(payload["scadenza"])
+        payload["origine"] = origine
+        payload["giorni_mancanti"] = (due - today).days
+        if record is not None:
+            payload["dichiarazione_id"] = record.id
+            payload["stato"] = "BLOCCATA" if blocking_open(record) else record.stato
+            payload["impianto_id"] = record.impianto_id
+        entries.append(payload)
+
+    for record in dichiarazioni:
+        add_entry(record.anno_imposta, record.periodo, "dichiarazione", record)
+        seen_calendar.add((record.anno_imposta, record.periodo))
+
+    defaults = [(today.year - 1, "ANNO")]
+    if today.year >= 2026:
+        defaults.extend([(today.year, "SEM1"), (today.year, "SEM2")])
+    for anno_imposta, periodo in defaults:
+        if (anno_imposta, periodo) not in seen_calendar:
+            add_entry(anno_imposta, periodo, "calendario")
+
+    entries.sort(key=lambda item: (item["scadenza"], item["anno_imposta"], item["periodo"], item.get("dichiarazione_id") or 0))
+    upcoming = [item for item in entries if item["giorni_mancanti"] >= 0]
+    return {
+        "titolare_id": titolare_id,
+        "oggi": today.isoformat(),
+        "fonte": FONTE_SCADENZE_DICHIARAZIONE,
+        "prossima_scadenza": upcoming[0] if upcoming else (entries[-1] if entries else None),
+        "scadenze": entries,
+    }
+
+
 def declaration_payload(record: models.Dichiarazione) -> Dict[str, Any]:
     return {
         "id": record.id,
@@ -180,6 +245,7 @@ def declaration_payload(record: models.Dichiarazione) -> Dict[str, Any]:
         "stato": "BLOCCATA" if blocking_open(record) else record.stato,
         "canale_invio": record.canale_invio,
         "regime_fiscale": record.regime_fiscale,
+        "scadenza": scadenza_payload(record.anno_imposta, record.periodo),
         "risultato_snapshot": parse_snapshot(record),
         "pdf_ref": record.pdf_ref,
         "xml_ref": record.xml_ref,
@@ -307,6 +373,12 @@ def parametri_fiscali():
         "regime_fiscale_default_fv": REGIME_FISCALE_DEFAULT_FV,
         "placeholder": PARAMETRI_FISCALI_PLACEHOLDER,
         "nota": NOTA_PARAMETRI_FISCALI,
+        "scadenze": {
+            "annuale": "31/03",
+            "sem1": "30/09",
+            "sem2": "31/03 anno successivo",
+            "fonte": FONTE_SCADENZE_DICHIARAZIONE,
+        },
     }
 
 
@@ -1206,19 +1278,19 @@ def get_audit(
 @app.get("/clienti/{titolare_id}/scadenzario")
 def scadenzario(
     titolare_id: int,
+    oggi: Optional[date] = None,
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
     ensure_titolare_access(user, titolare_id)
     get_record(session, models.Titolare, titolare_id)
-    year = date.today().year
-    return {
-        "titolare_id": titolare_id,
-        "scadenze": [
-            {"tipo": "dichiarazione_annuale", "anno_imposta": year - 1, "scadenza": f"31/03/{year}"},
-            {"tipo": "dichiarazione_semestrale", "anno_imposta": year, "periodo": "SEM1", "scadenza": "30/09/2026"},
-        ],
-    }
+    dichiarazioni = (
+        session.query(models.Dichiarazione)
+        .filter(models.Dichiarazione.titolare_id == titolare_id)
+        .order_by(models.Dichiarazione.anno_imposta.desc(), models.Dichiarazione.id.desc())
+        .all()
+    )
+    return build_scadenzario_payload(titolare_id, dichiarazioni, oggi=oggi)
 
 
 @app.get("/clienti/{titolare_id}/dashboard")
@@ -1240,5 +1312,6 @@ def cliente_dashboard(
         "titolare": titolare_payload(titolare),
         "impianti": [impianto_payload(item) for item in impianti],
         "dichiarazioni": [declaration_payload(item) for item in dichiarazioni],
+        "scadenzario": build_scadenzario_payload(titolare_id, dichiarazioni),
         "parametri_fiscali": parametri_fiscali(),
     }

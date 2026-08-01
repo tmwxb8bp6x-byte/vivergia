@@ -19,6 +19,9 @@ def test_area_cliente_usa_api_reale_e_flusso_spid():
     assert 'data-testid="download-spid-package"' in html
     assert 'data-testid="receipt-upload"' in html
     assert 'data-testid="spid-send"' in html
+    assert 'data-testid="schedule-card"' in html
+    assert 'data-testid="schedule-list"' in html
+    assert "dashboard.scadenzario" in html
 
 
 def test_area_cliente_messaggio_fv_adempimento_non_imposta():

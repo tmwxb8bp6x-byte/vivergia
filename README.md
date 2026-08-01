@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 20:15 CEST.
+Stato aggiornato: 2026-08-01 20:31 CEST.
 
 ## Dogane mini-app reale
 
@@ -55,6 +55,13 @@ Implementato:
   `AdmWebServiceS2S`; selezione via `CANALE_INVIO` (`spid_cliente`/`manuale`
   -> manuale, `s2s` -> stub); endpoint `/dichiarazioni/{id}/pacchetto-spid`
   per scaricare il pacchetto cliente.
+- Semestrale 2026 buildabile: XML provvisorio secondo il modello officine
+  `semestrale_2026_*`, frontespizio anno/semestre, quadri mensili `A/G`,
+  autoconsumo FV per differenza, accisa `0` per `rinnovabili_uso_esente`;
+  nessuna validazione XSD finche' non arriva lo schema 2026.
+- Scadenzario: scadenza annuale `31/03`; semestrale `SEM1` al `30/09`
+  dell'anno e `SEM2` al `31/03` dell'anno successivo, da riferimenti ADM
+  locali; esposto via API e nell'area cliente come prossima scadenza + lista.
 
 Verifica:
 
@@ -63,7 +70,7 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `12 passed`; suite completa `38 passed`.
+Ultimo esito: motore `12 passed`; suite completa `40 passed`.
 
 Seed locale:
 
@@ -90,8 +97,8 @@ Ambiente locale:
   `backend/validators/adm_xml.py`.
 - Fonte pubblica verificata: ZIP ADM 2024 con `EnergiaElettrica_2021.xsd`.
 - L'XML annuale viene validato contro `EnergiaElettrica_2021.xsd`.
-- Il semestrale 2026 resta provvisorio ed etichettato: la validazione non viene
-  forzata finche' non arriva lo schema corretto.
+- Il semestrale 2026 e' generato come XML provvisorio modellato sui riferimenti
+  `semestrale_2026_*`: non viene validato finche' non arriva lo schema corretto.
 - I riferimenti semestrali 2026 sono pubblici, ma senza XSD pubblico trovato.
 - ADM indica che la documentazione tecnica successiva al 2024 e' in Area
   Riservata/Toolbox: serve accesso operatore per confermare lo schema piu'
@@ -100,6 +107,9 @@ Ambiente locale:
   provvisorio semestrale 2026, etichettato.
 - XML annuale FV esente di esempio generato e validato:
   `storage/esempi/fv-esente-45kw-annuale-adm-2021.xml` con soli quadri `A/G`.
+- XML semestrale FV esente di esempio generato:
+  `storage/esempi/dichiarazione-semestrale-2026-fv-esente-provvisoria.xml`
+  con quadri `A/G`, autoconsumo mensile per differenza e accisa `0`.
 
 ## Blocchi esterni non inventabili
 

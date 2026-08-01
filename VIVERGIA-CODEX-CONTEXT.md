@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 19:32 CEST.
+Ultimo aggiornamento: 2026-08-01 20:31 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -192,7 +192,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 38 passed.
+  `.venv/bin/python -m pytest -q tests` -> 40 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -222,8 +222,10 @@ Stato reale:
 - `bozza-vivergia-0.2` e' ritirato per l'annuale.
 - Sotto soglia `<=20 kW`: classificazione `sotto_soglia_non_dovuta`, PDF si',
   XML accise no.
-- Semestrale 2026: XML provvisorio etichettato, non validato contro XSD 2021;
-  regressione `94.50` accisa e `44.50` saldo.
+- Semestrale 2026: XML provvisorio etichettato su modello officine
+  `semestrale_2026_*`, non validato contro XSD 2021/2026; regressione
+  assoggettata `94.50` accisa e `44.50` saldo; FV esente semestrale genera
+  quadri mensili `A/G`, autoconsumo per differenza e accisa `0`.
 - Fase 4 completata: macchina a stati in `backend/state_machine.py`, audit
   `stato_prima/stato_dopo`, percorso
   `BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`
@@ -252,6 +254,10 @@ Stato reale:
   genera ZIP PDF/XML/istruzioni e non trasmette; `s2s` resta stub protetto
   `NotImplementedError`; endpoint `/dichiarazioni/{id}/pacchetto-spid` e
   UI cliente scaricano il pacchetto.
+- Scadenzario 2026 completato: scadenze centralizzate in
+  `motore-dogane/parametri_fiscali.py`; `GET /clienti/{id}/scadenzario` e
+  dashboard cliente espongono prossima scadenza + lista. Annuale `31/03`,
+  `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare

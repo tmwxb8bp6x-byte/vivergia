@@ -26,7 +26,10 @@ Produce `dichiarazione_esempio.pdf` e `dichiarazione_esempio.xml`.
 - Annuale assoggettato: root `EnergiaElettrica`, quadri `A/G/M/P/Q`, validabile contro
   `backend/schema/EnergiaElettrica_2021.xsd` dal backend.
 - Sotto soglia: il backend non genera XML accise.
-- Semestrale 2026: XML provvisorio etichettato, non validato contro XSD 2021.
+- Semestrale 2026: XML provvisorio etichettato su modello officine
+  `semestrale_2026_*`, frontespizio anno/semestre, quadri mensili `A/G`,
+  autoconsumo FV per differenza e accisa `0` per `rinnovabili_uso_esente`;
+  non validato contro XSD finche' non arriva lo schema 2026.
 - `main.py` — demo con un impianto FV 45 kW in regime rinnovabili uso esente.
 
 ## Cosa è REALE e cosa è da agganciare
@@ -37,12 +40,15 @@ REALE e funzionante ora:
   inserito come dovuto.
 - Percorso `assoggettato` mantenuto: fixture 45 kW con regressione
   `187.88/211.12`.
+- Scadenze dichiarative centralizzate in `parametri_fiscali.py`: annuale
+  `31/03`, `SEM1` `30/09`, `SEM2` `31/03` anno successivo.
 
 Da agganciare (serve un input esterno, NON riscrittura):
 - [ ] **XSD semestrale 2026** da Area Riservata ADM o da inDogana.
 - [ ] **Diritto licenza e mapping codici/quadri** → dal doganalista.
 - [ ] **Import dati** da GSE/DSO/contatori (oggi inseriti a mano nella demo).
-- [ ] **Area clienti** web + onboarding attorno a questo motore (prossimo blocco).
+- [x] **Area clienti** web + onboarding attorno a questo motore, con
+  scadenzario e flusso SPID cliente.
 - [ ] **Invio**: hand-off al portale ADM col SPID del cliente (o S2S) — chiavi reali lato Vivergia/cliente.
 
 ## Nota legale

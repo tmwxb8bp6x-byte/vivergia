@@ -56,6 +56,12 @@ Regole implementate:
 - Codice ditta placeholder adeguato al formato `AAE12345C`
   (`TOE45000C`, `TOE45001D` nei seed).
 - Semestrale 2026: modello provvisorio, senza XSD pubblico 2026.
+- Scadenze semestrali da istruzioni/chiarimenti ADM: `SEM1` entro fine
+  settembre dell'anno corrente (`30/09`), `SEM2` entro fine marzo dell'anno
+  successivo (`31/03`). La scadenza annuale resta `31/03` dell'anno successivo.
+- Generatore semestrale implementato in modo provvisorio su modello officine
+  2026: frontespizio, quadri mensili `A/G`, autoconsumo FV per differenza,
+  accisa `0` per `rinnovabili_uso_esente`; nessuna validazione XSD 2026.
 
 ## Da validare col doganalista
 

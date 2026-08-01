@@ -13,7 +13,7 @@ from xml.dom import minidom
 
 from modello import Dichiarazione
 from calcolo import RisultatoCalcolo
-from parametri_fiscali import REGIME_FISCALE_RINNOVABILI_USO_ESENTE
+from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE
 
 
 ADM_NS = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
@@ -211,37 +211,165 @@ def genera_xml_adm_annuale(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> 
     return _write_pretty(root, path)
 
 
+SEMESTRALE_2026_SCHEMA_PROVVISORIO = "semestrale_2026_modello_officine_PROVVISORIO"
+
+
+def _plain_sub(parent: ET.Element, name: str, text=None, attrs=None) -> ET.Element:
+    element = ET.SubElement(parent, name, attrs or {})
+    element.text = "" if text is None else str(text)
+    return element
+
+
+def _semestre_meta(d: Dichiarazione) -> dict:
+    if d.periodo == "SEM1":
+        return {"semestre": "1", "dal": f"{d.anno}-01-01", "al": f"{d.anno}-06-30"}
+    if d.periodo == "SEM2":
+        return {"semestre": "2", "dal": f"{d.anno}-07-01", "al": f"{d.anno}-12-31"}
+    return {"semestre": "", "dal": f"{d.anno}-01-01", "al": f"{d.anno}-12-31"}
+
+
+def _add_frontespizio_semestrale(parent: ET.Element, d: Dichiarazione, r: RisultatoCalcolo) -> None:
+    meta = _semestre_meta(d)
+    front = ET.SubElement(parent, "Frontespizio")
+    _plain_sub(front, "TipoDichiarazione", "dichiarazione_semestrale_consumo_energia_elettrica")
+    periodo = ET.SubElement(front, "Periodo")
+    _plain_sub(periodo, "Anno", d.anno)
+    _plain_sub(periodo, "Semestre", meta["semestre"])
+    _plain_sub(periodo, "Dal", meta["dal"])
+    _plain_sub(periodo, "Al", meta["al"])
+
+    tit = ET.SubElement(front, "Titolare")
+    _plain_sub(tit, "CodiceDitta", d.titolare.codice_ditta)
+    _plain_sub(tit, "RagioneSociale", d.titolare.ragione_sociale)
+    _plain_sub(tit, "PartitaIVA", d.titolare.partita_iva)
+    _plain_sub(tit, "CodiceFiscale", d.titolare.codice_fiscale)
+    _plain_sub(tit, "UfficioADM", d.titolare.ufficio_adm)
+
+    imp = ET.SubElement(front, "Impianto")
+    _plain_sub(imp, "PotenzaKW", f"{d.impianto.potenza_kw:.2f}")
+    _plain_sub(imp, "POD", d.impianto.pod)
+    _plain_sub(imp, "Ubicazione", d.impianto.ubicazione)
+    _plain_sub(imp, "DataAttivazione", d.impianto.data_attivazione)
+    _plain_sub(imp, "TipoFonte", d.impianto.fonte)
+    _plain_sub(imp, "RegimeOperativo", d.impianto.regime)
+    _plain_sub(imp, "RegimeFiscale", r.regime_fiscale)
+
+
+def _add_riga_mensile_semestrale(
+    parent: ET.Element,
+    mese,
+    kwh,
+    matricola: str = "",
+    origine: str = "quantitativo_kwh_disponibile",
+) -> None:
+    row = ET.SubElement(parent, "RigaMensile", {"mese": str(mese.mese)})
+    _plain_sub(row, "Mese", mese.nome_mese, {"numero": str(mese.mese)})
+    _plain_sub(row, "MatricolaContatore", matricola)
+    _plain_sub(row, "LetturaFinale", "")
+    _plain_sub(row, "LetturaIniziale", "")
+    _plain_sub(row, "Differenza", "")
+    _plain_sub(row, "CostanteLettura", "")
+    _plain_sub(row, "Chilowattora", _int_kwh(kwh))
+    _plain_sub(row, "TotaleMeseKWh", _int_kwh(kwh))
+    _plain_sub(row, "OrigineDato", origine)
+
+
+def _add_quadro_a_semestrale(parent: ET.Element, d: Dichiarazione) -> None:
+    quadro = ET.SubElement(parent, "QuadroA", {"descrizione": "PRODUZIONE"})
+    _plain_sub(quadro, "NotaCompilazione", "Struttura mensile del modello officine semestrale 2026.")
+    matricola = _matricola(d, "M1", "")
+    for mese in sorted(d.mesi, key=lambda item: item.mese):
+        _add_riga_mensile_semestrale(quadro, mese, mese.prodotta_kwh, matricola)
+    _plain_sub(quadro, "TotaleQuadroAKWh", _int_kwh(d.tot_prodotta))
+
+
+def _add_quadro_g_semestrale(parent: ET.Element, d: Dichiarazione) -> None:
+    quadro = ET.SubElement(parent, "QuadroG", {"descrizione": "ENERGIA ELETTRICA CEDUTA"})
+    _plain_sub(quadro, "NotaCompilazione", "Energia ceduta/immessa; tipologia cessione da confermare nel tracciato ADM 2026.")
+    matricola = _matricola(d, "M2", "")
+    for mese in sorted(d.mesi, key=lambda item: item.mese):
+        row = ET.SubElement(quadro, "RigaMensile", {"mese": str(mese.mese)})
+        _plain_sub(row, "Mese", mese.nome_mese, {"numero": str(mese.mese)})
+        _plain_sub(
+            row,
+            "TipologiaCessione",
+            "energia_ceduta_alla_rete_da_confermare",
+            {"codice_adm": "DA_CONFERMARE", "provvisorio": "true"},
+        )
+        _plain_sub(row, "CodiceIdentificativo", _pod(d))
+        _plain_sub(row, "MatricolaContatore", matricola)
+        _plain_sub(row, "LetturaFinale", "")
+        _plain_sub(row, "LetturaIniziale", "")
+        _plain_sub(row, "Differenza", "")
+        _plain_sub(row, "CostanteLettura", "")
+        _plain_sub(row, "Chilowattora", _int_kwh(mese.immessa_kwh))
+        _plain_sub(row, "TotaleMeseKWh", _int_kwh(mese.immessa_kwh))
+        _plain_sub(row, "OrigineDato", "energia_ceduta_disponibile_da_letture_o_api")
+    _plain_sub(quadro, "TotaleQuadroGKWh", _int_kwh(d.tot_immessa))
+
+
+def _add_autoconsumo_fv_esente(parent: ET.Element, d: Dichiarazione, r: RisultatoCalcolo) -> None:
+    blocco = ET.SubElement(parent, "AutoconsumoUsoProprioEsente", {"metodo": "produzione_meno_energia_ceduta"})
+    _plain_sub(
+        blocco,
+        "NotaMetodo",
+        "Autoconsumo determinato per differenza; campi matricola/letture non richiesti per questo calcolo secondo chiarimenti ADM 20/2026.",
+    )
+    for mese in sorted(d.mesi, key=lambda item: item.mese):
+        row = ET.SubElement(blocco, "RigaMensile", {"mese": str(mese.mese)})
+        _plain_sub(row, "Mese", mese.nome_mese, {"numero": str(mese.mese)})
+        _plain_sub(row, "ProdottaKWh", _int_kwh(mese.prodotta_kwh))
+        _plain_sub(row, "CedutaKWh", _int_kwh(mese.immessa_kwh))
+        _plain_sub(row, "AutoconsumoKWh", _int_kwh(mese.autoconsumo_kwh))
+    _plain_sub(blocco, "TotaleAutoconsumoKWh", _int_kwh(r.tot_autoconsumo_kwh))
+
+
+def _add_quadri_assoggettato_provvisori(parent: ET.Element, r: RisultatoCalcolo) -> None:
+    liquidazione = ET.SubElement(parent, "QuadriLiquidazioneProvvisori", {"regime": REGIME_FISCALE_ASSOGGETTATO})
+    for nome, dati in r.quadri.items():
+        if nome in {"A_produzione", "G_energia_ceduta_rete"}:
+            continue
+        q = ET.SubElement(liquidazione, "QuadroProvvisorio", {"id": nome})
+        for k, v in dati.items():
+            _plain_sub(q, "Voce", v, {"nome": str(k)})
+
+
 def genera_xml_semestrale_provvisorio(d: Dichiarazione, r: RisultatoCalcolo, path: str) -> str:
-    """Genera XML semestrale provvisorio non validato contro XSD ADM 2021."""
-    root = ET.Element("DichiarazioneConsumoEEProvvisoria", {
+    """Genera XML semestrale 2026 provvisorio secondo il modello officine ADM."""
+    root = ET.Element("DichiarazioneSemestraleEnergiaElettricaProvvisoria", {
         "anno": str(d.anno),
         "periodo": d.periodo,
-        "schema": "provvisorio-vivergia-semestrale-2026",
-        "validazione_xsd": "non_forzata",
+        "schema": SEMESTRALE_2026_SCHEMA_PROVVISORIO,
+        "validazione_xsd": "NON_ESEGUITA_XSD_2026_NON_PUBBLICO",
+        "fonte_modello": "backend/riferimenti-adm/semestrale_2026_modello_officine.pdf",
+        "fonte_istruzioni": "backend/riferimenti-adm/semestrale_2026_istruzioni_officine.pdf",
+        "fonte_chiarimenti": "backend/riferimenti-adm/chiarimenti_semestrale_2026_20.pdf",
     })
 
-    nota = ET.SubElement(root, "Nota")
-    nota.text = "Semestrale 2026 provvisorio: XSD specifico da recuperare da Area Riservata ADM o inDogana."
+    _plain_sub(root, "Avvertenza", "PROVVISORIO: nessun XSD ADM 2026 pubblico; struttura derivata dai riferimenti locali semestrale_2026_*.")
+    _add_frontespizio_semestrale(root, d, r)
+    _add_quadro_a_semestrale(root, d)
+    _add_quadro_g_semestrale(root, d)
 
-    tit = ET.SubElement(root, "Titolare")
-    ET.SubElement(tit, "CodiceDitta").text = d.titolare.codice_ditta
-    ET.SubElement(tit, "RagioneSociale").text = d.titolare.ragione_sociale
-    ET.SubElement(tit, "PartitaIVA").text = d.titolare.partita_iva
-    ET.SubElement(tit, "CodiceFiscale").text = d.titolare.codice_fiscale
-    ET.SubElement(tit, "UfficioADM").text = d.titolare.ufficio_adm
+    if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        _add_autoconsumo_fv_esente(root, d, r)
+    else:
+        _add_quadri_assoggettato_provvisori(root, r)
 
-    imp = ET.SubElement(root, "Impianto")
-    ET.SubElement(imp, "PotenzaKW").text = f"{d.impianto.potenza_kw:.2f}"
-    ET.SubElement(imp, "POD").text = d.impianto.pod
-    ET.SubElement(imp, "Ubicazione").text = d.impianto.ubicazione
-    ET.SubElement(imp, "DataAttivazione").text = d.impianto.data_attivazione
-    ET.SubElement(imp, "Regime").text = d.impianto.regime
+    riepilogo = ET.SubElement(root, "RiepilogoRegime")
+    _plain_sub(riepilogo, "RegimeFiscale", r.regime_fiscale)
+    _plain_sub(riepilogo, "ProduzioneKWh", _int_kwh(r.tot_prodotta_kwh))
+    _plain_sub(riepilogo, "CedutaKWh", _int_kwh(r.tot_immessa_kwh))
+    _plain_sub(riepilogo, "AutoconsumoKWh", _int_kwh(r.tot_autoconsumo_kwh))
+    _plain_sub(riepilogo, "AccisaDovutaEUR", _money(r.accisa_dovuta_eur))
 
-    quadri = ET.SubElement(root, "QuadriProvvisori")
-    for nome, dati in r.quadri.items():
-        q = ET.SubElement(quadri, "Quadro", {"id": nome})
-        for k, v in dati.items():
-            ET.SubElement(q, "Voce", {"nome": str(k)}).text = f"{v}"
+    if r.regime_fiscale == REGIME_FISCALE_RINNOVABILI_USO_ESENTE:
+        _plain_sub(riepilogo, "LNonRichiesto", "true")
+        _plain_sub(riepilogo, "ImpostaNonCompilata", "true")
+        _plain_sub(riepilogo, "Nota", "FV rinnovabili uso proprio esente: solo quadri A e G pertinenti, accisa 0.")
+    else:
+        _plain_sub(riepilogo, "LNonRichiesto", "false")
+        _plain_sub(riepilogo, "Nota", "Regime assoggettato mantenuto come percorso provvisorio fino a tracciato 2026 definitivo.")
 
     return _write_pretty(root, path)
 

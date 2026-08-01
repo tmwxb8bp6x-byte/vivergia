@@ -13,7 +13,7 @@ if str(MOTORE_DOGANE_DIR) not in sys.path:
     sys.path.insert(0, str(MOTORE_DOGANE_DIR))
 
 from calcolo import calcola  # noqa: E402
-from genera import genera_pdf, genera_xml  # noqa: E402
+from genera import SEMESTRALE_2026_SCHEMA_PROVVISORIO, genera_pdf, genera_xml  # noqa: E402
 from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, Titolare  # noqa: E402
 from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
 
@@ -119,7 +119,7 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
     else:
         xml_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}-semestrale-2026-provvisorio.xml")
         genera_xml(declaration, result, str(storage.path(xml_ref)))
-        snapshot["schema_version"] = "provvisorio-vivergia-semestrale-2026"
+        snapshot["schema_version"] = SEMESTRALE_2026_SCHEMA_PROVVISORIO
         snapshot["xml_status"] = "SEMESTRALE_2026_PROVVISORIO_NON_VALIDATO"
         snapshot["xml_validato"] = False
         snapshot["xml_schema"] = None
