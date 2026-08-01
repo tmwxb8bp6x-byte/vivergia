@@ -34,7 +34,58 @@ CENT = Decimal("0.01")
 
 
 @dataclass(frozen=True)
+class PABuildingProfile:
+    name: str
+    kwp_min: float
+    kwp_max: float
+    carico: str
+    connessione_tendenza: str
+    autoconsumo_label: str
+    autoconsumo_range: tuple[float, float]
+    mt_threshold_kwp: float
+    accumulo_probability: float
+
+
+PA_BUILDING_TYPES: tuple[PABuildingProfile, ...] = (
+    PABuildingProfile("Scuole", 20, 100, "diurno_estate_chiusa", "BT_MT_SE_GRANDI", "medio-basso", (0.24, 0.48), 85, 0.20),
+    PABuildingProfile("Universita/poli", 100, 650, "diurno_247", "MT_CABINA", "medio-alto", (0.55, 0.78), 100, 0.32),
+    PABuildingProfile("Ospedali/ASL/IRCCS", 100, 600, "alto_247", "MT_CABINA", "molto alto", (0.78, 0.96), 90, 0.40),
+    PABuildingProfile("RSA/case di riposo", 50, 250, "247", "BT_MT", "alto", (0.66, 0.88), 120, 0.35),
+    PABuildingProfile("Piscine comunali", 50, 250, "costante", "BT_MT", "alto", (0.70, 0.92), 100, 0.42),
+    PABuildingProfile("Palazzetti/centri sportivi", 30, 200, "eventi_serale", "BT_MT", "variabile", (0.25, 0.66), 120, 0.28),
+    PABuildingProfile("Depuratori/acquedotti/sollevamento idrico", 50, 400, "costante_247", "MT_CABINA", "altissimo", (0.86, 0.98), 80, 0.45),
+    PABuildingProfile("Caserme/questure/VVF/Guardia di Finanza", 50, 400, "247", "MT_CABINA_SE_GRANDI", "alto", (0.65, 0.90), 140, 0.35),
+    PABuildingProfile("Carceri/penitenziari", 100, 500, "247", "MT_CABINA", "alto", (0.72, 0.92), 100, 0.38),
+    PABuildingProfile("Municipi/uffici/province/regioni/prefetture/tribunali/Ag.Entrate/INPS/INAIL/CCIAA", 20, 150, "diurno_lavorativo", "BT_MT", "medio", (0.38, 0.68), 110, 0.25),
+    PABuildingProfile("Musei/biblioteche/teatri", 20, 150, "diurno_eventi", "BT", "medio", (0.36, 0.70), 9999, 0.22),
+    PABuildingProfile("Magazzini/depositi/autorimesse/centri rifiuti/mercati", 30, 300, "misto", "BT_MT", "variabile", (0.28, 0.76), 130, 0.30),
+    PABuildingProfile("Aeroporti/porti/stazioni", 100, 1200, "alto_247", "MT_AT_CABINA", "alto", (0.70, 0.93), 100, 0.48),
+)
+
+
+def _profile_by_name(name: str) -> PABuildingProfile:
+    for profile in PA_BUILDING_TYPES:
+        if profile.name == name:
+            return profile
+    return PABuildingProfile(name or "Ancore reali", 20, 500, "misto", "BT_MT", "variabile", (0.35, 0.75), 120, 0.30)
+
+
+def _slug(value: str) -> str:
+    allowed = []
+    for char in value.lower():
+        if char.isalnum():
+            allowed.append(char)
+        elif char in {"/", " ", "-", "_"}:
+            allowed.append("-")
+    return "-".join(part for part in "".join(allowed).split("-") if part)[:48]
+
+
+@dataclass(frozen=True)
 class StressHardware:
+    tipo_edificio_pa: str
+    carico: str
+    connessione_tendenza: str
+    autoconsumo_label: str
     fascia_kw: str
     potenza_kwp_dc: float
     potenza_kw_ac: float
@@ -70,6 +121,7 @@ class StressCase:
 class StressFailure:
     key: str
     reason: str
+    tipo_edificio_pa: str
     fonte: str
     periodo: str
     regime_fiscale: str
@@ -93,6 +145,7 @@ class StressReport:
     anchors_loaded: int = 0
     duration_seconds: float = 0.0
     failures: List[StressFailure] = field(default_factory=list)
+    by_tipo_edificio_pa: dict[str, dict[str, int]] = field(default_factory=dict)
 
     @property
     def ok_totale(self) -> int:
@@ -139,12 +192,34 @@ def _months_for(periodo: str) -> Sequence[int]:
     return PERIODI[periodo]
 
 
+def _monthly_autoconsumo_ratio(base_ratio: float, carico: str, mese: int, rng: random.Random) -> float:
+    if carico == "diurno_estate_chiusa":
+        factor = 0.42 if mese in {7, 8} else 0.72 if mese in {6, 9} else 1.06
+    elif carico == "diurno_lavorativo":
+        factor = 0.68 if mese == 8 else 0.88 if mese in {7, 12} else 1.03
+    elif carico == "diurno_eventi":
+        factor = 0.78 if mese in {7, 8} else 1.08 if mese in {4, 5, 10, 11, 12} else 0.96
+    elif carico == "eventi_serale":
+        factor = 0.62 if mese in {6, 7, 8} else 1.15 if mese in {1, 2, 11, 12} else 0.92
+    elif carico in {"alto_247", "costante_247", "costante"}:
+        factor = 1.05 if mese in {6, 7, 8, 9} else 0.98
+    elif carico == "diurno_247":
+        factor = 0.95 if mese in {7, 8} else 1.04
+    elif carico == "247":
+        factor = 1.0
+    else:
+        factor = 0.86 if mese in {7, 8} else 1.04 if mese in {1, 2, 11, 12} else 0.98
+    jitter = rng.uniform(0.94, 1.06)
+    return max(0.02, min(0.99, round(base_ratio * factor * jitter, 4)))
+
+
 def monthly_readings(
     produzione_annua_kwh: float,
     autoconsumo_ratio: float,
     periodo: str,
     rng: random.Random,
     *,
+    carico: str = "misto",
     missing_month: bool = False,
     immessa_gt_prodotta: bool = False,
 ) -> List[MeseEnergia]:
@@ -166,7 +241,8 @@ def monthly_readings(
         else:
             prodotta = round(produzione_annua_kwh * weight * scale, 2)
             running += prodotta
-        immessa = round(prodotta * (1.0 - autoconsumo_ratio), 2)
+        monthly_ratio = _monthly_autoconsumo_ratio(autoconsumo_ratio, carico, mese, rng)
+        immessa = round(prodotta * (1.0 - monthly_ratio), 2)
         readings.append(MeseEnergia(mese=mese, prodotta_kwh=prodotta, immessa_kwh=immessa))
 
     if immessa_gt_prodotta and readings:
@@ -175,40 +251,45 @@ def monthly_readings(
     return readings
 
 
-def _hardware_for_band(index: int, band: str, rng: random.Random) -> StressHardware:
-    ranges = {
-        "sotto_soglia": (5.0, 19.95),
-        "20-50": (20.01, 50.0),
-        "50-100": (50.01, 100.0),
-        "100-200": (100.01, 200.0),
-        "200-500": (200.01, 500.0),
-        ">500": (500.01, 600.0),
-    }
-    potenza_kw_ac = round(rng.uniform(*ranges[band]), 2)
-    potenza_kwp_dc = round(potenza_kw_ac * rng.uniform(1.05, 1.25), 2)
-    specific_yield = rng.uniform(980.0, 1380.0)
-    produzione_annua = round(potenza_kwp_dc * specific_yield, 2)
-
-    if potenza_kw_ac <= 6:
-        connessione_tipo = "BT"
-        fase = rng.choice(("monofase", "trifase"))
-        tensione = "230 V" if fase == "monofase" else "400 V"
-    elif potenza_kw_ac <= 100:
-        connessione_tipo = rng.choices(("BT", "MT"), weights=(8, 2))[0]
-        fase = "trifase"
-        tensione = "400 V" if connessione_tipo == "BT" else "15 kV / 400 V"
-    else:
+def _connection_for_profile(profile: PABuildingProfile, potenza_kwp_dc: float, rng: random.Random) -> tuple[str, str, str]:
+    if profile.connessione_tendenza in {"MT_CABINA", "MT_AT_CABINA"}:
         connessione_tipo = "MT"
+    elif profile.connessione_tendenza == "BT":
+        connessione_tipo = "BT"
+    elif profile.connessione_tendenza == "BT_MT_SE_GRANDI":
+        connessione_tipo = "MT" if potenza_kwp_dc >= profile.mt_threshold_kwp else "BT"
+    elif profile.connessione_tendenza == "MT_CABINA_SE_GRANDI":
+        connessione_tipo = "MT" if potenza_kwp_dc >= profile.mt_threshold_kwp else rng.choices(("BT", "MT"), weights=(6, 4))[0]
+    else:
+        connessione_tipo = "MT" if potenza_kwp_dc >= profile.mt_threshold_kwp else rng.choices(("BT", "MT"), weights=(7, 3))[0]
+
+    if connessione_tipo == "BT":
+        fase = "monofase" if potenza_kwp_dc <= 8 and rng.random() < 0.45 else "trifase"
+        tensione = "230 V" if fase == "monofase" else "400 V"
+    else:
         fase = "trifase"
         tensione = rng.choice(("15 kV / 400 V", "20 kV / 400 V"))
+    return connessione_tipo, tensione, fase
 
-    cabina_presente = connessione_tipo == "MT" or (potenza_kw_ac > 200 and rng.random() < 0.35)
+
+def _hardware_for_profile(index: int, profile: PABuildingProfile, rng: random.Random) -> StressHardware:
+    potenza_kwp_dc = round(rng.uniform(profile.kwp_min, profile.kwp_max), 2)
+    potenza_kw_ac = round(potenza_kwp_dc / rng.uniform(1.03, 1.20), 2)
+    specific_yield = rng.uniform(980.0, 1380.0)
+    produzione_annua = round(potenza_kwp_dc * specific_yield, 2)
+    connessione_tipo, tensione, fase = _connection_for_profile(profile, potenza_kwp_dc, rng)
+    cabina_presente = connessione_tipo == "MT"
     trasformatore_kva = round(max(50.0, potenza_kw_ac * rng.uniform(1.20, 1.60)), 0) if cabina_presente else None
-    accumulo_presente = rng.random() < 0.35
+    accumulo_presente = rng.random() < profile.accumulo_probability
     accumulo_kwh = round(potenza_kw_ac * rng.uniform(0.35, 2.25), 2) if accumulo_presente else None
+    autoconsumo_ratio = round(rng.uniform(*profile.autoconsumo_range), 4)
 
     return StressHardware(
-        fascia_kw=band,
+        tipo_edificio_pa=profile.name,
+        carico=profile.carico,
+        connessione_tendenza=profile.connessione_tendenza,
+        autoconsumo_label=profile.autoconsumo_label,
+        fascia_kw=fascia_from_kw(potenza_kw_ac),
         potenza_kwp_dc=potenza_kwp_dc,
         potenza_kw_ac=potenza_kw_ac,
         connessione_tipo=connessione_tipo,
@@ -219,7 +300,7 @@ def _hardware_for_band(index: int, band: str, rng: random.Random) -> StressHardw
         accumulo_presente=accumulo_presente,
         accumulo_kwh=accumulo_kwh,
         produzione_annua_kwh=produzione_annua,
-        autoconsumo_ratio=round(rng.uniform(0.05, 0.92), 4),
+        autoconsumo_ratio=autoconsumo_ratio,
     )
 
 
@@ -230,21 +311,25 @@ def _declaration(
     anno: int,
     regime_fiscale: str,
     readings: Sequence[MeseEnergia],
+    *,
+    pod: Optional[str] = None,
+    ragione_sociale: Optional[str] = None,
+    ubicazione: Optional[str] = None,
 ) -> Dichiarazione:
     return Dichiarazione(
         anno=anno,
         periodo=periodo,
         titolare=Titolare(
             codice_ditta=_codice_ditta(index),
-            ragione_sociale=f"STRESS CASE {index:05d}",
+            ragione_sociale=ragione_sociale or f"STRESS CASE {index:05d}",
             partita_iva="00000000000",
             codice_fiscale="00000000000",
             ufficio_adm="ADM Stress",
         ),
         impianto=Impianto(
             potenza_kw=hardware.potenza_kw_ac,
-            pod=_pod(index),
-            ubicazione=f"Comune stress {index % 97}, provincia demo",
+            pod=pod or _pod(index),
+            ubicazione=ubicazione or f"Comune stress {index % 97}, provincia demo",
             data_attivazione=f"01/01/{anno}",
             regime="autoconsumo+cessione",
             fonte="FV",
@@ -263,10 +348,11 @@ def _declaration(
 def _edge_cases() -> List[StressCase]:
     rng = random.Random(20260801)
     specs = [
-        ("edge-potenza-esatta-20", 20.0, 24.0, 25000.0, False, False, False, "VALIDA", ""),
-        ("edge-produzione-zero", 45.0, 52.0, 0.0, False, False, False, "VALIDA", ""),
+        ("edge-potenza-esatta-20", "Municipi/uffici/province/regioni/prefetture/tribunali/Ag.Entrate/INPS/INAIL/CCIAA", 20.0, 24.0, 25000.0, False, False, False, "VALIDA", ""),
+        ("edge-produzione-zero", "Scuole", 45.0, 52.0, 0.0, False, False, False, "BLOCCATA", "produzione zero"),
         (
             "edge-immessa-maggiore-prodotta",
+            "Palazzetti/centri sportivi",
             85.0,
             98.0,
             110000.0,
@@ -278,6 +364,7 @@ def _edge_cases() -> List[StressCase]:
         ),
         (
             "edge-mesi-mancanti",
+            "Universita/poli",
             140.0,
             165.0,
             190000.0,
@@ -287,9 +374,10 @@ def _edge_cases() -> List[StressCase]:
             "BLOCCATA",
             "mesi mancanti",
         ),
-        ("edge-valori-estremi-600kwp", 560.0, 600.0, 780000.0, False, False, False, "VALIDA", ""),
+        ("edge-valori-estremi-600kwp", "Aeroporti/porti/stazioni", 560.0, 600.0, 780000.0, False, False, False, "VALIDA", ""),
         (
             "edge-accumulo-senza-produzione",
+            "Piscine comunali",
             55.0,
             65.0,
             0.0,
@@ -301,10 +389,15 @@ def _edge_cases() -> List[StressCase]:
         ),
     ]
     cases: List[StressCase] = []
-    for index, (key, ac_kw, dc_kwp, produzione, missing, immessa_gt, storage_no_prod, status, reason) in enumerate(specs):
+    for index, (key, tipo, ac_kw, dc_kwp, produzione, missing, immessa_gt, storage_no_prod, status, reason) in enumerate(specs):
         periodo = ("ANNO", "SEM1", "SEM2", "ANNO", "SEM1", "SEM2")[index]
         anno = 2025 if periodo == "ANNO" else 2026
+        profile = _profile_by_name(tipo)
         hardware = StressHardware(
+            tipo_edificio_pa=profile.name,
+            carico=profile.carico,
+            connessione_tendenza=profile.connessione_tendenza,
+            autoconsumo_label=profile.autoconsumo_label,
             fascia_kw=fascia_from_kw(ac_kw),
             potenza_kwp_dc=dc_kwp,
             potenza_kw_ac=ac_kw,
@@ -323,6 +416,7 @@ def _edge_cases() -> List[StressCase]:
             hardware.autoconsumo_ratio,
             periodo,
             rng,
+            carico=hardware.carico,
             missing_month=missing,
             immessa_gt_prodotta=immessa_gt,
         )
@@ -344,9 +438,8 @@ def _edge_cases() -> List[StressCase]:
 
 
 def _random_case(index: int, rng: random.Random) -> StressCase:
-    bands = ("sotto_soglia", "20-50", "50-100", "100-200", "200-500", ">500")
-    band = bands[index % len(bands)]
-    hardware = _hardware_for_band(index, band, rng)
+    profile = PA_BUILDING_TYPES[index % len(PA_BUILDING_TYPES)]
+    hardware = _hardware_for_profile(index, profile, rng)
     periodo, anno = _periodo_anno(index, rng)
     if hardware.potenza_kw_ac <= 20:
         regime = REGIME_FISCALE_RINNOVABILI_USO_ESENTE
@@ -355,9 +448,9 @@ def _random_case(index: int, rng: random.Random) -> StressCase:
             (REGIME_FISCALE_RINNOVABILI_USO_ESENTE, REGIME_FISCALE_ASSOGGETTATO),
             weights=(88, 12),
         )[0]
-    readings = monthly_readings(hardware.produzione_annua_kwh, hardware.autoconsumo_ratio, periodo, rng)
+    readings = monthly_readings(hardware.produzione_annua_kwh, hardware.autoconsumo_ratio, periodo, rng, carico=hardware.carico)
     return StressCase(
-        key=f"stress-{index:05d}",
+        key=f"stress-{_slug(hardware.tipo_edificio_pa)}-{index:05d}",
         fonte="synthetic",
         periodo=periodo,
         anno_imposta=anno,
@@ -367,45 +460,133 @@ def _random_case(index: int, rng: random.Random) -> StressCase:
     )
 
 
-def _anchor_case(payload: dict, index: int) -> StressCase:
-    periodo = payload.get("periodo", "ANNO")
+def _none_float(value, fallback: Optional[float] = None) -> Optional[float]:
+    if value is None:
+        return fallback
+    return float(value)
+
+
+def _anchor_profile_name(payload: dict) -> str:
+    raw = (payload.get("tipo_edificio_pa") or payload.get("tipo_edificio") or "").lower()
+    if "scuola" in raw:
+        return "Scuole"
+    if "mercato" in raw or "capannone" in raw or "rifiuti" in raw or "autorim" in raw:
+        return "Magazzini/depositi/autorimesse/centri rifiuti/mercati"
+    if "depur" in raw or "acqued" in raw or "sollevamento" in raw:
+        return "Depuratori/acquedotti/sollevamento idrico"
+    if "osped" in raw or "asl" in raw or "irccs" in raw:
+        return "Ospedali/ASL/IRCCS"
+    if "rsa" in raw or "riposo" in raw:
+        return "RSA/case di riposo"
+    if "piscin" in raw:
+        return "Piscine comunali"
+    if "teatro" in raw or "muse" in raw or "bibliotec" in raw:
+        return "Musei/biblioteche/teatri"
+    if "aeroport" in raw or "porto" in raw or "stazione" in raw:
+        return "Aeroporti/porti/stazioni"
+    return "Municipi/uffici/province/regioni/prefetture/tribunali/Ag.Entrate/INPS/INAIL/CCIAA"
+
+
+def _anchor_connection(payload: dict, potenza_kwp_dc: float) -> tuple[str, str, str]:
+    raw = payload.get("connessione", "BT")
+    if isinstance(raw, dict):
+        tipo = raw.get("tipo", "BT")
+        tensione = raw.get("tensione", "400 V" if tipo == "BT" else "15 kV / 400 V")
+        fase = raw.get("fase", "trifase")
+        return tipo, tensione, fase
+
+    tipo = str(raw or "BT").upper()
+    tensione_v = payload.get("tensione_v")
+    if tensione_v:
+        tensione = f"{int(tensione_v / 1000)} kV / 400 V" if int(tensione_v) >= 1000 else f"{int(tensione_v)} V"
+    else:
+        tensione = "400 V" if tipo == "BT" else "15 kV / 400 V"
+    fase = payload.get("fasi", "trifase")
+    if fase not in {"monofase", "trifase"}:
+        fase = "trifase" if potenza_kwp_dc > 6 else "monofase"
+    return tipo, tensione, fase
+
+
+def _anchor_classification(potenza_kw_ac: float) -> str:
+    if abs(potenza_kw_ac - 20.0) <= 0.01:
+        return "borderline_20_kw"
+    if potenza_kw_ac < 20.0:
+        return "sotto_soglia"
+    return "officina_sopra_soglia"
+
+
+def _anchor_case(payload: dict, index: int, periodo_override: Optional[str] = None) -> StressCase:
+    periodo = periodo_override or payload.get("periodo", "ANNO")
     anno = int(payload.get("anno_imposta", 2025 if periodo == "ANNO" else 2026))
-    potenza_ac = float(payload["potenza_kw_ac"])
-    produzione = float(payload["produzione_annua_kwh"])
+    profile = _profile_by_name(_anchor_profile_name(payload))
+    potenza_kwp_dc = float(payload.get("potenza_kwp_dc") or payload.get("potenza_kwp"))
+    potenza_ac = _none_float(payload.get("potenza_kw_ac"), round(potenza_kwp_dc / 1.10, 2))
+    produzione = _none_float(payload.get("produzione_annua_kwh"), round(potenza_kwp_dc * 1150.0, 2))
+    connessione_tipo, tensione, fase = _anchor_connection(payload, potenza_kwp_dc)
+    cabina = payload.get("cabina_trasformatore") if isinstance(payload.get("cabina_trasformatore"), dict) else None
+    accumulo = payload.get("accumulo") if isinstance(payload.get("accumulo"), dict) else None
+    cabina_presente = bool(cabina.get("presente")) if cabina else bool(payload.get("cabina"))
+    trasformatore_kva = _none_float(cabina.get("kva") if cabina else payload.get("trasformatore_kva"))
+    accumulo_presente = bool(accumulo.get("presente")) if accumulo else bool(payload.get("accumulo"))
+    accumulo_kwh = _none_float(accumulo.get("kwh") if accumulo else payload.get("accumulo_kwh"))
+    autoconsumo_ratio = float(payload.get("autoconsumo_ratio_sintetico") or sum(profile.autoconsumo_range) / 2)
     hardware = StressHardware(
+        tipo_edificio_pa=profile.name,
+        carico=profile.carico,
+        connessione_tendenza=profile.connessione_tendenza,
+        autoconsumo_label=profile.autoconsumo_label,
         fascia_kw=payload.get("fascia_kw", fascia_from_kw(potenza_ac)),
-        potenza_kwp_dc=float(payload["potenza_kwp_dc"]),
+        potenza_kwp_dc=potenza_kwp_dc,
         potenza_kw_ac=potenza_ac,
-        connessione_tipo=payload["connessione"]["tipo"],
-        tensione=payload["connessione"]["tensione"],
-        fase=payload["connessione"]["fase"],
-        cabina_presente=bool(payload["cabina_trasformatore"]["presente"]),
-        trasformatore_kva=payload["cabina_trasformatore"].get("kva"),
-        accumulo_presente=bool(payload["accumulo"]["presente"]),
-        accumulo_kwh=payload["accumulo"].get("kwh"),
+        connessione_tipo=connessione_tipo,
+        tensione=tensione,
+        fase=fase,
+        cabina_presente=cabina_presente,
+        trasformatore_kva=trasformatore_kva,
+        accumulo_presente=accumulo_presente,
+        accumulo_kwh=accumulo_kwh,
         produzione_annua_kwh=produzione,
-        autoconsumo_ratio=float(payload.get("autoconsumo_ratio_sintetico", 0.40)),
+        autoconsumo_ratio=autoconsumo_ratio,
     )
     rng = random.Random(index)
-    readings = monthly_readings(produzione, hardware.autoconsumo_ratio, periodo, rng)
-    regime = payload.get("regime_fiscale", REGIME_FISCALE_RINNOVABILI_USO_ESENTE)
+    readings = monthly_readings(produzione, hardware.autoconsumo_ratio, periodo, rng, carico=hardware.carico)
+    regime = payload.get("regime_fiscale") or payload.get("regime") or REGIME_FISCALE_RINNOVABILI_USO_ESENTE
     return StressCase(
-        key=payload["key"],
+        key=payload.get("key") or payload["id"],
         fonte="anchor",
         periodo=periodo,
         anno_imposta=anno,
         regime_fiscale=regime,
         hardware=hardware,
-        dichiarazione=_declaration(index, hardware, periodo, anno, regime, readings),
+        dichiarazione=_declaration(
+            index,
+            hardware,
+            periodo,
+            anno,
+            regime,
+            readings,
+            pod=payload.get("pod"),
+            ragione_sociale=payload.get("ente"),
+            ubicazione=payload.get("ubicazione"),
+        ),
     )
 
 
-def load_anchor_cases(path: Path = ANCHORS_PATH, start_index: int = 900000) -> List[StressCase]:
+def load_anchor_cases(
+    path: Path = ANCHORS_PATH,
+    start_index: int = 900000,
+    periodi: Optional[Sequence[str]] = None,
+) -> List[StressCase]:
     if not path.exists():
         return []
     payload = json.loads(path.read_text(encoding="utf-8"))
     items = payload.get("casi", payload if isinstance(payload, list) else [])
-    return [_anchor_case(item, start_index + index) for index, item in enumerate(items)]
+    cases: List[StressCase] = []
+    for index, item in enumerate(items):
+        selected_periods = periodi or (item.get("periodo", "ANNO"),)
+        for offset, periodo in enumerate(selected_periods):
+            cases.append(_anchor_case(item, start_index + index * 10 + offset, periodo_override=periodo))
+    return cases
 
 
 def generate_stress_cases(count: int, seed: int = 20260801, anchors_path: Path = ANCHORS_PATH) -> List[StressCase]:
@@ -419,9 +600,17 @@ def generate_stress_cases(count: int, seed: int = 20260801, anchors_path: Path =
 
 def business_validation_errors(case: StressCase) -> List[str]:
     errors = case.dichiarazione.valida()
+    if case.dichiarazione.tot_prodotta == 0:
+        errors.append("Produzione zero: caso limite da bloccare.")
     if case.hardware.accumulo_presente and case.dichiarazione.tot_prodotta == 0:
         errors.append("Accumulo presente senza produzione: dati incoerenti.")
     return errors
+
+
+def _tipo_stats(report: StressReport, tipo: str) -> dict[str, int]:
+    if tipo not in report.by_tipo_edificio_pa:
+        report.by_tipo_edificio_pa[tipo] = {"generated": 0, "passed": 0, "failed": 0, "blocked_attesi": 0}
+    return report.by_tipo_edificio_pa[tipo]
 
 
 def _expected_accisa_assoggettato(dichiarazione: Dichiarazione) -> float:
@@ -495,11 +684,14 @@ def run_stress_test(
 
     try:
         for case in cases:
+            tipo_stats = _tipo_stats(report, case.hardware.tipo_edificio_pa)
+            tipo_stats["generated"] += 1
             try:
                 errors = business_validation_errors(case)
                 if case.expected_status == "BLOCCATA":
                     if errors:
                         report.blocked_attesi += 1
+                        tipo_stats["blocked_attesi"] += 1
                         continue
                     raise AssertionError(f"caso limite non bloccato: {case.expected_reason}")
                 if errors:
@@ -529,13 +721,16 @@ def run_stress_test(
                 if case.sotto_soglia:
                     report.sotto_soglia_non_dovuta += 1
                 report.passed += 1
+                tipo_stats["passed"] += 1
             except Exception as exc:  # noqa: BLE001 - il report deve catturare ogni crash.
                 report.failed += 1
+                tipo_stats["failed"] += 1
                 if len(report.failures) < max_failures:
                     report.failures.append(
                         StressFailure(
                             key=case.key,
                             reason=str(exc),
+                            tipo_edificio_pa=case.hardware.tipo_edificio_pa,
                             fonte=case.fonte,
                             periodo=case.periodo,
                             regime_fiscale=case.regime_fiscale,
