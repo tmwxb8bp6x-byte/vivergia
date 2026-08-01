@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 17:40 CEST.
+Ultimo aggiornamento: 2026-08-01 18:06 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -30,6 +30,9 @@ Documenti locali letti:
 - fonti Reonic/optiFlow in
   `fonti-reonic-optiflow-claude/fonti-reonic-optiflow`
 - `VIVERGIA-GESTIONALE-SPEC-REONIC-OPTIFLOW.md`
+- `VIVERGIA-RUNBOOK-DOGANE-STATO.md`
+- `backend/riferimenti-adm/manifest.json`
+- `backend/schema/README.md`
 
 Google Drive controllato:
 - UI Chrome aperta su `https://drive.google.com/drive/search?q=Vivergia`
@@ -188,13 +191,19 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-  `.venv/bin/python -m pytest -q tests` -> 17 passed.
+  `.venv/bin/python -m pytest -q tests` -> 20 passed.
 - server locale avviato su `http://127.0.0.1:8000/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8000/docs`.
 - dichiarazione annuale e semestrale demo sono state generate
-- aliquota accisa, diritto licenza, esenzione autoconsumo e XSD ADM sono
-  placeholder o da confermare
-- XML e' bozza Vivergia, da allineare a `EnergiaElettrica.xsd`
+- aliquota accisa, diritto licenza ed esenzione autoconsumo sono placeholder o
+  da confermare
+- Fase 1 ADM completata: riferimenti pubblici scaricati in cache ignorata,
+  ultimo XSD pubblico trovato copiato in `backend/schema/EnergiaElettrica.xsd`,
+  validatore aggiunto in `backend/validators/adm_xml.py`.
+- Lo schema pubblico trovato arriva dal pacchetto ADM 2024 e contiene
+  `EnergiaElettrica_2021.xsd`; non va spacciato come schema definitivo 2026.
+- XML Vivergia e' ancora bozza `bozza-vivergia-0.2`, da allineare allo schema
+  ADM in Fase 3.
 - invio SPID/S2S non implementato: e' da definire con inDogana/doganalista
 
 Materiali consolidati aggiunti il 2026-07-31:
@@ -430,7 +439,7 @@ Insun:
 ## Dati mancanti
 
 Non risultano letti o confermati:
-- XSD ufficiale ADM `EnergiaElettrica.xsd`
+- schema tecnico ADM successivo al 2024 tramite Area Riservata/Toolbox
 - aliquote e regime esenzione autoconsumo FV per l'anno d'imposta
 - parere scritto dell'Avv. Rognoni
 - risposte tecniche definitive di inDogana

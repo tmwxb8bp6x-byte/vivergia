@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2007 (http://www.altova.com) by vcipriani (EMBRACE) -->
+<!-- edited with XML Spy v4.3 U (http://www.xmlspy.com) by rob (rob) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>Tipi Complessi Energia Elettrica</xs:documentation>
+	</xs:annotation>
+	<xs:include schemaLocation="EE_SimpleTypes_2021.xsd"/>
+	<xs:complexType name="DichiaranteType">
+		<xs:sequence>
+			<xs:element name="CodDitta" type="codiceDittaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TipoSogg" type="tipoSoggettoType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodAtt" type="codiceAttivitaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="ComUffAmm" type="comuneTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="ProvUffAmm" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="IndUffAmm" type="indirizzoTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FileType">
+		<xs:sequence>
+			<xs:element name="ProgInvio" type="integer3TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TotProg" type="integer3TypeObb2" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContatoreType">
+		<xs:sequence>
+			<xs:element name="Matr" type="matricolaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Kwh" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettA" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettP" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="DiffLett" type="decimal8_4Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CostLett" type="decimal7_2Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContatoriType">
+		<xs:sequence>
+			<xs:element name="Contatore" type="ContatoreType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContatoreEECedutaType">
+		<xs:sequence>
+			<xs:element name="Matr" type="matricolaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Tipo" type="tipologiaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Id" type="codIdGenericoStatoEsteroTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Kwh" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettA" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettP" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="DiffLett" type="decimal8_4Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CostLett" type="decimal7_2Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EnergiaElettricaCedutaType">
+		<xs:sequence>
+			<xs:element name="Contatore" type="ContatoreEECedutaType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContatoreEERicevutaType">
+		<xs:sequence>
+			<xs:element name="Matr" type="matricolaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Tipo" type="tipologiaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Id" type="codIdGenericoStatoEsteroTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Kwh" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettA" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="LettP" type="letturaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="DiffLett" type="decimal8_4Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CostLett" type="decimal7_2Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EnergiaElettricaRicevutaType">
+		<xs:sequence>
+			<xs:element name="Contatore" type="ContatoreEERicevutaType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContatoreEEFatturataType">
+		<xs:sequence>
+			<xs:element name="Tipo" type="tipologiaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Id" type="codIdGenericoStatoEsteroTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Kwh" type="integer13TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EnergiaElettricaFatturataType">
+		<xs:sequence>
+			<xs:element name="Contatore" type="ContatoreEEFatturataType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="integer13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PerditeType">
+		<xs:sequence>
+			<xs:element name="Kwh" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioConsumiEsentiType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrConsumiEsentiType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUP" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="NumUt" type="integer8Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUC" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsumiEsentiType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Mese" type="meseType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Consumi" type="DettaglioConsumiEsentiType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioConsumiAssoggettatiType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrConsumiAssoggettatiType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUP" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="NumUt" type="integer8Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUC" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsumiAssoggettatiType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Mese" type="meseType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Consumi" type="DettaglioConsumiAssoggettatiType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioConsumiNonSottopostiType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrConsumiNonSottopostiType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUP" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="NumUt" type="integer8Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="QtaUC" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsumiNonSottopostiType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Mese" type="meseType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Consumi" type="DettaglioConsumiNonSottopostiType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioRettificaType">
+		<xs:sequence>
+			<xs:element name="Qta" type="integer13TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Aliq" type="decimal1_7TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Imp" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RettificaType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrUsoType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Dettaglio" type="DettaglioRettificaType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RettificheFatturazioneType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Rettifica" type="RettificaType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioLiqType">
+		<xs:sequence>
+			<xs:element name="Qta" type="integer13Type" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Aliq" type="decimal1_7Type" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioLiqAccisaType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrLiqAccisaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TipoR" type="tipoRigoLiqType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Dettaglio" type="DettaglioLiqType" minOccurs="1" maxOccurs="unbounded"/>
+			<xs:element name="Totale" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LiquidazioneAccisaType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Mese" type="meseType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cap" type="capitoloType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Art" type="articoloLiqPType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Liquid" type="DettaglioLiqAccisaType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioLiqAddizType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrLiqAddizType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Imp" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LiquidazioneAddizionaleType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cap" type="capitoloType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Art" type="articoloLiqRType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Liquid" type="DettaglioLiqAddizType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioRiepilogoSaldoAccisaAmbitoType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrRiepSaldoAccisaAmbitoType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Imp" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RiepilogoSaldoAccisaAmbitoType">
+		<xs:sequence>
+			<xs:element name="Ambito" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cap" type="capitoloType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Art" type="articoloRiepSaldoQType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="RiepSaldo" type="DettaglioRiepilogoSaldoAccisaAmbitoType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioRiepilogoSaldoAccisaType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrRiepSaldoAccisaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Imp" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RiepilogoSaldoAccisaType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cap" type="capitoloType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Art" type="articoloRiepSaldoQType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="RiepSaldo" type="DettaglioRiepilogoSaldoAccisaType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DettaglioRiepilogoSaldoAddizType">
+		<xs:sequence>
+			<xs:element name="Progr" type="progrRiepSaldoAddizType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Imp" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RiepilogoSaldoAddizionaleType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cap" type="capitoloType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Art" type="articoloRiepSaldoSType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="RiepSaldo" type="DettaglioRiepilogoSaldoAddizType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ClienteType">
+		<xs:sequence>
+			<xs:element name="Id" type="codIdentificativoSenzaStatoEsteroTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TipoUsoQ" type="tipoUtilizzoQuadroType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TipoUsoR" type="tipoUtilizzoRigoType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="ModApp" type="modalitaApplicazioneType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Perc" type="percentualeType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="POD" type="podType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Qta" type="integer14TypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Ind" type="indirizzoTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="CodCat" type="codiceCatastaleTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Accisa" type="decimal12_2SignedTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="DataI" type="dateTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="DataF" type="dateType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ElencoClientiType">
+		<xs:sequence>
+			<xs:element name="Prov" type="provinciaTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Cliente" type="ClienteType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FornitoreType">
+		<xs:sequence>
+			<xs:element name="Proven" type="provenienzaType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Id" type="codIdentificativoConStatoEsteroTypeObb" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Qta" type="nonNegativeInteger13TypeObb" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ElencoFornitoriType">
+		<xs:sequence>
+			<xs:element name="Fornitore" type="FornitoreType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

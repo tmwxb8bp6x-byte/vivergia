@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-08-01T18:05:00+02:00",
+  "repository_policy": "Only this manifest/README and backend/schema/*.xsd are tracked. Downloaded ADM PDFs, ZIPs, XLSX, HTML pages and potential JAR/JNLP files are local cache and ignored by git.",
+  "downloaded_sources": [
+    {
+      "name": "Manuale operativo Energia Elettrica",
+      "url": "https://www.adm.gov.it/portale/documents/20182/5415324/Manuale+operativo+Energia+Elettrica.pdf/0bf9f7a3-82f4-42e2-811c-cf4657915737",
+      "local_file": "manuale_operativo_energia_elettrica.pdf",
+      "type": "pdf"
+    },
+    {
+      "name": "Tracciati Accise",
+      "url": "https://telematico.adm.gov.it/manuali/TracciatiAccise.pdf",
+      "local_file": "tracciati_accise.pdf",
+      "type": "pdf"
+    },
+    {
+      "name": "Istruzioni compilazione dichiarazione annuale EE 2022",
+      "url": "https://www.adm.gov.it/portale/documents/20182/89004147/EE-ISTRUZIONI-2022.pdf/14e4d540-cf44-1088-bf15-9257239ebc41",
+      "local_file": "istruzioni_ee_2022.pdf",
+      "type": "pdf"
+    },
+    {
+      "name": "Hub dichiarazioni annuali energie",
+      "url": "https://www.adm.gov.it/portale/en/dichiarazioni-annuali-energie",
+      "local_file": "hub_dichiarazioni_annuali_energie.html",
+      "type": "html"
+    },
+    {
+      "name": "Ambiente prova web service",
+      "url": "https://www.adm.gov.it/portale/en/dogane/operatore/servizi-online/servizio-telematico-doganale-e.d.i./web-service/webservice-ambienteprova",
+      "local_file": "ambiente_prova_webservice.html",
+      "type": "html"
+    },
+    {
+      "name": "Dichiarazione Energia Elettrica 2024 ok xsd.zip",
+      "url": "https://www.adm.gov.it/portale/documents/20182/206673995/Dichiarazione+Energia+Elettrica+2024+ok+xsd.zip/4ab74247-9bc1-c509-6fe6-4542ccfc693d?t=1737023974808",
+      "local_file": "dichiarazione_energia_elettrica_2024_xsd.zip",
+      "type": "zip",
+      "extracted_files": [
+        "EnergiaElettrica_2021.xsd",
+        "EE_ComplexTypes_2021.xsd",
+        "EE_SimpleTypes_2021.xsd",
+        "EEGN_SimpleTypes_2021.xsd"
+      ]
+    },
+    {
+      "name": "Dichiarazione annuale energia elettrica e gas naturale 2025",
+      "url": "https://www.adm.gov.it/portale/dichiarazione-di-consumo-energia-elettrica-e-gas-naturale-2025",
+      "local_file": "dichiarazioni_annuali_2025.html",
+      "type": "html"
+    },
+    {
+      "name": "Circolare n. 34/2025 annuale energia elettrica",
+      "url": "https://www.adm.gov.it/portale/-/-852359-del-19/12/2025-circolare-n.-34/2025-dichiarazione-annuale-per-il-gas-naturale-e-per-l-energia-elettrica.-anno-d-imposta-2025.-istruzioni-per-la-compilazione",
+      "local_file": "circolare_annuale_2025.html",
+      "type": "html"
+    },
+    {
+      "name": "Istruzioni annuale energia elettrica 2025",
+      "url": "https://www.adm.gov.it/portale/documents/20182/239770342/Allegato+2+-+Istruzioni+dichiarazione+per+l%27energia+elettrica+.pdf/51455928-e62a-5d7f-d7ca-2415936652e1?t=1766491700254",
+      "local_file": "annuale_2025_istruzioni_energia_elettrica.pdf",
+      "type": "pdf"
+    },
+    {
+      "name": "Dichiarazioni semestrali 2026",
+      "url": "https://www.adm.gov.it/portale/dichiarazioni-semestrali",
+      "local_file": "dichiarazioni_semestrali.html",
+      "type": "html"
+    },
+    {
+      "name": "Circolare n. 9/2026 semestrale",
+      "url": "https://www.adm.gov.it/portale/-/-263885-del-07/05/2026-circolare-n.-9/2026.-dichiarazioni-semestrali-per-il-gas-naturale-e-per-l-energia-elettrica.-prime-istruzioni-per-la-compilazione",
+      "local_file": "circolare_semestrale_2026_09.html",
+      "type": "html"
+    },
+    {
+      "name": "Istruzioni energia elettrica officine semestrale 2026",
+      "url": "https://www.adm.gov.it/portale/documents/20182/240616021/all.+4+-+Istruzioni+energia+elettrica+officine.pdf/07c50032-ab98-7535-cc16-ebc51d3b7e07?t=1778161200976",
+      "local_file": "semestrale_2026_istruzioni_officine.pdf",
+      "type": "pdf"
+    },
+    {
+      "name": "Determinazione 217477/2026 semestrale esercenti officine",
+      "url": "https://www.adm.gov.it/portale/-/-217477-del-09/04/2026-c2-a0determinazione-direttoriale.-approvazione-del-modello-delle-dichiarazioni-e-degli-elementi-specifici-per-i-venditori-e-per-gli-esercenti-officine",
+      "local_file": "determinazione_semestrale_2026_217477.html",
+      "type": "html"
+    }
+  ],
+  "findings": {
+    "latest_public_xsd": "Dichiarazione Energia Elettrica 2024 ok xsd.zip, containing EnergiaElettrica_2021.xsd",
+    "schema_copied_to": "backend/schema/EnergiaElettrica.xsd",
+    "post_2024_technical_docs": "ADM public web-service test page states that technical documentation for declarations subsequent to 2024 is available via Area Riservata ADM, service Toolbox.",
+    "public_compiler_jar": "No public JAR/JNLP found in searched ADM pages or downloaded cache.",
+    "semestrale_2026": "ADM public pages publish Circolare n. 9/2026, Determinazione 217477/2026, Chiarimenti n. 20/2026 and officine-specific model/instructions. No public XSD was found for semestrale 2026."
+  }
+}

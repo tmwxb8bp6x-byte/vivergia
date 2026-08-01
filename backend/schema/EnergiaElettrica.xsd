@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns="http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it" 
+			xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+		   	targetNamespace="http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it" 
+		   	elementFormDefault="qualified" 
+		   	attributeFormDefault="unqualified">
+	<xs:include schemaLocation="EE_ComplexTypes_2021.xsd"/>
+	<xs:element name="EnergiaElettrica">
+	<!-- valido dal 2021 -->
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Dich" type="DichiaranteType" minOccurs="1" maxOccurs="1"/>
+				<xs:element name="Anno" type="annoDichType" minOccurs="1" maxOccurs="1"/>
+				<xs:element name="A" type="ContatoriType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="B" type="ContatoriType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="C" type="ContatoriType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="E" type="ContatoriType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="G" type="EnergiaElettricaCedutaType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="H" type="EnergiaElettricaRicevutaType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="I" type="EnergiaElettricaFatturataType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="Perdite" type="PerditeType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="J" type="ConsumiNonSottopostiType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="L" type="ConsumiEsentiType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="M" type="ConsumiAssoggettatiType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="K" type="RettificheFatturazioneType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="P" type="LiquidazioneAccisaType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="Q" type="RiepilogoSaldoAccisaAmbitoType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="X" type="RiepilogoSaldoAccisaType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="R" type="LiquidazioneAddizionaleType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="S" type="RiepilogoSaldoAddizionaleType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="EC" type="ElencoClientiType" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="EF" type="ElencoFornitoriType" minOccurs="0" maxOccurs="1"/>
+				<xs:element name="PROGRESSIVI" type="FileType" minOccurs="0" maxOccurs="1"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

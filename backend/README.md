@@ -25,6 +25,10 @@ Funzionante in locale:
 - Adapter inDogana sostituibile:
   - default: `spid_cliente`, nessuna trasmissione automatica;
   - `s2s`: stub `NotImplementedError` finche' non arrivano API/sandbox/XSD/firma.
+- Riferimenti ADM Fase 1:
+  - cache locale ignorata in `backend/riferimenti-adm/`;
+  - XSD pubblico copiato in `backend/schema/`;
+  - validatore `backend/validators/adm_xml.py` basato su `xmlschema`.
 
 ## Regola legale
 
@@ -79,11 +83,31 @@ Copertura attuale:
   `BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`.
 - Blocco dati incoerenti: `immessa > prodotta` non genera PDF/XML.
 - Sotto soglia: impianto `<=20 kW` gestito senza accisa.
+- Validatore ADM: carica `EnergiaElettrica.xsd`, valida un XML minimo ADM e
+  conferma che l'XML bozza Vivergia non e' ancora conforme ADM.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`
-- `.venv/bin/python -m pytest -q tests` -> `17 passed`
+- `.venv/bin/python -m pytest -q tests` -> `20 passed`
+
+## Schema ADM
+
+File tracciati:
+
+- `backend/schema/EnergiaElettrica.xsd`
+- `backend/schema/EE_ComplexTypes_2021.xsd`
+- `backend/schema/EE_SimpleTypes_2021.xsd`
+- `backend/schema/EEGN_SimpleTypes_2021.xsd`
+
+Fonte pubblica verificata: ZIP ADM `Dichiarazione Energia Elettrica 2024 ok
+xsd.zip`, che contiene `EnergiaElettrica_2021.xsd`.
+
+Limite attuale: ADM pubblica i riferimenti semestrali 2026, ma la pagina
+ambiente prova indica che la documentazione tecnica successiva al 2024 e'
+disponibile in Area Riservata/Toolbox. Finche' non arriva quell'accesso, questo
+schema serve per costruire il validatore e l'integrazione, non come conferma
+definitiva del tracciato 2026.
 
 ## Endpoint principali
 
@@ -135,7 +159,7 @@ Non usare questi valori come go-live senza conferma del doganalista.
 
 - Documentazione API inDogana.
 - Sandbox e autenticazione inDogana.
-- XSD ADM ufficiale `EnergiaElettrica.xsd`.
+- Conferma dello schema ADM piu' recente via Area Riservata/Toolbox.
 - Firma XAdES-BES e gestione delega.
 - Ricevute: formato, webhook o polling.
 - Conferma doganalista su aliquota, diritto licenza, esenzione autoconsumo FV.
@@ -143,7 +167,6 @@ Non usare questi valori come go-live senza conferma del doganalista.
 
 ## Nota git
 
-La cartella `/Users/lorisflorio/Documents/Vivergia` non risulta attualmente un
-repository git. Per questo non sono stati creati commit automatici: inizializzare
-un repo qui includerebbe molti PDF e documenti potenzialmente sensibili. Prima
-di creare il repo conviene decidere `.gitignore` e perimetro dei file versionati.
+Repository git inizializzato nella cartella Vivergia, senza remote. Primo commit
+baseline: `9e494dd`. PDF, pratiche, DB, cache ADM, storage locale e segreti
+restano fuori dal versionamento.

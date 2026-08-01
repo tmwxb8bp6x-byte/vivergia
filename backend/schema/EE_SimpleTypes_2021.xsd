@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2007 (http://www.altova.com) by vcipriani (EMBRACE) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>Tipi Semplici Energia Elettrica</xs:documentation>
+	</xs:annotation>
+	<xs:include schemaLocation="EEGN_SimpleTypes_2021.xsd"/>
+	<xs:simpleType name="tipoSoggettoType">
+		<xs:annotation>
+			<xs:documentation>Tipologia dichiarante: soggetto obbligato con Licenza (L) o Autorizzazione (A), oppure soggetto non obbligato (N) </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="L"/>
+			<xs:enumeration value="A"/>
+			<xs:enumeration value="N"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="codiceAttivitaType">
+		<xs:annotation>
+			<xs:documentation>Codice attività o Tipo impianto: Per Tipologia dichiarante L:  (01) SedeLegale di produzione da fonti rinnovabili uso esente (se unico tipo impianto), (02) Altre officine, (00) non previsto. Per altre tipologie dichiarante non valorizzare.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value=""/>
+			<xs:enumeration value="00"/>
+			<xs:enumeration value="01"/>
+			<xs:enumeration value="02"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="matricolaTypeObb">
+		<xs:annotation>
+			<xs:documentation>Matricola del contatore</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-z0-9.,\-/]{1,15}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="matricolaType">
+		<xs:annotation>
+			<xs:documentation>Matricola del contatore</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-z0-9.,\-/]{0,15}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="letturaType">
+		<xs:union>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:pattern value="(\d{1,8})((\.)(\d{1,4})){0,1}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:length value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:union>
+	</xs:simpleType>
+	<xs:simpleType name="tipologiaType">
+		<xs:annotation>
+			<xs:documentation>Tipologia di cessione, ricezione o fornitura</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-S]{0,1}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrConsumiNonSottopostiType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro J):1..5</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:maxInclusive value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrConsumiEsentiType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro L):1..9,11</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="2"/>
+			<xs:enumeration value="3"/>
+			<xs:enumeration value="4"/>
+			<xs:enumeration value="5"/>
+			<xs:enumeration value="6"/>
+			<xs:enumeration value="7"/>
+			<xs:enumeration value="8"/>
+			<xs:enumeration value="9"/>
+			<xs:enumeration value="11"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrConsumiAssoggettatiType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro M):1..12, tranne 4</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="2"/>
+			<xs:enumeration value="3"/>
+			<xs:enumeration value="5"/>
+			<xs:enumeration value="6"/>
+			<xs:enumeration value="7"/>
+			<xs:enumeration value="8"/>
+			<xs:enumeration value="9"/>
+			<xs:enumeration value="10"/>
+			<xs:enumeration value="11"/>
+			<xs:enumeration value="12"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrUsoType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo dell'uso (quadro rettifica fatturazione): 1..22</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:maxInclusive value="22"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="capitoloType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="1411"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="articoloLiqPType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="01"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="articoloLiqRType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="02"/>
+			<xs:enumeration value="07"/>
+			<xs:enumeration value="09"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrLiqAccisaType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro P): 1..14, escluso 3, 12</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="2"/>
+			<xs:enumeration value="4"/>
+			<xs:enumeration value="5"/>
+			<xs:enumeration value="6"/>
+			<xs:enumeration value="7"/>
+			<xs:enumeration value="8"/>
+			<xs:enumeration value="9"/>
+			<xs:enumeration value="10"/>
+			<xs:enumeration value="11"/>
+			<xs:enumeration value="13"/>
+			<xs:enumeration value="14"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrLiqAddizType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro R): 1..15, esclusi 3, 8, 13</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="2"/>
+			<xs:enumeration value="4"/>
+			<xs:enumeration value="5"/>
+			<xs:enumeration value="6"/>
+			<xs:enumeration value="7"/>
+			<xs:enumeration value="9"/>
+			<xs:enumeration value="10"/>
+			<xs:enumeration value="11"/>
+			<xs:enumeration value="12"/>
+			<xs:enumeration value="14"/>
+			<xs:enumeration value="15"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="tipoRigoLiqType">
+		<xs:restriction base="xs:nonNegativeInteger">
+			<xs:enumeration value="0"/>
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="9"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="articoloRiepSaldoQType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="01"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="articoloRiepSaldoSType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="02"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrRiepSaldoAccisaAmbitoType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro Q): 1,2,3,4,5,6 e 901...912</xs:documentation>
+		</xs:annotation>
+		<xs:union>
+			<xs:simpleType>
+				<xs:restriction base="xs:positiveInteger">
+					<xs:enumeration value="1"/>
+					<xs:enumeration value="2"/>
+					<xs:enumeration value="3"/>
+					<xs:enumeration value="4"/>
+					<xs:enumeration value="5"/>
+					<xs:enumeration value="6"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:positiveInteger">
+					<xs:minInclusive value="901"/>
+					<xs:maxInclusive value="912"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:union>
+	</xs:simpleType>
+	<xs:simpleType name="progrRiepSaldoAccisaType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro X): 1..5</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="progrRiepSaldoAddizType">
+		<xs:annotation>
+			<xs:documentation>Progressivo identificativo del rigo (quadro S): 1, 3, 4</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:enumeration value="1"/>
+			<xs:enumeration value="3"/>
+			<xs:enumeration value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="tipoUtilizzoQuadroType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="L"/>
+			<xs:enumeration value="J"/>
+			<xs:enumeration value="M"/>
+			<xs:enumeration value="I"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="tipoUtilizzoRigoType">
+		<xs:union>
+			<xs:simpleType>
+				<xs:restriction base="xs:positiveInteger">
+					<xs:minInclusive value="1"/>
+					<xs:maxInclusive value="8"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:positiveInteger">
+					<xs:minInclusive value="10"/>
+					<xs:maxInclusive value="12"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Q"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:union>
+	</xs:simpleType>
+	<xs:simpleType name="modalitaApplicazioneType">
+		<xs:annotation>
+			<xs:documentation>'Codice modalità di applicazione (quadro elenco clienti): 1..4</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:positiveInteger">
+			<xs:maxInclusive value="4"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="podType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-z0-9]{1,20}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="provenienzaType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A"/>
+			<xs:enumeration value="B"/>
+			<xs:enumeration value="C"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

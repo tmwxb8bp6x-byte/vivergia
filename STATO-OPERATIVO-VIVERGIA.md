@@ -1,6 +1,6 @@
 # Stato operativo Vivergia
 
-Ultimo aggiornamento: 2026-08-01 17:40 CEST.
+Ultimo aggiornamento: 2026-08-01 18:06 CEST.
 
 ## Decisioni ferme
 
@@ -42,12 +42,18 @@ Ultimo aggiornamento: 2026-08-01 17:40 CEST.
   - API docs: `http://127.0.0.1:8000/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-    `.venv/bin/python -m pytest -q tests` -> 17 passed.
+    `.venv/bin/python -m pytest -q tests` -> 20 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
     `operatore@vivergia.local` / `demo-operatore`;
     `cliente.demo@vivergia.local` / `demo-cliente`.
+  - Fase 1 ADM completata: riferimenti pubblici scaricati in cache locale
+    ignorata da git, XSD pubblico ADM 2024 copiato in `backend/schema/`,
+    validatore XML aggiunto; lo schema successivo al 2024 richiede accesso Area
+    Riservata ADM/Toolbox.
+  - repo git inizializzato senza remote; primo commit baseline:
+    `9e494dd` (`baseline software Dogane`).
 - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,
@@ -136,3 +142,6 @@ Quando arrivano i file:
 7. aggiornare `vivergia-ai-portal.html` con i nuovi casi e le nuove divergenze.
 8. aggiornare `vivergia-gestionale-installatori.html` con i casi reali validati
    e con gli esiti effettivi dei test API inDogana/inSun.
+
+Per la slice Dogane, il prossimo passo tecnico e' FASE 2 del runbook solo dopo
+ok esplicito: modello dati + DB, restando su SQLAlchemy.

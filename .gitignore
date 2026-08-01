@@ -43,15 +43,13 @@ motore-dogane/dichiarazione_*.xml
 *.key
 certs/
 
-# ── Riferimenti ADM: tieni lo XSD in schema/, non i PDF/JAR ────
-backend/riferimenti-adm/*.pdf
-backend/riferimenti-adm/*.zip
-backend/riferimenti-adm/*.jar
-backend/riferimenti-adm/*.jnlp
-riferimenti-adm/*.pdf
-riferimenti-adm/*.zip
-riferimenti-adm/*.jar
-riferimenti-adm/*.jnlp
+# ── Riferimenti ADM: cache locale, nel repo solo manifest/schema ─
+backend/riferimenti-adm/*
+!backend/riferimenti-adm/README.md
+!backend/riferimenti-adm/manifest.json
+riferimenti-adm/*
+!riferimenti-adm/README.md
+!riferimenti-adm/manifest.json
 
 # ── Ambiente Python / OS ─────────────────────────────────────
 .venv/
