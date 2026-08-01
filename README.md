@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 20:05 CEST.
+Stato aggiornato: 2026-08-01 20:15 CEST.
 
 ## Dogane mini-app reale
 
@@ -31,7 +31,9 @@ Implementato:
 - CRUD per titolari, impianti e contatori.
 - Flusso cliente: revisione, conferma umana, invio SPID/PUDM registrato,
   ricevuta caricata, esito ADM.
-- Adapter inDogana S2S pronto come interfaccia, ma non attivato.
+- Adapter trasmissione: manuale SPID/PUDM default con pacchetto ZIP
+  PDF+XML+istruzioni; S2S ADM/inDogana predisposto come stub protetto, non
+  attivato.
 - Fase 1 ADM: riferimenti pubblici scaricati in cache locale ignorata da git,
   XSD pubblico ADM 2024 copiato in `backend/schema/`, validatore XML aggiunto.
 - Fase 2 DB/seed: SQLAlchemy confermato, porta dev `8765`, seed idempotente con
@@ -49,6 +51,10 @@ Implementato:
   al cliente, cliente conferma, invia con proprio SPID/PUDM, carica ricevuta e
   registra esito ADM. Testati accessi per ruolo e flusso cliente fino a
   `RICEVUTA_OK`.
+- Fase 6 adapter: `InDoganaAdapter` con `InvioManualeSPID` e
+  `AdmWebServiceS2S`; selezione via `CANALE_INVIO` (`spid_cliente`/`manuale`
+  -> manuale, `s2s` -> stub); endpoint `/dichiarazioni/{id}/pacchetto-spid`
+  per scaricare il pacchetto cliente.
 
 Verifica:
 
@@ -57,7 +63,7 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `12 passed`; suite completa `34 passed`.
+Ultimo esito: motore `12 passed`; suite completa `38 passed`.
 
 Seed locale:
 

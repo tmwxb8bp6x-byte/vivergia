@@ -24,6 +24,7 @@ from .state_machine import (
     CONFERMATA,
     IN_REVISIONE_CLIENTE,
     INVIATA,
+    RICEVUTA_OK,
     RICEVUTA_SCARTO,
     STATI_CALCOLABILI,
     STATI_MODIFICABILI,
@@ -76,6 +77,26 @@ def ensure_regime_fiscale(value: Optional[str]) -> Optional[str]:
     if value not in REGIMI_FISCALI:
         raise HTTPException(status_code=422, detail="Regime fiscale non valido.")
     return value
+
+
+def ensure_canale_invio(value: Optional[str]) -> str:
+    canale = (value or CANALE_INVIO_DEFAULT).strip().lower()
+    if canale in {"manuale", "spid_cliente"}:
+        return "spid_cliente"
+    if canale == "s2s":
+        return "s2s"
+    raise HTTPException(status_code=422, detail="Canale invio non valido.")
+
+
+def transmission_meta(record: models.Dichiarazione) -> DichiarazioneMeta:
+    return DichiarazioneMeta(
+        dichiarazione_id=record.id,
+        anno_imposta=record.anno_imposta,
+        periodo=record.periodo,
+        titolare_denominazione=record.titolare.denominazione,
+        codice_ditta_adm=record.titolare.codice_ditta_adm,
+        canale_invio=record.canale_invio,
+    )
 
 
 def startup_db() -> None:
@@ -398,7 +419,7 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         periodo=payload.periodo,
         acconti_versati_eur=payload.acconti_versati_eur,
         stato="BOZZA",
-        canale_invio="spid_cliente",
+        canale_invio=ensure_canale_invio(CANALE_INVIO_DEFAULT),
         regime_fiscale=regime_fiscale,
     )
     session.add(dichiarazione)
@@ -713,6 +734,7 @@ def create_dichiarazione(
     impianto = get_record(session, models.Impianto, payload.impianto_id)
     data = schema_data(payload)
     data["regime_fiscale"] = ensure_regime_fiscale(data.get("regime_fiscale")) or impianto.regime_fiscale
+    data["canale_invio"] = ensure_canale_invio(data.get("canale_invio"))
     item = models.Dichiarazione(**data)
     session.add(item)
     session.flush()
@@ -753,6 +775,8 @@ def update_dichiarazione(
         raise HTTPException(status_code=422, detail="Periodo non valido.")
     if "regime_fiscale" in data:
         ensure_regime_fiscale(data["regime_fiscale"])
+    if "canale_invio" in data:
+        data["canale_invio"] = ensure_canale_invio(data["canale_invio"])
     before = declaration_payload(record)
     for key, value in data.items():
         setattr(record, key, value)
@@ -1033,6 +1057,41 @@ def get_ricevuta(
     return FileResponse(storage.path(record.ricevuta_ref), filename=Path(record.ricevuta_ref).name)
 
 
+@app.post("/dichiarazioni/{dichiarazione_id}/pacchetto-spid")
+def prepara_pacchetto_spid(
+    dichiarazione_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    record = get_record(session, models.Dichiarazione, dichiarazione_id)
+    ensure_declaration_access(user, record)
+    if record.canale_invio != "spid_cliente":
+        raise HTTPException(status_code=409, detail="Pacchetto SPID disponibile solo sul canale manuale cliente.")
+    if record.stato not in {IN_REVISIONE_CLIENTE, CONFERMATA, INVIATA, RICEVUTA_SCARTO, RICEVUTA_OK}:
+        raise HTTPException(status_code=409, detail="Pacchetto SPID disponibile solo dopo l'invio al cliente.")
+    if not record.pdf_ref or not record.xml_ref:
+        raise HTTPException(status_code=409, detail="PDF/XML non generati.")
+
+    adapter = adapter_for_channel(record.canale_invio)
+    package = adapter.prepara_pacchetto(
+        storage.path(record.pdf_ref).read_bytes(),
+        storage.path(record.xml_ref).read_bytes(),
+        transmission_meta(record),
+    )
+    ref = storage.ref_for(record.id, package.filename)
+    storage.path(ref).write_bytes(package.data)
+    audit_event(
+        session,
+        "Dichiarazione",
+        record.id,
+        "PREPARA_PACCHETTO_SPID",
+        user.id,
+        {"pacchetto_ref": ref, "manifest": package.manifest},
+    )
+    session.commit()
+    return FileResponse(storage.path(ref), media_type=package.content_type, filename=package.filename)
+
+
 @app.post("/dichiarazioni/{dichiarazione_id}/trasmetti")
 def trasmetti_s2s(
     dichiarazione_id: int,
@@ -1048,16 +1107,8 @@ def trasmetti_s2s(
     if not record.xml_ref:
         raise HTTPException(status_code=409, detail="XML non generato.")
     adapter = adapter_for_channel("s2s")
-    meta = DichiarazioneMeta(
-        dichiarazione_id=record.id,
-        anno_imposta=record.anno_imposta,
-        periodo=record.periodo,
-        titolare_denominazione=record.titolare.denominazione,
-        codice_ditta_adm=record.titolare.codice_ditta_adm,
-        canale_invio=record.canale_invio,
-    )
     try:
-        outcome = adapter.trasmetti(storage.path(record.xml_ref).read_bytes(), meta)
+        outcome = adapter.trasmetti(storage.path(record.xml_ref).read_bytes(), transmission_meta(record))
     except NotImplementedError as exc:
         raise HTTPException(status_code=501, detail=str(exc))
     record.id_trasmissione = outcome.id_trasmissione

@@ -33,7 +33,7 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
 .file{flex:1;min-width:190px;display:flex;align-items:center;gap:10px;border:1px solid #e0e9e4;border-radius:9px;padding:11px 13px;cursor:pointer;background:#fff}
 .file:hover{border-color:#2FBF71;background:#f7fbf9}
 .file .ic{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9pt;font-weight:800;color:#fff}
-.ic.pdf{background:#c0392b}.ic.xml{background:#0E5137}
+.ic.pdf{background:#c0392b}.ic.xml{background:#0E5137}.ic.zip{background:#06c}
 .file .t{font-weight:700;font-size:9.7pt}.file .d{font-size:8pt;color:#5f6f67}
 .arch{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef3f0;font-size:9.4pt}
 .arch:last-child{border-bottom:0}
@@ -119,6 +119,7 @@ h2{font-size:11.5pt;color:#0E5137;margin:0 0 10px}
       <div class="files">
         <div class="file" id="pdfFile"><div class="ic pdf">PDF</div><div><div class="t">Dichiarazione (leggi)</div><div class="d">la tua copia da controllare</div></div></div>
         <div class="file" id="xmlFile"><div class="ic xml">XML</div><div><div class="t">File tecnico</div><div class="d">quello che si invia</div></div></div>
+        <div class="file" id="zipFile" data-testid="download-spid-package"><div class="ic zip">ZIP</div><div><div class="t">Pacchetto SPID</div><div class="d">PDF, XML e istruzioni PUDM</div></div></div>
       </div>
       <div class="warnbox">Per il FV in regime rinnovabili uso esente l'accisa dovuta e' 0 EUR. Resta l'adempimento obbligatorio: dichiarazione, scadenza e ricevuta devono essere gestite nei termini.</div>
     </div>
@@ -248,6 +249,7 @@ async function openDich(id){
     }
     document.getElementById('pdfFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/pdf','dichiarazione-'+cur.id+'.pdf');};
     document.getElementById('xmlFile').onclick=function(){downloadFile('/dichiarazioni/'+cur.id+'/xml','dichiarazione-'+cur.id+'.xml');};
+    document.getElementById('zipFile').onclick=function(){downloadPost('/dichiarazioni/'+cur.id+'/pacchetto-spid','pacchetto-spid-'+cur.id+'.zip');};
     renderFlow();
     document.getElementById('vDash').classList.add('hidden');document.getElementById('vDich').classList.remove('hidden');window.scrollTo(0,0);
   }catch(e){alert('Errore pratica: '+e.message);}
@@ -286,6 +288,7 @@ async function invia(){
   replaceDich(cur);renderFlow();
 }
 async function downloadFile(path,name){var r=await fetch(API+path,{headers:authHeaders({})});if(!r.ok){alert('File non disponibile.');return;}var blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+async function downloadPost(path,name){var r=await fetch(API+path,{method:'POST',headers:authHeaders({})});if(!r.ok){alert('Pacchetto non disponibile.');return;}var blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 async function toDash(){document.getElementById('vDich').classList.add('hidden');document.getElementById('vDash').classList.remove('hidden');await loadDash();window.scrollTo(0,0);}
 restoreAuth();loadDash();
 </script>

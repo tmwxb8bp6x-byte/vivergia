@@ -192,7 +192,7 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-  `.venv/bin/python -m pytest -q tests` -> 34 passed.
+  `.venv/bin/python -m pytest -q tests` -> 38 passed.
 - porta dev fissata: `8765`; server locale su
   `http://127.0.0.1:8765/area-clienti.html`;
   documentazione API su `http://127.0.0.1:8765/docs`.
@@ -247,6 +247,11 @@ Stato reale:
   Chrome; file upload visuale bloccato dal permesso Chrome extension "Allow
   access to file URLs", quindi ricevuta/esito verificati via API e stato finale
   `RICEVUTA_OK` verificato di nuovo in UI.
+- Fase 6 completata: `backend/adapters/indogana.py` espone
+  `InDoganaAdapter`, `InvioManualeSPID` e `AdmWebServiceS2S`; il manuale
+  genera ZIP PDF/XML/istruzioni e non trasmette; `s2s` resta stub protetto
+  `NotImplementedError`; endpoint `/dichiarazioni/{id}/pacchetto-spid` e
+  UI cliente scaricano il pacchetto.
 
 Materiali consolidati aggiunti il 2026-07-31:
 - `INTEGRAZIONE-DOGANA-INSUN-VIVERGIA.md`: brief tecnico unico per collegare

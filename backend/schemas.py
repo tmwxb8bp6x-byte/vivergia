@@ -67,7 +67,7 @@ class DichiarazioneCreate(BaseModel):
     anno_imposta: int
     periodo: str = "ANNO"
     acconti_versati_eur: float = 0.0
-    canale_invio: str = "spid_cliente"
+    canale_invio: Optional[str] = None
     regime_fiscale: Optional[str] = None
 
 

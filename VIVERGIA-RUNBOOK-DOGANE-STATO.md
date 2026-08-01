@@ -418,3 +418,53 @@ Domande aperte / gap:
   runner Playwright/Selenium locale nel progetto.
 - Nessuna trasmissione S2S reale: resta Fase 6/7 con credenziali e documenti
   inDogana/ADM.
+
+## FASE 6 - Adapter trasmissione predisposto, non acceso
+
+Stato: completata.
+
+Cosa e' cambiato:
+
+- `backend/adapters/indogana.py` espone l'interfaccia `InDoganaAdapter`.
+- Implementazione default `InvioManualeSPID`:
+  - non trasmette;
+  - genera un pacchetto ZIP con PDF, XML, `ISTRUZIONI_INVIO_SPID_PUDM.txt` e
+    `manifest.json`;
+  - ritorna esito `DA_INVIARE_CLIENTE` con `trasmesso=False`.
+- Implementazione `AdmWebServiceS2S`:
+  - resta stub;
+  - `trasmetti()` e `prepara_pacchetto()` sollevano `NotImplementedError`;
+  - messaggio esplicito: mancano endpoint, autenticazione, credenziali,
+    certificato, firma XAdES-BES, delega e ricevute.
+- `adapter_for_channel()` seleziona:
+  - `spid_cliente`/`manuale` -> `InvioManualeSPID`;
+  - `s2s` -> `AdmWebServiceS2S`.
+- `CANALE_INVIO` in config normalizza `manuale` su `spid_cliente`; default
+  locale invariato: `spid_cliente`.
+- Nuovo endpoint API:
+  `POST /dichiarazioni/{id}/pacchetto-spid`, disponibile solo dopo
+  `IN_REVISIONE_CLIENTE` e solo sul canale manuale cliente.
+- `area-clienti.html` mostra il download `Pacchetto SPID` accanto a PDF/XML.
+
+Percorso verificato:
+
+- Manuale: pratica in revisione -> pacchetto ZIP generato -> audit
+  `PREPARA_PACCHETTO_SPID` -> nessun cambio stato.
+- S2S: pratica `CONFERMATA` con canale `s2s` -> `/trasmetti` risponde `501`
+  -> stato resta `CONFERMATA` -> nessuna trasmissione reale.
+
+Test:
+
+- `.venv/bin/python -m pytest -q tests/test_adapter_trasmissione.py` ->
+  `4 passed`.
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`.
+- `.venv/bin/python -m pytest -q tests` -> `38 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend motore-dogane` -> ok.
+- `node --check` sullo script estratto da `area-clienti.html` -> ok.
+
+Domande aperte / gap:
+
+- Fase 7 richiede credenziali sandbox, certificato, endpoint, autenticazione,
+  firma XAdES-BES, delega, formato ricevute/webhook o polling e XSD/struttura
+  ADM/inDogana confermata. Prima di allora il canale S2S non invia nulla.

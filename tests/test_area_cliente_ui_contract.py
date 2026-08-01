@@ -13,8 +13,10 @@ def test_area_cliente_usa_api_reale_e_flusso_spid():
     assert "/dichiarazioni/'+p.id+'/invia-al-cliente" in html
     assert "/dichiarazioni/'+cur.id+'/ricevuta" in html
     assert "/dichiarazioni/'+cur.id+'/esito" in html
+    assert "/dichiarazioni/'+cur.id+'/pacchetto-spid" in html
 
     assert 'data-testid="prepare-case"' in html
+    assert 'data-testid="download-spid-package"' in html
     assert 'data-testid="receipt-upload"' in html
     assert 'data-testid="spid-send"' in html
 

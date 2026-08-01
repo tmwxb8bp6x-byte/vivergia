@@ -23,8 +23,10 @@ Funzionante in locale:
   `ANNULLATA`.
 - Audit trail su calcolo, invio al cliente, conferma, invio e ricevuta.
 - Adapter inDogana sostituibile:
-  - default: `spid_cliente`, nessuna trasmissione automatica;
-  - `s2s`: stub `NotImplementedError` finche' non arrivano API/sandbox/XSD/firma.
+  - default: `spid_cliente`/`manuale`, nessuna trasmissione automatica;
+  - `InvioManualeSPID`: produce ZIP con PDF, XML e istruzioni PUDM/SPID;
+  - `AdmWebServiceS2S`: stub `NotImplementedError` finche' non arrivano
+    credenziali, certificato, firma XAdES-BES, delega e ricevute.
 - Riferimenti ADM Fase 1:
   - cache locale ignorata in `backend/riferimenti-adm/`;
   - XSD pubblico copiato in `backend/schema/`;
@@ -122,11 +124,14 @@ Copertura attuale:
 - Fase 5 area cliente: contratto UI reale su `area-clienti.html`, messaggio
   prodotto centrato su adempimento obbligatorio/scadenza, accesso per ruolo,
   conferma cliente, upload ricevuta SPID/PUDM e registrazione esito ADM.
+- Fase 6 adapter trasmissione: pacchetto SPID manuale testato, factory canale
+  `CANALE_INVIO`, endpoint `/dichiarazioni/{id}/pacchetto-spid`, stub S2S
+  protetto che non avanza lo stato.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `12 passed`
-- `.venv/bin/python -m pytest -q tests` -> `34 passed`
+- `.venv/bin/python -m pytest -q tests` -> `38 passed`
 
 ## Modello dati
 
@@ -279,6 +284,7 @@ Guardie applicative:
 - `POST /dichiarazioni/{id}/conferma`
 - `POST /dichiarazioni/{id}/segna-inviata`
 - `POST /dichiarazioni/{id}/ricevuta`
+- `POST /dichiarazioni/{id}/pacchetto-spid`
 - `POST /dichiarazioni/{id}/trasmetti`
 - `POST /dichiarazioni/{id}/esito`
 - `GET /dichiarazioni/{id}`

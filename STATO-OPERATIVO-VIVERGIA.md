@@ -43,7 +43,7 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
   - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 12 passed;
-    `.venv/bin/python -m pytest -q tests` -> 34 passed.
+    `.venv/bin/python -m pytest -q tests` -> 38 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
@@ -75,6 +75,10 @@ Ultimo aggiornamento: 2026-08-01 19:32 CEST.
     cliente, mostra adempimento obbligatorio e scadenza semestrale, blocca la
     modifica dopo revisione, consente al cliente conferma -> upload ricevuta
     SPID/PUDM -> esito ADM fino a `RICEVUTA_OK`.
+  - Fase 6 completata: adapter `InDoganaAdapter` con `InvioManualeSPID`
+    default e `AdmWebServiceS2S` stub; canale via `CANALE_INVIO`; pacchetto
+    ZIP manuale PDF/XML/istruzioni disponibile da endpoint e UI; S2S reale
+    non trasmette nulla e resta `NotImplementedError`.
   - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,
