@@ -1,82 +1,280 @@
+from typing import Dict, Iterable, Optional
+
 from sqlalchemy.orm import Session
 
 from . import models
 from .security import hash_password
 
 
-def seed_initial_data(session: Session) -> None:
-    if session.query(models.Titolare).first():
-        return
+SEED_OPERATOR_EMAIL = "operatore@vivergia.local"
+SEED_CLIENT_EMAIL = "cliente.demo@vivergia.local"
+SEED_PASSWORD_OPERATORE = "demo-operatore"
+SEED_PASSWORD_CLIENTE = "demo-cliente"
 
-    titolare = models.Titolare(
-        denominazione="Rossi Energia S.r.l.",
-        cf_piva="01234567890",
-        codice_ditta_adm="00123A45",
-        sede="Via Roma 1, 10121 Torino (TO)",
-        referente="Mario Rossi",
-        email="cliente.demo@vivergia.local",
-        ufficio_adm="ADM - Ufficio delle Dogane di Torino",
+
+SYNTHETIC_ANNUAL_CASE = {
+    "key": "sintetico-45kw-annuale",
+    "denominazione": "SINTETICO - Officina FV 45 kW annuale",
+    "cf_piva": "00000000000",
+    "codice_ditta_adm": "SYN45000A",
+    "sede": "Seed tecnico Vivergia - dati non reali",
+    "referente": "Seed Vivergia",
+    "email": SEED_CLIENT_EMAIL,
+    "ufficio_adm": "ADM Seed",
+    "pod": "IT001E00SYNTH45",
+    "potenza_kw": 45.0,
+    "tipo": "FV",
+    "ubicazione": "Seed tecnico Vivergia - officina sintetica >20 kW",
+    "data_attivazione": "01/01/2026",
+    "officina_elettrica": True,
+    "regime": "autoconsumo+cessione",
+    "anno_imposta": 2026,
+    "periodo": "ANNO",
+    "acconti_versati_eur": 0.0,
+    "letture": [{"mese": month, "prodotta_kwh": 1000.0, "immessa_kwh": 700.0} for month in range(1, 13)],
+}
+
+
+UNDER_THRESHOLD_FIXTURES = [
+    {
+        "key": "dossena",
+        "denominazione": "Fixture Dossena - sotto soglia",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "DOS07440A",
+        "sede": "Fixture PDF WhatsApp - dati anagrafici oscurati",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.dossena@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-DOSSENA",
+        "potenza_kw": 7.44,
+        "ubicazione": "Fixture Dossena - ubicazione oscurata",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (560.0, 250.0),
+    },
+    {
+        "key": "nata",
+        "denominazione": "Fixture Nata Natalino - sotto soglia",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "NAT06340A",
+        "sede": "Fixture PDF WhatsApp - dati anagrafici oscurati",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.nata@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-NATA",
+        "potenza_kw": 6.34,
+        "ubicazione": "Fixture Nata Natalino - ubicazione oscurata",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (480.0, 200.0),
+    },
+    {
+        "key": "vercelli",
+        "denominazione": "Fixture Vercelli - sotto soglia",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "VER06560A",
+        "sede": "Fixture PDF WhatsApp - dati anagrafici oscurati",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.vercelli@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-VERCELLI",
+        "potenza_kw": 6.56,
+        "ubicazione": "Fixture Vercelli - ubicazione oscurata",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (500.0, 260.0),
+    },
+    {
+        "key": "zoagli",
+        "denominazione": "Fixture Zoagli Cammarata - sotto soglia",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "ZOA07040A",
+        "sede": "Fixture PDF WhatsApp - dati anagrafici oscurati",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.zoagli@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-ZOAGLI",
+        "potenza_kw": 7.04,
+        "ubicazione": "Fixture Zoagli Cammarata - ubicazione oscurata",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (540.0, 240.0),
+    },
+    {
+        "key": "teatro",
+        "denominazione": "Fixture Teatro - sotto soglia provvisoria",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "TEA06000A",
+        "sede": "Fixture PDF WhatsApp - potenza da completare con OCR/CAD",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.teatro@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-TEATRO",
+        "potenza_kw": 6.0,
+        "ubicazione": "Fixture Teatro - dati tecnici provvisori sotto soglia",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (450.0, 225.0),
+    },
+    {
+        "key": "scali",
+        "denominazione": "Fixture Scali - sotto soglia con divergenza",
+        "cf_piva": "00000000000",
+        "codice_ditta_adm": "SCA06300A",
+        "sede": "Fixture PDF WhatsApp - dati anagrafici oscurati",
+        "referente": "Fixture sotto soglia",
+        "email": "fixture.scali@vivergia.local",
+        "ufficio_adm": "ADM Fixture",
+        "pod": "POD-FIXTURE-SCALI",
+        "potenza_kw": 6.3,
+        "ubicazione": "Fixture Scali - divergenza schema/regolamento",
+        "data_attivazione": "01/01/2026",
+        "letture_mensili": (480.0, 180.0),
+    },
+]
+
+
+SEED_CASES = [SYNTHETIC_ANNUAL_CASE] + [
+    {
+        **fixture,
+        "tipo": "FV",
+        "officina_elettrica": False,
+        "regime": "autoconsumo+cessione",
+        "anno_imposta": 2026,
+        "periodo": "ANNO",
+        "acconti_versati_eur": 0.0,
+        "letture": [
+            {"mese": month, "prodotta_kwh": fixture["letture_mensili"][0], "immessa_kwh": fixture["letture_mensili"][1]}
+            for month in range(1, 13)
+        ],
+    }
+    for fixture in UNDER_THRESHOLD_FIXTURES
+]
+
+
+def _get_or_create_titolare(session: Session, data: Dict) -> models.Titolare:
+    item = session.query(models.Titolare).filter(models.Titolare.codice_ditta_adm == data["codice_ditta_adm"]).first()
+    if item:
+        return item
+    item = models.Titolare(
+        denominazione=data["denominazione"],
+        cf_piva=data["cf_piva"],
+        codice_ditta_adm=data["codice_ditta_adm"],
+        sede=data["sede"],
+        referente=data["referente"],
+        email=data["email"],
+        ufficio_adm=data["ufficio_adm"],
     )
-    session.add(titolare)
+    session.add(item)
     session.flush()
+    return item
 
-    impianto = models.Impianto(
-        titolare_id=titolare.id,
-        pod="IT001E00123456",
-        potenza_kw=45.0,
-        tipo="FV",
-        ubicazione="Via Roma 1, 10121 Torino (TO)",
-        data_attivazione="15/03/2022",
-        officina_elettrica=True,
-        regime="autoconsumo+cessione",
+
+def _get_or_create_impianto(session: Session, titolare_id: int, data: Dict) -> models.Impianto:
+    item = session.query(models.Impianto).filter(models.Impianto.pod == data["pod"]).first()
+    if item:
+        return item
+    item = models.Impianto(
+        titolare_id=titolare_id,
+        pod=data["pod"],
+        potenza_kw=data["potenza_kw"],
+        tipo=data["tipo"],
+        ubicazione=data["ubicazione"],
+        data_attivazione=data["data_attivazione"],
+        officina_elettrica=data["officina_elettrica"],
+        regime=data["regime"],
     )
-    session.add(impianto)
+    session.add(item)
     session.flush()
+    return item
 
-    session.add_all(
-        [
-            models.Contatore(impianto_id=impianto.id, matricola="PROD-778812", tipo="M1", note="produzione"),
-            models.Contatore(impianto_id=impianto.id, matricola="SCAMB-119003", tipo="M2", note="scambio"),
-        ]
-    )
 
-    operator = models.Utente(
-        email="operatore@vivergia.local",
-        ruolo="operatore",
-        hash_pw=hash_password("demo-operatore"),
-    )
-    client = models.Utente(
-        email="cliente.demo@vivergia.local",
-        ruolo="cliente",
-        hash_pw=hash_password("demo-cliente"),
-        titolare_id=titolare.id,
-    )
-    session.add_all([operator, client])
-    session.flush()
+def _ensure_contatori(session: Session, impianto_id: int) -> None:
+    existing = {
+        item.tipo
+        for item in session.query(models.Contatore).filter(models.Contatore.impianto_id == impianto_id).all()
+    }
+    contatori = [
+        ("M1", "produzione"),
+        ("M2", "scambio"),
+    ]
+    for tipo, note in contatori:
+        if tipo not in existing:
+            session.add(
+                models.Contatore(
+                    impianto_id=impianto_id,
+                    matricola=f"{tipo}-SEED-{impianto_id}",
+                    tipo=tipo,
+                    note=note,
+                )
+            )
 
-    dichiarazione = models.Dichiarazione(
-        titolare_id=titolare.id,
-        impianto_id=impianto.id,
-        anno_imposta=2026,
-        periodo="SEM1",
-        acconti_versati_eur=50.0,
+
+def _get_or_create_dichiarazione(session: Session, titolare_id: int, impianto_id: int, data: Dict) -> models.Dichiarazione:
+    item = (
+        session.query(models.Dichiarazione)
+        .filter(
+            models.Dichiarazione.titolare_id == titolare_id,
+            models.Dichiarazione.impianto_id == impianto_id,
+            models.Dichiarazione.anno_imposta == data["anno_imposta"],
+            models.Dichiarazione.periodo == data["periodo"],
+        )
+        .first()
+    )
+    if item:
+        return item
+    item = models.Dichiarazione(
+        titolare_id=titolare_id,
+        impianto_id=impianto_id,
+        anno_imposta=data["anno_imposta"],
+        periodo=data["periodo"],
+        acconti_versati_eur=data["acconti_versati_eur"],
         stato="BOZZA",
         canale_invio="spid_cliente",
     )
-    session.add(dichiarazione)
+    session.add(item)
     session.flush()
+    return item
 
-    prodotta = [1800, 2400, 3600, 4800, 6000, 6600]
-    immessa = [1260, 1680, 2520, 3360, 4200, 4620]
-    for i, values in enumerate(zip(prodotta, immessa), start=1):
-        prod, imm = values
-        session.add(
-            models.LetturaMese(
-                dichiarazione_id=dichiarazione.id,
-                mese=i,
-                prodotta_kwh=prod,
-                immessa_kwh=imm,
-            )
-        )
+
+def _ensure_letture(session: Session, dichiarazione_id: int, readings: Iterable[Dict]) -> None:
+    existing_months = {
+        item.mese
+        for item in session.query(models.LetturaMese)
+        .filter(models.LetturaMese.dichiarazione_id == dichiarazione_id)
+        .all()
+    }
+    for reading in readings:
+        if reading["mese"] not in existing_months:
+            session.add(models.LetturaMese(dichiarazione_id=dichiarazione_id, **reading))
+
+
+def _ensure_user(session: Session, email: str, ruolo: str, password: str, titolare_id: Optional[int] = None) -> models.Utente:
+    user = session.query(models.Utente).filter(models.Utente.email == email).first()
+    if user:
+        user.ruolo = ruolo
+        if titolare_id is not None:
+            user.titolare_id = titolare_id
+        if not user.hash_pw:
+            user.hash_pw = hash_password(password)
+        return user
+    user = models.Utente(
+        email=email,
+        ruolo=ruolo,
+        hash_pw=hash_password(password),
+        titolare_id=titolare_id,
+    )
+    session.add(user)
+    session.flush()
+    return user
+
+
+def seed_initial_data(session: Session) -> None:
+    _ensure_user(session, SEED_OPERATOR_EMAIL, "operatore", SEED_PASSWORD_OPERATORE)
+
+    for case in SEED_CASES:
+        titolare = _get_or_create_titolare(session, case)
+        impianto = _get_or_create_impianto(session, titolare.id, case)
+        _ensure_contatori(session, impianto.id)
+        dichiarazione = _get_or_create_dichiarazione(session, titolare.id, impianto.id, case)
+        _ensure_letture(session, dichiarazione.id, case["letture"])
+
+        if case["key"] == SYNTHETIC_ANNUAL_CASE["key"]:
+            _ensure_user(session, SEED_CLIENT_EMAIL, "cliente", SEED_PASSWORD_CLIENTE, titolare.id)
 
     session.commit()

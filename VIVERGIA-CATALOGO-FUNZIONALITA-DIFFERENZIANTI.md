@@ -114,7 +114,7 @@ _(*) dipende dall'esito call Insun 31/7 (API/modulare)._
 |51|Verifica obbligo (>20 kW + autoconsumo) in 2 domande|🟢|ORA|
 |52|Calcolo accisa / autoconsumo dai dati impianto|🟢|ORA|
 |53|Dichiarazione annua/**semestrale 2026** automatica|🟢|ORA|
-|54|Genera PDF leggibile **+ XML tracciato ADM** (EnergiaElettrica.xsd)|🟢|ORA|
+|54|Genera PDF leggibile **+ XML tracciato ADM versionato** (`XSD_CORRENTE`; annuale 2021, semestrale 2026 da confermare)|🟢|ORA|
 |55|Trasmissione via inDogana (S2S)|🟢|DOPO|
 |56|Il **cliente conferma+invia con SPID** (responsabilità pulita)|🟢|ORA|
 |57|Promemoria automatico prossima scadenza (**rendita ricorrente**)|🟢|ORA|

@@ -1,5 +1,6 @@
 from backend.validators.adm_xml import (
-    ENERGIA_ELETTRICA_SCHEMA,
+    ENERGIA_ELETTRICA_2021_XSD,
+    XSD_CORRENTE,
     is_energia_elettrica_xml_valid,
     load_energia_elettrica_schema,
 )
@@ -10,7 +11,9 @@ ADM_NS = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it
 
 def test_schema_adm_energia_elettrica_carica():
     schema = load_energia_elettrica_schema()
-    assert ENERGIA_ELETTRICA_SCHEMA.exists()
+    assert XSD_CORRENTE == ENERGIA_ELETTRICA_2021_XSD
+    assert XSD_CORRENTE.name == "EnergiaElettrica_2021.xsd"
+    assert XSD_CORRENTE.exists()
     assert schema.target_namespace == ADM_NS
 
 

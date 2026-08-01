@@ -29,6 +29,11 @@ Funzionante in locale:
   - cache locale ignorata in `backend/riferimenti-adm/`;
   - XSD pubblico copiato in `backend/schema/`;
   - validatore `backend/validators/adm_xml.py` basato su `xmlschema`.
+- Fase 2 DB/seed:
+  - SQLAlchemy confermato;
+  - porta dev fissata a `127.0.0.1:8765`;
+  - seed idempotente con 6 fixture sotto soglia e 1 caso sintetico annuale
+    >20 kW.
 
 ## Regola legale
 
@@ -42,7 +47,7 @@ del cliente.
 cd /Users/lorisflorio/Documents/Vivergia
 /opt/homebrew/bin/python3.11 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
 Per PDF WeasyPrint su macOS sono presenti anche le librerie native Homebrew
@@ -54,9 +59,9 @@ Per PDF WeasyPrint su macOS sono presenti anche le librerie native Homebrew
 
 Apri:
 
-- `http://127.0.0.1:8000/area-clienti.html`
-- `http://127.0.0.1:8000/beachhead-dogane.html`
-- `http://127.0.0.1:8000/docs`
+- `http://127.0.0.1:8765/area-clienti.html`
+- `http://127.0.0.1:8765/beachhead-dogane.html`
+- `http://127.0.0.1:8765/docs`
 
 Credenziali locali iniziali:
 
@@ -83,22 +88,68 @@ Copertura attuale:
   `BOZZA -> CALCOLATA -> IN_REVISIONE_CLIENTE -> CONFERMATA -> INVIATA -> RICEVUTA_OK`.
 - Blocco dati incoerenti: `immessa > prodotta` non genera PDF/XML.
 - Sotto soglia: impianto `<=20 kW` gestito senza accisa.
-- Validatore ADM: carica `EnergiaElettrica.xsd`, valida un XML minimo ADM e
-  conferma che l'XML bozza Vivergia non e' ancora conforme ADM.
+- Validatore ADM: carica `XSD_CORRENTE`, oggi
+  `EnergiaElettrica_2021.xsd`, valida un XML minimo ADM e conferma che l'XML
+  bozza Vivergia non e' ancora conforme ADM.
+- Seed DB Fase 2: righe SQLAlchemy -> oggetti dominio del motore; 6 fixture
+  sotto soglia senza accisa e 1 sintetico annuale >20 kW con accisa/diritto.
 
 Ultima verifica:
 
 - `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`
-- `.venv/bin/python -m pytest -q tests` -> `20 passed`
+- `.venv/bin/python -m pytest -q tests` -> `21 passed`
+
+## Modello dati
+
+Tabelle principali:
+
+- `utenti`: cliente/operatore, password hash e collegamento opzionale al
+  titolare.
+- `titolari`: intestatario/licenza officina, codice ditta ADM, sede e contatti.
+- `impianti`: POD, potenza, ubicazione, regime e flag officina elettrica.
+- `contatori`: M1/M2/generale o contatori tecnici collegati all'impianto.
+- `dichiarazioni`: anno, periodo `ANNO|SEM1|SEM2`, stato, canale invio,
+  snapshot calcolo e riferimenti PDF/XML/ricevuta.
+- `letture_mese`: prodotta/immessa per mese; autoconsumo derivato dal motore.
+- `validazioni_bloccanti`: dati mancanti o incoerenti.
+- `audit_events`: log append-only delle azioni con effetto.
+- `session_tokens`: token applicativi locali.
+
+## Seed Fase 2
+
+Creato in `backend/seed.py`, idempotente e senza cancellazioni.
+
+Fixture sotto soglia:
+
+- Dossena: 7.44 kW.
+- Nata/Natalino: 6.34 kW.
+- Vercelli: 6.56 kW.
+- Zoagli/Cammarata: 7.04 kW.
+- Teatro: 6.0 kW provvisorio, da confermare con OCR/CAD.
+- Scali: 6.3 kW, con divergenza tecnica da conservare come fixture.
+
+Caso accise sintetico:
+
+- `SINTETICO - Officina FV 45 kW annuale`
+- `periodo=ANNO`
+- `potenza_kw=45.0`
+- `officina_elettrica=True`
+
+I dati anagrafici sono oscurati. Le letture delle sei fixture sotto soglia sono
+letture seed tecniche provvisorie, non dichiarazioni reali.
 
 ## Schema ADM
 
 File tracciati:
 
-- `backend/schema/EnergiaElettrica.xsd`
+- `backend/schema/EnergiaElettrica_2021.xsd`
 - `backend/schema/EE_ComplexTypes_2021.xsd`
 - `backend/schema/EE_SimpleTypes_2021.xsd`
 - `backend/schema/EEGN_SimpleTypes_2021.xsd`
+
+Costante applicativa:
+
+- `backend/validators/adm_xml.py::XSD_CORRENTE`
 
 Fonte pubblica verificata: ZIP ADM `Dichiarazione Energia Elettrica 2024 ok
 xsd.zip`, che contiene `EnergiaElettrica_2021.xsd`.
@@ -106,8 +157,12 @@ xsd.zip`, che contiene `EnergiaElettrica_2021.xsd`.
 Limite attuale: ADM pubblica i riferimenti semestrali 2026, ma la pagina
 ambiente prova indica che la documentazione tecnica successiva al 2024 e'
 disponibile in Area Riservata/Toolbox. Finche' non arriva quell'accesso, questo
-schema serve per costruire il validatore e l'integrazione, non come conferma
-definitiva del tracciato 2026.
+schema serve per costruire il validatore e l'integrazione annuale, non come
+conferma definitiva del tracciato semestrale 2026.
+
+Regola Fase 3: validare l'XML annuale contro `EnergiaElettrica_2021.xsd`.
+Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD
+specifico da Area Riservata ADM o da inDogana.
 
 ## Endpoint principali
 
@@ -160,6 +215,7 @@ Non usare questi valori come go-live senza conferma del doganalista.
 - Documentazione API inDogana.
 - Sandbox e autenticazione inDogana.
 - Conferma dello schema ADM piu' recente via Area Riservata/Toolbox.
+- XSD semestrale 2026 da Area Riservata ADM o inDogana.
 - Firma XAdES-BES e gestione delega.
 - Ricevute: formato, webhook o polling.
 - Conferma doganalista su aliquota, diritto licenza, esenzione autoconsumo FV.

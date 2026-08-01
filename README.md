@@ -1,6 +1,6 @@
 # Vivergia
 
-Stato aggiornato: 2026-08-01 18:06 CEST.
+Stato aggiornato: 2026-08-01 18:28 CEST.
 
 ## Dogane mini-app reale
 
@@ -8,14 +8,14 @@ Percorso:
 
 ```bash
 cd /Users/lorisflorio/Documents/Vivergia
-.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
 Link locali:
 
-- Area cliente: `http://127.0.0.1:8000/area-clienti.html`
-- Intake Dogane: `http://127.0.0.1:8000/beachhead-dogane.html`
-- API docs: `http://127.0.0.1:8000/docs`
+- Area cliente: `http://127.0.0.1:8765/area-clienti.html`
+- Intake Dogane: `http://127.0.0.1:8765/beachhead-dogane.html`
+- API docs: `http://127.0.0.1:8765/docs`
 
 Credenziali iniziali locali:
 
@@ -34,6 +34,8 @@ Implementato:
 - Adapter inDogana S2S pronto come interfaccia, ma non attivato.
 - Fase 1 ADM: riferimenti pubblici scaricati in cache locale ignorata da git,
   XSD pubblico ADM 2024 copiato in `backend/schema/`, validatore XML aggiunto.
+- Fase 2 DB/seed: SQLAlchemy confermato, porta dev `8765`, seed idempotente con
+  6 fixture sotto soglia + 1 caso sintetico annuale >20 kW.
 
 Verifica:
 
@@ -42,7 +44,16 @@ Verifica:
 .venv/bin/python -m pytest -q tests
 ```
 
-Ultimo esito: motore `11 passed`; suite completa `20 passed`.
+Ultimo esito: motore `11 passed`; suite completa `21 passed`.
+
+Seed locale:
+
+- Fixture sotto soglia: Dossena, Nata/Natalino, Vercelli, Zoagli/Cammarata,
+  Teatro, Scali.
+- Caso sintetico accise: `SINTETICO - Officina FV 45 kW annuale`,
+  `periodo=ANNO`, `potenza_kw=45.0`.
+- I dati anagrafici sono oscurati; le letture delle fixture sotto soglia sono
+  seed tecnici provvisori, non dichiarazioni doganali reali.
 
 Ambiente locale:
 
@@ -53,8 +64,13 @@ Ambiente locale:
 
 ## ADM / XSD
 
-- Schema tracciato nel repo: `backend/schema/EnergiaElettrica.xsd`.
+- Schema tracciato nel repo: `backend/schema/EnergiaElettrica_2021.xsd`.
+- Costante applicativa corrente: `XSD_CORRENTE` in
+  `backend/validators/adm_xml.py`.
 - Fonte pubblica verificata: ZIP ADM 2024 con `EnergiaElettrica_2021.xsd`.
+- In Fase 3 l'XML annuale andra' validato contro `EnergiaElettrica_2021.xsd`.
+- Il semestrale 2026 resta provvisorio ed etichettato: non forzare la
+  validazione finche' non arriva lo schema corretto.
 - I riferimenti semestrali 2026 sono pubblici, ma senza XSD pubblico trovato.
 - ADM indica che la documentazione tecnica successiva al 2024 e' in Area
   Riservata/Toolbox: serve accesso operatore per confermare lo schema piu'
@@ -66,6 +82,7 @@ Ambiente locale:
 
 - Documentazione API inDogana, sandbox e autenticazione.
 - Conferma schema ADM piu' recente via Area Riservata/Toolbox.
+- XSD semestrale 2026 da Area Riservata ADM o da inDogana.
 - Firma XAdES-BES, delega, formato ricevute, webhook/polling.
 - Conferma doganalista su aliquota, diritto licenza ed esenzione FV.
 - 1-2 dichiarazioni reali di officine `>20 kW` per taratura.

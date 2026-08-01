@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from . import models, schemas
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
-from .config import BASE_DIR, CANALE_INVIO_DEFAULT, MOTORE_DOGANE_DIR
+from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
 from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
@@ -229,7 +229,13 @@ def beachhead_dogane():
 
 @app.get("/health")
 def health():
-    return {"ok": True, "service": "vivergia-dogane", "channel": CANALE_INVIO_DEFAULT}
+    return {
+        "ok": True,
+        "service": "vivergia-dogane",
+        "channel": CANALE_INVIO_DEFAULT,
+        "dev_host": DEV_HOST,
+        "dev_port": DEV_PORT,
+    }
 
 
 @app.get("/parametri-fiscali")

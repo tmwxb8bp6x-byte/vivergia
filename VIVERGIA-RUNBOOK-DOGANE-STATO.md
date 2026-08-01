@@ -1,6 +1,6 @@
 # Vivergia - Runbook Dogane: stato fasi
 
-Ultimo aggiornamento: 2026-08-01 18:06 CEST.
+Ultimo aggiornamento: 2026-08-01 18:28 CEST.
 
 ## FASE 0 - Orientamento e baseline
 
@@ -33,7 +33,7 @@ Validazione XML:
 - Non ancora applicabile in Fase 0.
 - XML attuale resta schema `bozza-vivergia-0.2`.
 - La validazione contro XSD ADM ufficiale parte in Fase 1/3 dopo acquisizione o
-  ricostruzione controllata di `EnergiaElettrica.xsd`.
+  ricostruzione controllata dello schema versionato corrente.
 
 Domande aperte / gap:
 
@@ -56,10 +56,11 @@ Cosa e' cambiato:
   2025 e riferimenti semestrali 2026.
 - Trovato lo ZIP pubblico ADM `Dichiarazione Energia Elettrica 2024 ok xsd.zip`.
 - Estratti gli XSD dallo ZIP e copiati in `backend/schema/`.
-- Aggiunto `backend/schema/EnergiaElettrica.xsd` come copia canonica di
-  `EnergiaElettrica_2021.xsd`, con i tipi collegati:
+- Aggiunto `backend/schema/EnergiaElettrica_2021.xsd` mantenendo il nome reale
+  versionato, con i tipi collegati:
   `EE_ComplexTypes_2021.xsd`, `EE_SimpleTypes_2021.xsd`,
   `EEGN_SimpleTypes_2021.xsd`.
+- Il validatore referenzia lo schema corrente tramite `XSD_CORRENTE`.
 - Aggiunto `backend/validators/adm_xml.py` con caricamento e validazione tramite
   `xmlschema`.
 - Aggiunti test dedicati in `tests/test_adm_xml_validator.py`.
@@ -79,6 +80,9 @@ Validazione XML:
 - L'XML Vivergia attuale, root `DichiarazioneConsumoEE` e schema
   `bozza-vivergia-0.2`, non valida contro ADM: e' atteso e sara' oggetto della
   Fase 3.
+- Decisione applicativa: in Fase 3 validare l'XML annuale contro
+  `EnergiaElettrica_2021.xsd`; il semestrale 2026 resta provvisorio ed
+  etichettato, senza forzarne la validazione finche' non arriva l'XSD specifico.
 
 Domande aperte / gap:
 
@@ -93,13 +97,77 @@ Domande aperte / gap:
   estrarre uno schema 2025/2026.
 - Serve accesso operatore ADM/Toolbox per verificare l'eventuale schema piu'
   recente e il pacchetto software di compilazione aggiornato.
+- Serve recuperare l'XSD semestrale 2026 da Area Riservata ADM o da inDogana.
 
 Commit:
 
 - Chiusura Fase 1: commit `riferimenti e schema ADM`.
 
+## FASE 2 - Modello dati + DB
+
+Stato: completata.
+
+Cosa e' cambiato:
+
+- Confermato SQLAlchemy come ORM: nessuna migrazione a SQLModel.
+- Fissata porta dev: `127.0.0.1:8765`.
+- Chiusi i server locali precedenti su `8000/8001`.
+- Aggiunti `DEV_HOST` e `DEV_PORT` in `backend/config.py`.
+- L'endpoint `/health` espone anche host e porta dev.
+- Consolidato il seed idempotente in `backend/seed.py`: non cancella dati
+  esistenti e aggiunge solo le fixture mancanti.
+- Seed Fase 2:
+  - 6 fixture sotto soglia: Dossena, Nata/Natalino, Vercelli,
+    Zoagli/Cammarata, Teatro, Scali;
+  - 1 caso sintetico >20 kW annuale: `SINTETICO - Officina FV 45 kW annuale`,
+    `periodo=ANNO`, `potenza_kw=45.0`.
+- Le fixture sotto soglia usano dati anagrafici oscurati e letture seed
+  tecniche provvisorie, per testare il percorso "nessuna accisa" senza
+  versionare pratiche o PDF.
+- Aggiunto `tests/test_seed_db.py`: verifica che le righe DB costruiscano le
+  entita' dominio del motore, che le fixture sotto soglia non generino accisa e
+  che il sintetico annuale eserciti accisa e diritto licenza.
+
+Modello DB confermato:
+
+- `Utente`
+- `Titolare`
+- `Impianto`
+- `Contatore`
+- `LetturaMese`
+- `Dichiarazione`
+- `ValidazioneBloccante`
+- `AuditEvent`
+- Tabelle tecniche gia' presenti: `SessionToken`
+
+Test:
+
+- `.venv/bin/python motore-dogane/test_calcolo.py` -> `11 passed`.
+- `.venv/bin/python -m pytest -q tests/test_adm_xml_validator.py tests/test_seed_db.py` -> `4 passed`.
+- `.venv/bin/python -m pytest -q tests` -> `21 passed`, `1 warning`
+  Starlette/TestClient non bloccante.
+- `.venv/bin/python -m compileall -q backend` -> ok.
+
+Validazione XML:
+
+- Nessun cambio di generatore XML in Fase 2.
+- Rimane valida la decisione Fase 1: annuale da validare in Fase 3 contro
+  `XSD_CORRENTE` (`EnergiaElettrica_2021.xsd`); semestrale 2026 provvisorio.
+
+Domande aperte / gap:
+
+- XSD semestrale 2026 da recuperare da Area Riservata ADM o da inDogana.
+- Il caso Teatro resta fixture sotto soglia provvisoria: potenza tecnica da
+  confermare con OCR/CAD o nuova documentazione.
+- Le letture delle 6 fixture sotto soglia sono seed tecnici, non dichiarazioni
+  reali doganali.
+
+Commit:
+
+- Chiusura Fase 2: commit `modello dati e seed`.
+
 ## Prossima fase
 
-FASE 2 - Modello dati + DB.
+FASE 3 - Motore agganciato dietro API / XML annuale conforme.
 
 Da iniziare solo dopo ok esplicito di Loris.

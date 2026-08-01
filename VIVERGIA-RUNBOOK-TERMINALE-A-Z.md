@@ -23,23 +23,23 @@ Obiettivo: sostituire l'XML "bozza" con lo **schema vero ADM**. Questi documenti
 
 Passi:
 1. Scarica i file. Se qualcuno è in **area riservata operatore**, non forzare: annota nel README "serve login operatore ADM" e segnalalo.
-2. Estrai lo schema XSD dal pacchetto software ADM; salvalo come `backend/schema/EnergiaElettrica.xsd`. Se lo XSD non è nel pacchetto pubblico, ricostruisci il tracciato da `TracciatiAccise` + istruzioni e documenta cosa manca.
-3. Verifica: **semestrale attiva dal 2026** e licenza officina; assicurati che lo schema/versione scelto le copra.
+2. Estrai lo schema XSD dal pacchetto software ADM; mantieni il nome versionato reale. Decisione corrente: `backend/schema/EnergiaElettrica_2021.xsd`, referenziato dal codice tramite `XSD_CORRENTE`. Se lo XSD piu' recente non e' nel pacchetto pubblico, documenta cosa manca senza inventarlo.
+3. Verifica: **semestrale attiva dal 2026** e licenza officina. Se non trovi XSD pubblico specifico per la semestrale 2026, trattala come provvisoria ed etichettata finche' non arriva lo schema da Area Riservata ADM o da inDogana.
 4. Aggiungi un validatore XML (`xmlschema`) da usare nei test della Fase 3.
 Commit "riferimenti e schema ADM".
 
 ## FASE 2 — Modello dati + DB
-1. Implementa le entità della SPEC §5 con SQLModel (SQLite in dev). `create_all` + seed.
+1. Implementa le entità della SPEC §5 con SQLAlchemy (decisione: non migrare a SQLModel). SQLite in dev. `create_all` + seed.
 2. Seed: carica come fixture le **6 pratiche reali residenziali** (`schemi-tecnici-ingegnere/pdf-da-whatsapp-reali/`) per il percorso "sotto soglia / niente accisa", **più** un caso **>20 kW sintetico chiaramente etichettato** (serve a esercitare il calcolo accise finché non arriva una dichiarazione reale — vedi Calibrazione).
 3. Test: le entità si costruiscono dalle righe DB e alimentano gli oggetti dominio del motore.
 Commit "modello dati + seed".
 
 ## FASE 3 — Motore agganciato dietro API
 1. `parametri_fiscali.py` (unica fonte, placeholder etichettati).
-2. `POST /dichiarazioni/{id}/calcola`: costruisci l'oggetto `Dichiarazione` del motore → `calcola(params)` → salva `risultato_snapshot` → genera PDF + **XML conforme all'XSD reale** → **valida l'XML contro `EnergiaElettrica.xsd`**.
+2. `POST /dichiarazioni/{id}/calcola`: costruisci l'oggetto `Dichiarazione` del motore → `calcola(params)` → salva `risultato_snapshot` → genera PDF + XML annuale conforme allo schema corrente → valida l'XML annuale contro `XSD_CORRENTE` (`EnergiaElettrica_2021.xsd`). Il semestrale 2026 resta provvisorio ed etichettato finche' non arriva l'XSD specifico.
 3. Test di qualità (bloccanti):
    - i casi noti restano identici via API: annuale **accisa €187,88 / saldo €211,12**; semestrale 2026 **€94,50 / saldo €44,50**;
-   - l'XML generato **valida** contro l'XSD ADM;
+   - l'XML annuale generato **valida** contro `EnergiaElettrica_2021.xsd`;
    - caso ≤20 kW → **nessuna accisa dovuta**, gestito senza errori.
 Commit "motore agganciato + XML conforme".
 
@@ -72,7 +72,7 @@ Non prima di avere accesso all'ambiente di prova. Poi: autenticazione con certif
 Le 6 fixture sono tutte ≤ 7 kW → **sotto soglia Dogane**: ottime per il percorso "niente accisa" e per i test di blocco/divergenza, ma **non** esercitano il calcolo accise reale. Finché non arriva una **dichiarazione reale di officina >20 kW**, usa il caso sintetico etichettato. Quando arriva quella reale: rendila la fixture primaria del percorso accise e **ri-verifica i numeri con i parametri confermati dal doganalista**.
 
 ## Guardrail (cosa NON fare)
-- Non inventare l'XSD: ora c'è quello vero, usalo e validaci contro.
+- Non inventare l'XSD: usa `EnergiaElettrica_2021.xsd` tramite `XSD_CORRENTE` per l'annuale; il semestrale 2026 resta provvisorio finche' non arriva l'XSD specifico.
 - Non implementare la trasmissione S2S reale senza credenziali sandbox.
 - Vivergia non firma e non fattura mai nulla.
 - Nessuna percentuale.
@@ -80,4 +80,4 @@ Le 6 fixture sono tutte ≤ 7 kW → **sotto soglia Dogane**: ottime per il perc
 - Non costruire il gestionale installatore (fase successiva del progetto).
 
 ## Definizione di "fatto" per lo slice
-App che parte (`uvicorn`), area cliente agganciata, una dichiarazione percorre tutti gli stati fino a RICEVUTA_OK con audit completo, PDF + XML generati e **XML valido contro l'XSD ADM**, i 3 test numerici verdi, README aggiornato con stato reale, placeholder e gap. A quel punto lo slice Dogane è una base operativa reale, pronta ad accendere la trasmissione S2S appena arrivano le credenziali.
+App che parte (`uvicorn`), area cliente agganciata, una dichiarazione percorre tutti gli stati fino a RICEVUTA_OK con audit completo, PDF + XML generati, XML annuale valido contro `EnergiaElettrica_2021.xsd`, semestrale 2026 provvisorio etichettato, i 3 test numerici verdi, README aggiornato con stato reale, placeholder e gap. A quel punto lo slice Dogane è una base operativa reale, pronta ad accendere la trasmissione S2S appena arrivano le credenziali.

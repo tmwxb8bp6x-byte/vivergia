@@ -1,6 +1,6 @@
 # Stato operativo Vivergia
 
-Ultimo aggiornamento: 2026-08-01 18:06 CEST.
+Ultimo aggiornamento: 2026-08-01 18:28 CEST.
 
 ## Decisioni ferme
 
@@ -37,23 +37,28 @@ Ultimo aggiornamento: 2026-08-01 18:06 CEST.
   - upload ricevuta PUDM/ADM con passaggio a `INVIATA`
   - venv locale Python 3.11.15 in `.venv`
   - dipendenze native Homebrew `pango/glib/cairo` installate per WeasyPrint
-  - area cliente servita dal backend: `http://127.0.0.1:8000/area-clienti.html`
-  - intake cliente: `http://127.0.0.1:8000/beachhead-dogane.html`
-  - API docs: `http://127.0.0.1:8000/docs`
+  - porta dev fissata: `8765`
+  - area cliente servita dal backend: `http://127.0.0.1:8765/area-clienti.html`
+  - intake cliente: `http://127.0.0.1:8765/beachhead-dogane.html`
+  - API docs: `http://127.0.0.1:8765/docs`
   - test eseguiti:
     `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-    `.venv/bin/python -m pytest -q tests` -> 20 passed.
+    `.venv/bin/python -m pytest -q tests` -> 21 passed.
   - limite intenzionale: invio inDogana S2S e' solo adapter/stub finche' non
     arrivano documentazione, sandbox, XSD ADM, delega, firma e ricevute.
   - credenziali locali iniziali:
     `operatore@vivergia.local` / `demo-operatore`;
     `cliente.demo@vivergia.local` / `demo-cliente`.
   - Fase 1 ADM completata: riferimenti pubblici scaricati in cache locale
-    ignorata da git, XSD pubblico ADM 2024 copiato in `backend/schema/`,
-    validatore XML aggiunto; lo schema successivo al 2024 richiede accesso Area
-    Riservata ADM/Toolbox.
+    ignorata da git, XSD pubblico ADM 2024 copiato come
+    `backend/schema/EnergiaElettrica_2021.xsd`, validatore XML aggiunto con
+    costante `XSD_CORRENTE`; lo schema successivo al 2024 e l'XSD semestrale
+    2026 richiedono accesso Area Riservata ADM/Toolbox o inDogana.
   - repo git inizializzato senza remote; primo commit baseline:
     `9e494dd` (`baseline software Dogane`).
+  - Fase 2 completata: SQLAlchemy confermato, seed idempotente con 6 fixture
+    sotto soglia + 1 caso sintetico annuale >20 kW; conversione DB -> motore
+    coperta da test.
 - Gestionale installatori AI-first:
   - `vivergia-gestionale-installatori.html` ora impostato come home loggata
     pulita per l'installatore: priorita', pratiche, dettaglio pratica,
@@ -144,4 +149,5 @@ Quando arrivano i file:
    e con gli esiti effettivi dei test API inDogana/inSun.
 
 Per la slice Dogane, il prossimo passo tecnico e' FASE 2 del runbook solo dopo
-ok esplicito: modello dati + DB, restando su SQLAlchemy.
+ok esplicito: FASE 3, motore agganciato dietro API e XML annuale conforme allo
+schema corrente.

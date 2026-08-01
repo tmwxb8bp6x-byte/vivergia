@@ -119,5 +119,8 @@ Ogni azione con effetto (calcolo, invio al cliente, conferma, invio, esito) scri
 
 ## 14. Input esterni da richiedere (in parallelo, non bloccano l'avvio)
 - inDogana: documentazione API, sandbox, autenticazione, formato XML/XSD, firma XAdES-BES, gestione delega, ricevuta (webhook/polling).
-- Doganalista: conferma aliquota/diritto/esenzione + XSD ADM ufficiale (`EnergiaElettrica.xsd`).
+- Doganalista: conferma aliquota/diritto/esenzione + XSD ADM ufficiale
+  versionato corrente. Stato attuale: `EnergiaElettrica_2021.xsd` via
+  `XSD_CORRENTE`; XSD semestrale 2026 da recuperare da Area Riservata ADM o
+  inDogana.
 - 1-2 dichiarazioni reali di officine >20 kW per taratura del motore.

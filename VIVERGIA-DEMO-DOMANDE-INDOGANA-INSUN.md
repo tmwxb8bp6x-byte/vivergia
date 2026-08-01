@@ -23,7 +23,7 @@ Se la risposta è «solo a mano, sulla nostra interfaccia» → l'integrazione �
 1. **API (REST/SOAP) o SDK** per integrare il motore in un applicativo terzo? Endpoint principali?
 2. Flusso **interamente server-to-server**, senza la vostra interfaccia grafica?
 3. **Documentazione + sandbox**: disponibili? A quali condizioni (anche NDA)?
-4. **Input**: accettate un **XML conforme al tracciato ADM (EnergiaElettrica.xsd)** o un vostro formato? Specifiche del payload?
+4. **Input**: accettate un **XML conforme al tracciato ADM versionato** o un vostro formato? Specifiche del payload? Per Vivergia oggi lo schema pubblico corrente e' `EnergiaElettrica_2021.xsd`; serve conferma/XSD semestrale 2026.
 5. **Autenticazione** (API key/OAuth2/mTLS) e limiti di volume/rate?
 6. Ricevuta/esito: **webhook/callback o polling**?
 

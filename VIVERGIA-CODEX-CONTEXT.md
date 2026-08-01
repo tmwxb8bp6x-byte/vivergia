@@ -1,6 +1,6 @@
 # VIVERGIA - Contesto operativo per Codex
 
-Ultimo aggiornamento: 2026-08-01 18:06 CEST.
+Ultimo aggiornamento: 2026-08-01 18:28 CEST.
 
 Questo file riassume il contesto letto da Codex per lavorare su Vivergia senza
 reinventare regole, modello o vincoli. Non sostituisce i documenti sorgente: in
@@ -191,19 +191,31 @@ Stato reale:
   `pango/glib/cairo` per WeasyPrint.
 - test eseguiti il 2026-08-01:
   `.venv/bin/python motore-dogane/test_calcolo.py` -> 11 passed;
-  `.venv/bin/python -m pytest -q tests` -> 20 passed.
-- server locale avviato su `http://127.0.0.1:8000/area-clienti.html`;
-  documentazione API su `http://127.0.0.1:8000/docs`.
+  `.venv/bin/python -m pytest -q tests` -> 21 passed.
+- porta dev fissata: `8765`; server locale su
+  `http://127.0.0.1:8765/area-clienti.html`;
+  documentazione API su `http://127.0.0.1:8765/docs`.
 - dichiarazione annuale e semestrale demo sono state generate
 - aliquota accisa, diritto licenza ed esenzione autoconsumo sono placeholder o
   da confermare
 - Fase 1 ADM completata: riferimenti pubblici scaricati in cache ignorata,
-  ultimo XSD pubblico trovato copiato in `backend/schema/EnergiaElettrica.xsd`,
-  validatore aggiunto in `backend/validators/adm_xml.py`.
+  ultimo XSD pubblico trovato copiato in
+  `backend/schema/EnergiaElettrica_2021.xsd`, validatore aggiunto in
+  `backend/validators/adm_xml.py` con costante `XSD_CORRENTE`.
 - Lo schema pubblico trovato arriva dal pacchetto ADM 2024 e contiene
   `EnergiaElettrica_2021.xsd`; non va spacciato come schema definitivo 2026.
+- In Fase 3 validare l'XML annuale contro `EnergiaElettrica_2021.xsd`; il
+  semestrale 2026 resta provvisorio ed etichettato senza forzarne la
+  validazione finche' non arriva l'XSD specifico.
 - XML Vivergia e' ancora bozza `bozza-vivergia-0.2`, da allineare allo schema
   ADM in Fase 3.
+- Fase 2 completata: SQLAlchemy confermato, seed idempotente con 6 fixture
+  sotto soglia e 1 caso sintetico annuale >20 kW. Le righe DB sono testate
+  nella conversione verso gli oggetti dominio del motore.
+- Seed sotto soglia: Dossena 7.44 kW, Nata/Natalino 6.34 kW, Vercelli 6.56 kW,
+  Zoagli/Cammarata 7.04 kW, Teatro 6.0 kW provvisorio, Scali 6.3 kW.
+- Seed accise: `SINTETICO - Officina FV 45 kW annuale`, periodo `ANNO`,
+  potenza `45.0 kW`.
 - invio SPID/S2S non implementato: e' da definire con inDogana/doganalista
 
 Materiali consolidati aggiunti il 2026-07-31:
@@ -440,6 +452,7 @@ Insun:
 
 Non risultano letti o confermati:
 - schema tecnico ADM successivo al 2024 tramite Area Riservata/Toolbox
+- XSD semestrale 2026 da Area Riservata ADM o da inDogana
 - aliquote e regime esenzione autoconsumo FV per l'anno d'imposta
 - parere scritto dell'Avv. Rognoni
 - risposte tecniche definitive di inDogana

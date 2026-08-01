@@ -89,9 +89,11 @@
   ],
   "findings": {
     "latest_public_xsd": "Dichiarazione Energia Elettrica 2024 ok xsd.zip, containing EnergiaElettrica_2021.xsd",
-    "schema_copied_to": "backend/schema/EnergiaElettrica.xsd",
+    "schema_copied_to": "backend/schema/EnergiaElettrica_2021.xsd",
+    "current_schema_constant": "backend.validators.adm_xml.XSD_CORRENTE",
     "post_2024_technical_docs": "ADM public web-service test page states that technical documentation for declarations subsequent to 2024 is available via Area Riservata ADM, service Toolbox.",
     "public_compiler_jar": "No public JAR/JNLP found in searched ADM pages or downloaded cache.",
-    "semestrale_2026": "ADM public pages publish Circolare n. 9/2026, Determinazione 217477/2026, Chiarimenti n. 20/2026 and officine-specific model/instructions. No public XSD was found for semestrale 2026."
+    "annual_validation_rule": "Fase 3 validates annual XML against EnergiaElettrica_2021.xsd.",
+    "semestrale_2026": "ADM public pages publish Circolare n. 9/2026, Determinazione 217477/2026, Chiarimenti n. 20/2026 and officine-specific model/instructions. No public XSD was found for semestrale 2026; keep semestral 2026 provisional until XSD is obtained from Area Riservata ADM or inDogana."
   }
 }
