@@ -107,7 +107,8 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
             "Connessione MT dichiarata; taglia trasformatore e protezioni devono essere completate e verificate.",
         )
 
-    if ac > 100 or has_storage or "scuol" in (commessa.tipo_edificio or "").lower():
+    tipo_edificio = (commessa.tipo_edificio or "").lower()
+    if ac > 100 or has_storage or "scuol" in tipo_edificio or "teatr" in tipo_edificio:
         add(
             "VVF_SCREENING",
             "Screening prevenzione incendi",
@@ -116,6 +117,15 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
             "Screening da verificare: potenza, accumulo e attivita dell'edificio possono richiedere valutazione VVF.",
             obbligatoria=False,
             stato="DA_VERIFICARE",
+        )
+
+    if "teatr" in (commessa.tipo_edificio or "").lower():
+        add(
+            "AUTOTEST_DDI",
+            "Autotest e regolamento di esercizio DDI CEI 0-21",
+            "DSO / documentazione di connessione",
+            "Installatore; professionista se richiesto dal DSO",
+            "Teatro in BT con interfaccia CEI 0-21: acquisire autotest e regolamento di esercizio.",
         )
 
     if has_storage:

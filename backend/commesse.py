@@ -74,7 +74,12 @@ def normalize_case(raw: Dict[str, Any]) -> Dict[str, Any]:
         } if not isinstance(raw.get("accumulo"), dict) else raw["accumulo"],
         "connessione": connection_data,
         "regime_fiscale": regime,
-        "fonte": {"origine": raw.get("fonte"), "classificazione_attesa": raw.get("classificazione_attesa")},
+        "fonte": {
+            "origine": raw.get("fonte"),
+            "classificazione_attesa": raw.get("classificazione_attesa"),
+            "riferimento_disegni_unifilare": raw.get("riferimento_disegni_unifilare"),
+            "futuro_motore_disegni": bool(raw.get("riferimento_disegni_unifilare")),
+        },
     }
 
 

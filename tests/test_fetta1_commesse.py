@@ -25,7 +25,7 @@ def test_fetta1_classifica_le_otto_ancore_e_crea_bozze():
         })
         assert response.status_code == 200, response.text
         imported = response.json()["commesse"]
-        assert len(imported) == len(payload["casi"]) == 8
+        assert len(imported) == len(payload["casi"]) == 9
         for item, expected in zip(imported, payload["casi"]):
             assert item["stato"] == "BOZZA"
             assert item["classificazione_regime"] == expected["classificazione_attesa"]

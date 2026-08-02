@@ -40,3 +40,67 @@ def test_fetta2_cancello_flero_e_caab():
             vvf = next(item for item in body["pratiche"] if item["codice"] == "VVF_SCREENING")
             assert vvf["stato"] == "DA_VERIFICARE"
             assert vvf["obbligatoria"] is False
+
+
+def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
+    cases = [
+        {
+            "id": "zoagli-gate",
+            "ente": "Zoagli / Cammarata",
+            "ubicazione": "Fixture tecnica Zoagli",
+            "tipo_edificio": "impianto FV",
+            "potenza_kwp": 7.04,
+            "potenza_kw_ac": 6.0,
+            "connessione": "BT",
+            "accumulo": True,
+            "accumulo_kwh": 10.24,
+            "regime": "rinnovabili_uso_esente",
+            "classificazione_attesa": "sotto_soglia_non_dovuta",
+        },
+        {
+            "id": "segrate-gate",
+            "ente": "Segrate inSun",
+            "ubicazione": "Fixture tecnica Segrate",
+            "tipo_edificio": "universita/campus",
+            "potenza_kwp": 119.11,
+            "potenza_kw_ac": 110.0,
+            "connessione": "DA COMPLETARE",
+            "accumulo": False,
+            "regime": "rinnovabili_uso_esente",
+            "classificazione_attesa": "officina_sopra_soglia",
+        },
+        {
+            "id": "teatro-stabile-genova",
+            "ente": "Teatro Stabile di Genova (Sala Mercato)",
+            "ubicazione": "Piazza Borgo Pila 42, Genova",
+            "tipo_edificio": "teatro/cultura",
+            "potenza_kwp": 16.0,
+            "potenza_kw_ac": 15.0,
+            "connessione": "BT",
+            "accumulo": False,
+            "regime": "rinnovabili_uso_esente",
+            "classificazione_attesa": "sotto_soglia_non_dovuta",
+        },
+    ]
+    expected = {
+        "zoagli-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "VVF_SCREENING", "ACCUMULO_GSE_DSO"},
+        "segrate-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "DOGANE_OFFICINA", "PROGETTO_ELETTRICO", "VVF_SCREENING"},
+        "teatro-stabile-genova": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "AUTOTEST_DDI", "VVF_SCREENING"},
+    }
+    with TestClient(app) as client:
+        login = client.post("/auth/login", json={"email": "operatore@vivergia.local", "password": "demo-operatore"})
+        headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+        imported = client.post("/commesse/import", headers=headers, files={
+            "file": ("gate.json", json.dumps({"casi": cases}).encode(), "application/json")
+        })
+        assert imported.status_code == 200, imported.text
+        for item in imported.json()["commesse"]:
+            generated = client.post(f"/commesse/{item['id']}/pratiche", headers=headers)
+            assert generated.status_code == 200, generated.text
+            body = generated.json()
+            assert body["classificazione_regime"] == next(case for case in cases if case["id"] == item["codice"])["classificazione_attesa"]
+            assert {row["codice"] for row in body["pratiche"]} == expected[item["codice"]]
+            if item["codice"] in {"zoagli-gate", "teatro-stabile-genova"}:
+                assert "DOGANE_OFFICINA" not in {row["codice"] for row in body["pratiche"]}
+            vvf = next(row for row in body["pratiche"] if row["codice"] == "VVF_SCREENING")
+            assert vvf["stato"] == "DA_VERIFICARE" and vvf["obbligatoria"] is False
