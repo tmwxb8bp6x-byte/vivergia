@@ -61,6 +61,26 @@ class Commessa(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
+    pratiche = relationship("PraticaRequisito", back_populates="commessa", cascade="all, delete-orphan")
+
+
+class PraticaRequisito(Base):
+    __tablename__ = "pratiche_requisiti"
+
+    id = Column(Integer, primary_key=True)
+    commessa_id = Column(Integer, ForeignKey("commesse.id"), nullable=False, index=True)
+    codice = Column(String, nullable=False)
+    titolo = Column(String, nullable=False)
+    ente = Column(String, nullable=False)
+    obbligatoria = Column(Boolean, nullable=False, default=True)
+    stato = Column(String, nullable=False, default="DA_AVVIARE")
+    chi_firma = Column(String, nullable=False)
+    motivazione = Column(Text, nullable=False)
+    validazione = Column(String, nullable=False, default="PROVVISORIO / DA VALIDARE")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    commessa = relationship("Commessa", back_populates="pratiche")
+
 
 class Titolare(Base):
     __tablename__ = "titolari"

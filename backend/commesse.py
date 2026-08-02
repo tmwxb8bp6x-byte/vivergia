@@ -75,6 +75,12 @@ def normalize_case(raw: Dict[str, Any]) -> Dict[str, Any]:
 
 def create_commessa(session, data: Dict[str, Any], actor_id: int | None = None) -> models.Commessa:
     item = normalize_case(data)
+    existing = session.query(models.Commessa).filter(models.Commessa.codice == item["codice"]).first()
+    if existing is not None:
+        audit_event(session, "Commessa", existing.id, "RIUSA_COMMESSA_IMPORTATA", actor_id, {
+            "codice": existing.codice, "stato": existing.stato,
+        })
+        return existing
     classification = classify_regime(item["potenza_kw_ac"], item["regime_fiscale"], item["potenza_kwp_dc"])
     record = models.Commessa(
         codice=item["codice"], stato=BOZZA, denominazione=item["denominazione"], cf_piva=item["cf_piva"],

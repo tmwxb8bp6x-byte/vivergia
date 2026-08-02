@@ -16,6 +16,7 @@ from .audit import audit_event
 from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, SEED_MODE
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
+from .pratiche import persist_pratiche, pratiche_payload
 from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
 from .seed import seed_initial_data
 from .state_machine import (
@@ -634,6 +635,30 @@ async def import_commesse_endpoint(
         raise HTTPException(status_code=422, detail=str(exc))
     session.commit()
     return {"importate": len(records), "commesse": [commessa_payload(item) for item in records]}
+
+
+@app.post("/commesse/{commessa_id}/pratiche")
+def generate_pratiche_endpoint(
+    commessa_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    commessa = get_record(session, models.Commessa, commessa_id)
+    rows = persist_pratiche(session, commessa, user.id)
+    session.commit()
+    return pratiche_payload(commessa, rows)
+
+
+@app.get("/commesse/{commessa_id}/pratiche")
+def get_pratiche_endpoint(
+    commessa_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    commessa = get_record(session, models.Commessa, commessa_id)
+    return pratiche_payload(commessa)
 
 
 @app.get("/titolari/{titolare_id}")

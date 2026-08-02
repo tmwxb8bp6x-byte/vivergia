@@ -1,0 +1,151 @@
+import json
+from typing import Any, Dict, List
+
+from . import models
+from .audit import audit_event
+
+
+VALIDAZIONE = "PROVVISORIO / DA VALIDARE"
+
+
+def _connection(commessa: models.Commessa) -> Dict[str, Any]:
+    try:
+        return json.loads(commessa.connessione_json or "{}")
+    except json.JSONDecodeError:
+        return {}
+
+
+def _accumulo(commessa: models.Commessa) -> Dict[str, Any]:
+    try:
+        return json.loads(commessa.accumulo_json or "{}")
+    except json.JSONDecodeError:
+        return {}
+
+
+def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
+    """Matrice v1 kW x connessione x accumulo.
+
+    La matrice produce un set operativo, non sostituisce la verifica del DSO,
+    del Comune, del GSE o del professionista firmatario.
+    """
+    ac = commessa.potenza_kw_ac
+    connection = _connection(commessa)
+    connection_type = str(connection.get("tipo", "DA_COMPLETARE")).upper()
+    storage = _accumulo(commessa)
+    has_storage = bool(storage.get("presente"))
+    result: List[Dict[str, Any]] = []
+
+    def add(codice: str, titolo: str, ente: str, firmatario: str, motivazione: str) -> None:
+        result.append({
+            "codice": codice,
+            "titolo": titolo,
+            "ente": ente,
+            "obbligatoria": True,
+            "stato": "DA_AVVIARE",
+            "chi_firma": firmatario,
+            "motivazione": motivazione,
+            "validazione": VALIDAZIONE,
+        })
+
+    add(
+        "RETE_CONNESSIONE",
+        "Connessione alla rete / pratica DSO",
+        "DSO (Ireti o e-distribuzione: da confermare)",
+        "Installatore; professionista se richiesto dal DSO",
+        f"Impianto FV connesso in {connection_type}; procedura TICA/Modello Unico da determinare.",
+    )
+    add(
+        "GSE_CONFIGURAZIONE",
+        "Configurazione GSE e scelta regime",
+        "GSE",
+        "Titolare/cliente; professionista per i dati tecnici",
+        "Impianto connesso alla rete: verificare RID, autoconsumo, SSP/CACER e misura applicabile.",
+    )
+    add(
+        "GAUDI_ANAGRAFICA",
+        "Anagrafica impianto e registrazione GAUDI",
+        "Terna / GAUDI",
+        "Titolare o delegato",
+        "Registrazione tecnica collegata alla connessione e alla configurazione GSE.",
+    )
+    add(
+        "COMUNE_EDILIZIA",
+        "Verifica edilizia e titolo abilitativo",
+        "Comune competente",
+        "Titolare; professionista quando serve asseverazione",
+        "Il titolo dipende da immobile, vincoli, copertura e potenza; selezione automatica non definitiva.",
+    )
+
+    if ac > 20:
+        add(
+            "DOGANE_OFFICINA",
+            "Dichiarazione officina elettrica / adempimento Dogane",
+            "ADM / Dogane",
+            "Cliente dichiarante o delegato; Vivergia software",
+            "Potenza AC superiore a 20 kW; applicare il regime fiscale classificato dalla Fetta 1.",
+        )
+        add(
+            "PROGETTO_ELETTRICO",
+            "Relazione, unifilare e progetto elettrico",
+            "Documentazione tecnica",
+            "Perito/ingegnere abilitato",
+            "Sopra soglia o con connessione complessa: firma professionale separata dal software.",
+        )
+
+    if connection_type == "MT":
+        add(
+            "CABINA_MT",
+            "Cabina, trasformatore e protezioni MT",
+            "DSO / documentazione tecnica",
+            "Perito/ingegnere abilitato",
+            "Connessione MT dichiarata; taglia trasformatore e protezioni devono essere completate e verificate.",
+        )
+
+    if ac > 100 or has_storage:
+        add(
+            "VVF_SCREENING",
+            "Screening prevenzione incendi",
+            "Vigili del Fuoco",
+            "Professionista antincendio, se soggetto",
+            "Potenza elevata o accumulo: verificare assoggettabilita, locali, batterie e attivita dell'edificio.",
+        )
+
+    if has_storage:
+        add(
+            "ACCUMULO_GSE_DSO",
+            "Aggiornamento accumulo presso GSE/DSO",
+            "GSE + DSO",
+            "Installatore; professionista per schema e protezioni",
+            "Accumulo presente: aggiornare configurazione, misure, protezioni e dichiarazioni collegate.",
+        )
+
+    return result
+
+
+def persist_pratiche(session, commessa: models.Commessa, actor_id: int | None = None) -> List[models.PraticaRequisito]:
+    session.query(models.PraticaRequisito).filter(models.PraticaRequisito.commessa_id == commessa.id).delete()
+    rows = []
+    for item in pratiche_per_commessa(commessa):
+        row = models.PraticaRequisito(commessa_id=commessa.id, **item)
+        session.add(row)
+        rows.append(row)
+    session.flush()
+    audit_event(session, "Commessa", commessa.id, "GENERA_SET_PRATICHE", actor_id, {
+        "numero_pratiche": len(rows), "codici": [row.codice for row in rows], "validazione": VALIDAZIONE,
+    })
+    return rows
+
+
+def pratiche_payload(commessa: models.Commessa, rows: List[models.PraticaRequisito] | None = None) -> Dict[str, Any]:
+    rows = rows if rows is not None else sorted(commessa.pratiche, key=lambda row: row.id)
+    return {
+        "commessa_id": commessa.id,
+        "classificazione_regime": commessa.classificazione_regime,
+        "nota": VALIDAZIONE,
+        "pratiche": [
+            {"id": row.id, "codice": row.codice, "titolo": row.titolo, "ente": row.ente,
+             "obbligatoria": row.obbligatoria, "stato": row.stato, "chi_firma": row.chi_firma,
+             "motivazione": row.motivazione, "validazione": row.validazione}
+            for row in rows
+        ],
+    }
