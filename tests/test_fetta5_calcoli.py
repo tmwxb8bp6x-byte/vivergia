@@ -37,8 +37,9 @@ def test_fetta5_calcoli_dossena_riempiono_slot_unifilare():
         assert slots == {
             "DG_In_A": 16, "FV_protezione_stringa_A": 10, "DC_cavo_tipo": "H1Z2Z2-K",
             "DC_cavo_sezione_mm2": 4, "DC_sezionatore_A": 16, "DC_sezionatore_V": 690,
-            "DC_fusibile_A": None, "AC_differenziale_Idn_mA": 30,
-            "AC_differenziale_tipo": "A", "SPI_DDI": "CM-UFS.2 ABB",
+            "DC_fusibile_A": None, "AC_FV_differenziale_Idn_mA": 300,
+            "AC_FV_differenziale_tipo": "A", "AC_utenze_differenziale_Idn_mA": 30,
+            "AC_utenze_differenziale_tipo": "A", "SPI_DDI": "ABB CM-UFD.M22",
         }
         assert [item["potenza_wp"] for item in body["calcoli"]["stringhe"]] == [2160, 2700, 2580]
         assert body["calcoli"]["stringhe"][0]["caduta_tensione"]["delta_percent"] == 0.54

@@ -65,7 +65,8 @@ def build_calcoli(commessa: models.Commessa, data: Dict[str, Any] | None = None)
             "id": item.get("id"), "potenza_w": item.get("potenza_w"), "corrente_a": current or None,
             "magnetotermico_a": 16 if current else None, "curva": "C", "cavo_tipo": "FG7(O)R",
             "sezione_mm2": 2.5, "lunghezza_m": item.get("length_m", 2),
-            "differenziale_idn_ma": 30, "differenziale_tipo": "A",
+            "differenziale_linea_fv_idn_ma": 300, "differenziale_linea_fv_tipo": "A",
+            "differenziale_linea_utenze_idn_ma": 30, "differenziale_linea_utenze_tipo": "A",
         })
     max_ac = max((item["corrente_a"] or 0 for item in ac_results), default=0)
     dg_a = int(data.get("dg_a") or (16 if max_ac else _standard_mcb(max_ac)))
@@ -76,14 +77,17 @@ def build_calcoli(commessa: models.Commessa, data: Dict[str, Any] | None = None)
         "uscite_inverter": ac_results,
         "protezioni": {
             "DG": {"in_a": dg_a, "curva": "C", "poli": "4P", "fonte": "ancora" if data.get("dg_a") else "provvisorio"},
-            "differenziale": {"idn_ma": 30, "tipo": "A"},
-            "SPI_DDI": {"modello": "CM-UFS.2 ABB", "funzione": "interfaccia e distacco rete", "validazione": STATO},
+            "differenziale_linea_fv": {"idn_ma": 300, "tipo": "A", "rcm_integrato": "DA VERIFICARE", "nota": "Sul ramo FV; verificare coordinamento e prescrizioni del costruttore inverter."},
+            "differenziale_linea_utenze": {"idn_ma": 30, "tipo": "A"},
+            "SPI_DDI": {"modello": "ABB CM-UFD.M22", "funzione": "interfaccia e distacco rete", "validazione": STATO},
             "DC": {"cavo_tipo": "H1Z2Z2-K", "sezione_mm2": 4, "sezionatore_a": 16, "sezionatore_vdc": 690, "protezione_stringa_a": 10, "fusibile_a": None, "fusibile_nota": "non documentato nell'ancora; verificare con perito"},
         },
         "unifilare_slots": {
             "DG_In_A": dg_a, "FV_protezione_stringa_A": 10, "DC_cavo_tipo": "H1Z2Z2-K", "DC_cavo_sezione_mm2": 4,
             "DC_sezionatore_A": 16, "DC_sezionatore_V": 690, "DC_fusibile_A": None,
-            "AC_differenziale_Idn_mA": 30, "AC_differenziale_tipo": "A", "SPI_DDI": "CM-UFS.2 ABB",
+            "AC_FV_differenziale_Idn_mA": 300, "AC_FV_differenziale_tipo": "A",
+            "AC_utenze_differenziale_Idn_mA": 30, "AC_utenze_differenziale_tipo": "A",
+            "SPI_DDI": "ABB CM-UFD.M22",
         },
         "nota": "Calcoli v1: valori reali dell'ancora conservati; ogni dato non disponibile è provvisorio e richiede validazione professionale.",
     }
