@@ -14,3 +14,6 @@ def test_staging_exposes_only_synthetic_smoke_cases():
         assert flow["ok"] is True
         assert flow["stages"] == 12
         assert flow["artifacts"]["manifest"]["dati_sintetici"] is True
+    catalog = client.get("/api/staging/catalog-demo").json()
+    assert catalog["modulo"]["fallback"] is False
+    assert catalog["layout"]["module_count_placed"] == 20

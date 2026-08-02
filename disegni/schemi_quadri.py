@@ -121,9 +121,10 @@ def build_quadri_graph(commessa: Any, slots: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "stato": STATO,
-        "impianto": {"kw_ac": power, "fasi": phases, "vn": vn, "n_mppt": n_mppt, "accumulo": bool(storage.get("presente"))},
+        "impianto": {"kwp": _value(commessa, "potenza_kwp_dc", None), "kw_ac": power, "fasi": phases, "vn": vn, "n_mppt": n_mppt, "accumulo": bool(storage.get("presente"))},
         "quadri": quadri,
         "soglie": thresholds,
+        "coerenza_slots": {key: slot.get(key) for key in ("DG_In_A", "DC_cavo_tipo", "DC_cavo_sezione_mm2", "AC_FV_differenziale_Idn_mA", "SPI_DDI")},
     }
 
 

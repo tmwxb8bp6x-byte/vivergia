@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
 from .full_flow import generate_synthetic_cases, run_flow
+from catalogo_prodotti.demo_commessa import build_catalog_demo
 
 app = FastAPI(title="Vivergia Staging Sintetico", version="0.1.0")
 CASES = {case.code: case for case in generate_synthetic_cases(12, 20260802)[:3]}
@@ -24,6 +25,11 @@ def flow(case_id: str) -> dict[str, object]:
     if case is None:
         raise HTTPException(status_code=404, detail="Caso sintetico non trovato")
     return run_flow(case)
+
+
+@app.get("/api/staging/catalog-demo")
+def catalog_demo() -> dict[str, object]:
+    return build_catalog_demo()
 
 
 @app.get("/", response_class=HTMLResponse)

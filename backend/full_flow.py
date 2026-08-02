@@ -32,7 +32,7 @@ from strutturale.motore import calculate_structural_case, STATO as D6_STATO
 
 
 BOZZA = "bozza DA VALIDARE PERITO"
-MATRIX_KWP = (3, 6, 10, 20, 50, 100)
+MATRIX_KWP = (3, 6, 10, 20, 50, 100, 150, 200)
 ROOF_TYPES = ("falda", "piano", "terra")
 ZONES = (
     {"name": "liguria", "lat": 44.35, "lon": 8.5, "wind": 28, "snow": 1.0, "ag": 0.06},
@@ -64,7 +64,7 @@ class SyntheticCase:
         sottocampi = [{"id": f"S{i + 1}", "moduli": base + (i < remainder), "potenza_wp": (base + (i < remainder)) * self.wp, "imp_a": 8.0, "length_m": 20} for i in range(strings)]
         inverter_count = 1 if self.kwp <= 20 else (2 if self.kwp <= 50 else 3)
         outputs = [{"id": f"INV{i + 1}", "potenza_w": round(self.kwp * 1000 / inverter_count), "corrente_a": max(5, round(self.kwp * 1000 / inverter_count / 400 / 1.73, 1)), "length_m": 5} for i in range(inverter_count)]
-        connection = {"tipo": self.connessione, "tensione_v": 400 if self.fasi == "trifase" else 230, "fasi": self.fasi, "interfaccia": "CEI 0-21" if self.connessione == "BT" else "CEI 0-16"}
+        connection = {"tipo": self.connessione, "tensione_v": 15000 if self.connessione == "MT" else (400 if self.fasi == "trifase" else 230), "fasi": self.fasi, "interfaccia": "CEI 0-21" if self.connessione == "BT" else "CEI 0-16"}
         return {
             "id": self.code, "n_moduli": self.modules, "ente": f"SINTETICO {self.zone['name']} {self.code}", "ubicazione": f"Zona sintetica {self.zone['name']}", "tipo_edificio": "capannone PA", "potenza_kwp": self.kwp, "potenza_kw_ac": round(self.kwp * 0.9, 3), "moduli": {"numero": self.modules, "wp": self.wp, "sottocampi": sottocampi, "descrizione": f"{self.modules} moduli da {self.wp} Wp"}, "inverter": {"numero": inverter_count, "mppt": strings, "uscite": outputs, "descrizione": f"{inverter_count} inverter sintetici"}, "connessione": connection, "accumulo": {"presente": self.accumulo, "kwh": round(self.kwp * 0.5, 1) if self.accumulo else 0}, "regime": "rinnovabili_uso_esente", "regime_fiscale": "rinnovabili_uso_esente", "roof_type": self.roof, "fonte": "STAGING SOLO DATI SINTETICI",
         }
@@ -78,8 +78,12 @@ def generate_synthetic_cases(count: int = 1000, seed: int = 20260802) -> list[Sy
         wp = rng.choice((400, 450, 500, 540))
         modules = max(1, round(target * 1000 / wp))
         kwp = round(modules * wp / 1000, 3)
+        # MT is reserved for larger plants and is always three-phase. Small
+        # plants stay BT; mono-phase is only allowed on the 230 V BT branch.
         fasi = "mono" if kwp <= 6 and index % 2 == 0 else "trifase"
-        connessione = "MT" if kwp >= 50 or index % 11 == 0 else "BT"
+        connessione = "MT" if kwp >= 100 else "BT"
+        if connessione == "MT":
+            fasi = "trifase"
         result.append(SyntheticCase(index, kwp, wp, modules, fasi, connessione, bool(index % 3 == 0), ROOF_TYPES[index % 3], ZONES[index % len(ZONES)]))
     return result
 
@@ -94,8 +98,9 @@ def run_flow(case: SyntheticCase) -> dict[str, Any]:
     payload = case.payload(); commessa = _commessa(payload)
     pratiche = pratiche_per_commessa(commessa)
     calcoli = build_calcoli(commessa)
-    relazione = build_relazione(commessa, {"produzione_annua_kwh": round(case.kwp * 1200, 2), "note_perito": BOZZA})
     slots = calcoli["unifilare_slots"]
+    dg_a = slots["DG_In_A"]
+    relazione = build_relazione(commessa, {"produzione_annua_kwh": round(case.kwp * 1200, 2), "note_perito": f"DG In {dg_a} A; cavo DC H1Z2Z2-K 4 mmq; differenziale FV 300 mA Tipo A; {BOZZA}"})
     slots_payload = {**slots, "stringhe": calcoli["stringhe"], "uscite_inverter": calcoli["uscite_inverter"]}
     graph = build_graph(commessa, slots_payload)
     quadri = build_quadri_graph(commessa, slots_payload)
@@ -107,32 +112,49 @@ def run_flow(case: SyntheticCase) -> dict[str, Any]:
     scene = build_scene(layout, case.zone["lat"], case.zone["lon"])
     production = round(case.kwp * 1200, 2)
     preventivo = build_preventivo(commessa, {"produzione_annua_kwh": production, "autoconsumo_ratio": .55 if not case.accumulo else .72, "autoconsumo_ratio_con_accumulo": .72 if case.accumulo else .55, "costo_accumulo_eur_kwh": 450, "accumulo_kwh": payload["accumulo"]["kwh"], "valore_autoconsumo_eur_kwh": .22, "valore_immessa_eur_kwh": .09, "costi_annui_eur": 250, "anni_simulazione": 20, "sal_quote": {"acconto": .3, "avanzamento": .5, "saldo": .2}})
-    manifest = {"commessa": case.code, "stages": ["commessa", "pratiche", "calcoli", "relazione", "unifilare", "quadri", "layout", "planimetria", "strutturale", "3d", "preventivo", "fascicolo"], "cartigli": [BOZZA, D6_STATO, "non simulazione bancabile"], "dati_sintetici": True}
-    expected_kwp = case.modules * case.wp / 1000
+    expected_interface = "CEI 0-21" if case.connessione == "BT" else "CEI 0-16"
+    manifest = {"commessa": case.code, "stages": ["commessa", "pratiche", "calcoli", "relazione", "unifilare", "quadri", "layout", "planimetria", "strutturale", "3d", "preventivo", "fascicolo"], "cartigli": [BOZZA, D6_STATO, "non simulazione bancabile"], "dati_sintetici": True, "numeri": {"kwp": case.kwp, "n_moduli": case.modules, "wp": case.wp, "DG_In_A": dg_a, "DC_cavo_tipo": "H1Z2Z2-K", "DC_cavo_sezione_mm2": 4, "AC_FV_differenziale_Idn_mA": 300, "interfaccia": expected_interface}}
+    svg_unifilare = graph_to_svg(graph)
+    svg_quadri = quadri_to_svg(quadri)
     checks = []
-    if round(expected_kwp, 3) != case.kwp: checks.append(f"kWp incoerente: {expected_kwp} != {case.kwp}")
-    if graph["impianto"]["kwp"] != case.kwp: checks.append("unifilare kWp incoerente")
-    if relazione["dati_impianto"]["potenza_kwp_dc"] != case.kwp: checks.append("relazione kWp incoerente")
-    if preventivo["produzione_stimata_kwh"] != production: checks.append("preventivo produzione incoerente")
-    if not all(text in (graph_to_svg(graph) + quadri_to_svg(quadri) + d5_svg + json.dumps(scene) + json.dumps(manifest)) for text in (BOZZA, "non simulazione bancabile")):
-        checks.append("cartiglio mancante")
-    return {"case": case.code, "kwp": case.kwp, "stages": len(manifest["stages"]), "pratiche": len(pratiche), "checks": checks, "ok": not checks, "artifacts": {"calcoli": calcoli, "relazione": relazione, "graph": graph, "quadri": quadri, "layout": layout, "structural": structural, "scene": scene, "preventivo": preventivo, "manifest": manifest}}
+    assertions = []
+    def verify(label: str, condition: bool, reason: str) -> None:
+        assertions.append(label)
+        if not condition:
+            checks.append(reason)
+    expected_kwp = case.modules * case.wp / 1000
+    verify("kWp = n_moduli x Wp", round(expected_kwp, 3) == case.kwp, f"kWp incoerente: {expected_kwp} != {case.kwp}")
+    verify("unifilare kWp", graph["impianto"]["kwp"] == case.kwp, "unifilare kWp incoerente")
+    verify("relazione kWp", relazione["dati_impianto"]["potenza_kwp_dc"] == case.kwp, "relazione kWp incoerente")
+    verify("layout moduli", layout["module_count_placed"] == case.modules, f"layout moduli incoerente: {layout['module_count_placed']} != {case.modules}")
+    verify("preventivo produzione", preventivo["produzione_stimata_kwh"] == production, "preventivo produzione incoerente")
+    verify("calcolo DG", calcoli["unifilare_slots"]["DG_In_A"] == dg_a, "DG calcoli incoerente")
+    verify("unifilare DG", f"In {dg_a} A" in svg_unifilare, "DG unifilare incoerente")
+    verify("quadri DG", f"In {dg_a} A" in svg_quadri, "DG quadri incoerente")
+    verify("cavo DC calcoli", calcoli["unifilare_slots"]["DC_cavo_tipo"] == manifest["numeri"]["DC_cavo_tipo"] and calcoli["unifilare_slots"]["DC_cavo_sezione_mm2"] == manifest["numeri"]["DC_cavo_sezione_mm2"], "cavo DC calcoli/fascicolo incoerente")
+    verify("differenziale FV", calcoli["unifilare_slots"]["AC_FV_differenziale_Idn_mA"] == 300 and "Idn 300 mA" in svg_quadri and manifest["numeri"]["AC_FV_differenziale_Idn_mA"] == 300, "differenziale FV incoerente")
+    verify("interfaccia/tensione", payload["connessione"]["interfaccia"] == expected_interface and ((case.connessione == "BT" and payload["connessione"]["tensione_v"] in {230, 400}) or (case.connessione == "MT" and case.fasi == "trifase" and payload["connessione"]["tensione_v"] != 230)), "connessione/fasi/tensione/interfaccia impossibili")
+    verify("relazione protezioni", f"DG In {dg_a} A" in relazione["dati_impianto"]["note_perito"] and "H1Z2Z2-K 4 mmq" in relazione["dati_impianto"]["note_perito"], "relazione non allineata ai calcoli")
+    verify("cartigli", all(text in (svg_unifilare + svg_quadri + d5_svg + json.dumps(scene) + json.dumps(manifest)) for text in (BOZZA, "non simulazione bancabile")), "cartiglio mancante")
+    return {"case": case.code, "kwp": case.kwp, "stages": len(manifest["stages"]), "pratiche": len(pratiche), "checks": checks, "assertions_checked": len(assertions), "assertions": assertions, "ok": not checks, "artifacts": {"calcoli": calcoli, "relazione": relazione, "graph": graph, "quadri": quadri, "layout": layout, "structural": structural, "scene": scene, "preventivo": preventivo, "manifest": manifest}}
 
 
 def run_stress(count: int = 1000, seed: int = 20260802) -> dict[str, Any]:
     cases = generate_synthetic_cases(count, seed)
     timings, failures, passed = [], [], 0
+    assertions_checked = 0
     for case in cases:
         start = time.perf_counter()
         try:
             result = run_flow(case)
+            assertions_checked += result["assertions_checked"]
             if result["ok"]: passed += 1
             else: failures.append({"case": result["case"], "reason": "; ".join(result["checks"])})
         except Exception as exc:  # stress report must never stop at one case
             failures.append({"case": case.code, "reason": f"{type(exc).__name__}: {exc}"})
         timings.append((time.perf_counter() - start) * 1000)
     timings.sort(); p95 = timings[min(len(timings) - 1, max(0, round(len(timings) * .95) - 1))]
-    return {"seed": seed, "generated": count, "passed": passed, "failed": len(failures), "ok_percent": round(passed * 100 / count, 2), "mean_ms": round(statistics.mean(timings), 3), "p95_ms": round(p95, 3), "min_ms": round(min(timings), 3), "max_ms": round(max(timings), 3), "failures": failures[:100], "matrix": {"kwp": sorted(set(case.kwp for case in cases)), "fasi": sorted(set(case.fasi for case in cases)), "connessioni": sorted(set(case.connessione for case in cases)), "tetti": sorted(set(case.roof for case in cases)), "zone": sorted(set(case.zone["name"] for case in cases))}}
+    return {"seed": seed, "generated": count, "passed": passed, "failed": len(failures), "ok_percent": round(passed * 100 / count, 2), "assertions_checked": assertions_checked, "mean_ms": round(statistics.mean(timings), 3), "p95_ms": round(p95, 3), "min_ms": round(min(timings), 3), "max_ms": round(max(timings), 3), "failures": failures[:100], "matrix": {"kwp": sorted(set(case.kwp for case in cases)), "fasi": sorted(set(case.fasi for case in cases)), "connessioni": sorted(set(case.connessione for case in cases)), "tetti": sorted(set(case.roof for case in cases)), "zone": sorted(set(case.zone["name"] for case in cases))}}
 
 
 def smoke_cases() -> list[dict[str, Any]]:
