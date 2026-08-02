@@ -41,3 +41,25 @@ def test_attachment_evidence_requires_relation_and_unifilare():
     assert tender.attachment_status == "page_found_no_complete_technical_package"
     apply_evidence(tender, AttachmentEvidence("https://ente.example/gara", True, ("relazione_tecnica", "unifilare")))
     assert tender.attachment_status == "complete"
+
+
+def test_extraction_does_not_treat_norma_as_module_count():
+    project = ProjectRecord(id="ancona")
+    extract_project(project, [{"filename": "R7_Relazione-fotovoltaico.pdf", "text": (
+        "Potenza totale 4,03 kW Numero totale moduli 13 "
+        "Inverter ABB UNO-DM-4.0-TL-PLUS Numero di ingressi MPPT 2 "
+        "Modulo FV SUNERG (310W) Caduta di tensione (0,69 %) "
+        "Caduta di tensione (0,47 %) CEI 0-21 CEI 64-8"
+    )}])
+    assert project.n_moduli == 13
+    assert project.wp_modulo == 310
+    assert project.inverter.marca == "ABB"
+    assert project.inverter.n_mppt == 2
+    assert 0.69 in project.cadute_v_pct and 0.47 in project.cadute_v_pct
+
+
+def test_irradiance_is_not_module_power():
+    project = ProjectRecord(id="pa")
+    extract_project(project, [{"filename": "relazioni.pdf", "text": "Irraggiamento standard 1000 W/m2. Numero totale moduli 189."}])
+    assert project.wp_modulo is None
+    assert project.n_moduli == 189

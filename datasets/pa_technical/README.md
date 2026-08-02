@@ -4,6 +4,17 @@ Builder mirato per un corpus interno di progetti FV pubblici. Il primo pass non
 scarica documenti: normalizza OCDS, seleziona un solo CPV e prepara la verifica
 delle pagine ufficiali della stazione appaltante.
 
+Per un lotto di PDF verificati forniti direttamente:
+
+```bash
+python3 -m datasets.pa_technical.cli pdf-pass \
+  --urls datasets/pa_technical/first_pdf_urls.txt \
+  --out storage/pa_dataset/pdf-pass --delay 1
+```
+
+Questo percorso è la discovery primaria corrente. Il percorso OCDS resta
+disponibile come indice di gare, non come prova della presenza degli elaborati.
+
 ```bash
 python3 -m datasets.pa_technical.cli first-pass \
   --source /path/to/ocds.json --cpv 09331200 --limit 50 --verify 5 \
