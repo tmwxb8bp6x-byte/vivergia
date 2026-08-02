@@ -49,7 +49,7 @@ def normalize_release(release: dict[str, Any], source_url: str, source_file: str
     value = tender.get("value") or {}
     return TenderRecord(
         ocid=ocid,
-        cig=(str(release.get("id")) if release.get("id") else None),
+        cig=(str(tender.get("id")) if tender.get("id") else None),
         ente=buyer.get("name"),
         buyer_id=buyer.get("id"),
         oggetto=tender.get("description") or tender.get("title"),
