@@ -33,13 +33,32 @@ def _weight_kg(text: str) -> float | None:
     return _num(r"(?<![x\d])([0-9]+(?:[.,][0-9]+)?)\s*kg", text)
 
 
+def _power_bins(text: str) -> list[float]:
+    """Extracts a conservative set of module power bins from datasheet tables."""
+    candidates: list[float] = []
+    for match in re.finditer(r"(?:power\s*range|pmax|maximum\s+power|potenza\s+di\s+picco)[^\n]{0,220}", text, re.I):
+        values = re.findall(r"\b([3-9][0-9]{2}(?:[.,][0-9]+)?)\s*(?:W|Wp)?\b", match.group(0), re.I)
+        candidates.extend(float(value.replace(",", ".")) for value in values)
+    for match in re.findall(r"\b([3-9][0-9]{2})\s*[-–/]\s*([3-9][0-9]{2})\s*W(?:p)?", text, re.I):
+        candidates.extend(float(value) for value in match)
+    return sorted(set(value for value in candidates if 300 <= value <= 800))
+
+
+def _median(values: list[float]) -> float | None:
+    if not values:
+        return None
+    middle = len(values) // 2
+    return values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
+
+
 def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: str | None = None) -> ParseResult:
     flat = re.sub(r"\s+", " ", text)
     if kind == "module":
         bin_match = re.search(r"Pmax\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?(?:\s*/\s*[0-9]+(?:[.,][0-9]+)?)+)", flat, re.I)
         bins = [float(value.replace(",", ".")) for value in bin_match.group(1).split("/")] if bin_match else []
+        power_bins = bins or _power_bins(flat)
         fields = {
-            "pmax_w": _num(r"(?:Pmax|Pmax\s*[:=])\s*([0-9]+(?:[.,][0-9]+)?)", flat),
+            "pmax_w": _num(r"(?:Pmax|Pmax\s*[:=])\s*([0-9]+(?:[.,][0-9]+)?)", flat) or _median(power_bins),
             "vmpp_v": _num(r"Vmpp\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)", flat),
             "impp_a": _num(r"Impp\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)", flat),
             "voc_v": _num(r"Voc\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)", flat),
@@ -51,8 +70,8 @@ def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: s
             "thickness_mm": _num(r"(?:dim|dimensioni)[^0-9]{0,40}[0-9]+\s*x\s*[0-9]+\s*x\s*([0-9]+)", flat),
             "weight_kg": _weight_kg(flat),
         }
-        status = "REVIEW_REQUIRED" if bins else "PARSED"
-        return ParseResult(brand, model, kind, fields, status, source, {"pmax_bins_w": bins})
+        status = "REVIEW_REQUIRED" if len(power_bins) > 1 else "PARSED"
+        return ParseResult(brand, model, kind, fields, status, source, {"pmax_bins_w": power_bins, "bin_selection": "median" if power_bins else None})
     if kind == "inverter":
         fields = {
             "pac_w": _num(r"Pac\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*kW", flat),

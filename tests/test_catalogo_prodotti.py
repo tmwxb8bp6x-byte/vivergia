@@ -20,6 +20,13 @@ def test_five_seed_datasheets_parse_and_trina_is_flagged():
     assert len(results[5].raw["pmax_bins_w"]) > 1
 
 
+def test_multi_bin_selects_median_and_keeps_all_bins():
+    result = parse_datasheet_text("POWER RANGE: 425-450 W", "module", "Trina", "multi")
+    assert result.status == "REVIEW_REQUIRED"
+    assert result.fields["pmax_w"] == 437.5
+    assert result.raw["pmax_bins_w"] == [425.0, 450.0]
+
+
 def test_seed_results_persist_in_product_database():
     engine = create_catalog("sqlite:///:memory:")
     results = parse_seeds()[:5]
