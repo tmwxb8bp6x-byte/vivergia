@@ -47,14 +47,18 @@ def planimetria_elettrica_svg(layout: dict[str, Any], calcoli: dict[str, Any] | 
     dc_items = calcoli.get("stringhe") or [{"id": "S1", "cavo_tipo": "H1Z2Z2-K", "sezione_mm2": 4}]
     # Use one evenly spaced column per component. The former mixed fixed
     # coordinates put QDC labels underneath neighbouring symbols.
-    component_gap = 190
+    component_gap = 220
     component_start = margin + 90
     dc_x = [component_start + index * component_gap for index in range(len(dc_items))]
+    last_dc_x = dc_x[-1] if dc_x else component_start
+    # Keep the inverter in a dedicated column after the last DC cabinet.
+    # This prevents QDC S2/S3 annotations from sharing its visual column.
+    inverter_x = last_dc_x + component_gap
     component_x = {
-        "inverter": component_start + len(dc_items) * component_gap,
-        "qfv": component_start + (len(dc_items) + 1) * component_gap,
-        "parallelo": component_start + (len(dc_items) + 2) * component_gap,
-        "pod": component_start + (len(dc_items) + 3) * component_gap,
+        "inverter": inverter_x,
+        "qfv": inverter_x + component_gap,
+        "parallelo": inverter_x + 2 * component_gap,
+        "pod": inverter_x + 3 * component_gap,
     }
     content_right = component_x["pod"] + 120
     width = max(canvas_width, int(content_right + 70))
@@ -96,7 +100,10 @@ def planimetria_elettrica_svg(layout: dict[str, Any], calcoli: dict[str, Any] | 
         _symbol(out, "disconnect", dc_x[index], component_y, f"QDC {item.get('id', f'S{index + 1}')}", f"{item.get('cavo_tipo', 'H1Z2Z2-K')} · {item.get('sezione_mm2', 4)} mm²")
         _line(out, sx, sy, dc_x[index], component_y - 28, "#a34d00", f"DC {item.get('cavo_tipo', 'H1Z2Z2-K')} {item.get('sezione_mm2', 4)} mm²")
         # The cable is already labelled once on the string -> QDC route.
-        _line(out, dc_x[index], component_y + 28, component_x["inverter"], component_y + 28, "#a34d00", "", "5 4")
+        # Stagger the dashed return routes so they do not form a single
+        # stroke through neighbouring QDC symbols and labels.
+        return_y = component_y + 28 + index * 12
+        _line(out, dc_x[index], return_y, component_x["inverter"], return_y, "#a34d00", "", "5 4")
 
     ac = (calcoli.get("uscite_inverter") or [{}])[0]
     ac_detail = f"{ac.get('cavo_tipo', 'FG7(O)R')} · {ac.get('sezione_mm2', 2.5)} mm²"
