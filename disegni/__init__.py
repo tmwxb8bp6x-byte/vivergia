@@ -1,0 +1,1 @@
+"""Generatori grafici Vivergia."""
