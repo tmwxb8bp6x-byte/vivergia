@@ -16,9 +16,27 @@ from .storage import storage
 
 VALIDAZIONE = "PROVVISORIO / DA VALIDARE"
 
+# Rese ricavate dai dati reali indicati nelle ancore; non sono un listino
+# irradiativo generale. Per ubicazioni non calibrate il preventivo richiede la
+# produzione annua come input esplicito.
+RESE_ANCORA_KWH_KWP = {
+    "segrate": 136237.0 / 119.11,
+    "egea": 109450.0 / 80.10,
+    "caab": 517500.0 / 449.82,
+}
+
 
 def money(value: Decimal) -> float:
     return float(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def stima_produzione_annua(commessa: models.Commessa) -> tuple[float, str] | None:
+    testo = f"{commessa.codice} {commessa.denominazione} {commessa.ubicazione}".lower()
+    resa = next((value for key, value in RESE_ANCORA_KWH_KWP.items() if key in testo), None)
+    if resa is None:
+        return None
+    kwp = commessa.potenza_kwp_dc or commessa.potenza_kw_ac
+    return round(float(kwp) * resa, 2), "ancora_calibrata"
 
 
 def scenario(name: str, production: Decimal, ratio: Decimal, commessa: models.Commessa,
@@ -49,7 +67,14 @@ def scenario(name: str, production: Decimal, ratio: Decimal, commessa: models.Co
 
 
 def build_preventivo(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[str, Any]:
-    production = Decimal(str(data["produzione_annua_kwh"]))
+    production_input = data.get("produzione_annua_kwh")
+    source = "input_operatore"
+    if production_input is None:
+        estimate = stima_produzione_annua(commessa)
+        if estimate is None:
+            raise ValueError("produzione_annua_kwh obbligatoria per ubicazione non calibrata")
+        production_input, source = estimate
+    production = Decimal(str(production_input))
     ratio = Decimal(str(data["autoconsumo_ratio"]))
     ratio_storage = Decimal(str(data["autoconsumo_ratio_con_accumulo"] if data.get("autoconsumo_ratio_con_accumulo") is not None else ratio))
     common = [Decimal(str(data[key])) for key in ("costo_fv_eur_kwp", "costo_accumulo_eur_kwh", "accumulo_kwh", "valore_autoconsumo_eur_kwh", "valore_immessa_eur_kwh", "costi_annui_eur")]
@@ -65,7 +90,7 @@ def build_preventivo(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[st
         raise ValueError("sal_quote deve contenere acconto/avanzamento/saldo e sommare 1")
     sal = [{"fase": key, "quota": float(quotes[key]), "importo_eur": money(Decimal(str(total)) * Decimal(str(quotes[key])))}
            for key in ("acconto", "avanzamento", "saldo")]
-    return {
+    snapshot = {
         "commessa_id": commessa.id,
         "commessa_codice": commessa.codice,
         "validazione": VALIDAZIONE,
@@ -74,6 +99,20 @@ def build_preventivo(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[st
         "sal": sal,
         "sal_totale_eur": money(sum((Decimal(str(item["importo_eur"])) for item in sal), Decimal("0"))),
     }
+    snapshot["produzione_stimata_kwh"] = money(production)
+    snapshot["produzione_stima_fonte"] = source
+    real = data.get("produzione_reale_ancora_kwh")
+    if real is not None:
+        real_decimal = Decimal(str(real))
+        if real_decimal <= 0:
+            raise ValueError("produzione_reale_ancora_kwh deve essere positiva")
+        delta = (production - real_decimal) / real_decimal * Decimal("100")
+        snapshot["produzione_reale_ancora_kwh"] = money(real_decimal)
+        snapshot["scostamento_produzione_percento"] = float(delta.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+        snapshot["produzione_gate_10_percento"] = abs(delta) <= Decimal("10")
+        if not snapshot["produzione_gate_10_percento"]:
+            raise ValueError("stima produzione fuori dal gate +/-10% dell'ancora")
+    return snapshot
 
 
 def render_pdf(snapshot: Dict[str, Any], path: Path) -> None:

@@ -156,7 +156,8 @@ class CommessaCreate(BaseModel):
 
 
 class PreventivoCreate(BaseModel):
-    produzione_annua_kwh: float
+    produzione_annua_kwh: Optional[float] = None
+    produzione_reale_ancora_kwh: Optional[float] = None
     autoconsumo_ratio: float
     autoconsumo_ratio_con_accumulo: Optional[float] = None
     costo_fv_eur_kwp: float

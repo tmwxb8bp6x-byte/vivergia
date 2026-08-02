@@ -44,3 +44,32 @@ def test_fetta3_cancello_flero_preventivo_roi_sal_coerente():
             assert item["produzione_annua_kwh"] == item["autoconsumo_kwh"] + item["immessa_kwh"]
         assert scenarios["con_accumulo"]["autoconsumo_kwh"] == 13650.0
         assert body["risultato"]["sal_totale_eur"] == scenarios["con_accumulo"]["investimento_eur"]
+
+
+def test_fetta3_cancello_produzione_ancore_segrate_egea_caab_entra_nel_10_percento():
+    anchors = [
+        ("segrate", "Segrate inSun", "Segrate MI", 119.11, 136237),
+        ("egea", "EGEA Acque S.p.A. - Depuratore di Canale", "Canale (CN)", 80.10, 109450),
+        ("caab", "CAAB Bologna", "Bologna (BO)", 449.82, 517500),
+    ]
+    common = {
+        "autoconsumo_ratio": 0.60,
+        "costo_fv_eur_kwp": 900,
+        "costo_accumulo_eur_kwh": 500,
+        "accumulo_kwh": 0,
+        "valore_autoconsumo_eur_kwh": 0.20,
+        "valore_immessa_eur_kwh": 0.07,
+        "costi_annui_eur": 500,
+        "anni_simulazione": 20,
+        "sal_quote": {"acconto": 0.30, "avanzamento": 0.40, "saldo": 0.30},
+    }
+    from backend.preventivi import build_preventivo
+    for code, name, location, kwp, real in anchors:
+        commessa = type("Anchor", (), {"id": 1, "codice": code, "denominazione": name,
+                                       "ubicazione": location, "potenza_kwp_dc": kwp,
+                                       "potenza_kw_ac": kwp})()
+        snapshot = build_preventivo(commessa, {**common, "produzione_reale_ancora_kwh": real})
+        assert snapshot["produzione_stima_fonte"] == "ancora_calibrata"
+        assert snapshot["produzione_gate_10_percento"] is True
+        assert abs(snapshot["scostamento_produzione_percento"]) <= 10
+        assert snapshot["sal_totale_eur"] == snapshot["scenari"][1]["investimento_eur"]
