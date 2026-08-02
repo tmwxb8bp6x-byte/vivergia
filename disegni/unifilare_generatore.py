@@ -8,6 +8,8 @@ from html import escape
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
+from .iec60617 import SYMBOL_CATALOG, SYMBOL_DEFS as IEC_SYMBOL_DEFS, SYMBOL_FOR_TYPE as IEC_SYMBOL_FOR_TYPE, symbol_note
+
 
 STATO = "bozza - DA VALIDARE PERITO"
 
@@ -109,6 +111,11 @@ SYMBOL_DEFS = """
 
 SYMBOL_FOR_TYPE = {"interruttore_generale": "breaker", "misuratore_scambio": "meter", "misuratore_produzione": "meter", "protezione_interfaccia": "pi", "sezionatore_dc": "disconnect", "spd_dc": "spd", "inverter": "inverter", "stringa": "string", "terra": "ground", "quadro_fv": "diff", "quadro_utenze": "diff"}
 
+# The renderer uses the reviewed catalog above; the older names remain only for
+# compatibility with callers importing this module.
+SYMBOL_DEFS = IEC_SYMBOL_DEFS
+SYMBOL_FOR_TYPE = IEC_SYMBOL_FOR_TYPE
+
 
 def _human_detail(node: Dict[str, Any]) -> str:
     tipo = node["tipo"]
@@ -188,6 +195,8 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
         symbol = SYMBOL_FOR_TYPE.get(node["tipo"])
         if symbol:
             out.append(f'<use href="#{symbol}" x="{x - 25:.1f}" y="{y - 20:.1f}" width="50" height="40"/>')
+            if symbol in SYMBOL_CATALOG:
+                out.append(f'<text x="{x:.1f}" y="{y + 47:.1f}" text-anchor="middle" font-size="7" fill="#8a4b08">{escape(symbol_note(symbol))}</text>')
         if node["tipo"] in {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}:
             out.append(f'<text x="{x:.1f}" y="{y - 29:.1f}" text-anchor="middle" font-size="11" font-weight="600">{escape(node["label"])}</text>')
             detail = _human_detail(node)
@@ -208,12 +217,29 @@ def export_pdf(svg: str, path: str | Path) -> None:
 
 
 def export_dwg(graph: Dict[str, Any], path: str | Path) -> None:
-    """Hook futuro ezdxf: non attivo finche' non viene validata la tavola."""
+    """Esporta una bozza DXF/DWG-compatible con simboli e metadati VER."""
     try:
-        import ezdxf  # noqa: F401
+        import ezdxf
     except ImportError as exc:
-        raise NotImplementedError("Export DWG predisposto, ezdxf non attivo in questa fase.") from exc
-    raise NotImplementedError("Export DWG predisposto ma non implementato: validare prima SVG/PDF e simbologia.")
+        raise NotImplementedError("Installare ezdxf per l'export CAD.") from exc
+    doc = ezdxf.new("R2010")
+    msp = doc.modelspace()
+    msp.add_text(STATO.upper(), dxfattribs={"height": 5}).set_placement((0, 180))
+    positions = {node["id"]: (index * 45, 150 if node["tipo"] in {"stringa", "terra"} else 170)
+                 for index, node in enumerate(graph["nodi"])}
+    for source, target in graph["archi"]:
+        if source in positions and target in positions:
+            msp.add_line(positions[source], positions[target])
+    for node in graph["nodi"]:
+        if node["id"] not in positions:
+            continue
+        x, y = positions[node["id"]]
+        symbol = SYMBOL_FOR_TYPE.get(node["tipo"])
+        note = symbol_note(symbol) if symbol else ""
+        msp.add_text(node["label"], dxfattribs={"height": 2.5}).set_placement((x, y + 5))
+        if note:
+            msp.add_text(note, dxfattribs={"height": 1.8}).set_placement((x, y - 5))
+    doc.saveas(str(path))
 
 
 def compare_topology(graph: Dict[str, Any], expected_types: Iterable[str], expected_edge_count: int | None = None) -> Dict[str, Any]:

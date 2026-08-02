@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 
-from disegni.unifilare_generatore import build_graph, compare_topology, export_pdf, graph_to_svg
+from disegni.unifilare_generatore import build_graph, compare_topology, export_dwg, export_pdf, graph_to_svg
 
 
 SLOTS = {
@@ -56,3 +56,16 @@ def test_unifilare_cancello_zoagli_teatro_dossena_topologia_e_pdf(tmp_path):
     output = tmp_path / "dossena-unifilare.pdf"
     export_pdf(svg, output)
     assert output.stat().st_size > 0
+
+
+def test_iec_catalog_metadata_and_dxf_export(tmp_path):
+    graph = build_graph(commessa("dossena", 7.44, 6.0, "trifase", 3, 3), SLOTS)
+    svg = graph_to_svg(graph)
+    assert 'id="breaker"' in svg
+    assert 'id="disconnect"' in svg
+    assert 'id="inverter_dcac"' in svg
+    assert "IEC/CEI 07-13-05" in svg
+    assert "VER" in svg
+    path = tmp_path / "dossena.dxf"
+    export_dwg(graph, path)
+    assert path.exists() and path.stat().st_size > 0
