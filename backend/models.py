@@ -64,6 +64,7 @@ class Commessa(Base):
     pratiche = relationship("PraticaRequisito", back_populates="commessa", cascade="all, delete-orphan")
     preventivi = relationship("Preventivo", back_populates="commessa", cascade="all, delete-orphan")
     relazioni_tecniche = relationship("RelazioneTecnica", back_populates="commessa", cascade="all, delete-orphan")
+    calcoli_esecutivi = relationship("CalcoloEsecutivo", back_populates="commessa", cascade="all, delete-orphan")
 
 
 class PraticaRequisito(Base):
@@ -115,6 +116,19 @@ class RelazioneTecnica(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     commessa = relationship("Commessa", back_populates="relazioni_tecniche")
+
+
+class CalcoloEsecutivo(Base):
+    __tablename__ = "calcoli_esecutivi"
+
+    id = Column(Integer, primary_key=True)
+    commessa_id = Column(Integer, ForeignKey("commesse.id"), nullable=False, index=True)
+    versione = Column(Integer, nullable=False, default=1)
+    stato = Column(String, nullable=False, default="PROVVISORIO / DA VALIDARE")
+    risultato_json = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    commessa = relationship("Commessa", back_populates="calcoli_esecutivi")
 
 
 class Titolare(Base):

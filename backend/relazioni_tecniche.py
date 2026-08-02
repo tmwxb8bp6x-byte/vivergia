@@ -72,6 +72,19 @@ def build_relazione(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[str
         "produzione_annua_kwh": production if production is not None else "DA COMPLETARE",
         "note_perito": data.get("note_perito") or "DA COMPLETARE",
     }
+    moduli = details["moduli"]
+    inverter = details["inverter"]
+    moduli_text = moduli.get("descrizione") or f"{moduli.get('numero', 'DA COMPLETARE')} moduli; modello/potenza da validare"
+    inverter_text = inverter.get("descrizione") or f"{inverter.get('numero', 'DA COMPLETARE')} inverter; modello/potenza da validare"
+    for section in SEZIONI_GENERATE:
+        if section["codice"] == "CARATTERISTICHE_IMPIANTO":
+            section["contenuto"] = (
+                f"Impianto da {details['potenza_kwp_dc']} kWp DC e {details['potenza_kw_ac']} kW AC. "
+                f"Moduli: {moduli_text}. Inverter: {inverter_text}. "
+                f"Produzione annua: {details['produzione_annua_kwh']}."
+            )
+        elif section["codice"] == "NORMATIVE":
+            section["contenuto"] = "CEI 0-21; CEI 64-8; CEI 82-25; DM 37/08; CEI 0-2; verificare edizione e applicabilita con il perito."
     generated_titles = [item["titolo"] for item in SEZIONI_GENERATE]
     return {
         "stato": STATO_BOZZA,

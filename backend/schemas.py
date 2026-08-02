@@ -173,3 +173,8 @@ class PreventivoCreate(BaseModel):
 class RelazioneTecnicaCreate(BaseModel):
     produzione_annua_kwh: Optional[float] = None
     note_perito: Optional[str] = None
+
+
+class CalcoloEsecutivoCreate(BaseModel):
+    temperatura_min_c: float = -10.0
+    temperatura_max_c: float = 70.0

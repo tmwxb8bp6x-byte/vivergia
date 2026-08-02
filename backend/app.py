@@ -19,6 +19,7 @@ from .motore_bridge import run_calculation, validation_errors
 from .pratiche import persist_pratiche, pratiche_payload
 from .preventivi import payload as preventivo_payload, persist_preventivo
 from .relazioni_tecniche import payload as relazione_payload, persist_relazione
+from .calcoli_esecutivi import payload as calcolo_payload, persist_calcoli
 from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
 from .seed import seed_initial_data
 from .state_machine import (
@@ -752,6 +753,33 @@ def get_relazione_tecnica_pdf_endpoint(
         raise HTTPException(status_code=404, detail="PDF non disponibile.")
     path = storage.path(record.pdf_ref)
     return FileResponse(path, media_type="application/pdf", filename=path.name)
+
+
+@app.post("/commesse/{commessa_id}/calcoli-esecutivi")
+def create_calcoli_esecutivi_endpoint(
+    commessa_id: int,
+    payload: schemas.CalcoloEsecutivoCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    commessa = get_record(session, models.Commessa, commessa_id)
+    record = persist_calcoli(session, commessa, schema_data(payload), user.id)
+    session.commit()
+    session.refresh(record)
+    return calcolo_payload(record)
+
+
+@app.get("/commesse/{commessa_id}/calcoli-esecutivi")
+def list_calcoli_esecutivi_endpoint(
+    commessa_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    get_record(session, models.Commessa, commessa_id)
+    records = session.query(models.CalcoloEsecutivo).filter_by(commessa_id=commessa_id).order_by(models.CalcoloEsecutivo.versione).all()
+    return [calcolo_payload(record) for record in records]
 
 
 @app.get("/titolari/{titolare_id}")
