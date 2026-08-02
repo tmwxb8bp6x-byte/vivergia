@@ -16,27 +16,48 @@ from .storage import storage
 
 VALIDAZIONE = "PROVVISORIO / DA VALIDARE"
 
-# Rese ricavate dai dati reali indicati nelle ancore; non sono un listino
-# irradiativo generale. Per ubicazioni non calibrate il preventivo richiede la
-# produzione annua come input esplicito.
-RESE_ANCORA_KWH_KWP = {
-    "segrate": 136237.0 / 119.11,
-    "egea": 109450.0 / 80.10,
-    "caab": 517500.0 / 449.82,
+# Rese regionali provvisorie tipo PVGIS. Non leggono la produzione dell'ancora
+# e vanno sostituite/verificate con irraggiamento, tilt, azimut e ombreggiamento.
+RESE_REGIONALE_KWH_KWP = {
+    "lombardia": 1150.0,
+    "piemonte": 1250.0,
+    "emilia-romagna": 1200.0,
 }
+
+# Curva economica provvisoria: il costo unitario diminuisce con la taglia.
+COSTO_FV_EUR_KWP_PER_FASCIA = (
+    (20.0, 1200.0),
+    (50.0, 1100.0),
+    (100.0, 1000.0),
+    (200.0, 900.0),
+    (500.0, 800.0),
+    (float("inf"), 750.0),
+)
 
 
 def money(value: Decimal) -> float:
     return float(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def stima_produzione_annua(commessa: models.Commessa) -> tuple[float, str] | None:
-    testo = f"{commessa.codice} {commessa.denominazione} {commessa.ubicazione}".lower()
-    resa = next((value for key, value in RESE_ANCORA_KWH_KWP.items() if key in testo), None)
-    if resa is None:
+def stima_produzione_annua(commessa: models.Commessa) -> tuple[float, str, float] | None:
+    testo = f"{commessa.denominazione} {commessa.ubicazione}".lower()
+    if "segrate" in testo or "milano" in testo or "lombard" in testo:
+        regione, resa = "lombardia", RESE_REGIONALE_KWH_KWP["lombardia"]
+    elif "canale" in testo or "piemonte" in testo or "cn)" in testo:
+        regione, resa = "piemonte", RESE_REGIONALE_KWH_KWP["piemonte"]
+    elif "bologna" in testo or "emilia" in testo:
+        regione, resa = "emilia-romagna", RESE_REGIONALE_KWH_KWP["emilia-romagna"]
+    else:
         return None
     kwp = commessa.potenza_kwp_dc or commessa.potenza_kw_ac
-    return round(float(kwp) * resa, 2), "ancora_calibrata"
+    return round(float(kwp) * resa, 2), f"resa_regionale_provvisoria:{regione}", resa
+
+
+def costo_fv_per_kwp(kwp: float) -> float:
+    for limite, costo in COSTO_FV_EUR_KWP_PER_FASCIA:
+        if kwp <= limite:
+            return costo
+    raise ValueError("fascia costo FV non configurata")
 
 
 def scenario(name: str, production: Decimal, ratio: Decimal, commessa: models.Commessa,
@@ -69,16 +90,18 @@ def scenario(name: str, production: Decimal, ratio: Decimal, commessa: models.Co
 def build_preventivo(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[str, Any]:
     production_input = data.get("produzione_annua_kwh")
     source = "input_operatore"
+    resa_specifica = None
     if production_input is None:
         estimate = stima_produzione_annua(commessa)
         if estimate is None:
             raise ValueError("produzione_annua_kwh obbligatoria per ubicazione non calibrata")
-        production_input, source = estimate
+        production_input, source, resa_specifica = estimate
     production = Decimal(str(production_input))
     ratio = Decimal(str(data["autoconsumo_ratio"]))
     ratio_storage = Decimal(str(data["autoconsumo_ratio_con_accumulo"] if data.get("autoconsumo_ratio_con_accumulo") is not None else ratio))
-    common = [Decimal(str(data[key])) for key in ("costo_fv_eur_kwp", "costo_accumulo_eur_kwh", "accumulo_kwh", "valore_autoconsumo_eur_kwh", "valore_immessa_eur_kwh", "costi_annui_eur")]
-    costo_fv, costo_storage, storage_kwh, value_self, value_export, annual_cost = common
+    kwp = float(commessa.potenza_kwp_dc or commessa.potenza_kw_ac)
+    costo_fv = Decimal(str(data["costo_fv_eur_kwp"] if data.get("costo_fv_eur_kwp") is not None else costo_fv_per_kwp(kwp)))
+    costo_storage, storage_kwh, value_self, value_export, annual_cost = [Decimal(str(data[key])) for key in ("costo_accumulo_eur_kwh", "accumulo_kwh", "valore_autoconsumo_eur_kwh", "valore_immessa_eur_kwh", "costi_annui_eur")]
     years = int(data["anni_simulazione"])
     scenari = [
         scenario("senza_accumulo", production, ratio, commessa, costo_fv, Decimal("0"), Decimal("0"), value_self, value_export, annual_cost, years),
@@ -101,6 +124,8 @@ def build_preventivo(commessa: models.Commessa, data: Dict[str, Any]) -> Dict[st
     }
     snapshot["produzione_stimata_kwh"] = money(production)
     snapshot["produzione_stima_fonte"] = source
+    snapshot["resa_specifica_kwh_kwp"] = resa_specifica
+    snapshot["costo_fv_eur_kwp"] = money(costo_fv)
     real = data.get("produzione_reale_ancora_kwh")
     if real is not None:
         real_decimal = Decimal(str(real))

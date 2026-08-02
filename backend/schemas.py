@@ -160,7 +160,7 @@ class PreventivoCreate(BaseModel):
     produzione_reale_ancora_kwh: Optional[float] = None
     autoconsumo_ratio: float
     autoconsumo_ratio_con_accumulo: Optional[float] = None
-    costo_fv_eur_kwp: float
+    costo_fv_eur_kwp: Optional[float] = None
     costo_accumulo_eur_kwh: float = 0.0
     accumulo_kwh: float = 0.0
     valore_autoconsumo_eur_kwh: float

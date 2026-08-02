@@ -54,7 +54,6 @@ def test_fetta3_cancello_produzione_ancore_segrate_egea_caab_entra_nel_10_percen
     ]
     common = {
         "autoconsumo_ratio": 0.60,
-        "costo_fv_eur_kwp": 900,
         "costo_accumulo_eur_kwh": 500,
         "accumulo_kwh": 0,
         "valore_autoconsumo_eur_kwh": 0.20,
@@ -69,7 +68,9 @@ def test_fetta3_cancello_produzione_ancore_segrate_egea_caab_entra_nel_10_percen
                                        "ubicazione": location, "potenza_kwp_dc": kwp,
                                        "potenza_kw_ac": kwp})()
         snapshot = build_preventivo(commessa, {**common, "produzione_reale_ancora_kwh": real})
-        assert snapshot["produzione_stima_fonte"] == "ancora_calibrata"
+        assert snapshot["produzione_stima_fonte"].startswith("resa_regionale_provvisoria:")
         assert snapshot["produzione_gate_10_percento"] is True
         assert abs(snapshot["scostamento_produzione_percento"]) <= 10
         assert snapshot["sal_totale_eur"] == snapshot["scenari"][1]["investimento_eur"]
+
+    assert len({build_preventivo(type("A", (), {"id": 1, "codice": c, "denominazione": n, "ubicazione": l, "potenza_kwp_dc": k, "potenza_kw_ac": k})(), {**common})["costo_fv_eur_kwp"] for c, n, l, k, _ in anchors}) == 3
