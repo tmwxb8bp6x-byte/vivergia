@@ -8,10 +8,14 @@ def test_five_seed_datasheets_parse_and_trina_is_flagged():
     assert [result.status for result in results[:5]] == ["PARSED"] * 5
     assert results[0].fields["pmax_w"] == 580
     assert results[0].fields["vmpp_v"] == 44.02
+    assert results[0].fields["weight_kg"] == 31.8
+    assert results[1].fields["weight_kg"] == 21.5
+    assert results[1].fields["temp_coefficients"] == {"Pmax": -0.29, "Voc": -0.25, "Isc": 0.045}
     assert results[2].fields["pac_w"] == 6000
     assert results[2].fields["n_mppt"] == 2
     assert results[3].fields["n_dc_inputs"] == 6
     assert results[4].fields["chemistry"] == "LFP"
+    assert results[4].fields["capacities_kwh"] == [5.12, 7.68, 10.24, 12.8]
     assert results[5].status == "REVIEW_REQUIRED"
     assert len(results[5].raw["pmax_bins_w"]) > 1
 

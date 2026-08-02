@@ -25,6 +25,14 @@ def _nums(pattern: str, text: str) -> list[float]:
     return [float(value.replace(",", ".")) for value in re.findall(pattern, text, re.I)]
 
 
+def _weight_kg(text: str) -> float | None:
+    """Legge il peso anche quando il datasheet riporta solo ``21.5kg``."""
+    labelled = _num(r"(?:peso|weight)\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*kg", text)
+    if labelled is not None:
+        return labelled
+    return _num(r"(?<![x\d])([0-9]+(?:[.,][0-9]+)?)\s*kg", text)
+
+
 def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: str | None = None) -> ParseResult:
     flat = re.sub(r"\s+", " ", text)
     if kind == "module":
@@ -41,7 +49,7 @@ def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: s
             "length_mm": _num(r"(?:dim|dimensioni)[^0-9]{0,20}([0-9]+)\s*x", flat),
             "width_mm": _num(r"(?:dim|dimensioni)[^0-9]{0,30}[0-9]+\s*x\s*([0-9]+)", flat),
             "thickness_mm": _num(r"(?:dim|dimensioni)[^0-9]{0,40}[0-9]+\s*x\s*[0-9]+\s*x\s*([0-9]+)", flat),
-            "weight_kg": _num(r"(?:peso|weight)\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*kg", flat),
+            "weight_kg": _weight_kg(flat),
         }
         status = "REVIEW_REQUIRED" if bins else "PARSED"
         return ParseResult(brand, model, kind, fields, status, source, {"pmax_bins_w": bins})
@@ -63,9 +71,17 @@ def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: s
         fields["pdc_w"] = fields["pdc_w"] * 1000 if fields["pdc_w"] is not None else None
         return ParseResult(brand, model, kind, fields, "PARSED", source)
     if kind == "battery":
+        module_kwh = _num(r"mod\w*\s+(?:da|di)?\s*([0-9]+(?:[.,][0-9]+)?)\s*kWh", flat)
+        capacity_groups = re.findall(r"([0-9]+(?:[.,][0-9]+)?(?:\s*/\s*[0-9]+(?:[.,][0-9]+)?)*)\s*kWh", flat, re.I)
+        capacities = [
+            float(value.replace(",", "."))
+            for group in capacity_groups
+            for value in re.split(r"\s*/\s*", group)
+        ]
         fields = {
-            "capacities_kwh": _nums(r"([0-9]+(?:[.,][0-9]+)?)\s*kWh", flat),
-            "module_kwh": _num(r"mod\w*\s+(?:da|di)?\s*([0-9]+(?:[.,][0-9]+)?)\s*kWh", flat),
+            # The stackable module value is not a system capacity.
+            "capacities_kwh": [value for value in capacities if value != module_kwh],
+            "module_kwh": module_kwh,
             "chemistry": "LFP" if re.search(r"LFP|LiFePO4", flat, re.I) else None,
             "voltage_min_v": _num(r"Vnom\s*([0-9]+(?:[.,][0-9]+)?)\s*[-–]", flat),
             "voltage_max_v": _num(r"Vnom\s*[0-9]+(?:[.,][0-9]+)?\s*[-–]\s*([0-9]+(?:[.,][0-9]+)?)", flat),

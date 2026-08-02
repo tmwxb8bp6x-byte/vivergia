@@ -196,7 +196,12 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
         if symbol:
             out.append(f'<use href="#{symbol}" x="{x - 25:.1f}" y="{y - 20:.1f}" width="50" height="40"/>')
             if symbol in SYMBOL_CATALOG:
-                out.append(f'<text x="{x:.1f}" y="{y + 47:.1f}" text-anchor="middle" font-size="7" fill="#8a4b08">{escape(symbol_note(symbol))}</text>')
+                if node["tipo"] in {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}:
+                    # Keep IEC annotation beside the symbol: the detail line below
+                    # the DC component must remain readable on every branch.
+                    out.append(f'<text x="{x + 39:.1f}" y="{y + 4:.1f}" text-anchor="start" font-size="6.5" fill="#8a4b08">{escape(symbol_note(symbol))}</text>')
+                else:
+                    out.append(f'<text x="{x + 34:.1f}" y="{y + 28:.1f}" text-anchor="start" font-size="7" fill="#8a4b08">{escape(symbol_note(symbol))}</text>')
         if node["tipo"] in {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}:
             out.append(f'<text x="{x:.1f}" y="{y - 29:.1f}" text-anchor="middle" font-size="11" font-weight="600">{escape(node["label"])}</text>')
             detail = _human_detail(node)
