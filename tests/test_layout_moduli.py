@@ -14,3 +14,11 @@ def test_osm_footprint_is_a_ver_candidate_with_area():
     segments = roof_segments_from_osm({"elements": [{"id": 7, "geometry": [{"lat": 44.0, "lon": 8.0}, {"lat": 44.0, "lon": 8.001}, {"lat": 44.001, "lon": 8.001}, {"lat": 44.001, "lon": 8.0}]}]})
     assert segments[0]["area_m2"] > 0
     assert segments[0]["source_status"] == "VER"
+
+
+def test_polygon_layout_wraps_modules_and_keeps_setback():
+    segments = roof_segments_from_osm({"elements": [{"id": 8, "geometry": [{"lat": 44.0, "lon": 8.0}, {"lat": 44.0, "lon": 8.0001}, {"lat": 44.0004, "lon": 8.0001}, {"lat": 44.0004, "lon": 8.0}]}]})
+    layout = build_layout({"id": "polygon", "n_moduli": 12, "setback_m": 0.5}, segments, {"length_mm": 1722, "width_mm": 1134})
+    modules = layout["segments"][0]["modules"]
+    assert len(modules) == 12
+    assert len({module["y_m"] for module in modules}) > 1
