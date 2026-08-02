@@ -18,6 +18,7 @@ def test_d7_scene_uses_pitch_azimuth_and_modules():
     assert len(scene["modules"]) == 1
     assert scene["modules"][0]["center"][2] > 0
     assert scene["shadow_map"]["self_shading"] is True
+    assert scene["building"]["height_m"] == 3.2
 
 
 def test_d7_outputs_self_contained_html_and_six_solstice_frames(tmp_path):
@@ -30,3 +31,4 @@ def test_d7_outputs_self_contained_html_and_six_solstice_frames(tmp_path):
     assert len(result["png"]) == 6
     assert all(path.endswith(".png") for path in result["png"])
     assert json.loads((tmp_path / "scene.json").read_text())["scene"]["roof"]["pitch_degrees"] == 30
+    assert result["frames"][1]["shadow_length_m"] < result["frames"][4]["shadow_length_m"]
