@@ -49,7 +49,10 @@ def test_unifilare_cancello_zoagli_teatro_dossena_topologia_e_pdf(tmp_path):
     assert "8 moduli · 2160 Wp · 4 mmq" in svg
     assert "in_a=" not in svg and "differenziale_idn_ma=" not in svg
     wide = graph_to_svg(teatro)
-    assert 'width="1120"' in wide and 'height="1030"' in wide
+    assert 'height="1030"' in wide
+    assert int(wide.split('width="')[1].split('"')[0]) > 1120
+    zoagli_svg = graph_to_svg(zoagli)
+    assert "Accumulo" in zoagli_svg and "x1=\"" in zoagli_svg
     output = tmp_path / "dossena-unifilare.pdf"
     export_pdf(svg, output)
     assert output.stat().st_size > 0

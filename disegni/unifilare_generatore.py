@@ -136,14 +136,22 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
     """Renderizza senza clipping: larghezza e colonne dipendono dalle stringhe."""
     mppts = [node for node in graph["nodi"] if node["tipo"] == "mppt"]
     strings = [node for node in graph["nodi"] if node["tipo"] == "stringa"]
-    width = width or max(1120, 220 + len(strings) * 190)
     height = height or 1030
+    total_columns = max(1, len(strings))
+    left = 150
+    gap = 190
+    last_string_x = left + (total_columns - 0.5) * gap
+    accumulation_x = last_string_x + 240
+    if width is None:
+        width = max(980, (accumulation_x + 240 if graph["impianto"].get("accumulo") else last_string_x + 280)) + 60
+    width = int(round(width))
     positions: Dict[str, tuple[float, float]] = {}
     main = ["rete", "m1", "dg", "pi", "nodo"]
     for index, node_id in enumerate(main):
         positions[node_id] = (170, 70 + index * 72)
     branch_y = 430
-    positions.update({"qd": (width * 0.30, branch_y), "qfv": (width * 0.70, branch_y), "m2": (width * 0.70, 505), "inv": (width * 0.70, 580), "accumulo": (width * 0.90, 580)})
+    qfv_x = width * (0.60 if graph["impianto"].get("accumulo") else 0.66)
+    positions.update({"qd": (width * 0.28, branch_y), "qfv": (qfv_x, branch_y), "m2": (qfv_x, 505), "inv": (qfv_x, 580), "accumulo": (accumulation_x, 580)})
 
     groups: List[List[Dict[str, Any]]] = []
     for index, mppt in enumerate(mppts):
@@ -154,9 +162,6 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
                 spd = next((target2 for src2, target2 in graph["archi"] if src2 == sez), None)
                 children.extend(graph_node for src2, target2 in graph["archi"] if spd is not None and src2 == spd for graph_node in graph["nodi"] if graph_node["id"] == target2 and graph_node["tipo"] == "stringa")
         groups.append(children)
-    total_columns = max(1, len(strings))
-    left = 120
-    gap = max(175, (width - 2 * left) / total_columns)
     col_index = 0
     for index, mppt in enumerate(mppts):
         children = groups[index] or [{"id": f"stringa_{index + 1}", "tipo": "stringa", "label": f"Stringa {index + 1}", "moduli": "DA VERIFICARE"}]
