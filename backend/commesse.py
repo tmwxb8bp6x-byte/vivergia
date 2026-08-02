@@ -46,6 +46,8 @@ def normalize_case(raw: Dict[str, Any]) -> Dict[str, Any]:
             "tipo": connection or "DA COMPLETARE",
             "tensione_v": raw.get("tensione_v"),
             "fasi": raw.get("fasi") or "DA COMPLETARE",
+            "interfaccia": raw.get("interfaccia"),
+            "stringhe": raw.get("stringhe"),
         }
     regime = raw.get("regime_fiscale") or raw.get("regime") or REGIME_ESENTE
     ac = _number(raw.get("potenza_kw_ac"))
@@ -79,6 +81,7 @@ def normalize_case(raw: Dict[str, Any]) -> Dict[str, Any]:
             "classificazione_attesa": raw.get("classificazione_attesa"),
             "riferimento_disegni_unifilare": raw.get("riferimento_disegni_unifilare"),
             "futuro_motore_disegni": bool(raw.get("riferimento_disegni_unifilare")),
+            "m2_non_accise": bool(raw.get("m2_non_accise")),
         },
     }
 

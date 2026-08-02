@@ -38,8 +38,12 @@ def test_fetta2_cancello_flero_e_caab():
             assert {item["codice"] for item in body["pratiche"]} == assertion["codici"]
             assert all(item["validazione"] == "PROVVISORIO / DA VALIDARE" for item in body["pratiche"])
             vvf = next(item for item in body["pratiche"] if item["codice"] == "VVF_SCREENING")
-            assert vvf["stato"] == "DA_VERIFICARE"
-            assert vvf["obbligatoria"] is False
+            if code == "caab-bologna":
+                assert vvf["stato"] == "DA_AVVIARE"
+                assert vvf["obbligatoria"] is True
+            else:
+                assert vvf["stato"] == "DA_VERIFICARE"
+                assert vvf["obbligatoria"] is False
 
 
 def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
@@ -54,6 +58,8 @@ def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
             "connessione": "BT",
             "accumulo": True,
             "accumulo_kwh": 10.24,
+            "interfaccia": "CEI 0-21 DDI",
+            "m2_non_accise": True,
             "regime": "rinnovabili_uso_esente",
             "classificazione_attesa": "sotto_soglia_non_dovuta",
         },
@@ -65,6 +71,7 @@ def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
             "potenza_kwp": 119.11,
             "potenza_kw_ac": 110.0,
             "connessione": "DA COMPLETARE",
+            "interfaccia": "CEI 0-21 DDI",
             "accumulo": False,
             "regime": "rinnovabili_uso_esente",
             "classificazione_attesa": "officina_sopra_soglia",
@@ -83,8 +90,8 @@ def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
         },
     ]
     expected = {
-        "zoagli-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "VVF_SCREENING", "ACCUMULO_GSE_DSO"},
-        "segrate-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "DOGANE_OFFICINA", "PROGETTO_ELETTRICO", "VVF_SCREENING"},
+        "zoagli-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "AUTOTEST_DDI", "ACCUMULO_GSE_DSO", "DICHIARAZIONE_M2_NON_ACCISA"},
+        "segrate-gate": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "DOGANE_OFFICINA", "PROGETTO_ELETTRICO", "VVF_SCREENING", "AUTOTEST_DDI"},
         "teatro-stabile-genova": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "AUTOTEST_DDI", "VVF_SCREENING"},
     }
     with TestClient(app) as client:
@@ -102,5 +109,10 @@ def test_fetta2_cancello_confronto_zoagli_segrate_teatro():
             assert {row["codice"] for row in body["pratiche"]} == expected[item["codice"]]
             if item["codice"] in {"zoagli-gate", "teatro-stabile-genova"}:
                 assert "DOGANE_OFFICINA" not in {row["codice"] for row in body["pratiche"]}
-            vvf = next(row for row in body["pratiche"] if row["codice"] == "VVF_SCREENING")
-            assert vvf["stato"] == "DA_VERIFICARE" and vvf["obbligatoria"] is False
+            if item["codice"] == "segrate-gate":
+                vvf = next(row for row in body["pratiche"] if row["codice"] == "VVF_SCREENING")
+                assert vvf["stato"] == "DA_AVVIARE" and vvf["obbligatoria"] is True
+                assert "DOGANE_OFFICINA" in {row["codice"] for row in body["pratiche"]}
+            elif item["codice"] == "teatro-stabile-genova":
+                vvf = next(row for row in body["pratiche"] if row["codice"] == "VVF_SCREENING")
+                assert vvf["stato"] == "DA_VERIFICARE" and vvf["obbligatoria"] is False

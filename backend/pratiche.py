@@ -27,6 +27,13 @@ def _accumulo(commessa: models.Commessa) -> Dict[str, Any]:
         return {}
 
 
+def _fonte(commessa: models.Commessa) -> Dict[str, Any]:
+    try:
+        return json.loads(commessa.fonte_json or "{}")
+    except json.JSONDecodeError:
+        return {}
+
+
 def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
     """Matrice v1 kW x connessione x accumulo.
 
@@ -38,6 +45,7 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
     connection_type = str(connection.get("tipo", "DA_COMPLETARE")).upper()
     storage = _accumulo(commessa)
     has_storage = bool(storage.get("presente"))
+    source = _fonte(commessa)
     result: List[Dict[str, Any]] = []
 
     def add(codice: str, titolo: str, ente: str, firmatario: str, motivazione: str,
@@ -108,24 +116,37 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
         )
 
     tipo_edificio = (commessa.tipo_edificio or "").lower()
-    if ac > 100 or has_storage or "scuol" in tipo_edificio or "teatr" in tipo_edificio:
+    vvf_obbligatoria = ac > SOGLIA_OFFICINA_KW
+    if vvf_obbligatoria or "scuol" in tipo_edificio or "teatr" in tipo_edificio:
         add(
             "VVF_SCREENING",
             "Screening prevenzione incendi",
             "Vigili del Fuoco",
             "Professionista antincendio, se soggetto",
             "Screening da verificare: potenza, accumulo e attivita dell'edificio possono richiedere valutazione VVF.",
-            obbligatoria=False,
-            stato="DA_VERIFICARE",
+            obbligatoria=vvf_obbligatoria,
+            stato="DA_AVVIARE" if vvf_obbligatoria else "DA_VERIFICARE",
         )
 
-    if "teatr" in (commessa.tipo_edificio or "").lower():
+    interface = connection.get("interfaccia")
+    if interface or "teatr" in tipo_edificio:
         add(
             "AUTOTEST_DDI",
             "Autotest e regolamento di esercizio DDI CEI 0-21",
             "DSO / documentazione di connessione",
             "Installatore; professionista se richiesto dal DSO",
             "Teatro in BT con interfaccia CEI 0-21: acquisire autotest e regolamento di esercizio.",
+        )
+
+    if source.get("m2_non_accise"):
+        add(
+            "DICHIARAZIONE_M2_NON_ACCISA",
+            "Dichiarazione M2 / non accise (non officina)",
+            "DSO/GSE o altro destinatario previsto dal modello unico: da confermare",
+            "Titolare / professionista",
+            "Dichiarazione sostitutiva separata collegata alla Delibera ARERA 361/2023/R/EEL; non è una dichiarazione di officina accise.",
+            obbligatoria=True,
+            stato="DA_VERIFICARE",
         )
 
     if has_storage:
