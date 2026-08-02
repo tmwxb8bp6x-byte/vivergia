@@ -45,6 +45,11 @@ def test_unifilare_cancello_zoagli_teatro_dossena_topologia_e_pdf(tmp_path):
     svg = graph_to_svg(dossena)
     assert 'id="breaker"' in svg and 'id="pi"' in svg and 'id="spd"' in svg
     assert "ABB CM-UFD.M22" in svg and "bozza - DA VALIDARE PERITO" in svg
+    assert "In 16 A" in svg and "Idn 300 mA" in svg and "Idn 30 mA" in svg
+    assert "8 moduli · 2160 Wp · 4 mmq" in svg
+    assert "in_a=" not in svg and "differenziale_idn_ma=" not in svg
+    wide = graph_to_svg(teatro)
+    assert 'width="1120"' in wide and 'height="1030"' in wide
     output = tmp_path / "dossena-unifilare.pdf"
     export_pdf(svg, output)
     assert output.stat().st_size > 0

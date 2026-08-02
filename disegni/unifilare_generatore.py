@@ -110,43 +110,90 @@ SYMBOL_DEFS = """
 SYMBOL_FOR_TYPE = {"interruttore_generale": "breaker", "misuratore_scambio": "meter", "misuratore_produzione": "meter", "protezione_interfaccia": "pi", "sezionatore_dc": "disconnect", "spd_dc": "spd", "inverter": "inverter", "stringa": "string", "terra": "ground", "quadro_fv": "diff", "quadro_utenze": "diff"}
 
 
-def graph_to_svg(graph: Dict[str, Any], width: int = 1200, height: int = 900) -> str:
+def _human_detail(node: Dict[str, Any]) -> str:
+    tipo = node["tipo"]
+    if tipo == "interruttore_generale":
+        return f"In {node.get('in_a', 'DA VERIFICARE')} A · curva {node.get('curva', 'C')}"
+    if tipo == "protezione_interfaccia":
+        return f"{node.get('modello') or 'Interfaccia CEI 0-21 · modello DA VERIFICARE'} · CEI 0-21"
+    if tipo in {"quadro_fv", "quadro_utenze"}:
+        idn = node.get("differenziale_idn_ma", "DA VERIFICARE")
+        kind = node.get("differenziale_tipo", "A")
+        return f"Idn {idn} mA · Tipo {kind}"
+    if tipo == "sezionatore_dc":
+        return f"{node.get('in_a', 'DA VERIFICARE')} A · {node.get('vdc', 'DA VERIFICARE')} V DC"
+    if tipo == "stringa":
+        count = node.get("moduli", "DA VERIFICARE")
+        wp = node.get("wp", "DA VERIFICARE")
+        section = node.get("sezione_mm2", "DA VERIFICARE")
+        return f"{count} moduli · {wp} Wp · {section} mmq"
+    if tipo == "inverter":
+        return f"{node.get('mppt', 'DA VERIFICARE')} MPPT"
+    return ""
+
+
+def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | None = None) -> str:
+    """Renderizza senza clipping: larghezza e colonne dipendono dalle stringhe."""
+    mppts = [node for node in graph["nodi"] if node["tipo"] == "mppt"]
+    strings = [node for node in graph["nodi"] if node["tipo"] == "stringa"]
+    width = width or max(1120, 220 + len(strings) * 190)
+    height = height or 1030
     positions: Dict[str, tuple[float, float]] = {}
     main = ["rete", "m1", "dg", "pi", "nodo"]
     for index, node_id in enumerate(main):
-        positions[node_id] = (120, 70 + index * 100)
-    positions.update({"qd": (390, 470), "qfv": (760, 470), "m2": (760, 570), "inv": (760, 670), "accumulo": (1010, 670)})
-    mppts = [node for node in graph["nodi"] if node["tipo"] == "mppt"]
-    for index, node in enumerate(mppts):
-        x = 420 + index * 170
-        positions[node["id"]] = (x, 770)
-        positions[f"sezdc{index + 1}"] = (x, 835)
-        positions[f"spddc{index + 1}"] = (x + 42, 835)
-    strings = [node for node in graph["nodi"] if node["tipo"] == "stringa"]
-    for index, node in enumerate(strings):
-        positions[node["id"]] = (420 + index * 170, 895)
-        positions[next(edge[0] for edge in graph["archi"] if edge[1] == node["id"] and edge[0].startswith("string")) if False else f"terra_{node['id'].removeprefix('stringa_')}"] = (420 + index * 170 + 42, 895)
+        positions[node_id] = (170, 70 + index * 72)
+    branch_y = 430
+    positions.update({"qd": (width * 0.30, branch_y), "qfv": (width * 0.70, branch_y), "m2": (width * 0.70, 505), "inv": (width * 0.70, 580), "accumulo": (width * 0.90, 580)})
+
+    groups: List[List[Dict[str, Any]]] = []
+    for index, mppt in enumerate(mppts):
+        children = []
+        for source, target in graph["archi"]:
+            if source == mppt["id"]:
+                sez = target
+                spd = next((target2 for src2, target2 in graph["archi"] if src2 == sez), None)
+                children.extend(graph_node for src2, target2 in graph["archi"] if spd is not None and src2 == spd for graph_node in graph["nodi"] if graph_node["id"] == target2 and graph_node["tipo"] == "stringa")
+        groups.append(children)
+    total_columns = max(1, len(strings))
+    left = 120
+    gap = max(175, (width - 2 * left) / total_columns)
+    col_index = 0
+    for index, mppt in enumerate(mppts):
+        children = groups[index] or [{"id": f"stringa_{index + 1}", "tipo": "stringa", "label": f"Stringa {index + 1}", "moduli": "DA VERIFICARE"}]
+        child_x = [left + (col_index + offset + 0.5) * gap for offset in range(len(children))]
+        col_index += len(children)
+        x = sum(child_x) / len(child_x)
+        positions[mppt["id"]] = (x, 655)
+        positions[f"sezdc{index + 1}"] = (x, 735)
+        positions[f"spddc{index + 1}"] = (x, 815)
+        for child, child_x_value in zip(children, child_x):
+            positions[child["id"]] = (child_x_value, 895)
+            positions[f"terra_{child['id'].removeprefix('stringa_')}"] = (child_x_value, 975)
+
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="Arial,Helvetica,sans-serif">', SYMBOL_DEFS, '<rect width="100%" height="100%" fill="white"/>']
-    out.append(f'<text x="30" y="30" font-size="18" font-weight="700">Unifilare BT - {escape(STATO)}</text>')
+    out.append(f'<text x="30" y="30" font-size="18" font-weight="700">Unifilare BT · {escape(STATO)}</text>')
     for source, target in graph["archi"]:
         if source in positions and target in positions:
             x1, y1 = positions[source]; x2, y2 = positions[target]
-            out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#111" stroke-width="2"/>')
+            out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#111" stroke-width="2"/>')
     for node in graph["nodi"]:
         if node["id"] not in positions:
             continue
         x, y = positions[node["id"]]
         symbol = SYMBOL_FOR_TYPE.get(node["tipo"])
         if symbol:
-            out.append(f'<use href="#{symbol}" x="{x - 25}" y="{y - 20}" width="50" height="40"/>')
-        out.append(f'<text x="{x + 30}" y="{y - 4}" font-size="11" font-weight="600">{escape(node["label"])}</text>')
-        attrs = []
-        for key in ("in_a", "differenziale_idn_ma", "differenziale_tipo", "modello", "moduli", "wp", "sezione_mm2"):
-            if node.get(key) is not None:
-                attrs.append(f"{key}={node[key]}")
-        if attrs:
-            out.append(f'<text x="{x + 30}" y="{y + 10}" font-size="9" fill="#176b3a">{escape("; ".join(attrs))}</text>')
-    out.append(f'<text x="30" y="{height - 22}" font-size="10" fill="#555">{escape(STATO)} - valori da motore calcoli; il software non firma.</text></svg>')
+            out.append(f'<use href="#{symbol}" x="{x - 25:.1f}" y="{y - 20:.1f}" width="50" height="40"/>')
+        if node["tipo"] in {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}:
+            out.append(f'<text x="{x:.1f}" y="{y - 29:.1f}" text-anchor="middle" font-size="11" font-weight="600">{escape(node["label"])}</text>')
+            detail = _human_detail(node)
+            if detail:
+                out.append(f'<text x="{x:.1f}" y="{y + 34:.1f}" text-anchor="middle" font-size="9" fill="#176b3a">{escape(detail)}</text>')
+        else:
+            out.append(f'<text x="{x + 34:.1f}" y="{y - 4:.1f}" font-size="11" font-weight="600">{escape(node["label"])}</text>')
+            detail = _human_detail(node)
+            if detail:
+                out.append(f'<text x="{x + 34:.1f}" y="{y + 12:.1f}" font-size="9" fill="#176b3a">{escape(detail)}</text>')
+    out.append(f'<text x="30" y="{height - 22}" font-size="10" fill="#555">{escape(STATO)} · valori da motore calcoli; il software non firma.</text></svg>')
     return "".join(out)
 
 
