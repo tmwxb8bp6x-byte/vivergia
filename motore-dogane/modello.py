@@ -16,6 +16,7 @@ from parametri_fiscali import (
     REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
     REGIMI_FISCALI,
 )
+from parametri_tecnici import SOGLIA_OFFICINA_KW
 
 MESI = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
         "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"]
@@ -36,7 +37,7 @@ def _as_finite_float(value) -> Optional[float]:
 
 def regime_fiscale_default(fonte: str, potenza_kw: float) -> str:
     potenza = _as_finite_float(potenza_kw)
-    if (fonte or "").upper() == "FV" and potenza is not None and potenza > 20:
+    if (fonte or "").upper() == "FV" and potenza is not None and potenza > SOGLIA_OFFICINA_KW:
         return REGIME_FISCALE_DEFAULT_FV
     return REGIME_FISCALE_ASSOGGETTATO
 

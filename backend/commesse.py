@@ -7,6 +7,12 @@ from typing import Any, Dict, Iterable, List
 from . import models
 from .audit import audit_event
 
+import sys
+from .config import MOTORE_DOGANE_DIR
+if str(MOTORE_DOGANE_DIR) not in sys.path:
+    sys.path.insert(0, str(MOTORE_DOGANE_DIR))
+from parametri_tecnici import classificazione_soglia  # noqa: E402
+
 
 BOZZA = "BOZZA"
 REGIME_ESENTE = "rinnovabili_uso_esente"
@@ -21,10 +27,9 @@ def _number(value: Any) -> float | None:
 
 def classify_regime(potenza_kw_ac: float, regime_fiscale: str, potenza_kwp_dc: float | None = None) -> str:
     """Classifica l'ingresso, senza sostituire le regole del motore Dogane."""
-    if potenza_kw_ac < 20 and (potenza_kwp_dc is None or potenza_kwp_dc < 19.5):
-        return "sotto_soglia_non_dovuta"
-    if potenza_kw_ac <= 20 or (potenza_kwp_dc is not None and potenza_kwp_dc <= 20):
-        return "soglia_20kw_borderline"
+    soglia = classificazione_soglia(potenza_kw_ac, potenza_kwp_dc)
+    if soglia != "sopra_soglia":
+        return soglia
     if regime_fiscale == REGIME_ESENTE:
         return "officina_sopra_soglia"
     return "officina_assoggettata"

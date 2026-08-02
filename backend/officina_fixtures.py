@@ -9,6 +9,7 @@ if str(MOTORE_DOGANE_DIR) not in sys.path:
     sys.path.insert(0, str(MOTORE_DOGANE_DIR))
 
 from parametri_fiscali import REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
+from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 
 
 DA_COMPLETARE = "DA COMPLETARE"
@@ -222,7 +223,7 @@ def fixture_to_seed_case(fixture: OfficinaFVFixture, anno_imposta: int, periodo:
         "tipo": "FV",
         "ubicazione": fixture.ubicazione,
         "data_attivazione": f"01/01/{anno_imposta}",
-        "officina_elettrica": fixture.potenza_kw_ac > 20,
+        "officina_elettrica": fixture.potenza_kw_ac > SOGLIA_OFFICINA_KW,
         "regime": "autoconsumo+cessione",
         "regime_fiscale": REGIME_FISCALE_RINNOVABILI_USO_ESENTE,
         "anno_imposta": anno_imposta,

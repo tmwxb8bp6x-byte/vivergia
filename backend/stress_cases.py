@@ -23,6 +23,7 @@ if str(MOTORE_DOGANE_DIR) not in sys.path:
 from calcolo import calcola  # noqa: E402
 from genera import SEMESTRALE_2026_SCHEMA_PROVVISORIO, genera_xml  # noqa: E402
 from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, PERIODI, Titolare  # noqa: E402
+from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 from parametri_fiscali import (  # noqa: E402
     ALIQUOTA_ACCISA_EUR_MWH,
     REGIME_FISCALE_ASSOGGETTATO,
@@ -115,7 +116,7 @@ class StressCase:
 
     @property
     def sotto_soglia(self) -> bool:
-        return self.hardware.potenza_kw_ac <= 20.0
+        return self.hardware.potenza_kw_ac <= SOGLIA_OFFICINA_KW
 
 
 @dataclass
@@ -191,7 +192,7 @@ class RobustnessReport:
 
 
 def fascia_from_kw(potenza_kw_ac: float) -> str:
-    if potenza_kw_ac <= 20:
+    if potenza_kw_ac <= SOGLIA_OFFICINA_KW:
         return "sotto_soglia"
     if potenza_kw_ac <= 50:
         return "20-50"
@@ -474,7 +475,7 @@ def _random_case(index: int, rng: random.Random) -> StressCase:
     profile = PA_BUILDING_TYPES[index % len(PA_BUILDING_TYPES)]
     hardware = _hardware_for_profile(index, profile, rng)
     periodo, anno = _periodo_anno(index, rng)
-    if hardware.potenza_kw_ac <= 20:
+    if hardware.potenza_kw_ac <= SOGLIA_OFFICINA_KW:
         regime = REGIME_FISCALE_RINNOVABILI_USO_ESENTE
     else:
         regime = rng.choices(
@@ -565,9 +566,9 @@ def _anchor_connection(payload: dict, potenza_kwp_dc: float) -> tuple[str, str, 
 
 
 def _anchor_classification(potenza_kw_ac: float) -> str:
-    if abs(potenza_kw_ac - 20.0) <= 0.01:
+    if abs(potenza_kw_ac - SOGLIA_OFFICINA_KW) <= 0.01:
         return "borderline_20_kw"
-    if potenza_kw_ac < 20.0:
+    if potenza_kw_ac < SOGLIA_OFFICINA_KW:
         return "sotto_soglia"
     return "officina_sopra_soglia"
 

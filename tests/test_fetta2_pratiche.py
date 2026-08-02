@@ -14,7 +14,7 @@ def test_fetta2_cancello_flero_e_caab():
     expected = {
         "flero-scuola-moro": {
             "classificazione_regime": "soglia_20kw_borderline",
-            "codici": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA"},
+            "codici": {"RETE_CONNESSIONE", "GSE_CONFIGURAZIONE", "GAUDI_ANAGRAFICA", "COMUNE_EDILIZIA", "VVF_SCREENING"},
         },
         "caab-bologna": {
             "classificazione_regime": "officina_sopra_soglia",
@@ -37,4 +37,6 @@ def test_fetta2_cancello_flero_e_caab():
             assert body["classificazione_regime"] == assertion["classificazione_regime"]
             assert {item["codice"] for item in body["pratiche"]} == assertion["codici"]
             assert all(item["validazione"] == "PROVVISORIO / DA VALIDARE" for item in body["pratiche"])
-
+            vvf = next(item for item in body["pratiche"] if item["codice"] == "VVF_SCREENING")
+            assert vvf["stato"] == "DA_VERIFICARE"
+            assert vvf["obbligatoria"] is False

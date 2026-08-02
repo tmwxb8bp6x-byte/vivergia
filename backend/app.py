@@ -17,6 +17,7 @@ from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_D
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
 from .pratiche import persist_pratiche, pratiche_payload
+from .preventivi import payload as preventivo_payload, persist_preventivo
 from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
 from .seed import seed_initial_data
 from .state_machine import (
@@ -57,6 +58,7 @@ from parametri_fiscali import (  # noqa: E402
     scadenza_dichiarazione,
     scadenza_dichiarazione_label,
 )
+from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 
 
 def schema_data(payload) -> Dict[str, Any]:
@@ -87,7 +89,7 @@ def ensure_periodo_dichiarativo(anno_imposta: int, periodo: str) -> None:
 
 
 def default_regime_fiscale(tipo: str, potenza_kw: float) -> str:
-    if (tipo or "").upper() == "FV" and potenza_kw > 20:
+    if (tipo or "").upper() == "FV" and potenza_kw > SOGLIA_OFFICINA_KW:
         return REGIME_FISCALE_DEFAULT_FV
     return REGIME_FISCALE_ASSOGGETTATO
 
@@ -507,7 +509,7 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         tipo="FV",
         ubicazione=payload.ubicazione,
         data_attivazione=payload.data_attivazione,
-        officina_elettrica=payload.potenza_kw > 20,
+        officina_elettrica=payload.potenza_kw > SOGLIA_OFFICINA_KW,
         regime="autoconsumo+cessione",
         regime_fiscale=regime_fiscale,
     )
@@ -659,6 +661,51 @@ def get_pratiche_endpoint(
     require_role(user, {"operatore"})
     commessa = get_record(session, models.Commessa, commessa_id)
     return pratiche_payload(commessa)
+
+
+@app.post("/commesse/{commessa_id}/preventivi")
+def create_preventivo_endpoint(
+    commessa_id: int,
+    payload: schemas.PreventivoCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    commessa = get_record(session, models.Commessa, commessa_id)
+    try:
+        record = persist_preventivo(session, commessa, schema_data(payload), user.id)
+    except (ValueError, TypeError, KeyError) as exc:
+        session.rollback()
+        raise HTTPException(status_code=422, detail=str(exc))
+    session.commit()
+    session.refresh(record)
+    return preventivo_payload(record)
+
+
+@app.get("/commesse/{commessa_id}/preventivi")
+def list_preventivi_endpoint(
+    commessa_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    get_record(session, models.Commessa, commessa_id)
+    records = session.query(models.Preventivo).filter_by(commessa_id=commessa_id).order_by(models.Preventivo.versione).all()
+    return [preventivo_payload(record) for record in records]
+
+
+@app.get("/preventivi/{preventivo_id}/pdf")
+def get_preventivo_pdf_endpoint(
+    preventivo_id: int,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    record = get_record(session, models.Preventivo, preventivo_id)
+    if not record.pdf_ref:
+        raise HTTPException(status_code=404, detail="PDF non disponibile.")
+    path = storage.path(record.pdf_ref)
+    return FileResponse(path, media_type="application/pdf", filename=path.name)
 
 
 @app.get("/titolari/{titolare_id}")

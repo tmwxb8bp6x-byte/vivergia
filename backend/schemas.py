@@ -153,3 +153,17 @@ class CommessaCreate(BaseModel):
     connessione: Dict[str, Any] = {}
     regime_fiscale: str = "rinnovabili_uso_esente"
     fonte: Dict[str, Any] = {}
+
+
+class PreventivoCreate(BaseModel):
+    produzione_annua_kwh: float
+    autoconsumo_ratio: float
+    autoconsumo_ratio_con_accumulo: Optional[float] = None
+    costo_fv_eur_kwp: float
+    costo_accumulo_eur_kwh: float = 0.0
+    accumulo_kwh: float = 0.0
+    valore_autoconsumo_eur_kwh: float
+    valore_immessa_eur_kwh: float
+    costi_annui_eur: float = 0.0
+    anni_simulazione: int = 20
+    sal_quote: Dict[str, float] = {"acconto": 0.30, "avanzamento": 0.40, "saldo": 0.30}

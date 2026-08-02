@@ -62,6 +62,7 @@ class Commessa(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     pratiche = relationship("PraticaRequisito", back_populates="commessa", cascade="all, delete-orphan")
+    preventivi = relationship("Preventivo", back_populates="commessa", cascade="all, delete-orphan")
 
 
 class PraticaRequisito(Base):
@@ -80,6 +81,23 @@ class PraticaRequisito(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     commessa = relationship("Commessa", back_populates="pratiche")
+
+
+class Preventivo(Base):
+    """Offerta versionata: input e risultati sono congelati nel JSON di calcolo."""
+
+    __tablename__ = "preventivi"
+
+    id = Column(Integer, primary_key=True)
+    commessa_id = Column(Integer, ForeignKey("commesse.id"), nullable=False, index=True)
+    versione = Column(Integer, nullable=False, default=1)
+    stato = Column(String, nullable=False, default="BOZZA")
+    risultato_json = Column(Text, nullable=False)
+    pdf_ref = Column(String, nullable=True)
+    validazione = Column(String, nullable=False, default="PROVVISORIO / DA VALIDARE")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    commessa = relationship("Commessa", back_populates="preventivi")
 
 
 class Titolare(Base):

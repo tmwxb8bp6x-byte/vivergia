@@ -16,6 +16,7 @@ from calcolo import calcola  # noqa: E402
 from genera import SEMESTRALE_2026_SCHEMA_PROVVISORIO, genera_pdf, genera_xml  # noqa: E402
 from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, Titolare  # noqa: E402
 from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
+from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 
 
 def _period_months(periodo: str) -> List[int]:
@@ -78,7 +79,7 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
     declaration = build_motore_declaration(record)
     quota_esente = None
     diritto = None
-    obbligo_officina = declaration.impianto.potenza_kw > 20
+    obbligo_officina = declaration.impianto.potenza_kw > SOGLIA_OFFICINA_KW
     if not obbligo_officina:
         quota_esente = declaration.tot_autoconsumo
         diritto = 0

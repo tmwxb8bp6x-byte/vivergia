@@ -3,6 +3,11 @@ from typing import Any, Dict, List
 
 from . import models
 from .audit import audit_event
+from .config import MOTORE_DOGANE_DIR
+import sys
+if str(MOTORE_DOGANE_DIR) not in sys.path:
+    sys.path.insert(0, str(MOTORE_DOGANE_DIR))
+from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 
 
 VALIDAZIONE = "PROVVISORIO / DA VALIDARE"
@@ -35,13 +40,14 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
     has_storage = bool(storage.get("presente"))
     result: List[Dict[str, Any]] = []
 
-    def add(codice: str, titolo: str, ente: str, firmatario: str, motivazione: str) -> None:
+    def add(codice: str, titolo: str, ente: str, firmatario: str, motivazione: str,
+            obbligatoria: bool = True, stato: str = "DA_AVVIARE") -> None:
         result.append({
             "codice": codice,
             "titolo": titolo,
             "ente": ente,
-            "obbligatoria": True,
-            "stato": "DA_AVVIARE",
+            "obbligatoria": obbligatoria,
+            "stato": stato,
             "chi_firma": firmatario,
             "motivazione": motivazione,
             "validazione": VALIDAZIONE,
@@ -76,7 +82,7 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
         "Il titolo dipende da immobile, vincoli, copertura e potenza; selezione automatica non definitiva.",
     )
 
-    if ac > 20:
+    if ac > SOGLIA_OFFICINA_KW:
         add(
             "DOGANE_OFFICINA",
             "Dichiarazione officina elettrica / adempimento Dogane",
@@ -101,13 +107,15 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
             "Connessione MT dichiarata; taglia trasformatore e protezioni devono essere completate e verificate.",
         )
 
-    if ac > 100 or has_storage:
+    if ac > 100 or has_storage or "scuol" in (commessa.tipo_edificio or "").lower():
         add(
             "VVF_SCREENING",
             "Screening prevenzione incendi",
             "Vigili del Fuoco",
             "Professionista antincendio, se soggetto",
-            "Potenza elevata o accumulo: verificare assoggettabilita, locali, batterie e attivita dell'edificio.",
+            "Screening da verificare: potenza, accumulo e attivita dell'edificio possono richiedere valutazione VVF.",
+            obbligatoria=False,
+            stato="DA_VERIFICARE",
         )
 
     if has_storage:
