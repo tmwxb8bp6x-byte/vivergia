@@ -44,11 +44,19 @@ def planimetria_elettrica_svg(layout: dict[str, Any], calcoli: dict[str, Any] | 
     roof_w, roof_h = roof_width * scale, roof_length * scale
     roof_x, roof_y = margin, 95
     component_y = roof_y + roof_h + 150
-    # The component strip is part of the fit calculation, including labels.
-    component_x = {"inverter": roof_x + roof_w * 0.30, "qfv": roof_x + roof_w * 0.52, "parallelo": roof_x + roof_w * 0.72, "pod": roof_x + roof_w * 0.92}
     dc_items = calcoli.get("stringhe") or [{"id": "S1", "cavo_tipo": "H1Z2Z2-K", "sezione_mm2": 4}]
-    dc_x = [roof_x + 100 + index * 125 for index in range(len(dc_items))]
-    content_right = max(component_x["pod"] + 150, *(x + 90 for x in dc_x))
+    # Use one evenly spaced column per component. The former mixed fixed
+    # coordinates put QDC labels underneath neighbouring symbols.
+    component_gap = 190
+    component_start = margin + 90
+    dc_x = [component_start + index * component_gap for index in range(len(dc_items))]
+    component_x = {
+        "inverter": component_start + len(dc_items) * component_gap,
+        "qfv": component_start + (len(dc_items) + 1) * component_gap,
+        "parallelo": component_start + (len(dc_items) + 2) * component_gap,
+        "pod": component_start + (len(dc_items) + 3) * component_gap,
+    }
+    content_right = component_x["pod"] + 120
     width = max(canvas_width, int(content_right + 70))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="Arial,Helvetica,sans-serif">', SYMBOL_DEFS, '<rect width="100%" height="100%" fill="white"/>']
     out.append(f'<text x="30" y="32" font-size="20" font-weight="700">D5 · Planimetria elettrica · {escape(STATO)}</text>')
@@ -87,7 +95,8 @@ def planimetria_elettrica_svg(layout: dict[str, Any], calcoli: dict[str, Any] | 
         sy = sum(point[1] for point in group) / len(group)
         _symbol(out, "disconnect", dc_x[index], component_y, f"QDC {item.get('id', f'S{index + 1}')}", f"{item.get('cavo_tipo', 'H1Z2Z2-K')} · {item.get('sezione_mm2', 4)} mm²")
         _line(out, sx, sy, dc_x[index], component_y - 28, "#a34d00", f"DC {item.get('cavo_tipo', 'H1Z2Z2-K')} {item.get('sezione_mm2', 4)} mm²")
-        _line(out, dc_x[index], component_y + 28, component_x["inverter"], component_y + 28, "#a34d00", "DC verso inverter", "5 4")
+        # The cable is already labelled once on the string -> QDC route.
+        _line(out, dc_x[index], component_y + 28, component_x["inverter"], component_y + 28, "#a34d00", "", "5 4")
 
     ac = (calcoli.get("uscite_inverter") or [{}])[0]
     ac_detail = f"{ac.get('cavo_tipo', 'FG7(O)R')} · {ac.get('sezione_mm2', 2.5)} mm²"
