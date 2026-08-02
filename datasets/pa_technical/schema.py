@@ -55,6 +55,7 @@ class ProjectRecord:
     wp_modulo: float | None = None
     marca_modulo: str | None = None
     inverter: Inverter = field(default_factory=Inverter)
+    n_inverter: int | None = None
     n_stringhe: int | None = None
     moduli_per_stringa: list[int] = field(default_factory=list)
     tensione: str | None = None
@@ -64,6 +65,7 @@ class ProjectRecord:
     cavo_sezione_mmq: list[float] = field(default_factory=list)
     cadute_v_pct: list[float] = field(default_factory=list)
     norme: list[str] = field(default_factory=list)
+    decreti_legislativi: list[str] = field(default_factory=list)
     elaborati: list[str] = field(default_factory=list)
     doc_paths: list[str] = field(default_factory=list)
     attachment_urls: list[str] = field(default_factory=list)

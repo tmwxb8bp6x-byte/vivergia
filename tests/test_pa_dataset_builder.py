@@ -63,3 +63,15 @@ def test_irradiance_is_not_module_power():
     extract_project(project, [{"filename": "relazioni.pdf", "text": "Irraggiamento standard 1000 W/m2. Numero totale moduli 189."}])
     assert project.wp_modulo is None
     assert project.n_moduli == 189
+
+
+def test_fv_scope_excludes_ev_rcmu_and_keeps_fv_differentials():
+    project = ProjectRecord(id="sardara")
+    extract_project(project, [{"filename": "relazione.pdf", "text": (
+        "Colonnina ricarica EV differenziale tipo A CC616 6mA. "
+        "Quadro Fotovoltaico CA: protezione fotovoltaico Idn=0,3A Tipo A; "
+        "accumulo Idn=0,03A Tipo A. D.Lgs. 81/2008 CEI 0-21 CEI 64-8"
+    )}])
+    assert project.protezioni.diff_Idn_mA == [300.0, 30.0]
+    assert project.norme == ["CEI 0-21", "CEI 64-8"]
+    assert project.decreti_legislativi == ["D.Lgs. 81/2008"]

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from .extract import extract_project
@@ -52,8 +53,19 @@ def first_pass(args: argparse.Namespace) -> int:
 
 
 def pdf_pass(args: argparse.Namespace) -> int:
-    urls = [line.strip() for line in Path(args.urls).read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
-    projects = [ingest_url(url, args.out, index, args.delay) for index, url in enumerate(urls, 1)]
+    urls = []
+    for line in Path(args.urls).read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.lstrip().startswith("#"):
+            urls.extend(re.findall(r"https?://[^\s)]+", line))
+    projects = []
+    for index, url in enumerate(urls, 1):
+        try:
+            projects.append(ingest_url(url, args.out, index, args.delay))
+        except Exception as exc:
+            projects.append(ProjectRecord(id=f"{index:02d}-failed", fonte_url=url,
+                                          discovery_status="extraction_failed",
+                                          missing_fields=["technical_fields"],
+                                          extraction_confidence={"error": f"{type(exc).__name__}: {exc}"}))
     output = write_outputs(projects, args.out)
     report = {"source": "explicit_pdf_url_list", "requested": len(urls), "processed": len(output),
               "downloaded": sum(p.discovery_status != "download_failed" for p in output),
@@ -61,8 +73,8 @@ def pdf_pass(args: argparse.Namespace) -> int:
               "results": [{"id": p.id, "url": p.fonte_url, "status": p.discovery_status,
                            "elaborati": p.elaborati, "populated": {"potenza_kWp": p.potenza_kWp,
                            "n_moduli": p.n_moduli, "wp_modulo": p.wp_modulo, "inverter": p.inverter.to_dict() if hasattr(p.inverter, "to_dict") else p.inverter.__dict__,
-                           "n_stringhe": p.n_stringhe, "protezioni": p.protezioni.__dict__,
-                           "cadute_v_pct": p.cadute_v_pct, "norme": p.norme},
+                           "n_inverter": p.n_inverter, "n_stringhe": p.n_stringhe, "protezioni": p.protezioni.__dict__,
+                           "cadute_v_pct": p.cadute_v_pct, "norme": p.norme, "decreti_legislativi": p.decreti_legislativi},
                            "sibling_urls": p.attachment_urls[1:]} for p in output]}
     Path(args.out, "pdf_pass_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
