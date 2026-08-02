@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from . import models, schemas
+from .commesse import commessa_payload, create_commessa, parse_import
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
 from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, SEED_MODE
@@ -587,6 +588,52 @@ def list_titolari(
     if user.ruolo == "cliente":
         return [titolare_payload(get_record(session, models.Titolare, user.titolare_id))]
     return [titolare_payload(item) for item in session.query(models.Titolare).order_by(models.Titolare.id).all()]
+
+
+@app.get("/commesse")
+def list_commesse(
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    return [commessa_payload(item) for item in session.query(models.Commessa).order_by(models.Commessa.id).all()]
+
+
+@app.post("/commesse")
+def create_commessa_endpoint(
+    payload: schemas.CommessaCreate,
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    try:
+        item = create_commessa(session, schema_data(payload), user.id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    session.commit()
+    session.refresh(item)
+    return commessa_payload(item)
+
+
+@app.post("/commesse/import")
+async def import_commesse_endpoint(
+    file: UploadFile = File(...),
+    session: Session = Depends(get_session),
+    user: models.Utente = Depends(current_user),
+):
+    require_role(user, {"operatore"})
+    if file.filename is None:
+        raise HTTPException(status_code=422, detail="Nome file mancante.")
+    try:
+        cases = parse_import(await file.read(), file.filename)
+        if not isinstance(cases, list):
+            raise ValueError("Il JSON deve contenere una lista o la chiave casi.")
+        records = [create_commessa(session, case, user.id) for case in cases]
+    except (ValueError, json.JSONDecodeError) as exc:
+        session.rollback()
+        raise HTTPException(status_code=422, detail=str(exc))
+    session.commit()
+    return {"importate": len(records), "commesse": [commessa_payload(item) for item in records]}
 
 
 @app.get("/titolari/{titolare_id}")

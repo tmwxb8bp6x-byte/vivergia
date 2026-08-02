@@ -133,3 +133,23 @@ class APIMessage(BaseModel):
     ok: bool
     message: str
     data: Optional[Dict[str, Any]] = None
+
+
+class CommessaCreate(BaseModel):
+    codice: str
+    denominazione: str
+    cf_piva: Optional[str] = None
+    sede: Optional[str] = None
+    referente: Optional[str] = None
+    email: Optional[str] = None
+    pod: Optional[str] = None
+    ubicazione: str
+    tipo_edificio: Optional[str] = None
+    potenza_kwp_dc: Optional[float] = None
+    potenza_kw_ac: float
+    moduli: Dict[str, Any] = {}
+    inverter: Dict[str, Any] = {}
+    accumulo: Dict[str, Any] = {}
+    connessione: Dict[str, Any] = {}
+    regime_fiscale: str = "rinnovabili_uso_esente"
+    fonte: Dict[str, Any] = {}

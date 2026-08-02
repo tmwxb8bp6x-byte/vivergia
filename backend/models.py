@@ -33,6 +33,35 @@ class SessionToken(Base):
     user = relationship("Utente")
 
 
+class Commessa(Base):
+    """Anagrafica tecnica di progetto; i dati non disponibili restano espliciti."""
+
+    __tablename__ = "commesse"
+
+    id = Column(Integer, primary_key=True)
+    codice = Column(String, unique=True, nullable=False, index=True)
+    stato = Column(String, nullable=False, default="BOZZA")
+    denominazione = Column(String, nullable=False)
+    cf_piva = Column(String, nullable=True)
+    sede = Column(String, nullable=True)
+    referente = Column(String, nullable=True)
+    email = Column(String, nullable=True)
+    pod = Column(String, nullable=True)
+    ubicazione = Column(String, nullable=False)
+    tipo_edificio = Column(String, nullable=True)
+    potenza_kwp_dc = Column(Float, nullable=True)
+    potenza_kw_ac = Column(Float, nullable=False)
+    moduli_json = Column(Text, nullable=False, default="{}")
+    inverter_json = Column(Text, nullable=False, default="{}")
+    accumulo_json = Column(Text, nullable=False, default="{}")
+    connessione_json = Column(Text, nullable=False, default="{}")
+    regime_fiscale = Column(String, nullable=False)
+    classificazione_regime = Column(String, nullable=False)
+    fonte_json = Column(Text, nullable=False, default="{}")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+
 class Titolare(Base):
     __tablename__ = "titolari"
 
