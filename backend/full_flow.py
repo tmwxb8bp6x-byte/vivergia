@@ -88,6 +88,12 @@ def generate_synthetic_cases(count: int = 1000, seed: int = 20260802) -> list[Sy
     return result
 
 
+def valid_connection_combo(case: SyntheticCase) -> bool:
+    if case.connessione == "MT":
+        return case.fasi == "trifase" and case.kwp >= 100
+    return case.connessione == "BT" and ((case.fasi == "mono" and case.kwp <= 6) or case.fasi == "trifase")
+
+
 def _commessa(payload: dict[str, Any]) -> Any:
     item = normalize_case(payload)
     classification = classificazione_soglia(item["potenza_kw_ac"], item["potenza_kwp_dc"])
@@ -154,7 +160,12 @@ def run_stress(count: int = 1000, seed: int = 20260802) -> dict[str, Any]:
             failures.append({"case": case.code, "reason": f"{type(exc).__name__}: {exc}"})
         timings.append((time.perf_counter() - start) * 1000)
     timings.sort(); p95 = timings[min(len(timings) - 1, max(0, round(len(timings) * .95) - 1))]
-    return {"seed": seed, "generated": count, "passed": passed, "failed": len(failures), "ok_percent": round(passed * 100 / count, 2), "assertions_checked": assertions_checked, "mean_ms": round(statistics.mean(timings), 3), "p95_ms": round(p95, 3), "min_ms": round(min(timings), 3), "max_ms": round(max(timings), 3), "failures": failures[:100], "matrix": {"kwp": sorted(set(case.kwp for case in cases)), "fasi": sorted(set(case.fasi for case in cases)), "connessioni": sorted(set(case.connessione for case in cases)), "tetti": sorted(set(case.roof for case in cases)), "zone": sorted(set(case.zone["name"] for case in cases))}}
+    combo_counts: dict[str, int] = {}
+    for case in cases:
+        key = f"{case.connessione}/{case.fasi}/{case.kwp:g}kWp"
+        combo_counts[key] = combo_counts.get(key, 0) + 1
+    invalid_combos = sum(not valid_connection_combo(case) for case in cases)
+    return {"seed": seed, "generated": count, "passed": passed, "failed": len(failures), "ok_percent": round(passed * 100 / count, 2), "assertions_checked": assertions_checked, "mean_ms": round(statistics.mean(timings), 3), "p95_ms": round(p95, 3), "min_ms": round(min(timings), 3), "max_ms": round(max(timings), 3), "failures": failures[:100], "matrix": {"kwp": sorted(set(case.kwp for case in cases)), "fasi": sorted(set(case.fasi for case in cases)), "connessioni": sorted(set(case.connessione for case in cases)), "tetti": sorted(set(case.roof for case in cases)), "zone": sorted(set(case.zone["name"] for case in cases)), "invalid_combinations": invalid_combos, "combination_counts": combo_counts}}
 
 
 def smoke_cases() -> list[dict[str, Any]]:
