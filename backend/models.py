@@ -63,6 +63,7 @@ class Commessa(Base):
 
     pratiche = relationship("PraticaRequisito", back_populates="commessa", cascade="all, delete-orphan")
     preventivi = relationship("Preventivo", back_populates="commessa", cascade="all, delete-orphan")
+    relazioni_tecniche = relationship("RelazioneTecnica", back_populates="commessa", cascade="all, delete-orphan")
 
 
 class PraticaRequisito(Base):
@@ -98,6 +99,22 @@ class Preventivo(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     commessa = relationship("Commessa", back_populates="preventivi")
+
+
+class RelazioneTecnica(Base):
+    """Relazione generata dal gestionale, sempre soggetta a revisione del perito."""
+
+    __tablename__ = "relazioni_tecniche"
+
+    id = Column(Integer, primary_key=True)
+    commessa_id = Column(Integer, ForeignKey("commesse.id"), nullable=False, index=True)
+    versione = Column(Integer, nullable=False, default=1)
+    stato = Column(String, nullable=False, default="bozza - DA VALIDARE PERITO")
+    sezioni_json = Column(Text, nullable=False)
+    pdf_ref = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    commessa = relationship("Commessa", back_populates="relazioni_tecniche")
 
 
 class Titolare(Base):

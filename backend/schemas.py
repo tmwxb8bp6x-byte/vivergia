@@ -168,3 +168,8 @@ class PreventivoCreate(BaseModel):
     costi_annui_eur: float = 0.0
     anni_simulazione: int = 20
     sal_quote: Dict[str, float] = {"acconto": 0.30, "avanzamento": 0.40, "saldo": 0.30}
+
+
+class RelazioneTecnicaCreate(BaseModel):
+    produzione_annua_kwh: Optional[float] = None
+    note_perito: Optional[str] = None
