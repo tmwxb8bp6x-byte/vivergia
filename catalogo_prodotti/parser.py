@@ -67,6 +67,8 @@ def parse_datasheet_text(text: str, kind: str, brand: str, model: str, source: s
             "iscmax_mppt_a": _num(r"Iscmax\s*/\s*MPPT\s*([0-9]+(?:[.,][0-9]+)?)\s*A", flat),
             "efficiency_pct": _num(r"eff(?:iciency)?\s*([0-9]+(?:[.,][0-9]+)?)\s*%", flat),
         }
+        if fields["n_mppt"] is not None and not 1 <= fields["n_mppt"] <= 20:
+            fields["n_mppt"] = None
         fields["pac_w"] = fields["pac_w"] * 1000 if fields["pac_w"] is not None else None
         fields["pdc_w"] = fields["pdc_w"] * 1000 if fields["pdc_w"] is not None else None
         return ParseResult(brand, model, kind, fields, "PARSED", source)

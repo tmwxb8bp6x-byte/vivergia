@@ -139,6 +139,11 @@ def _human_detail(node: Dict[str, Any]) -> str:
     return ""
 
 
+def _text_width(text: str, font_size: float) -> float:
+    """Stima conservativa della larghezza SVG per il calcolo del canvas."""
+    return len(text) * font_size * 0.58
+
+
 def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | None = None) -> str:
     """Renderizza senza clipping: larghezza e colonne dipendono dalle stringhe."""
     mppts = [node for node in graph["nodi"] if node["tipo"] == "mppt"]
@@ -181,6 +186,27 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
         for child, child_x_value in zip(children, child_x):
             positions[child["id"]] = (child_x_value, 895)
             positions[f"terra_{child['id'].removeprefix('stringa_')}"] = (child_x_value, 975)
+
+    # Fit after all positions exist, including human labels and IEC notes.
+    # The previous fixed margin only considered node centres and clipped the
+    # final MPPT annotation on wide projects.
+    content_right = 30.0
+    dc_types = {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}
+    for node in graph["nodi"]:
+        if node["id"] not in positions:
+            continue
+        x, _ = positions[node["id"]]
+        symbol = SYMBOL_FOR_TYPE.get(node["tipo"])
+        detail = _human_detail(node)
+        if node["tipo"] in dc_types:
+            content_right = max(content_right, x + _text_width(node["label"], 11) / 2, x + _text_width(detail, 9) / 2)
+            if symbol in SYMBOL_CATALOG:
+                content_right = max(content_right, x + 39 + _text_width(symbol_note(symbol), 6.5))
+        else:
+            content_right = max(content_right, x + 34 + _text_width(node["label"], 11), x + 34 + _text_width(detail, 9))
+            if symbol in SYMBOL_CATALOG:
+                content_right = max(content_right, x + 34 + _text_width(symbol_note(symbol), 7))
+    width = max(width, int(round(content_right + 40)))
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="Arial,Helvetica,sans-serif">', SYMBOL_DEFS, '<rect width="100%" height="100%" fill="white"/>']
     out.append(f'<text x="30" y="30" font-size="18" font-weight="700">Unifilare BT · {escape(STATO)}</text>')

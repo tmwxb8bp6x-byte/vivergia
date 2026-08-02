@@ -55,6 +55,10 @@ def _node(nodes: list[dict[str, Any]], node_id: str, label: str, symbol: str, **
     nodes.append({"id": node_id, "label": label, "symbol": symbol, **attrs})
 
 
+def _text_width(text: str, font_size: float) -> float:
+    return len(text) * font_size * 0.58
+
+
 def build_quadri_graph(commessa: Any, slots: dict[str, Any]) -> dict[str, Any]:
     """Costruisce QDC, quadro FV, parallelo e un quadro DC per MPPT."""
     slot = slots.get("unifilare_slots", slots)
@@ -125,10 +129,25 @@ def build_quadri_graph(commessa: Any, slots: dict[str, Any]) -> dict[str, Any]:
 
 def quadri_to_svg(graph: dict[str, Any]) -> str:
     """Renderizza lo schema quadri con colonne stabili e annotazioni leggibili."""
-    width = 1380
+    layout_width = 1380
     row_height = 190
     threshold_height = 390
     height = 90 + len(graph["quadri"]) * row_height + threshold_height
+    # First pass uses a stable layout; the final width is calculated from every
+    # visible label and IEC annotation, including centred text extents.
+    x_by_row: list[dict[str, float]] = []
+    content_right = 30.0
+    for row, quadro in enumerate(graph["quadri"]):
+        nodes = quadro["nodes"]
+        x_positions = {node["id"]: 120 + index * (1120 / max(1, len(nodes) - 1)) for index, node in enumerate(nodes)}
+        x_by_row.append(x_positions)
+        for node in nodes:
+            x = x_positions[node["id"]]
+            content_right = max(content_right, x + _text_width(node["label"], 10) / 2, x + _text_width(node.get("detail", ""), 8) / 2)
+            symbol = node["symbol"]
+            if symbol in SYMBOL_CATALOG:
+                content_right = max(content_right, x + _text_width(symbol_note(symbol), 7) / 2)
+    width = max(900, int(round(content_right + 40)))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="Arial,Helvetica,sans-serif">', SYMBOL_DEFS, '<rect width="100%" height="100%" fill="white"/>']
     out.append(f'<text x="28" y="32" font-size="20" font-weight="700">D3 · Schema quadri BT · {escape(STATO)}</text>')
     out.append(f'<text x="28" y="54" font-size="11" fill="#555">Soglie CEI 0-21: ogni valore e&apos; marcato VER fino a riscontro sul testo ufficiale.</text>')
@@ -137,7 +156,7 @@ def quadri_to_svg(graph: dict[str, Any]) -> str:
         out.append(f'<line x1="20" y1="{top + row_height - 8}" x2="{width - 20}" y2="{top + row_height - 8}" stroke="#d6d6d6"/>')
         out.append(f'<text x="28" y="{top + 20}" font-size="15" font-weight="700">{escape(quadro["label"])}</text>')
         nodes = quadro["nodes"]
-        x_positions = {node["id"]: 120 + index * (1120 / max(1, len(nodes) - 1)) for index, node in enumerate(nodes)}
+        x_positions = x_by_row[row]
         y = top + 82
         for source, target in quadro["edges"]:
             if source in x_positions and target in x_positions:
