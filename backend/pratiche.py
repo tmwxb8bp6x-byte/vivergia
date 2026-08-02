@@ -46,6 +46,8 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
     storage = _accumulo(commessa)
     has_storage = bool(storage.get("presente"))
     source = _fonte(commessa)
+    tipo_edificio = (commessa.tipo_edificio or "").lower()
+    profilo_residenziale = "residenz" in tipo_edificio or tipo_edificio == "impianto fv"
     result: List[Dict[str, Any]] = []
 
     def add(codice: str, titolo: str, ente: str, firmatario: str, motivazione: str,
@@ -82,13 +84,14 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
         "Titolare o delegato",
         "Registrazione tecnica collegata alla connessione e alla configurazione GSE.",
     )
-    add(
-        "COMUNE_EDILIZIA",
-        "Verifica edilizia e titolo abilitativo",
-        "Comune competente",
-        "Titolare; professionista quando serve asseverazione",
-        "Il titolo dipende da immobile, vincoli, copertura e potenza; selezione automatica non definitiva.",
-    )
+    if not profilo_residenziale:
+        add(
+            "COMUNE_EDILIZIA",
+            "Verifica edilizia e titolo abilitativo",
+            "Comune competente",
+            "Titolare; professionista quando serve asseverazione",
+            "Il titolo dipende da immobile, vincoli, copertura e potenza; selezione automatica non definitiva.",
+        )
 
     if ac > SOGLIA_OFFICINA_KW:
         add(
@@ -115,7 +118,6 @@ def pratiche_per_commessa(commessa: models.Commessa) -> List[Dict[str, Any]]:
             "Connessione MT dichiarata; taglia trasformatore e protezioni devono essere completate e verificate.",
         )
 
-    tipo_edificio = (commessa.tipo_edificio or "").lower()
     vvf_obbligatoria = ac > SOGLIA_OFFICINA_KW
     if vvf_obbligatoria or "scuol" in tipo_edificio or "teatr" in tipo_edificio:
         add(
