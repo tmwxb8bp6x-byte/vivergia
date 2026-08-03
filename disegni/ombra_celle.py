@@ -116,7 +116,10 @@ def calculate_shadow_hour(scene: dict[str, Any], elevation: float, azimuth: floa
     centers, widths, lengths = _local_coordinates(scene)
     sun = _sun_local(azimuth, elevation, scene["roof"]["azimuth_degrees"], scene["roof"]["pitch_degrees"])
     shaded = []
-    module_boxes = _shadow_bboxes(centers, widths, lengths, sun, scene["roof"]["pitch_degrees"])
+    # Moduli complanari senza gap dichiarati non generano auto-ombra utile:
+    # la proiezione dello spessore non deve trasformarsi in perdita energetica.
+    has_real_gaps = bool(scene.get("module_gap_m") or scene.get("module_shadow_enabled"))
+    module_boxes = _shadow_bboxes(centers, widths, lengths, sun, scene["roof"]["pitch_degrees"]) if has_real_gaps else []
     obstacle_boxes = _obstacle_bboxes(scene.get("obstacles", []), sun, scene["roof"]["pitch_degrees"])
     for target_index, (center, width, length) in enumerate(zip(centers, widths, lengths)):
         cell_u, cell_v = _cell_centers(center, width, length, layout)

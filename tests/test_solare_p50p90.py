@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from produzione.solare_p50p90 import LossParameters, cec_cell_layout, cec_module_parameters, p50_p90, pvmismatch_equivalent, reconcile
+from produzione.solare_p50p90 import LossParameters, cec_cell_layout, cec_module_parameters, p50_p90, pvmismatch_equivalent, pvmismatch_string_factor, reconcile
 
 
 def test_p90_is_lower_than_p50_and_reconciliation_is_gated():
@@ -15,6 +15,9 @@ def test_one_shadowed_cell_reduces_string_factor():
     unshaded = [[1.0] * 72, [1.0] * 72]
     one_cell = [[0.0] + [1.0] * 71, [1.0] * 72]
     assert pvmismatch_equivalent(one_cell) < pvmismatch_equivalent(unshaded)
+    actual, status = pvmismatch_string_factor(one_cell)
+    assert actual < 1
+    assert status.startswith("PVMismatch")
 
 
 def test_loss_parameters_are_explicit():

@@ -37,3 +37,11 @@ def test_google_layers_404_or_missing_coverage_stays_ver():
     result = GoogleSolarDataLayersAdapter().fetch(44.35, 8.95)
     assert result["stato"] == "VER"
     assert result["copertura"] is False
+
+
+def test_complanar_modules_without_declared_gaps_have_no_auto_shadow():
+    scene = scene_with_chimney()
+    scene["obstacles"] = []
+    result = calculate_shadow_hour(scene, 45, 180, {"celle_Ns": 96})
+    assert all(module["shadow_fraction"] == 0 for module in result["modules"])
+    assert result["n_celle_per_modulo"] == 96

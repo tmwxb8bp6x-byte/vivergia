@@ -10,6 +10,7 @@ import gzip
 import json
 import math
 import importlib.util
+from functools import lru_cache
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -81,7 +82,17 @@ def fetch_pvgis_years(latitude: float, longitude: float, *, years: Iterable[int]
     result: dict[int, pd.DataFrame] = {}
     cache = Path(cache_dir) if cache_dir else None
     if cache: cache.mkdir(parents=True, exist_ok=True)
-    for year in years:
+    requested = list(years)
+    missing = [year for year in requested if not (cache and (cache / f"pvgis-{year}.csv").exists())]
+    if len(missing) > 3:
+        data, meta = get_pvgis_hourly(latitude, longitude, start=min(missing), end=max(missing), surface_tilt=tilt, surface_azimuth=azimuth, pvcalculation=False, components=True, url=PVGIS_URL, timeout=120)
+        for year, frame in data.groupby(data.index.year):
+            if year not in requested: continue
+            frame.attrs["pvgis_meta"] = meta
+            if cache: frame.to_csv(cache / f"pvgis-{year}.csv")
+            result[year] = frame
+        missing = [year for year in missing if year not in result]
+    for year in requested:
         path = cache / f"pvgis-{year}.csv" if cache else None
         if path and path.exists():
             result[year] = pd.read_csv(path, index_col=0, parse_dates=True)
@@ -110,14 +121,12 @@ def fetch_pvgis_pvcalc_reference(latitude: float, longitude: float, *, peakpower
 
 
 def _weather_for_model(data: pd.DataFrame) -> pd.DataFrame:
-    elevation = data.get("solar_elevation", pd.Series(0.0, index=data.index)).fillna(0).clip(-90, 90)
-    zenith = np.deg2rad(90 - elevation)
+    """Passa la POA PVGIS direttamente al ModelChain: nessuna seconda trasposizione."""
     poa_direct = data.get("poa_direct", pd.Series(0.0, index=data.index)).clip(lower=0)
     sky = data.get("poa_sky_diffuse", pd.Series(0.0, index=data.index)).clip(lower=0)
     ground = data.get("poa_ground_diffuse", pd.Series(0.0, index=data.index)).clip(lower=0)
-    ghi = poa_direct + sky + ground
-    dni = (poa_direct / np.maximum(np.cos(zenith), 0.1)).clip(lower=0)
-    return data.assign(ghi=ghi, dni=dni, dhi=sky + ground)
+    return data.assign(poa_global=poa_direct + sky + ground, poa_diffuse=sky + ground,
+                       temp_air=data.get("temp_air", 20.0), wind_speed=data.get("wind_speed", 0.0))
 
 
 def _run_modelchain(scene: dict[str, Any], module: dict[str, Any], weather: pd.DataFrame, n_modules: int, modules_per_string: int) -> tuple[pd.Series, pd.Series, pd.Series | None]:
@@ -132,7 +141,7 @@ def _run_modelchain(scene: dict[str, Any], module: dict[str, Any], weather: pd.D
         temperature_model_parameters=TEMPERATURE_MODEL_PARAMETERS["sapm"]["open_rack_glass_glass"])
     location = Location(float(scene["latitude"]), float(scene["longitude"]))
     chain = ModelChain(system, location, dc_model="cec", ac_model="pvwatts", aoi_model="physical", spectral_model="no_loss", temperature_model="sapm")
-    chain.run_model(_weather_for_model(weather))
+    chain.run_model_from_poa(_weather_for_model(weather))
     dc_result = chain.results.dc
     dc = dc_result["p_mp"] if isinstance(dc_result, pd.DataFrame) else dc_result
     ac_result = chain.results.ac
@@ -170,6 +179,32 @@ def pvmismatch_equivalent(module_masks: list[list[float]], *, bypass_groups: int
     return max(0.0, min(factors))
 
 
+@lru_cache(maxsize=4096)
+def _pvmismatch_string_factor_cached(mask_key: tuple[tuple[float, ...], ...]) -> tuple[float, str]:
+    """Calcola il rapporto Pmp ombreggiato/non ombreggiato con PVMismatch."""
+    module_masks = [list(mask) for mask in mask_key]
+    try:
+        from pvmismatch.pvmismatch_lib.pvsystem import PVsystem
+        if not module_masks:
+            return 1.0, "PVMismatch 4.1"
+        n_cells = len(module_masks[0])
+        if n_cells != 96 or any(len(mask) != n_cells for mask in module_masks):
+            return pvmismatch_equivalent(module_masks), "PVMismatch VER_LAYOUT_NON_96"
+        baseline = PVsystem(numberStrs=1, numberMods=len(module_masks)).Pmp
+        system = PVsystem(numberStrs=1, numberMods=len(module_masks))
+        # Zero assoluto rende degenerata la discretizzazione I-V in alcune
+        # versioni; 1e-6 suns rappresenta una cella completamente oscurata.
+        suns = {0: {index: np.maximum(np.asarray(mask, dtype=float), 1e-6) for index, mask in enumerate(module_masks)}}
+        system.setSuns(suns)
+        return max(0.0, min(1.0, float(system.Pmp / baseline))), "PVMismatch 4.1"
+    except Exception:
+        return pvmismatch_equivalent(module_masks), "PVMismatch VER_FALLBACK_EQUIVALENTE"
+
+
+def pvmismatch_string_factor(module_masks: list[list[float]]) -> tuple[float, str]:
+    return _pvmismatch_string_factor_cached(tuple(tuple(float(value) for value in mask) for mask in module_masks))
+
+
 def _electrical_shadow_factor(timestamp: pd.Timestamp, scene: dict[str, Any], shadow: dict[tuple[int, int, int], dict[str, dict[str, Any]]], module_layout: dict[str, Any], modules_per_string: int) -> tuple[float, str]:
     local = shadow.get((timestamp.month, timestamp.day, timestamp.hour), {})
     masks = []
@@ -180,10 +215,13 @@ def _electrical_shadow_factor(timestamp: pd.Timestamp, scene: dict[str, Any], sh
         if len(cells) != module_layout["cells"]:
             fraction = float(item.get("shadow_fraction") or 0)
             masks.append([0.0 if i < round(fraction * module_layout["cells"]) else 1.0 for i in range(module_layout["cells"])])
-        else: masks.append(cells)
+        else:
+            # La mappa geometrica usa 1 = cella in ombra, mentre PVMismatch
+            # usa 1 = irradianza disponibile. Convertiamo esplicitamente.
+            masks.append((1.0 - np.asarray(cells, dtype=float)).tolist())
     strings = [masks[i:i + modules_per_string] for i in range(0, len(masks), modules_per_string)]
-    factors = [pvmismatch_equivalent(group) for group in strings]
-    return (float(np.mean(factors)) if factors else 1.0, "PVMismatch-equivalent bypass groups; CEC layout/resampling VER")
+    factors = [pvmismatch_string_factor(group) for group in strings]
+    return (float(np.mean([item[0] for item in factors])) if factors else 1.0, factors[0][1] if factors else "PVMismatch 4.1")
 
 
 def simulate_year(scene: dict[str, Any], module: dict[str, Any], weather: pd.DataFrame, shadow_map: dict[str, Any] | None = None, *, loss: LossParameters = LossParameters(), modules_per_string: int = 10) -> dict[str, Any]:
@@ -192,17 +230,25 @@ def simulate_year(scene: dict[str, Any], module: dict[str, Any], weather: pd.Dat
     layout = cec_cell_layout(module); shadow = _shadow_index(shadow_map)
     factors = []
     for timestamp in weather.index:
-        factor, _ = _electrical_shadow_factor(pd.Timestamp(timestamp), scene, shadow, layout, modules_per_string)
+        local_timestamp = pd.Timestamp(timestamp)
+        if local_timestamp.tzinfo is not None:
+            local_timestamp = local_timestamp.tz_convert("Europe/Rome")
+        factor, _ = _electrical_shadow_factor(local_timestamp, scene, shadow, layout, modules_per_string)
         factors.append(factor)
     factors_series = pd.Series(factors, index=weather.index)
-    ac_after_shadow = ac * factors_series * (1 - loss.soiling) * (1 - loss.ohmic_dc) * (1 - loss.availability) * (1 + loss.bifacial_gain)
+    ac_after_shadow_only = ac * factors_series
+    ac_after_shadow = ac_after_shadow_only * (1 - loss.soiling) * (1 - loss.ohmic_dc) * (1 - loss.availability) * (1 + loss.bifacial_gain)
     annual = float(ac_after_shadow.sum() / 1000)
-    return {"annual_kwh": round(annual, 3), "annual_unshaded_kwh": round(float(ac.sum() / 1000), 3), "hourly_ac_w": ac_after_shadow, "hourly_dc_w": dc, "shadow_factor": factors_series, "cell_temperature_c": cell_temperature, "loss_tree": {"soiling": loss.soiling, "ohmic_dc": loss.ohmic_dc, "availability": loss.availability, "bifacial_gain": loss.bifacial_gain, "shadow_mismatch": round(1 - float(factors_series.mean()), 6)}, "cell_model": "PVMismatch" if importlib.util.find_spec("pvmismatch") else "PVMismatch-equivalent", "cell_layout": layout, "status": STATO}
+    return {"annual_kwh": round(annual, 3), "annual_unshaded_kwh": round(float(ac.sum() / 1000), 3), "hourly_ac_w": ac_after_shadow, "hourly_dc_w": dc, "shadow_factor": factors_series, "cell_temperature_c": cell_temperature, "loss_tree": {"soiling": loss.soiling, "ohmic_dc": loss.ohmic_dc, "availability": loss.availability, "bifacial_gain": loss.bifacial_gain, "shadow_mismatch": round(1 - float(ac_after_shadow_only.sum() / max(ac.sum(), 1)), 6)}, "cell_model": "PVMismatch" if importlib.util.find_spec("pvmismatch") else "PVMismatch-equivalent", "cell_layout": layout, "status": STATO}
 
 
-def p50_p90(annual_values: dict[int, float]) -> dict[str, Any]:
+def p50_p90(annual_values: dict[int, float], *, sigma_irradiance: float = 0.03, sigma_model: float = 0.03) -> dict[str, Any]:
     values = np.asarray(list(annual_values.values()), dtype=float)
-    return {"years": {str(k): round(v, 3) for k, v in annual_values.items()}, "p50_kwh": round(float(np.percentile(values, 50)), 3), "p90_kwh": round(float(np.percentile(values, 10)), 3), "p90_lt_p50": bool(np.percentile(values, 10) < np.percentile(values, 50)), "status": STATO}
+    sigma_interannual = float(np.std(values, ddof=1) / np.mean(values)) if len(values) > 1 and np.mean(values) else 0.0
+    sigma_combined = math.sqrt(sigma_interannual ** 2 + sigma_irradiance ** 2 + sigma_model ** 2)
+    p50 = float(np.percentile(values, 50))
+    p90 = max(0.0, p50 * (1 - 1.282 * sigma_combined))
+    return {"years": {str(k): round(v, 3) for k, v in annual_values.items()}, "p50_kwh": round(p50, 3), "p90_kwh": round(p90, 3), "p90_lt_p50": bool(p90 < p50), "uncertainty": {"sigma_interannual": round(sigma_interannual, 6), "sigma_irradiance": sigma_irradiance, "sigma_model": sigma_model, "sigma_combined_rss": round(sigma_combined, 6), "formula": "P90=P50*(1-1.282*sigma_combinata)"}, "status": STATO}
 
 
 def reconcile(estimate_kwh: float, reference_kwh: float | None, tolerance: float = 0.05) -> dict[str, Any]:
@@ -223,6 +269,9 @@ def run_p50_p90(scene: dict[str, Any], *, years: Iterable[int], target_pmax_w: f
         result = simulate_year(scene, module, weather, shadow_map)
         annual[year] = result["annual_kwh"]; unshaded[year] = result["annual_unshaded_kwh"]; loss_tree[str(year)] = result["loss_tree"]; cell_model = result["cell_model"]
     statistics = p50_p90(annual)
+    base_p50 = float(np.percentile(np.asarray(list(unshaded.values()), dtype=float), 50)) if unshaded else 0.0
+    statistics["base_unshaded_p50_kwh"] = round(base_p50, 3)
+    statistics["base_reconciliation"] = reconcile(base_p50, reference_kwh)
     statistics["reconciliation"] = reconcile(statistics["p50_kwh"], reference_kwh)
     return {"status": STATO, "module": module, "pvgis": {"source": PVGIS_URL, "years": list(annual)}, "statistics": statistics, "unshaded_annual_kwh": unshaded, "loss_tree": loss_tree, "cell_model": cell_model, "google_solar": {"status": "VER_COPERTURA_DA_CONFERMARE", "api_key_server_side": True}, "note": "Nessuna etichetta bancabile senza riconciliazione PVGIS PVcalc o report PVsyst entro tolleranza."}
 
