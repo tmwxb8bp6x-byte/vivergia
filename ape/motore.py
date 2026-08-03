@@ -176,6 +176,8 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         if irradiation is None:
             orientation = str(window.get("orientamento", "S")).upper()
             irradiation = (building.get("I_sol_kwh_m2_by_orientation") or {}).get(orientation)
+            if irradiation is not None:
+                irradiation_period = "STAGIONE_RISCALDAMENTO_INPUT_MAP"
         if irradiation is None:
             annual_irradiation = climate.irraggiamento_annuo_kwh_m2 if hasattr(climate, "irraggiamento_annuo_kwh_m2") else climate_data["irraggiamento_annuo_kwh_m2"]
             irradiation = annual_irradiation * heating_days / 365
