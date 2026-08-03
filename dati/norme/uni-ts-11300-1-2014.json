@@ -32,7 +32,7 @@
     },
     "solari": {
       "frazione_vetrata_telaio": {"valore": 0.8, "citazione": "§14.3.2, pag. 39"},
-      "fattore_esposizione_F_w": {"stato": "VER_DA_LEGGERE_DAL_PROSPETTO_PER_ORIENTAMENTO", "citazione": "prospetto 20, pag. 39"},
+      "fattore_esposizione_F_w": {"valore_vetro_verticale": 0.9, "unita": "adimensionale", "stato": "VER_DATO_CASO_COMPLETO", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39; vetro verticale"},
       "g_gl_n_fallback": {"singolo": 0.85, "doppio": 0.75, "basso_emissivo": 0.67, "triplo": 0.70, "triplo_basso_emissivo": 0.50, "citazione": "prospetto B.5"},
       "F_sh_ob": "F_hor * min(F_ov, F_fin)",
       "citazione_F_sh_ob": "§14.3.2, pag. 39"
