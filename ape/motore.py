@@ -264,6 +264,52 @@ def _bridge_for(element: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_ORIENT_FW = {"N": "N", "S": "S", "E": "E_O", "O": "E_O", "W": "E_O",
+              "ORIZ": "Oriz", "ORIZZONTALE": "Oriz", "H": "Oriz"}
+
+
+def _vetro_key(window: dict[str, Any]) -> str:
+    raw = str(window.get("vetro") or window.get("tipo_serramento") or "").lower()
+    if raw.startswith("triplo"):
+        return "triplo"
+    if raw.startswith("singolo"):
+        return "singolo"
+    return "doppio"
+
+
+def _fattore_esposizione(window: dict[str, Any], orientation: str) -> tuple[float | None, dict[str, Any]]:
+    """F_w: input di progetto se dichiarato, altrimenti media di stagione M6."""
+    esplicito = window.get("f_w_esposizione", window.get("f_w"))
+    if esplicito is not None:
+        return float(esplicito), {
+            "stato": "OK_INPUT_PROGETTO",
+            "origine": "F_w dichiarato nel progetto",
+            "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39",
+        }
+    okey = _ORIENT_FW.get(str(window.get("orientamento") or "").upper())
+    if okey is None:
+        return None, {
+            "stato": "VER_F_W_ESPOSIZIONE_MANCANTE",
+            "origine": "orientamento non dichiarato/riconosciuto: F_w richiede l'orientamento (prospetto 20)",
+        }
+    from ape.coefficienti import record
+
+    tabella, prov = record("f_esposizione_ombreggiatura_uni_ts_11300-1.json", "F_w_media_stagione_riscaldamento")
+    gkey = _vetro_key(window)
+    if isinstance(tabella, dict) and isinstance(tabella.get(gkey), dict) and tabella[gkey].get(okey) is not None:
+        return float(tabella[gkey][okey]), {
+            "stato": prov.get("stato", "OK_M6"),
+            "origine": f"prospetto 20 media stagione ({gkey}/{okey})",
+            "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39",
+            "dataset": prov.get("dataset"),
+        }
+    return None, {
+        "stato": "VER_F_W_ESPOSIZIONE_MANCANTE",
+        "origine": "orientamento/vetro non presente nel dataset M6",
+        "dataset": "f_esposizione_ombreggiatura_uni_ts_11300-1.json",
+    }
+
+
 def _class_from_reference(ep_gl_nren: float, ep_ref: float) -> dict[str, Any]:
     if ep_ref <= 0:
         raise ValueError("EP di riferimento deve essere positivo")
@@ -344,14 +390,13 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         area_w = float(window.get("area_m2", 0))
         g_gl = float(window.get("g_gl_n", window.get("g_gl", 0.65)))
         f_frame = float(window.get("f_frame", COEFFICIENTI["f_w"]["telaio"]["valore"]))
-        f_w_input = window.get("f_w_esposizione", window.get("f_w"))
-        f_w = float(f_w_input) if f_w_input is not None else None
+        orientation = str(window.get("orientamento", "S")).upper()
+        f_w, f_w_provenance = _fattore_esposizione(window, orientation)
         f_sh = float(window.get("f_sh", 1.0))
         irradiation = window.get("irraggiamento_kwh_m2")
         irradiation_period = window.get("irraggiamento_periodo", "STAGIONE_RISCALDAMENTO" if irradiation is not None else None)
         irradiation_provenance = {"stato": "VER", "origine": "input termotecnico"} if irradiation is not None else None
         if irradiation is None:
-            orientation = str(window.get("orientamento", "S")).upper()
             official = seasonal_irradiation(str(building["comune"]), orientation, climate=climate)
             irradiation = official.get("irraggiamento_kwh_m2")
             irradiation_provenance = official
@@ -362,7 +407,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
             irradiation_period = "STAGIONE_RISCALDAMENTO_NON_DISPONIBILE"
         contribution = area_w * g_gl * f_frame * f_w * f_sh * float(irradiation) if f_w is not None and irradiation is not None else 0.0
         q_solar += contribution
-        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": None if irradiation is None else float(irradiation), "I_sol_periodo": irradiation_period, "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "irraggiamento_provenienza": irradiation_provenance, "citazione": "UNI 10349-1:2016 App.C; stagione DPR 412/1993"})
+        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": None if irradiation is None else float(irradiation), "I_sol_periodo": irradiation_period, "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_w_provenienza": f_w_provenance, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": f_w_provenance["stato"] if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "irraggiamento_provenienza": irradiation_provenance, "citazione": "F_w: UNI/TS 11300-1:2014 prosp.20 pag.39; I_sol: UNI 10349-1:2016 App.C; stagione DPR 412/1993"})
     q_gn = q_internal + q_solar
     eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
     q_h_nd = max(0.0, q_h_ht - eta * q_gn)

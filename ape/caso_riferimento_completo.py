@@ -12,7 +12,6 @@ from .motore import COEFFICIENTI, calculate_ape
 
 def build_reference_building() -> dict[str, Any]:
     """Restituisce un piccolo residenziale Genova con input completi."""
-    f_w = float(COEFFICIENTI["f_w"]["esposizione"]["valore_vetro_verticale"])
     return {
         "id": "APE-RIF-GENOVA-COMPLETO",
         "comune": "Genova",
@@ -40,10 +39,10 @@ def build_reference_building() -> dict[str, Any]:
             {"nome": "serramenti doppio vetro", "tipo": "serramento", "tipo_serramento": "doppio_bassoemissivo", "area_m2": 18.0},
         ],
         "serramenti": [
-            {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85},
-            {"nome": "finestre Est", "orientamento": "E", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85},
-            {"nome": "finestre Sud", "orientamento": "S", "area_m2": 7.0, "g_gl_n": 0.67, "f_w_esposizione": f_w, "f_sh": 0.85},
-            {"nome": "finestre Ovest", "orientamento": "O", "area_m2": 4.0, "g_gl_n": 0.67, "f_w_esposizione": f_w, "f_sh": 0.85},
+            {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_sh": 0.85},
+            {"nome": "finestre Est", "orientamento": "E", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_sh": 0.85},
+            {"nome": "finestre Sud", "orientamento": "S", "area_m2": 7.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_sh": 0.85},
+            {"nome": "finestre Ovest", "orientamento": "O", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_sh": 0.85},
         ],
         "ponti_termici": [
             {"nome": "ponti termici involucro", "psi_W_mK": 0.06, "lunghezza_m": 110.0},

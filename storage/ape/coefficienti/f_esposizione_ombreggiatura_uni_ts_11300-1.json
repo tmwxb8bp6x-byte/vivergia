@@ -1,0 +1,317 @@
+{
+  "manifest": {
+    "fonte": "UNI/TS 11300-1:2014 - copia licenziata detenuta dal committente",
+    "norma": "UNI/TS 11300-1:2014",
+    "edizione": "2014",
+    "prospetto": "Prospetto 20 (Fattore di esposizione F_w, pag. 39) + Prospetto 21 (fattore di riduzione schermature mobili f_sh,with, pag. 40) + eq. 52 ombreggiatura (§14.4, pag. 41)",
+    "data_estrazione": "2026-08-03",
+    "estratto_da": "Cowork (lettura diretta PDF, pymupdf)",
+    "stato": "OK_M6",
+    "note": "F_w corregge g_gl,n per l'angolo d'incidenza (dipende da mese e orientamento). f_sh,with alimenta la formula 51 (schermature mobili). F_sh_ob (eq.52) e' l'ombreggiatura permanente da ostruzioni/aggetti. Per doppio serramento si usano i valori del vetro triplo (nota prospetto 20). Orientamenti non tabellati: interpolazione lineare."
+  },
+  "schema": {
+    "F_w_prospetto_20": "vetro(singolo|doppio|triplo) -> orientamento(S|E_O|N|Oriz) -> [12 valori mensili Gen..Dic]",
+    "F_w_media_stagione_riscaldamento": "vetro -> orientamento -> media aritmetica mesi Ott,Nov,Dic,Gen,Feb,Mar,Apr",
+    "f_sh_with_prospetto_21": "orientamento(N|E|S|O) -> [12 valori mensili Gen..Dic]",
+    "f_sh_with_media_stagione_riscaldamento": "orientamento -> media aritmetica mesi stagione",
+    "F_sh_ob_formula": "ombreggiatura permanente (eq. 52)"
+  },
+  "valori": {
+    "mesi": [
+      "Gen",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mag",
+      "Giu",
+      "Lug",
+      "Ago",
+      "Set",
+      "Ott",
+      "Nov",
+      "Dic"
+    ],
+    "F_w_prospetto_20": {
+      "singolo": {
+        "S": [
+          0.984,
+          0.967,
+          0.933,
+          0.888,
+          0.852,
+          0.838,
+          0.835,
+          0.861,
+          0.911,
+          0.957,
+          0.981,
+          0.987
+        ],
+        "E_O": [
+          0.902,
+          0.923,
+          0.932,
+          0.938,
+          0.941,
+          0.941,
+          0.941,
+          0.94,
+          0.935,
+          0.925,
+          0.912,
+          0.903
+        ],
+        "N": [
+          0.932,
+          0.932,
+          0.931,
+          0.921,
+          0.895,
+          0.877,
+          0.877,
+          0.905,
+          0.93,
+          0.931,
+          0.931,
+          0.932
+        ],
+        "Oriz": [
+          0.876,
+          0.902,
+          0.931,
+          0.949,
+          0.955,
+          0.955,
+          0.956,
+          0.952,
+          0.94,
+          0.912,
+          0.88,
+          0.858
+        ]
+      },
+      "doppio": {
+        "S": [
+          0.978,
+          0.95,
+          0.897,
+          0.833,
+          0.787,
+          0.77,
+          0.766,
+          0.797,
+          0.865,
+          0.933,
+          0.971,
+          0.982
+        ],
+        "E_O": [
+          0.861,
+          0.89,
+          0.904,
+          0.912,
+          0.916,
+          0.915,
+          0.915,
+          0.915,
+          0.907,
+          0.894,
+          0.876,
+          0.862
+        ],
+        "N": [
+          0.901,
+          0.901,
+          0.901,
+          0.89,
+          0.854,
+          0.831,
+          0.831,
+          0.87,
+          0.899,
+          0.9,
+          0.901,
+          0.901
+        ],
+        "Oriz": [
+          0.812,
+          0.851,
+          0.895,
+          0.923,
+          0.933,
+          0.934,
+          0.935,
+          0.928,
+          0.909,
+          0.865,
+          0.818,
+          0.789
+        ]
+      },
+      "triplo": {
+        "S": [
+          0.972,
+          0.937,
+          0.872,
+          0.796,
+          0.747,
+          0.731,
+          0.724,
+          0.756,
+          0.833,
+          0.915,
+          0.964,
+          0.977
+        ],
+        "E_O": [
+          0.833,
+          0.868,
+          0.884,
+          0.894,
+          0.898,
+          0.898,
+          0.898,
+          0.898,
+          0.888,
+          0.872,
+          0.851,
+          0.834
+        ],
+        "N": [
+          0.88,
+          0.88,
+          0.879,
+          0.868,
+          0.828,
+          0.802,
+          0.801,
+          0.846,
+          0.877,
+          0.878,
+          0.879,
+          0.88
+        ],
+        "Oriz": [
+          0.77,
+          0.817,
+          0.871,
+          0.906,
+          0.918,
+          0.92,
+          0.921,
+          0.912,
+          0.887,
+          0.833,
+          0.776,
+          0.744
+        ]
+      }
+    },
+    "F_w_media_stagione_riscaldamento": {
+      "singolo": {
+        "S": 0.957,
+        "E_O": 0.919,
+        "N": 0.93,
+        "Oriz": 0.901
+      },
+      "doppio": {
+        "S": 0.935,
+        "E_O": 0.886,
+        "N": 0.899,
+        "Oriz": 0.85
+      },
+      "triplo": {
+        "S": 0.919,
+        "E_O": 0.862,
+        "N": 0.878,
+        "Oriz": 0.817
+      }
+    },
+    "f_sh_with_prospetto_21": {
+      "N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "E": [
+        0.52,
+        0.48,
+        0.66,
+        0.71,
+        0.71,
+        0.75,
+        0.74,
+        0.75,
+        0.73,
+        0.72,
+        0.62,
+        0.5
+      ],
+      "S": [
+        0.81,
+        0.82,
+        0.81,
+        0.74,
+        0.62,
+        0.56,
+        0.62,
+        0.76,
+        0.82,
+        0.86,
+        0.84,
+        0.86
+      ],
+      "O": [
+        0.39,
+        0.55,
+        0.63,
+        0.62,
+        0.64,
+        0.68,
+        0.73,
+        0.72,
+        0.67,
+        0.6,
+        0.3,
+        0.42
+      ]
+    },
+    "f_sh_with_media_stagione_riscaldamento": {
+      "N": 0.0,
+      "E": 0.601,
+      "S": 0.82,
+      "O": 0.501
+    },
+    "frazione_vetrata_telaio_default": {
+      "valore": 0.8,
+      "citazione": "UNI/TS 11300-1:2014, §14.3.2, pag. 39"
+    },
+    "F_sh_ob_formula": {
+      "formula": "F_hor * min(F_ov, F_fin)",
+      "citazione": "UNI/TS 11300-1:2014, §14.4, eq. 52, pag. 41",
+      "note": "F_hor=ostruzioni esterne (orizzonte); F_ov=aggetti orizzontali; F_fin=aggetti verticali. =1.0 in assenza di ombreggiamento permanente."
+    },
+    "media_stagione_metodo": {
+      "mesi": [
+        "Ott",
+        "Nov",
+        "Dic",
+        "Gen",
+        "Feb",
+        "Mar",
+        "Apr"
+      ],
+      "tipo": "media aritmetica dei 7 mesi tipici di stagione di riscaldamento (zone D/E)",
+      "nota_onesta": "Per un metodo mensile rigoroso usare i valori mensili di F_w_prospetto_20 pesati sull'irraggiamento mensile. La media di stagione e' una sintesi coerente col metodo stagionale del motore."
+    }
+  }
+}

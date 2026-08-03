@@ -32,10 +32,10 @@
     },
     "solari": {
       "frazione_vetrata_telaio": {"valore": 0.8, "citazione": "§14.3.2, pag. 39"},
-      "fattore_esposizione_F_w": {"valore_vetro_verticale": 0.9, "unita": "adimensionale", "stato": "VER_DATO_CASO_COMPLETO", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39; vetro verticale"},
+      "fattore_esposizione_F_w": {"valore_vetro_verticale": 0.9, "unita": "adimensionale", "stato": "OK_M6", "dataset_m6": "f_esposizione_ombreggiatura_uni_ts_11300-1.json", "nota": "Prospetto 20 completo e medie di stagione nel dataset M6. 0,9 = valore centrale rappresentativo per vetro verticale doppio.", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39"},
       "g_gl_n_fallback": {"singolo": 0.85, "doppio": 0.75, "basso_emissivo": 0.67, "triplo": 0.70, "triplo_basso_emissivo": 0.50, "citazione": "prospetto B.5"},
       "F_sh_ob": "F_hor * min(F_ov, F_fin)",
-      "citazione_F_sh_ob": "§14.3.2, pag. 39"
+      "citazione_F_sh_ob": "UNI/TS 11300-1:2014, §14.4, eq. 52, pag. 41"
     },
     "ventilazione": {
       "minimo_ricambi_ora": 0.5,

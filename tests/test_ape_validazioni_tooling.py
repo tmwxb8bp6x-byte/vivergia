@@ -11,7 +11,7 @@ def test_complete_reference_exercises_absolute_ep_and_class():
     assert result["bilancio"]["EP_H_nren_kWh_m2_anno"] is not None
     assert result["classe"]["classe"] in {"A4", "A3", "A2", "A1", "B", "C", "D", "E", "F", "G"}
     assert 15 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 25
-    assert result["EP_gl_nren_kWh_m2_anno"] == 54.976
+    assert result["EP_gl_nren_kWh_m2_anno"] == 54.619
     assert result["classe"]["classe"] == "A1"
     assert result["avvisi"] == []
 
