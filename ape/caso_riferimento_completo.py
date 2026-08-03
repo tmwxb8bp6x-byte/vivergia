@@ -35,6 +35,9 @@ def build_reference_building() -> dict[str, Any]:
                 {"material": "calcestruzzo", "spessore_mm": 180},
                 {"material": "eps", "spessore_mm": 60},
             ]},
+            # La stessa superficie vetrata compare anche nei serramenti sotto
+            # per gli apporti solari: qui rappresenta la trasmissione H_tr.
+            {"nome": "serramenti doppio vetro", "tipo": "serramento", "area_m2": 18.0, "U_W_m2K": 1.60},
         ],
         "serramenti": [
             {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 100.0},
@@ -51,10 +54,12 @@ def build_reference_building() -> dict[str, Any]:
         "capacita_termica_Wh_m2K": 120.0,
         "rendimenti": {"generazione": 0.94, "regolazione": 0.98, "emissione": 0.97, "distribuzione": 0.97},
         "vettore_riscaldamento": "gas",
-        "EP_W_nren": 0.0,
-        "EP_C_nren": 0.0,
+        # Fixture residenziale completa: ACS e servizi accessori non possono
+        # restare implicitamente a zero in una classe di confronto.
+        "EP_W_nren": 18.0,
+        "EP_C_nren": 10.0,
         "EP_V_nren": 0.0,
-        "EP_ill_nren": 0.0,
+        "EP_ill_nren": 5.0,
         "fonte_input": "fixture tecnica interna; non pratica depositata",
         "stato_input": "VER_DA_VALIDARE_TERMOTECNICO",
     }

@@ -10,6 +10,10 @@ def test_complete_reference_exercises_absolute_ep_and_class():
     assert 0 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 300
     assert result["bilancio"]["EP_H_nren_kWh_m2_anno"] is not None
     assert result["classe"]["classe"] in {"A4", "A3", "A2", "A1", "B", "C", "D", "E", "F", "G"}
+    assert 20 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 30
+    assert result["EP_gl_nren_kWh_m2_anno"] == 60.243
+    assert result["classe"]["classe"] == "B"
+    assert result["avvisi"] == []
 
 
 def test_docet_runner_is_explicitly_not_executed_without_export():
@@ -33,3 +37,17 @@ def test_real_ape_class_controls_remain_correct():
     rows = run_point_checks()
     assert len(rows) == 5
     assert all(row["classe_banda_ok"] for row in rows)
+
+
+def test_solar_windows_without_envelope_transmission_raise_warning():
+    from ape.motore import calculate_ape
+
+    result = calculate_ape({
+        "comune": "Genova",
+        "superficie_utile_m2": 80,
+        "volume_m3": 240,
+        "involucro": [{"nome": "pareti", "area_m2": 100, "U_W_m2K": 0.8}],
+        "serramenti": [{"area_m2": 10, "f_w_esposizione": 0.9, "irraggiamento_kwh_m2": 200}],
+    })
+    assert result["avvisi"][0]["codice"] == "FINES_TRE_SENZA_TRASMISSIONE"
+    assert result["avvisi"][0]["stato"] == "VER_AVVISO"

@@ -143,6 +143,15 @@ def _u_for(element: dict[str, Any]) -> dict[str, Any]:
     return stratigraphy_u(element["stratigrafia"])
 
 
+def _is_window_transmission_element(element: dict[str, Any]) -> bool:
+    """Riconosce una voce serramento nell'involucro, senza inventare dati."""
+    kind = str(element.get("tipo", "")).lower()
+    name = str(element.get("nome", "")).lower()
+    return kind in {"serramento", "finestra", "finestratura"} or any(
+        token in name for token in ("serrament", "finestr", "finestra")
+    )
+
+
 def _class_from_reference(ep_gl_nren: float, ep_ref: float) -> dict[str, Any]:
     if ep_ref <= 0:
         raise ValueError("EP di riferimento deve essere positivo")
@@ -159,6 +168,14 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     climate = building.get("clima") or lookup_climate(str(building["comune"]))
     climate_data = climate.as_dict() if hasattr(climate, "as_dict") else climate
     envelope = building["involucro"]
+    warnings: list[dict[str, Any]] = []
+    if building.get("serramenti") and not any(_is_window_transmission_element(item) for item in envelope):
+        warnings.append({
+            "codice": "FINES_TRE_SENZA_TRASMISSIONE",
+            "messaggio": "Finestre usate per gli apporti solari senza relativa trasmissione nell'involucro.",
+            "stato": "VER_AVVISO",
+            "fonte": "UNI EN ISO 10077-1; input involucro incompleto da verificare",
+        })
     h_tr = 0.0
     envelope_details = []
     if building.get("yie_w_m2k") is not None:
@@ -225,7 +242,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     else:
         calculation_status = "BOZZA"
         classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
-    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "giorni_stagione_riscaldamento": heating_days, "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
+    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "avvisi": warnings, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "giorni_stagione_riscaldamento": heating_days, "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
 
 
 def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | None, tolerance: float = 0.10) -> dict[str, Any]:
