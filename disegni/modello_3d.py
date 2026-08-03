@@ -95,7 +95,13 @@ def build_scene(layout: dict[str, Any], latitude: float, longitude: float, pitch
 
 
 def _frame_scene(scene: dict[str, Any], date_text: str, hour: int, tz_offset: float = 1.0) -> dict[str, Any]:
-    when = datetime.fromisoformat(f"{date_text}T{hour:02d}:00:00")
+    hour_value = float(hour)
+    hour_int = int(hour_value)
+    minute = int(round((hour_value - hour_int) * 60))
+    if minute == 60:
+        hour_int += 1
+        minute = 0
+    when = datetime.fromisoformat(f"{date_text}T{hour_int:02d}:{minute:02d}:00")
     sun = solar_position_noaa(scene["latitude"], scene["longitude"], when, tz_offset)
     vector = _sun_vector(sun["azimuth_degrees"], sun["elevation_degrees"]) if sun["visible"] else [0, 0, 0]
     shadow_length = scene["building"]["height_m"] / max(0.08, vector[2]) if sun["visible"] else 0.0
@@ -174,7 +180,7 @@ def render_frame_png(scene: dict[str, Any], frame: dict[str, Any], path: str | P
             draw.polygon(shadow, fill="#33444a")
         draw.polygon(corners, fill="#2c91c5", outline="#d5f1fa")
     draw.text((20, 20), STATO, fill="#eaf2f4")
-    draw.text((20, height - 42), f"Sole {frame['date']} ore {frame['hour']:02d}:00 · az {frame['sun']['azimuth_degrees']:.1f}° · elev {frame['sun']['elevation_degrees']:.1f}° · ombra edificio {frame['shadow_length_m']:.1f} m", fill="#eaf2f4")
+    draw.text((20, height - 42), f"Sole {frame['date']} ore {int(frame['hour']):02d}:{int(round((float(frame['hour']) % 1) * 60)):02d} · az {frame['sun']['azimuth_degrees']:.1f}° · elev {frame['sun']['elevation_degrees']:.1f}° · ombra edificio {frame['shadow_length_m']:.1f} m", fill="#eaf2f4")
     draw.text((20, height - 22), f"Falda {roof['pitch_degrees']}° · edificio {scene['building']['height_m']} m · moduli {len(scene['modules'])} · geodati VER", fill="#bed0d4")
     image.save(path)
 
