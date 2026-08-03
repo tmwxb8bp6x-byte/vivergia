@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI 10351:2021; UNI 10355 per laterizio forato",
+    "edizione": "2021",
+    "prospetto": "archivio storico materiali",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "materiale -> lambda_W/mK",
+  "valori": {}
+}

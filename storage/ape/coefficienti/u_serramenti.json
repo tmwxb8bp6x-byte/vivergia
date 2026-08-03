@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI EN ISO 10077-1",
+    "edizione": "2018",
+    "prospetto": "da estrarre",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "tipo serramento -> U_W/m2K",
+  "valori": {}
+}

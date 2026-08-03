@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI EN ISO 6946; UNI/TS 11300-1",
+    "edizione": "da estrarre",
+    "prospetto": "da estrarre",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "Rsi/Rse -> m2K/W",
+  "valori": {}
+}

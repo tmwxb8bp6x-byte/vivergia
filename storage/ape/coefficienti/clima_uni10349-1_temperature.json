@@ -1,0 +1,20 @@
+{
+  "manifest": {
+    "fonte": "UNI/TS 10349-1:2016, copia licenziata detenuta dal committente",
+    "norma": "UNI 10349-1:2016",
+    "edizione": "2016",
+    "prospetto": "5, riga 39",
+    "data_estrazione": "2026-08-03",
+    "stato": "OK_M6_SEED_DA_COMPLETARE"
+  },
+  "schema": {
+    "sigla_provincia": "{T_mensili_C, media_annua_C, gradiente_d}"
+  },
+  "valori": {
+    "GE": {
+      "T_mensili_C": [10.2, 10.3, 10.9, 15.1, 18.5, 22.2, 24.4, 23.4, 22.0, 18.0, 13.1, 9.8],
+      "media_annua_C": 16.5,
+      "gradiente_d": "1/200"
+    }
+  }
+}

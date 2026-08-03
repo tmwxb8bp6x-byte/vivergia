@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI 10349-1:2016",
+    "edizione": "2016",
+    "prospetto": "6 + Appendice C",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "provincia -> mese -> orientamento -> kWh/m2",
+  "valori": {}
+}

@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI EN ISO 14683",
+    "edizione": "2018",
+    "prospetto": "Appendice A",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "ponte_termico -> psi_W/mK",
+  "valori": {}
+}

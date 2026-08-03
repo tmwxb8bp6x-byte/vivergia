@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "fonte": "DA COMPLETARE DA COWORK",
+    "norma": "UNI 10349-3",
+    "edizione": "2016",
+    "prospetto": "7-12",
+    "data_estrazione": null,
+    "stato": "VER_DA_COMPLETARE"
+  },
+  "schema": "comune o provincia -> zona climatica + gradi giorno",
+  "valori": {}
+}
