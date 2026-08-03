@@ -6,7 +6,7 @@
   "data_ingest": "2026-08-03",
   "coefficienti": {
     "apporti_interni_residenziale": {
-      "fino_a_m2": {"soglia": 120, "formula": "7.987*Af - 0.0353*Af^2", "unita": "W", "citazione": "eq. 48, §13.1.1, pag. 34"},
+      "fino_a_m2": {"soglia": 120, "coefficiente_lineare": 7.987, "coefficiente_quadratico": 0.0353, "formula": "coefficiente_lineare*Af - coefficiente_quadratico*Af^2", "unita": "W", "citazione": "eq. 48, §13.1.1, pag. 34"},
       "oltre_m2": {"valore": 450, "unita": "W", "citazione": "eq. 48, §13.1.1, pag. 34"}
     },
     "apporti_interni_non_residenziale": {
@@ -41,6 +41,10 @@
       "minimo_ricambi_ora": 0.5,
       "naturale": {"bassa_permeabilita": 0.5, "media_permeabilita": "0.6-0.7", "alta_permeabilita": "0.9-1.2"},
       "citazione": "prospetti 12-13, pag. 32"
+    },
+    "fattori_fP_nren": {
+      "gas": {"valore": 1.05, "citazione": "DM 26/06/2015, fattori di conversione in energia primaria non rinnovabile"},
+      "elettricita": {"valore": 1.95, "citazione": "DM 26/06/2015, fattori di conversione in energia primaria non rinnovabile"}
     }
   }
 }

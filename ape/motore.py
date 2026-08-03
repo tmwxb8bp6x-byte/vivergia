@@ -32,7 +32,7 @@ def _load_coefficients() -> dict[str, Any]:
         "f_sh": {"formula": part1["coefficienti"]["solari"]["F_sh_ob"], "stato": "VER_FONTE_UNI_TS", "citazione": part1["coefficienti"]["solari"]["citazione_F_sh_ob"]},
         "ventilazione": part1["coefficienti"]["ventilazione"],
         "parte_2": part2["coefficienti"],
-        "fP_nren": {"gas": {"value": 0.70, "stato": "VER_DA_RISCONTRARE_M6"}, "elettricita": {"value": 1.95, "stato": "VER_DA_RISCONTRARE_M6"}},
+        "fP_nren": {key: {"value": value["valore"], "stato": "VER_FONTE_DM", "citazione": value["citazione"]} for key, value in part1["coefficienti"]["fattori_fP_nren"].items()},
     }
 
 
@@ -48,19 +48,20 @@ def _internal_gains_kwh(building: dict[str, Any], area: float) -> tuple[float, d
         return float(building["apporti_interni_kwh"]), {"metodo": "input aggregato", "stato": "VER"}
     destination = str(building.get("destinazione", "")).lower()
     if "scuol" in destination:
-        watts = 4.0 * area
-        citation = "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"
+        watts = float(COEFFICIENTI["apporti_interni_non_residenziale"]["scuole"]["valore"]) * area
+        citation = COEFFICIENTI["apporti_interni_non_residenziale"]["scuole"]["citazione"]
         method = "UNI/TS 11300-1 E.3 scuola"
     elif "uffici" in destination or "ufficio" in destination:
-        watts = 6.0 * area
-        citation = "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"
+        watts = float(COEFFICIENTI["apporti_interni_non_residenziale"]["uffici"]["valore"]) * area
+        citation = COEFFICIENTI["apporti_interni_non_residenziale"]["uffici"]["citazione"]
         method = "UNI/TS 11300-1 E.3 uffici"
     elif "residen" in destination or not destination:
         if area <= 120:
-            watts = 7.987 * area - 0.0353 * area**2
+            formula = COEFFICIENTI["apporti_interni"]["fino_a_m2"]
+            watts = float(formula["coefficiente_lineare"]) * area - float(formula["coefficiente_quadratico"]) * area**2
         else:
-            watts = 450.0
-        citation = "UNI/TS 11300-1:2014, eq. 48, §13.1.1, pag. 34"
+            watts = float(COEFFICIENTI["apporti_interni"]["oltre_m2"]["valore"])
+        citation = COEFFICIENTI["apporti_interni"]["fino_a_m2"]["citazione"]
         method = "UNI/TS 11300-1 E.1 residenziale"
     else:
         return 0.0, {"metodo": "profilo non mappato", "stato": "VER_PROFILO_APPORTI_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"}
@@ -170,6 +171,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     q_gn = q_internal + q_solar
     eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
     q_h_nd = max(0.0, q_h_ht - eta * q_gn)
+    solar_input_incomplete = any(item["f_w_esposizione"] is None for item in solar_details)
     eff = building.get("rendimenti", {})
     eta_h = float(eff.get("generazione", 0.92)) * float(eff.get("regolazione", 0.98)) * float(eff.get("emissione", 0.95)) * float(eff.get("distribuzione", 0.95))
     if eta_h <= 0:
@@ -180,8 +182,15 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     services = {"H": round(ep_h, 3), "W": round(float(building.get("EP_W_nren") or 0), 3), "C": round(float(building.get("EP_C_nren") or 0), 3), "V": round(float(building.get("EP_V_nren") or 0), 3), "ill": round(float(building.get("EP_ill_nren") or 0), 3)}
     ep_gl = round(sum(services.values()), 3)
     reference = calculate_reference_building(building, climate_data)
-    classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
-    return {"cartiglio": CARTIGLIO, "stato": "BOZZA", "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": round(q_h_nd / area, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
+    if solar_input_incomplete:
+        calculation_status = "EP_NON_CALCOLABILE_VER"
+        classification = {"classe": None, "stato": calculation_status, "motivo": "Manca F_w di esposizione da prospetto 20; nessun solare azzerato in silenzio."}
+        services["H"] = None
+        ep_gl = None
+    else:
+        calculation_status = "BOZZA"
+        classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
+    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
 
 
 def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | None, tolerance: float = 0.10) -> dict[str, Any]:
