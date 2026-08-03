@@ -33,6 +33,25 @@ class SessionToken(Base):
     user = relationship("Utente")
 
 
+class Abbonamento(Base):
+    """Accesso a listino con canone fisso, mai legato a pratiche o percentuali."""
+
+    __tablename__ = "abbonamenti"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=False, index=True)
+    piano_codice = Column(String, nullable=False)
+    periodo = Column(String, nullable=False)  # mensile | annuo
+    canone_mensile_eur = Column(Float, nullable=True)
+    canone_annuo_eur = Column(Float, nullable=True)
+    stato = Column(String, nullable=False, default="in_attesa_pagamento")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    paid_at = Column(DateTime, nullable=True)
+    expires_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente", backref="abbonamenti")
+
+
 class Commessa(Base):
     """Anagrafica tecnica di progetto; i dati non disponibili restano espliciti."""
 

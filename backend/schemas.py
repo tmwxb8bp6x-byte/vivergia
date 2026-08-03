@@ -108,6 +108,17 @@ class UtenteCreate(BaseModel):
     titolare_id: Optional[int] = None
 
 
+class ProfessionistaRegistration(BaseModel):
+    email: str
+    password: str
+    piano_codice: str = "pro"
+    periodo: str = "mensile"
+
+
+class MockPaymentInput(BaseModel):
+    conferma_test: bool = False
+
+
 class DoganeIntakeInput(BaseModel):
     denominazione: str
     cf_piva: str

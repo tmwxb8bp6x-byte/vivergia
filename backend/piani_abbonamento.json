@@ -1,0 +1,24 @@
+{
+  "versione": "listino-mockup-2026-08-03",
+  "fonte": "fonti-reonic-optiflow-claude/codice-demo/prova-mercato-canone-listino.html",
+  "stato": "DA_VALIDARE_CON_LISTINO_COMMERCIALE",
+  "vincolo": "Solo canoni fissi di adesione/abbonamento; nessuna percentuale e nessun prezzo per singoli interventi.",
+  "piani": [
+    {
+      "codice": "pro",
+      "nome": "Pro",
+      "descrizione": "Installatore commerciale, almeno 3-4 commesse al mese",
+      "canone_mensile_eur": 300.0,
+      "canone_annuo_eur": 3600.0,
+      "stato": "OK_DA_VALIDARE"
+    },
+    {
+      "codice": "enterprise",
+      "nome": "Enterprise",
+      "descrizione": "Alto volume",
+      "canone_mensile_eur": null,
+      "canone_annuo_eur": null,
+      "stato": "VER_PREZZO_DA_CONFERMARE"
+    }
+  ]
+}

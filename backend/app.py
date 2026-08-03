@@ -10,6 +10,16 @@ from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from . import models, schemas
+from .abbonamenti import (
+    STATO_IN_ATTESA,
+    current_subscription,
+    fixed_price,
+    payment_provider,
+    plan,
+    plans_config,
+    require_active_subscription,
+    subscription_payload,
+)
 from .commesse import commessa_payload, create_commessa, parse_import
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
@@ -37,6 +47,7 @@ from .state_machine import (
     verifica_transizione,
 )
 from .storage import storage
+from .portal_app import via_bidone_case as build_unified_portal_case
 
 import sys
 
@@ -368,7 +379,17 @@ def state_change(
 
 @app.get("/")
 def root():
-    return RedirectResponse("/area-clienti.html")
+    return RedirectResponse("/portale.html")
+
+
+@app.get("/portale.html")
+def unified_portal():
+    return FileResponse(BASE_DIR / "portale.html")
+
+
+@app.get("/api/portal/cases/via-bidone")
+def unified_portal_case():
+    return build_unified_portal_case()
 
 
 @app.get("/area-clienti.html")
@@ -474,6 +495,76 @@ def create_user(
     audit_event(session, "Utente", item.id, "CREA_UTENTE", user.id, {"email": item.email, "ruolo": item.ruolo, "titolare_id": item.titolare_id})
     session.commit()
     return {"id": item.id, "email": item.email, "ruolo": item.ruolo, "titolare_id": item.titolare_id}
+
+
+@app.get("/abbonamenti/piani")
+def subscription_plans():
+    """Listino configurabile; espone solo canoni fissi, senza pratiche o percentuali."""
+    return plans_config()
+
+
+@app.post("/auth/register/professionista")
+def register_professionista(payload: schemas.ProfessionistaRegistration, session: Session = Depends(get_session)):
+    if session.query(models.Utente).filter(models.Utente.email == payload.email).first():
+        raise HTTPException(status_code=409, detail="Email gia' registrata.")
+    selected = plan(payload.piano_codice)
+    fixed_price(selected, payload.periodo)
+    user = models.Utente(email=payload.email, ruolo="operatore", hash_pw=hash_password(payload.password))
+    session.add(user)
+    session.flush()
+    subscription = models.Abbonamento(
+        user_id=user.id,
+        piano_codice=selected["codice"],
+        periodo=payload.periodo,
+        canone_mensile_eur=selected.get("canone_mensile_eur"),
+        canone_annuo_eur=selected.get("canone_annuo_eur"),
+        stato=STATO_IN_ATTESA,
+    )
+    session.add(subscription)
+    session.flush()
+    audit_event(session, "Abbonamento", subscription.id, "REGISTRA_PROFESSIONISTA", user.id, {"piano": selected["codice"], "periodo": payload.periodo, "canone_fisso": True})
+    session.commit()
+    return {"user": {"id": user.id, "email": user.email, "ruolo": user.ruolo}, "abbonamento": subscription_payload(subscription)}
+
+
+@app.get("/abbonamento/me")
+def my_subscription(user: models.Utente = Depends(current_user), session: Session = Depends(get_session)):
+    return {"abbonamento": subscription_payload(current_subscription(session, user.id))}
+
+
+@app.post("/abbonamento/mock-pagamento")
+def mock_payment(
+    payload: schemas.MockPaymentInput,
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    if not payload.conferma_test:
+        raise HTTPException(status_code=422, detail="Confermare esplicitamente il pagamento in test-mode.")
+    subscription = current_subscription(session, user.id)
+    if subscription is None or subscription.stato != STATO_IN_ATTESA:
+        raise HTTPException(status_code=409, detail="Nessun abbonamento in attesa di pagamento.")
+    result = payment_provider().confirm(subscription)
+    audit_event(session, "Abbonamento", subscription.id, "PAGAMENTO_MOCK_CONFERMATO", user.id, result)
+    session.commit()
+    return {"test_mode": True, "payment": result, "abbonamento": subscription_payload(subscription)}
+
+
+@app.get("/portal/motori")
+def portal_motors(
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    require_active_subscription(session, user)
+    return {"access": "OK", "motori": ["APE", "FV/Disegni", "Edilizia", "PNRR", "Dogane"], "cartiglio": "BOZZA DA VALIDARE - IL SOFTWARE NON FIRMA"}
+
+
+@app.get("/portal/dossier")
+def portal_dossier(
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    require_active_subscription(session, user)
+    return {"access": "OK", "dossier": "accesso autorizzato", "cartiglio": "BOZZA DA VALIDARE - IL SOFTWARE NON FIRMA"}
 
 
 @app.post("/intake/dogane")
