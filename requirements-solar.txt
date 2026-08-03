@@ -1,0 +1,4 @@
+# Compute server-side opzionale, non necessario per lo staging sintetico.
+pvlib>=0.15.2
+pvmismatch>=0.4; python_version < '3.13'
+# pvfactors/bifacial_radiance restano innesti opzionali per la bifacciale.
