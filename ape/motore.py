@@ -31,6 +31,7 @@ def _load_coefficients() -> dict[str, Any]:
         "f_w": {"telaio": part1["coefficienti"]["solari"]["frazione_vetrata_telaio"], "esposizione": part1["coefficienti"]["solari"]["fattore_esposizione_F_w"]},
         "f_sh": {"formula": part1["coefficienti"]["solari"]["F_sh_ob"], "stato": "VER_FONTE_UNI_TS", "citazione": part1["coefficienti"]["solari"]["citazione_F_sh_ob"]},
         "ventilazione": part1["coefficienti"]["ventilazione"],
+        "durata_stagione_riscaldamento_giorni": part1["coefficienti"]["durata_stagione_riscaldamento_giorni"],
         "parte_2": part2["coefficienti"],
         "fP_nren": {key: {"value": value["valore"], "stato": "VER_FONTE_DM", "citazione": value["citazione"]} for key, value in part1["coefficienti"]["fattori_fP_nren"].items()},
     }
@@ -39,13 +40,23 @@ def _load_coefficients() -> dict[str, Any]:
 COEFFICIENTI = _load_coefficients()
 
 
-def _internal_gains_kwh(building: dict[str, Any], area: float) -> tuple[float, dict[str, Any]]:
+def _heating_days(building: dict[str, Any], climate_data: dict[str, Any]) -> int:
+    zone = str(climate_data.get("zona_climatica", "" )).upper()
+    table = COEFFICIENTI.get("durata_stagione_riscaldamento_giorni", {})
+    return int(building.get("giorni_stagione_riscaldamento") or table.get(zone, 183))
+
+
+def _internal_gains_kwh(building: dict[str, Any], area: float, heating_days: int) -> tuple[float, dict[str, Any]]:
+    heating_hours = heating_days * 24
     if building.get("apporti_interni_w") is not None:
         watts = float(building["apporti_interni_w"])
-        hours = float(building.get("apporti_interni_ore_anno", 8760))
-        return watts * hours / 1000, {"metodo": "potenza specifica/input", "Phi_int_W": watts, "ore_anno": hours, "stato": "VER"}
+        hours = float(building.get("apporti_interni_ore_stagione", heating_hours))
+        return watts * hours / 1000, {"metodo": "potenza specifica/input", "Phi_int_W": watts, "ore_stagione": hours, "giorni_stagione": heating_days, "stato": "VER"}
     if building.get("apporti_interni_kwh") is not None:
-        return float(building["apporti_interni_kwh"]), {"metodo": "input aggregato", "stato": "VER"}
+        if building.get("apporti_interni_periodo") == "STAGIONE_RISCALDAMENTO":
+            return float(building["apporti_interni_kwh"]), {"metodo": "input aggregato stagionale", "stato": "VER"}
+        annual = float(building["apporti_interni_kwh"])
+        return annual * heating_days / 365, {"metodo": "input aggregato annuale ripartito sulla stagione", "ore_stagione": heating_hours, "giorni_stagione": heating_days, "stato": "VER_ASSUNZIONE_PERIODO"}
     destination = str(building.get("destinazione", "")).lower()
     if "scuol" in destination:
         watts = float(COEFFICIENTI["apporti_interni_non_residenziale"]["scuole"]["valore"]) * area
@@ -65,7 +76,7 @@ def _internal_gains_kwh(building: dict[str, Any], area: float) -> tuple[float, d
         method = "UNI/TS 11300-1 E.1 residenziale"
     else:
         return 0.0, {"metodo": "profilo non mappato", "stato": "VER_PROFILO_APPORTI_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"}
-    return watts * 8760 / 1000, {"metodo": method, "Phi_int_W": round(watts, 3), "ore_anno": 8760, "stato": "VER_FONTE_UNI_TS", "citazione": citation}
+    return watts * heating_hours / 1000, {"metodo": method, "Phi_int_W": round(watts, 3), "ore_stagione": heating_hours, "giorni_stagione": heating_days, "stato": "VER_FONTE_UNI_TS", "citazione": citation}
 
 
 def _ventilation_flow(building: dict[str, Any]) -> tuple[float, dict[str, Any]]:
@@ -149,7 +160,8 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     # I gradi-giorno incorporano gia' il Delta-T climatico: non si deve
     # moltiplicare per (theta_int - theta_ext) ne' dividerli per 20 K.
     q_h_ht = (h_tr + h_ve) * float(climate.gradi_giorno if hasattr(climate, "gradi_giorno") else climate_data["gradi_giorno"]) * 24 / 1000
-    q_internal, internal_details = _internal_gains_kwh(building, area)
+    heating_days = _heating_days(building, climate_data)
+    q_internal, internal_details = _internal_gains_kwh(building, area, heating_days)
     q_solar = 0.0
     solar_details = []
     for window in building.get("serramenti", []):
@@ -160,14 +172,17 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         f_w = float(f_w_input) if f_w_input is not None else None
         f_sh = float(window.get("f_sh", 1.0))
         irradiation = window.get("irraggiamento_kwh_m2")
+        irradiation_period = window.get("irraggiamento_periodo", "STAGIONE_RISCALDAMENTO" if irradiation is not None else None)
         if irradiation is None:
             orientation = str(window.get("orientamento", "S")).upper()
             irradiation = (building.get("I_sol_kwh_m2_by_orientation") or {}).get(orientation)
         if irradiation is None:
-            irradiation = climate.irraggiamento_annuo_kwh_m2 if hasattr(climate, "irraggiamento_annuo_kwh_m2") else climate_data["irraggiamento_annuo_kwh_m2"]
+            annual_irradiation = climate.irraggiamento_annuo_kwh_m2 if hasattr(climate, "irraggiamento_annuo_kwh_m2") else climate_data["irraggiamento_annuo_kwh_m2"]
+            irradiation = annual_irradiation * heating_days / 365
+            irradiation_period = "STAGIONE_RISCALDAMENTO_STIMA_DA_ANNUO"
         contribution = area_w * g_gl * f_frame * f_w * f_sh * float(irradiation) if f_w is not None else 0.0
         q_solar += contribution
-        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": float(irradiation), "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39"})
+        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": float(irradiation), "I_sol_periodo": irradiation_period, "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39"})
     q_gn = q_internal + q_solar
     eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
     q_h_nd = max(0.0, q_h_ht - eta * q_gn)
@@ -190,7 +205,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     else:
         calculation_status = "BOZZA"
         classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
-    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
+    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "giorni_stagione_riscaldamento": heating_days, "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
 
 
 def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | None, tolerance: float = 0.10) -> dict[str, Any]:
