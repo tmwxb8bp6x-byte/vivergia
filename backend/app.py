@@ -348,6 +348,11 @@ def ensure_titolare_access(user: models.Utente, titolare_id: int) -> None:
     raise HTTPException(status_code=403, detail="Accesso non autorizzato al cliente.")
 
 
+def ensure_operator_tool_access(session: Session, user: models.Utente) -> None:
+    require_role(user, {"operatore"})
+    require_active_subscription(session, user)
+
+
 def ensure_declaration_access(user: models.Utente, record: models.Dichiarazione) -> None:
     ensure_titolare_access(user, record.titolare_id)
 
@@ -691,7 +696,7 @@ def list_commesse(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     return [commessa_payload(item) for item in session.query(models.Commessa).order_by(models.Commessa.id).all()]
 
 
@@ -701,7 +706,7 @@ def create_commessa_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     try:
         item = create_commessa(session, schema_data(payload), user.id)
     except ValueError as exc:
@@ -717,7 +722,7 @@ async def import_commesse_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     if file.filename is None:
         raise HTTPException(status_code=422, detail="Nome file mancante.")
     try:
@@ -738,7 +743,7 @@ def generate_pratiche_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     commessa = get_record(session, models.Commessa, commessa_id)
     rows = persist_pratiche(session, commessa, user.id)
     session.commit()
@@ -751,7 +756,7 @@ def get_pratiche_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     commessa = get_record(session, models.Commessa, commessa_id)
     return pratiche_payload(commessa)
 
@@ -763,7 +768,7 @@ def create_preventivo_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     commessa = get_record(session, models.Commessa, commessa_id)
     try:
         record = persist_preventivo(session, commessa, schema_data(payload), user.id)
@@ -781,7 +786,7 @@ def list_preventivi_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     get_record(session, models.Commessa, commessa_id)
     records = session.query(models.Preventivo).filter_by(commessa_id=commessa_id).order_by(models.Preventivo.versione).all()
     return [preventivo_payload(record) for record in records]
@@ -793,7 +798,7 @@ def get_preventivo_pdf_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     record = get_record(session, models.Preventivo, preventivo_id)
     if not record.pdf_ref:
         raise HTTPException(status_code=404, detail="PDF non disponibile.")
@@ -808,7 +813,7 @@ def create_relazione_tecnica_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     commessa = get_record(session, models.Commessa, commessa_id)
     try:
         record = persist_relazione(session, commessa, schema_data(payload), user.id)
@@ -826,7 +831,7 @@ def list_relazioni_tecniche_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     get_record(session, models.Commessa, commessa_id)
     records = session.query(models.RelazioneTecnica).filter_by(commessa_id=commessa_id).order_by(models.RelazioneTecnica.versione).all()
     return [relazione_payload(record) for record in records]
@@ -838,7 +843,7 @@ def get_relazione_tecnica_pdf_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     record = get_record(session, models.RelazioneTecnica, relazione_id)
     if not record.pdf_ref:
         raise HTTPException(status_code=404, detail="PDF non disponibile.")
@@ -853,7 +858,7 @@ def create_calcoli_esecutivi_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     commessa = get_record(session, models.Commessa, commessa_id)
     record = persist_calcoli(session, commessa, schema_data(payload), user.id)
     session.commit()
@@ -867,7 +872,7 @@ def list_calcoli_esecutivi_endpoint(
     session: Session = Depends(get_session),
     user: models.Utente = Depends(current_user),
 ):
-    require_role(user, {"operatore"})
+    ensure_operator_tool_access(session, user)
     get_record(session, models.Commessa, commessa_id)
     records = session.query(models.CalcoloEsecutivo).filter_by(commessa_id=commessa_id).order_by(models.CalcoloEsecutivo.versione).all()
     return [calcolo_payload(record) for record in records]

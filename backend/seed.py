@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from typing import Dict, Iterable, Optional
 
 from sqlalchemy.orm import Session
@@ -6,6 +7,7 @@ from . import models
 from .config import MOTORE_DOGANE_DIR, SEED_MODE
 from .officina_fixtures import OFFICINA_FV_FIXTURES, fixture_to_seed_case
 from .security import hash_password
+from .abbonamenti import STATO_ATTIVO, plan
 
 import sys
 
@@ -338,8 +340,26 @@ def _ensure_user(session: Session, email: str, ruolo: str, password: str, titola
     return user
 
 
+def _ensure_demo_subscription(session: Session, user: models.Utente) -> None:
+    """Solo per l'account operatore seed: mantiene verdi i test/demo locali."""
+    if session.query(models.Abbonamento).filter(models.Abbonamento.user_id == user.id).first():
+        return
+    selected = plan("pro")
+    session.add(models.Abbonamento(
+        user_id=user.id,
+        piano_codice=selected["codice"],
+        periodo="annuo",
+        canone_mensile_eur=selected["canone_mensile_eur"],
+        canone_annuo_eur=selected["canone_annuo_eur"],
+        stato=STATO_ATTIVO,
+        paid_at=datetime.utcnow(),
+        expires_at=datetime.utcnow() + timedelta(days=3650),
+    ))
+
+
 def seed_initial_data(session: Session, mode: Optional[str] = None) -> None:
-    _ensure_user(session, SEED_OPERATOR_EMAIL, "operatore", SEED_PASSWORD_OPERATORE)
+    operator = _ensure_user(session, SEED_OPERATOR_EMAIL, "operatore", SEED_PASSWORD_OPERATORE)
+    _ensure_demo_subscription(session, operator)
     selected_mode = (mode or SEED_MODE or "full").strip().lower()
     client_case_key = OFFICINA_MULTI_FASCIA_SEMESTRALE_DEMO_CASES[0]["key"] if selected_mode in {"demo", "staging"} else SYNTHETIC_ANNUAL_CASE["key"]
 
