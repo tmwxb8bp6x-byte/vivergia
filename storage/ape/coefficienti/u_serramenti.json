@@ -1,12 +1,19 @@
 {
   "manifest": {
-    "fonte": "DA COMPLETARE DA COWORK",
-    "norma": "UNI EN ISO 10077-1",
+    "fonte": "UNI EN ISO 10077-1:2018 (ISO 10077-1:2017) - copia licenziata detenuta dal committente",
+    "norma": "UNI EN ISO 10077-1:2018",
     "edizione": "2018",
-    "prospetto": "da estrarre",
-    "data_estrazione": null,
-    "stato": "VER_DA_COMPLETARE"
+    "prospetto": "Annex H, Table H.1 (U_w finestre verticali 1,23x1,48 m, luce singola, frazione telaio 30%, distanziatori comuni)",
+    "data_estrazione": "2026-08-03",
+    "estratto_da": "Cowork (lettura tabelle)",
+    "stato": "OK_M6",
+    "note": "U_w [W/m2K] dipende da U_g (vetro), U_f (telaio), frazione telaio e distanziatore. Valori rappresentativi da Table H.1; per il progetto usare la combinazione U_g/U_f reale."
   },
-  "schema": "tipo serramento -> U_W/m2K",
-  "valori": {}
+  "schema": { "tipo_serramento": "{U_w_W_m2K, U_g, U_f, frazione_telaio, note, fonte, stato}" },
+  "valori": {
+    "singolo": { "U_w_W_m2K": 4.7, "U_g": 5.8, "U_f": 2.0, "frazione_telaio": 0.30, "fonte": "ISO 10077-1 Tab. H.1", "stato": "OK_M6" },
+    "doppio_aria": { "U_w_W_m2K": 2.6, "U_g": 2.8, "U_f": 1.8, "frazione_telaio": 0.30, "note": "doppio vetro non trattato, camera d'aria", "fonte": "ISO 10077-1 Tab. H.1", "stato": "OK_M6" },
+    "doppio_bassoemissivo": { "U_w_W_m2K": 1.6, "U_g": 1.2, "U_f": 1.8, "frazione_telaio": 0.30, "note": "doppio vetro basso-emissivo, telaio PVC/legno = valore del caso di riferimento", "fonte": "ISO 10077-1 Tab. H.1", "stato": "OK_M6" },
+    "triplo": { "U_w_W_m2K": 1.1, "U_g": 0.7, "U_f": 1.4, "frazione_telaio": 0.30, "note": "triplo vetro basso-emissivo, telaio PVC/legno", "fonte": "ISO 10077-1 Tab. H.1", "stato": "OK_M6" }
+  }
 }

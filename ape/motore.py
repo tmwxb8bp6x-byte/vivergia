@@ -138,8 +138,31 @@ def _utilization_factor(q_gn: float, q_h_ht: float, h_total: float, building: di
 
 
 def _u_for(element: dict[str, Any]) -> dict[str, Any]:
+    # Un valore inserito nella pratica prevale sul catalogo M6 e resta VER.
     if element.get("U_W_m2K") is not None:
         return {"U_W_m2K": float(element["U_W_m2K"]), "stato": "VER", "origine": "input termotecnico"}
+    tipo = element.get("tipo_serramento")
+    if tipo:
+        from ape.coefficienti import record
+
+        value, provenance = record("u_serramenti.json", str(tipo))
+        if isinstance(value, dict) and value.get("U_w_W_m2K") is not None:
+            return {
+                "U_W_m2K": float(value["U_w_W_m2K"]),
+                "stato": value.get("stato", provenance.get("stato", "VER")),
+                "origine": value.get("fonte", "UNI EN ISO 10077-1 Annex H"),
+                "tipo_serramento": str(tipo),
+                "U_g_W_m2K": value.get("U_g"),
+                "U_f_W_m2K": value.get("U_f"),
+                "provenienza": provenance,
+            }
+        return {
+            "U_W_m2K": None,
+            "stato": "VER_FALLBACK_U_SERRAMENTO_MANCANTE",
+            "origine": "tipo_serramento non presente nel dataset M6",
+            "tipo_serramento": str(tipo),
+            "provenienza": provenance,
+        }
     return stratigraphy_u(element["stratigrafia"])
 
 
@@ -178,6 +201,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         })
     h_tr = 0.0
     envelope_details = []
+    envelope_input_incomplete = False
     if building.get("yie_w_m2k") is not None:
         yie = float(building["yie_w_m2k"])
         h_tr = yie * area
@@ -185,6 +209,16 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     else:
         for element in envelope:
             u = _u_for(element)
+            if u.get("U_W_m2K") is None:
+                envelope_input_incomplete = True
+                warnings.append({
+                    "codice": "U_SERRAMENTO_MANCANTE",
+                    "messaggio": f"U serramento non disponibile per tipo {u.get('tipo_serramento')!r}; completare con fonte tecnica.",
+                    "stato": "VER_AVVISO",
+                    "provenienza": u.get("provenienza"),
+                })
+                envelope_details.append({"nome": element["nome"], "area_m2": element["area_m2"], "U": u, "H_W_K": None})
+                continue
             h = u["U_W_m2K"] * float(element["area_m2"]) * float(element.get("b_tr", 1.0))
             h_tr += h
             envelope_details.append({"nome": element["nome"], "area_m2": element["area_m2"], "U": u, "H_W_K": round(h, 3)})
@@ -234,9 +268,14 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     services = {"H": round(ep_h, 3), "W": round(float(building.get("EP_W_nren") or 0), 3), "C": round(float(building.get("EP_C_nren") or 0), 3), "V": round(float(building.get("EP_V_nren") or 0), 3), "ill": round(float(building.get("EP_ill_nren") or 0), 3)}
     ep_gl = round(sum(services.values()), 3)
     reference = calculate_reference_building(building, climate_data)
-    if solar_input_incomplete:
+    if solar_input_incomplete or envelope_input_incomplete:
         calculation_status = "EP_NON_CALCOLABILE_VER"
-        classification = {"classe": None, "stato": calculation_status, "motivo": "Manca F_w di esposizione da prospetto 20; nessun solare azzerato in silenzio."}
+        reasons = []
+        if solar_input_incomplete:
+            reasons.append("manca F_w di esposizione da prospetto 20")
+        if envelope_input_incomplete:
+            reasons.append("manca U di uno o più elementi dell'involucro")
+        classification = {"classe": None, "stato": calculation_status, "motivo": "; ".join(reasons) + "; nessun dato mancante stimato in silenzio."}
         services["H"] = None
         ep_gl = None
     else:

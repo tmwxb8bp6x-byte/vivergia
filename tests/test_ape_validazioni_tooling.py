@@ -51,3 +51,28 @@ def test_solar_windows_without_envelope_transmission_raise_warning():
     })
     assert result["avvisi"][0]["codice"] == "FINES_TRE_SENZA_TRASMISSIONE"
     assert result["avvisi"][0]["stato"] == "VER_AVVISO"
+
+
+def test_window_type_uses_official_m6_u_value():
+    from ape.motore import _u_for
+
+    result = _u_for({"tipo": "serramento", "tipo_serramento": "doppio_bassoemissivo"})
+    assert result["U_W_m2K"] == 1.60
+    assert result["stato"] == "OK_M6"
+    assert result["provenienza"]["stato"] == "OK_M6"
+
+
+def test_window_explicit_u_remains_ver_input():
+    from ape.motore import _u_for
+
+    result = _u_for({"tipo": "serramento", "tipo_serramento": "doppio_bassoemissivo", "U_W_m2K": 1.75})
+    assert result["U_W_m2K"] == 1.75
+    assert result["stato"] == "VER"
+
+
+def test_unknown_window_type_is_explicit_ver_fallback():
+    from ape.motore import _u_for
+
+    result = _u_for({"tipo": "serramento", "tipo_serramento": "tipo_non_catalogato"})
+    assert result["U_W_m2K"] is None
+    assert result["stato"] == "VER_FALLBACK_U_SERRAMENTO_MANCANTE"

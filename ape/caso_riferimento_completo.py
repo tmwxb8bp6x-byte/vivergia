@@ -37,7 +37,7 @@ def build_reference_building() -> dict[str, Any]:
             ]},
             # La stessa superficie vetrata compare anche nei serramenti sotto
             # per gli apporti solari: qui rappresenta la trasmissione H_tr.
-            {"nome": "serramenti doppio vetro", "tipo": "serramento", "area_m2": 18.0, "U_W_m2K": 1.60},
+            {"nome": "serramenti doppio vetro", "tipo": "serramento", "tipo_serramento": "doppio_bassoemissivo", "area_m2": 18.0},
         ],
         "serramenti": [
             {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 100.0},
