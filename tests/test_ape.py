@@ -33,4 +33,5 @@ def test_real_ape_yie_is_accepted_as_aggregated_input():
         "involucro": [], "yie_w_m2k": 0.18,
     })
     assert result["involucro"][0]["YIE_W_m2K"] == 0.18
-    assert result["bilancio"]["EP_H_nd_kWh_m2_anno"] >= 0
+    assert result["stato"] == "EP_NON_CALCOLABILE_VER"
+    assert result["bilancio"]["EP_H_nd_kWh_m2_anno"] is None

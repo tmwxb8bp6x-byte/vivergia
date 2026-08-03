@@ -171,7 +171,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     q_gn = q_internal + q_solar
     eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
     q_h_nd = max(0.0, q_h_ht - eta * q_gn)
-    solar_input_incomplete = any(item["f_w_esposizione"] is None for item in solar_details)
+    solar_input_incomplete = not building.get("serramenti") or any(item["f_w_esposizione"] is None for item in solar_details)
     eff = building.get("rendimenti", {})
     eta_h = float(eff.get("generazione", 0.92)) * float(eff.get("regolazione", 0.98)) * float(eff.get("emissione", 0.95)) * float(eff.get("distribuzione", 0.95))
     if eta_h <= 0:

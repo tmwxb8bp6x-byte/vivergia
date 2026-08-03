@@ -56,7 +56,7 @@ def run_point_checks() -> list[dict[str, Any]]:
         reference = result["edificio_riferimento"]
         class_on_real_ep = _class_from_reference(item["EP_gl_reale"], reference["EP_gl_nren_rif_kWh_m2_anno"])
         motor = result["bilancio"]["EP_H_nd_kWh_m2_anno"]
-        delta = (motor - item["EP_H_reale"]) / item["EP_H_reale"] * 100 if item["EP_H_reale"] else None
+        delta = (motor - item["EP_H_reale"]) / item["EP_H_reale"] * 100 if motor is not None and item["EP_H_reale"] else None
         b = result["bilancio"]
         rows.append({"ape": item["id"], "metrica": "EP_H = EPH,nd pubblicato nell'APE", "ep_assoluto_stato": "EP assoluto NON RICONCILIATO (input pubblici incompleti)", "ep_h_reale": item["EP_H_reale"], "ep_h_motore": motor, "scarto_percento": round(delta, 2) if delta is not None else None, "target_15_percent_passato": None, "breakdown": {"H_tr_W_K": b["H_tr_W_K"], "H_ve_W_K": b["H_ve_W_K"], "Q_H_ht_kWh": b["Q_H_ht_kWh"], "Q_int_kWh": b["Q_int_kWh"], "Q_sol_kWh": b["Q_sol_kWh"], "eta_H_gn": b["eta_H_gn"], "Q_H_nd_kWh": b["Q_H_nd_kWh"], "EP_H_nd_kWh_m2_anno": b["EP_H_nd_kWh_m2_anno"], "EP_H_nren_kWh_m2_anno": b["EP_H_nren_kWh_m2_anno"]}, "classe_reale": item["classe_reale"], "classe_motore": result["classe"]["classe"], "classe_controllo_su_EP_reale": class_on_real_ep["classe"], "classe_banda_ok": class_on_real_ep["classe"] == item["classe_reale"], "classe_coincide": class_on_real_ep["classe"] == item["classe_reale"], "ep_gl_reale": item["EP_gl_reale"], "ep_rif_motore": reference["EP_gl_nren_rif_kWh_m2_anno"], "gap": item["gap"] + "; classe entro banda su EP_gl reale; EP assoluto NON riconciliato (input pubblici incompleti). Gold reference: export DOCET dello stesso edificio a input completo.", "input": {"superficie_m2": item["superficie_utile_m2"], "volume_m3": item["volume_m3"], "zona": item["zona"], "gradi_giorno": item["gradi_giorno"], "YIE": item["yie_w_m2k"]}, "pdf": str(PDF_DIR / {"APE-1 Genova Via Lodi": "ape-1-genova.pdf", "APE-2 Sanluri scuola infanzia": "ape-2-sanluri.pdf", "APE-3 Tivoli unita 1": "ape-3-tivoli.pdf", "APE-3 Tivoli unita 2": "ape-3-tivoli.pdf", "APE-4 Trigno-Sinello San Salvo": "ape-4-trigno-sinello.pdf"}[item["id"]])})
     return rows
@@ -95,9 +95,8 @@ def run_cened_scale(csv_path: str | Path, limit: int | None = None) -> dict[str,
     cohorts = []
     for key, values in sorted(groups.items()):
         real = [v["real_ep_h"] for v in values]
-        motor = [v["motor_ep_h"] for v in values]
         control = [v["class_control"] for v in values]
-        cohorts.append({"cohort": key, "n": len(values), "real_class_distribution": dict(Counter(v["class_real"] for v in values)), "reference_control_distribution": dict(Counter(control)), "real_ep_h_median": round(statistics.median(real), 3), "motor_ep_h_median": round(statistics.median(motor), 3), "median_gap_percent": round((statistics.median(motor) - statistics.median(real)) / statistics.median(real) * 100, 2), "motor_class": "VER", "gap": "classe di controllo calcolata su EP_gl reale; riferimento U/rendimenti ancora VER"})
+        cohorts.append({"cohort": key, "n": len(values), "real_class_distribution": dict(Counter(v["class_real"] for v in values)), "reference_control_distribution": dict(Counter(control)), "real_ep_h_median": round(statistics.median(real), 3), "motor_ep_h_median": None, "median_gap_percent": None, "motor_class": "VER", "ep_assoluto_stato": "NON RICONCILIATO: input pubblici incompleti, F_w/serramenti e servizi mancanti", "gap": "classe di controllo calcolata su EP_gl reale; EP assoluto non calcolato. Riferimento DOCET/software regionale richiesto."})
     return {"source": "CENED+2 Regione Lombardia", "rows_read": rows_read, "rows_usable": rows_usable, "cohorts": cohorts, "note": "Dataset reale CENED; motore usa YIE e profilo climatico zonale proxy VER. Non è una validazione normativa finché non sono disponibili EP_rif e clima comunale ufficiali per riga."}
 
 
