@@ -108,3 +108,44 @@ def test_unknown_certified_masonry_is_explicit_ver_fallback():
     result = _u_for({"tipo": "parete", "muratura_certificata": "prodotto_non_catalogato"})
     assert result["U_W_m2K"] is None
     assert result["stato"] == "VER_FALLBACK_MURATURA_CERTIFICATA_MANCANTE"
+
+
+def test_junctions_use_external_psi_from_official_m6_dataset():
+    from ape.motore import _bridge_for
+
+    c1 = _bridge_for({"tipo": "C1", "lunghezza_m": 10})
+    assert c1["psi_W_mK"] == -0.05
+    assert c1["stato"] == "OK_M6"
+    assert c1["sistema_misura"] == "ESTERNE"
+    assert "conservativo" in c1["nota"]
+
+
+def test_explicit_psi_remains_ver_input():
+    from ape.motore import _bridge_for
+
+    result = _bridge_for({"psi_W_mK": 0.06, "lunghezza_m": 10})
+    assert result["psi_W_mK"] == 0.06
+    assert result["stato"] == "VER"
+
+
+def test_unknown_junction_is_explicit_ver_fallback():
+    from ape.motore import _bridge_for
+
+    result = _bridge_for({"tipo": "UNKNOWN", "lunghezza_m": 10})
+    assert result["psi_W_mK"] is None
+    assert result["stato"] == "VER_FALLBACK_PSI_GIUNZIONE_MANCANTE"
+
+
+def test_junction_h_is_sum_of_length_times_external_psi():
+    from ape.motore import calculate_ape
+
+    result = calculate_ape({
+        "comune": "Genova",
+        "superficie_utile_m2": 80,
+        "volume_m3": 240,
+        "involucro": [{"nome": "pareti", "area_m2": 100, "U_W_m2K": 0.8}],
+        "ponti_termici": [{"tipo": "C1", "lunghezza_m": 10}, {"tipo": "R1", "lunghezza_m": 2}],
+        "serramenti": [{"area_m2": 10, "f_w_esposizione": 0.9, "irraggiamento_kwh_m2": 200}],
+    })
+    assert result["bilancio"]["H_ponte_termico_W_K"] == 0.6
+    assert all(item["psi"]["stato"] == "OK_M6" for item in result["bilancio"]["ponti_termici_dettaglio"])

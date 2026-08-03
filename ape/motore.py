@@ -224,6 +224,46 @@ def _is_window_transmission_element(element: dict[str, Any]) -> bool:
     )
 
 
+def _bridge_for(element: dict[str, Any]) -> dict[str, Any]:
+    """Resolve a linear thermal bridge, preferring the versioned ISO dataset."""
+    if element.get("psi_W_mK") is not None:
+        return {
+            "psi_W_mK": float(element["psi_W_mK"]),
+            "stato": "VER",
+            "origine": "input progettista",
+            "sistema_misura": element.get("sistema_misura", "DA SPECIFICARE"),
+        }
+    tipo = element.get("tipo")
+    if tipo:
+        from ape.coefficienti import record
+
+        value, provenance = record("psi_ponti_termici.json", str(tipo))
+        if isinstance(value, dict) and value.get("psi_e_W_mK") is not None:
+            return {
+                "psi_W_mK": float(value["psi_e_W_mK"]),
+                "stato": value.get("stato", provenance.get("stato", "VER")),
+                "origine": "UNI EN ISO 14683 Annex C, psi_e",
+                "tipo": str(tipo),
+                "sistema_misura": "ESTERNE",
+                "provenienza": provenance,
+                "nota": "Default ISO 14683 conservativo: accuratezza 0-50% per eccesso; può sovrastimare il ponte.",
+            }
+        return {
+            "psi_W_mK": None,
+            "stato": "VER_FALLBACK_PSI_GIUNZIONE_MANCANTE",
+            "origine": "codice giunzione non presente nel dataset M6",
+            "tipo": str(tipo),
+            "sistema_misura": "ESTERNE",
+            "provenienza": provenance,
+        }
+    return {
+        "psi_W_mK": None,
+        "stato": "VER_FALLBACK_PSI_GIUNZIONE_MANCANTE",
+        "origine": "manca tipo giunzione o psi_W_mK esplicito",
+        "sistema_misura": "DA SPECIFICARE",
+    }
+
+
 def _class_from_reference(ep_gl_nren: float, ep_ref: float) -> dict[str, Any]:
     if ep_ref <= 0:
         raise ValueError("EP di riferimento deve essere positivo")
@@ -271,7 +311,24 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
             h = u["U_W_m2K"] * float(element["area_m2"]) * float(element.get("b_tr", 1.0))
             h_tr += h
             envelope_details.append({"nome": element["nome"], "area_m2": element["area_m2"], "U": u, "H_W_K": round(h, 3)})
-    h_ponte = sum(float(item.get("psi_W_mK", 0)) * float(item.get("lunghezza_m", 0)) for item in building.get("ponti_termici", []))
+    h_ponte = 0.0
+    bridge_input_incomplete = False
+    bridge_details = []
+    for item in building.get("ponti_termici", []):
+        psi = _bridge_for(item)
+        length = float(item.get("lunghezza_m", 0))
+        contribution = None if psi.get("psi_W_mK") is None else length * psi["psi_W_mK"]
+        if contribution is None:
+            bridge_input_incomplete = True
+            warnings.append({
+                "codice": "PSI_GIUNZIONE_MANCANTE",
+                "messaggio": f"Psi non disponibile per giunzione {psi.get('tipo')!r}; completare con fonte tecnica.",
+                "stato": "VER_AVVISO",
+                "provenienza": psi.get("provenienza"),
+            })
+        else:
+            h_ponte += contribution
+        bridge_details.append({"tipo": item.get("tipo"), "lunghezza_m": length, "psi": psi, "H_W_K": contribution})
     h_tr += h_ponte
     q_ve, ventilation_details = _ventilation_flow(building)
     h_ve = COEFFICIENTI["aria_Wh_m3K"]["value"] * q_ve * float(ventilation_details.get("fattore_perdite_ventilazione", 1.0))
@@ -317,20 +374,22 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     services = {"H": round(ep_h, 3), "W": round(float(building.get("EP_W_nren") or 0), 3), "C": round(float(building.get("EP_C_nren") or 0), 3), "V": round(float(building.get("EP_V_nren") or 0), 3), "ill": round(float(building.get("EP_ill_nren") or 0), 3)}
     ep_gl = round(sum(services.values()), 3)
     reference = calculate_reference_building(building, climate_data)
-    if solar_input_incomplete or envelope_input_incomplete:
+    if solar_input_incomplete or envelope_input_incomplete or bridge_input_incomplete:
         calculation_status = "EP_NON_CALCOLABILE_VER"
         reasons = []
         if solar_input_incomplete:
             reasons.append("manca F_w di esposizione da prospetto 20")
         if envelope_input_incomplete:
             reasons.append("manca U di uno o più elementi dell'involucro")
+        if bridge_input_incomplete:
+            reasons.append("manca psi di uno o più ponti termici")
         classification = {"classe": None, "stato": calculation_status, "motivo": "; ".join(reasons) + "; nessun dato mancante stimato in silenzio."}
         services["H"] = None
         ep_gl = None
     else:
         calculation_status = "BOZZA"
         classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
-    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "avvisi": warnings, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "giorni_stagione_riscaldamento": heating_days, "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
+    return {"cartiglio": CARTIGLIO, "stato": calculation_status, "avvisi": warnings, "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "ponti_termici_dettaglio": bridge_details, "H_ve_W_K": round(h_ve, 3), "giorni_stagione_riscaldamento": heating_days, "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": None if solar_input_incomplete or envelope_input_incomplete or bridge_input_incomplete else round(q_h_nd / area, 3), "EP_H_nren_kWh_m2_anno": None if solar_input_incomplete or envelope_input_incomplete or bridge_input_incomplete else round(ep_h, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
 
 
 def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | None, tolerance: float = 0.10) -> dict[str, Any]:

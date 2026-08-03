@@ -1,12 +1,423 @@
 {
-  "manifest": {
-    "fonte": "DA COMPLETARE DA COWORK",
-    "norma": "UNI EN ISO 14683",
-    "edizione": "2018",
-    "prospetto": "Appendice A",
-    "data_estrazione": null,
-    "stato": "VER_DA_COMPLETARE"
+ "manifest": {
+  "fonte": "UNI EN ISO 14683:2018 (ISO 14683:2017) Annex C Table C.2 - copia licenziata detenuta dal committente",
+  "norma": "UNI EN ISO 14683:2018",
+  "edizione": "2018",
+  "prospetto": "Annex C, Table C.2 (valori di default trasmittanza termica lineica ponti)",
+  "data_estrazione": "2026-08-03",
+  "estratto_da": "Cowork (lettura tabelle)",
+  "stato": "OK_M6",
+  "note": "Valori di DEFAULT: conservativi, accuratezza 0-50% PER ECCESSO (ISO 14683 6.4) - sovrastimano il ponte. Tre sistemi di misura: psi_e (dimensioni ESTERNE, il piu' comune), psi_oi, psi_i: usare coerentemente col sistema con cui sono misurate le aree. Contributo ponti H = somma(l_k * psi_k)."
+ },
+ "schema": {
+  "codice_giunzione": "{psi_e_W_mK, psi_oi_W_mK, psi_i_W_mK, categoria, stato}"
+ },
+ "valori": {
+  "R1": {
+   "psi_e_W_mK": 0.55,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
   },
-  "schema": "ponte_termico -> psi_W/mK",
-  "valori": {}
+  "R2": {
+   "psi_e_W_mK": 0.5,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R3": {
+   "psi_e_W_mK": 0.4,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R4": {
+   "psi_e_W_mK": 0.4,
+   "psi_oi_W_mK": 0.65,
+   "psi_i_W_mK": 0.65,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R5": {
+   "psi_e_W_mK": 0.6,
+   "psi_oi_W_mK": 0.8,
+   "psi_i_W_mK": 0.8,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R6": {
+   "psi_e_W_mK": 0.5,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.7,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R7": {
+   "psi_e_W_mK": 0.65,
+   "psi_oi_W_mK": 0.85,
+   "psi_i_W_mK": 0.85,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R8": {
+   "psi_e_W_mK": 0.45,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.7,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R9": {
+   "psi_e_W_mK": -0.05,
+   "psi_oi_W_mK": 0.15,
+   "psi_i_W_mK": 0.15,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R10": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.2,
+   "psi_i_W_mK": 0.2,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R11": {
+   "psi_e_W_mK": 0.05,
+   "psi_oi_W_mK": 0.25,
+   "psi_i_W_mK": 0.25,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "R12": {
+   "psi_e_W_mK": 0.15,
+   "psi_oi_W_mK": 0.4,
+   "psi_i_W_mK": 0.4,
+   "categoria": "copertura (roof-wall)",
+   "stato": "OK_M6"
+  },
+  "B1": {
+   "psi_e_W_mK": 0.95,
+   "psi_oi_W_mK": 0.95,
+   "psi_i_W_mK": 1.05,
+   "categoria": "balcone",
+   "stato": "OK_M6"
+  },
+  "B2": {
+   "psi_e_W_mK": 0.95,
+   "psi_oi_W_mK": 0.95,
+   "psi_i_W_mK": 1.05,
+   "categoria": "balcone",
+   "stato": "OK_M6"
+  },
+  "B3": {
+   "psi_e_W_mK": 0.9,
+   "psi_oi_W_mK": 0.9,
+   "psi_i_W_mK": 1.0,
+   "categoria": "balcone",
+   "stato": "OK_M6"
+  },
+  "B4": {
+   "psi_e_W_mK": 0.7,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.8,
+   "categoria": "balcone",
+   "stato": "OK_M6"
+  },
+  "C1": {
+   "psi_e_W_mK": -0.05,
+   "psi_oi_W_mK": 0.15,
+   "psi_i_W_mK": 0.15,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C2": {
+   "psi_e_W_mK": -0.1,
+   "psi_oi_W_mK": 0.1,
+   "psi_i_W_mK": 0.1,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C3": {
+   "psi_e_W_mK": -0.2,
+   "psi_oi_W_mK": 0.05,
+   "psi_i_W_mK": 0.05,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C4": {
+   "psi_e_W_mK": -0.15,
+   "psi_oi_W_mK": 0.1,
+   "psi_i_W_mK": 0.1,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C5": {
+   "psi_e_W_mK": 0.05,
+   "psi_oi_W_mK": -0.15,
+   "psi_i_W_mK": -0.15,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C6": {
+   "psi_e_W_mK": 0.15,
+   "psi_oi_W_mK": -0.1,
+   "psi_i_W_mK": -0.1,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C7": {
+   "psi_e_W_mK": 0.15,
+   "psi_oi_W_mK": -0.05,
+   "psi_i_W_mK": 0.05,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "C8": {
+   "psi_e_W_mK": 0.1,
+   "psi_oi_W_mK": -0.1,
+   "psi_i_W_mK": -0.1,
+   "categoria": "angolo (corner)",
+   "stato": "OK_M6"
+  },
+  "IF1": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.0,
+   "psi_i_W_mK": 0.1,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF2": {
+   "psi_e_W_mK": 0.95,
+   "psi_oi_W_mK": 0.95,
+   "psi_i_W_mK": 1.05,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF3": {
+   "psi_e_W_mK": 0.9,
+   "psi_oi_W_mK": 0.9,
+   "psi_i_W_mK": 1.0,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF4": {
+   "psi_e_W_mK": 0.7,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.8,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF5": {
+   "psi_e_W_mK": 0.6,
+   "psi_oi_W_mK": 0.6,
+   "psi_i_W_mK": 0.65,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF6": {
+   "psi_e_W_mK": 0.9,
+   "psi_oi_W_mK": 0.9,
+   "psi_i_W_mK": 1.0,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF7": {
+   "psi_e_W_mK": 0.7,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.8,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IF8": {
+   "psi_e_W_mK": 0.45,
+   "psi_oi_W_mK": 0.45,
+   "psi_i_W_mK": 0.6,
+   "categoria": "solaio intermedio",
+   "stato": "OK_M6"
+  },
+  "IW1": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.0,
+   "psi_i_W_mK": 0.1,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "IW2": {
+   "psi_e_W_mK": 0.95,
+   "psi_oi_W_mK": 0.95,
+   "psi_i_W_mK": 1.05,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "IW3": {
+   "psi_e_W_mK": 0.9,
+   "psi_oi_W_mK": 0.9,
+   "psi_i_W_mK": 1.0,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "IW4": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.0,
+   "psi_i_W_mK": 0.1,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "IW5": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.0,
+   "psi_i_W_mK": 0.1,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "IW6": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.0,
+   "psi_i_W_mK": 0.1,
+   "categoria": "parete interna",
+   "stato": "OK_M6"
+  },
+  "GF1": {
+   "psi_e_W_mK": 0.65,
+   "psi_oi_W_mK": 0.8,
+   "psi_i_W_mK": 0.8,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF2": {
+   "psi_e_W_mK": 0.6,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF3": {
+   "psi_e_W_mK": 0.55,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.7,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF4": {
+   "psi_e_W_mK": 0.5,
+   "psi_oi_W_mK": 0.65,
+   "psi_i_W_mK": 0.65,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF5": {
+   "psi_e_W_mK": 0.6,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF6": {
+   "psi_e_W_mK": 0.45,
+   "psi_oi_W_mK": 0.6,
+   "psi_i_W_mK": 0.6,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF7": {
+   "psi_e_W_mK": -0.05,
+   "psi_oi_W_mK": 0.1,
+   "psi_i_W_mK": 0.1,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF8": {
+   "psi_e_W_mK": 0.05,
+   "psi_oi_W_mK": 0.2,
+   "psi_i_W_mK": 0.2,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF9": {
+   "psi_e_W_mK": 0.75,
+   "psi_oi_W_mK": 0.95,
+   "psi_i_W_mK": 0.95,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF10": {
+   "psi_e_W_mK": 0.65,
+   "psi_oi_W_mK": 0.85,
+   "psi_i_W_mK": 0.85,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF11": {
+   "psi_e_W_mK": 0.55,
+   "psi_oi_W_mK": 0.75,
+   "psi_i_W_mK": 0.75,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF12": {
+   "psi_e_W_mK": 0.5,
+   "psi_oi_W_mK": 0.7,
+   "psi_i_W_mK": 0.7,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF13": {
+   "psi_e_W_mK": 0.6,
+   "psi_oi_W_mK": 0.8,
+   "psi_i_W_mK": 0.8,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF14": {
+   "psi_e_W_mK": 0.45,
+   "psi_oi_W_mK": 0.65,
+   "psi_i_W_mK": 0.65,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF15": {
+   "psi_e_W_mK": -0.1,
+   "psi_oi_W_mK": 0.1,
+   "psi_i_W_mK": 0.1,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "GF16": {
+   "psi_e_W_mK": 0.0,
+   "psi_oi_W_mK": 0.2,
+   "psi_i_W_mK": 0.2,
+   "categoria": "solaio controterra / su vespaio",
+   "stato": "OK_M6"
+  },
+  "P1": {
+   "psi_e_W_mK": 1.3,
+   "psi_oi_W_mK": 1.3,
+   "psi_i_W_mK": 1.3,
+   "categoria": "pilastro",
+   "stato": "OK_M6"
+  },
+  "P2": {
+   "psi_e_W_mK": 1.2,
+   "psi_oi_W_mK": 1.2,
+   "psi_i_W_mK": 1.2,
+   "categoria": "pilastro",
+   "stato": "OK_M6"
+  },
+  "P3": {
+   "psi_e_W_mK": 1.15,
+   "psi_oi_W_mK": 1.15,
+   "psi_i_W_mK": 1.15,
+   "categoria": "pilastro",
+   "stato": "OK_M6"
+  },
+  "P4": {
+   "psi_e_W_mK": 0.9,
+   "psi_oi_W_mK": 0.9,
+   "psi_i_W_mK": 0.9,
+   "categoria": "pilastro",
+   "stato": "OK_M6"
+  }
+ }
 }
