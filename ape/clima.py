@@ -1,9 +1,4 @@
-"""Profilo climatico per comune.
-
-Il registro locale contiene solo profili dimostrativi. I valori climatici sono
-marcati VER da fonte secondaria e devono essere sostituiti/controllati sul
-dataset DPR 412 + UNI 10349 prima di un APE firmato.
-"""
+"""Profilo climatico per comune con dataset M6 UNI 10349 e fallback VER."""
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
@@ -33,7 +28,14 @@ _GENOVA = ClimateProfile("Genova", "GE", "D", 1435, (8.5, 9.0, 11.0, 13.5, 17.0,
 _MILANO = ClimateProfile("Milano", "MI", "E", 2404, (1.5, 4.0, 8.0, 12.5, 17.0, 21.0, 24.0, 23.5, 19.5, 13.5, 7.0, 2.5), 1250.0)
 _ROMA = ClimateProfile("Roma", "RM", "D", 1415, (8.0, 9.0, 11.5, 14.5, 18.0, 22.0, 25.0, 25.0, 21.5, 17.0, 12.0, 9.0), 1500.0)
 
-_COMUNE_PROVINCIA = {"genova": "GE", "milano": "MI", "roma": "RM"}
+_COMUNE_PROVINCIA = {
+    "genova": "GE",
+    "milano": "MI",
+    "roma": "RM",
+    "tivoli": "RM",
+    "san salvo": "CH",
+    "sanluri": "VS",
+}
 
 
 def _key(value: str) -> str:
@@ -45,6 +47,10 @@ def lookup_climate(comune: str, *, registry: dict[str, ClimateProfile] | None = 
     normalized = _key(comune)
     if normalized in profiles:
         fallback = profiles[normalized]
+    elif normalized in _COMUNE_PROVINCIA:
+        # Per il comune non capoluogo il record termico arriva dalla provincia;
+        # zona/GG restano da completare dal dato legale della pratica.
+        fallback = ClimateProfile(comune, _COMUNE_PROVINCIA[normalized], "VER", 0, tuple(0.0 for _ in range(12)), 0.0)
     else:
         return ClimateProfile(
             comune=comune,

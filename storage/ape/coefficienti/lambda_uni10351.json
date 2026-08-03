@@ -1,12 +1,20 @@
 {
   "manifest": {
-    "fonte": "DA COMPLETARE DA COWORK",
-    "norma": "UNI 10351:2021; UNI 10355 per laterizio forato",
+    "fonte": "UNI 10351:2021 - copia licenziata detenuta dal committente",
+    "norma": "UNI 10351:2021",
     "edizione": "2021",
-    "prospetto": "archivio storico materiali",
-    "data_estrazione": null,
-    "stato": "VER_DA_COMPLETARE"
+    "prospetto": "Appendice A (archivio storico dei dati) + prospetti materiali isolanti",
+    "data_estrazione": "2026-08-03",
+    "estratto_da": "Cowork (pdfplumber)",
+    "stato": "OK_M6",
+    "note": "Solo materiali con valore ufficiale certo dalla 10351. ESCLUSI (restano fallback VER nella libreria motore): calcestruzzo denso strutturale -> UNI EN ISO 10456; laterizio_forato -> UNI 10355/EN 1745; lana_roccia, legno, vetro -> non estratti qui. UNI 10351 e una PROCEDURA di scelta: il lambda di progetto puo variare per grado/densita/umidita."
   },
-  "schema": "materiale -> lambda_W/mK",
-  "valori": {}
+  "schema": { "materiale": "{lambda_W_mK, descrizione, densita_kg_m3, fonte, stato}" },
+  "valori": {
+    "intonaco": { "lambda_W_mK": 0.70, "descrizione": "Intonaco di calce e gesso", "densita_kg_m3": 1400, "fonte": "UNI 10351:2021 archivio storico", "stato": "OK_M6" },
+    "malta": { "lambda_W_mK": 0.90, "descrizione": "Malta di calce o di calce e cemento", "densita_kg_m3": 1800, "fonte": "UNI 10351:2021 archivio storico", "stato": "OK_M6" },
+    "cartongesso": { "lambda_W_mK": 0.21, "descrizione": "Cartongesso in lastre", "densita_kg_m3": 900, "fonte": "UNI 10351:2021 archivio storico", "stato": "OK_M6" },
+    "eps": { "lambda_W_mK": 0.036, "descrizione": "Polistirene espanso sinterizzato EPS (densita 16-18 kg/m3)", "nota_grado": "0.037 per 14-16 kg/m3; 0.035 per 18-22; confermare il grado per prodotto", "fonte": "UNI 10351:2021 archivio storico (UNI EN 13163)", "stato": "OK_M6" },
+    "xps": { "lambda_W_mK": 0.035, "descrizione": "Polistirene espanso estruso XPS a celle chiuse", "fonte": "UNI 10351:2021 archivio storico (UNI EN 13164)", "stato": "OK_M6" }
+  }
 }

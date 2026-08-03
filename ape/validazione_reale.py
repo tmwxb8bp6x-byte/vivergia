@@ -22,8 +22,15 @@ PDF_DIR = ROOT / "storage" / "ape" / "validation" / "pdfs"
 
 
 def _climate(comune: str, zona: str, gradi_giorno: int) -> ClimateProfile:
-    base = lookup_climate("Genova")
-    return replace(base, comune=comune, provincia="VER", zona_climatica=zona, gradi_giorno=gradi_giorno, fonte="DPR 412/1993 + fonte comunale secondaria", stato="VER")
+    base = lookup_climate(comune)
+    return replace(
+        base,
+        comune=comune,
+        zona_climatica=zona,
+        gradi_giorno=gradi_giorno,
+        fonte=f"UNI 10349-1:2016 temperature provincia {base.provincia}; gradi-giorno DPR 412/1993",
+        stato="OK_M6" if base.stato == "OK_M6" else "VER",
+    )
 
 
 def _case(item: dict[str, Any]) -> dict[str, Any]:

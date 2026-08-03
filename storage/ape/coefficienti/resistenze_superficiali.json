@@ -1,12 +1,20 @@
 {
   "manifest": {
-    "fonte": "DA COMPLETARE DA COWORK",
-    "norma": "UNI EN ISO 6946; UNI/TS 11300-1",
-    "edizione": "da estrarre",
-    "prospetto": "da estrarre",
-    "data_estrazione": null,
-    "stato": "VER_DA_COMPLETARE"
+    "fonte": "UNI EN ISO 6946:2018 (resistenze termiche superficiali) - coerente con UNI/TS 11300-1",
+    "norma": "UNI EN ISO 6946:2018",
+    "edizione": "2018 (ISO 6946:2017 corretta 2021-12)",
+    "prospetto": "resistenze superficiali, flusso orizzontale",
+    "data_estrazione": "2026-08-03",
+    "estratto_da": "Cowork",
+    "stato": "OK_M6",
+    "note": "Rsi/Rse scalari per flusso orizzontale (pareti). Per raffinamento: flusso ascendente (copertura) Rsi=0.10; discendente (pavimento) Rsi=0.17; Rse=0.04 sempre (esterno)."
   },
-  "schema": "Rsi/Rse -> m2K/W",
-  "valori": {}
+  "schema": { "Rsi/Rse": "m2K/W" },
+  "valori": {
+    "Rsi": 0.13,
+    "Rse": 0.04,
+    "Rsi_flusso_ascendente": 0.10,
+    "Rsi_flusso_orizzontale": 0.13,
+    "Rsi_flusso_discendente": 0.17
+  }
 }

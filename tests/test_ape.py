@@ -8,7 +8,7 @@ from ape.motore import calculate_ape, validate_against_docet
 def test_iso_6946_u_from_layers():
     result = stratigraphy_u([{"material": "eps", "spessore_mm": 100}])
     assert 0.33 < result["U_W_m2K"] < 0.36
-    assert result["stato"] == "VER"
+    assert result["stato"] in {"VER", "OK_M6"}
 
 
 def test_ape_demo_has_full_chain_and_cartiglio():
