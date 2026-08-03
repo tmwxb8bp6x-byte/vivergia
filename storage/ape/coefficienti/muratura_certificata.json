@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "fonte": "Relazioni di calcolo certificate dei produttori (UNI EN 1745), copie detenute dal committente",
+    "tipo": "libreria murature certificate (articoli di catalogo, valori per prodotto specifico)",
+    "data_estrazione": "2026-08-03",
+    "estratto_da": "Cowork (lettura relazione)",
+    "stato": "OK_CERTIFICATO",
+    "note": "Valori termici certificati da laboratorio accreditato per il PRODOTTO SPECIFICO. Non generici: usare solo per il prodotto indicato. Il valore certificato prevale sulla libreria generica. Estendibile con altre relazioni."
+  },
+  "schema": { "codice_prodotto": "{produttore, descrizione, spessore_mm, lambda_eq_secco_W_mK, R_muratura_m2K_W, U_con_intonaco_W_m2K, condizioni, fonte, norma, stato}" },
+  "valori": {
+    "medico_thermoblocco_300_portante": {
+      "produttore": "MEDICO S.r.l. (Monopoli, BA)",
+      "descrizione": "THERMO-BLOCCO 300x250x330, 6 fori, PORTANTE, calcestruzzo + EPS",
+      "spessore_mm": 300,
+      "lambda_eq_secco_W_mK": 0.105,
+      "R_elemento_secco_m2K_W": 2.86,
+      "R_muratura_m2K_W": 2.79,
+      "U_con_intonaco_W_m2K": 0.336,
+      "condizioni": "R/U in condizioni Ib (umidita' equilibrio 23C/50% UR); intonaco 10 mm/lato; Rsi 0.13 Rse 0.04",
+      "fonte": "Istituto Giordano S.p.A. - Relazione di calcolo n. 258555 del 08/09/2009 (metodo FEM)",
+      "norma": "UNI EN 1745:2005 + UNI EN ISO 10456:2008 + UNI EN ISO 6946:2007",
+      "stato": "OK_CERTIFICATO"
+    }
+  }
+}

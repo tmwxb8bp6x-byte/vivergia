@@ -141,6 +141,55 @@ def _u_for(element: dict[str, Any]) -> dict[str, Any]:
     # Un valore inserito nella pratica prevale sul catalogo M6 e resta VER.
     if element.get("U_W_m2K") is not None:
         return {"U_W_m2K": float(element["U_W_m2K"]), "stato": "VER", "origine": "input termotecnico"}
+    prodotto = element.get("muratura_certificata")
+    if prodotto:
+        from ape.coefficienti import record
+
+        value, provenance = record("muratura_certificata.json", str(prodotto))
+        if isinstance(value, dict):
+            fonte = value.get("fonte", "relazione certificata del produttore")
+            stato = value.get("stato", provenance.get("stato", "VER"))
+            use_direct_u = str(element.get("muratura_certificata_modalita", "R_MURATURA")).upper() in {
+                "U_CON_INTONACO",
+                "U_DIRETTA",
+            }
+            if use_direct_u and value.get("U_con_intonaco_W_m2K") is not None:
+                return {
+                    "U_W_m2K": float(value["U_con_intonaco_W_m2K"]),
+                    "R_muratura_m2K_W": value.get("R_muratura_m2K_W"),
+                    "stato": stato,
+                    "origine": fonte,
+                    "muratura_certificata": str(prodotto),
+                    "modalita": "U_CON_INTONACO",
+                    "provenienza": provenance,
+                }
+            if value.get("R_muratura_m2K_W") is not None:
+                rsi, rsi_source = record("resistenze_superficiali.json", "Rsi")
+                rse, rse_source = record("resistenze_superficiali.json", "Rse")
+                rsi_value = float(rsi if rsi is not None else 0.13)
+                rse_value = float(rse if rse is not None else 0.04)
+                resistance = float(value["R_muratura_m2K_W"]) + rsi_value + rse_value
+                return {
+                    "U_W_m2K": round(1 / resistance, 4),
+                    "R_tot_m2K_W": round(resistance, 6),
+                    "R_muratura_m2K_W": float(value["R_muratura_m2K_W"]),
+                    "Rsi_m2K_W": rsi_value,
+                    "Rse_m2K_W": rse_value,
+                    "stato": stato,
+                    "origine": fonte,
+                    "muratura_certificata": str(prodotto),
+                    "modalita": "R_MURATURA_PLUS_RSI_RSE",
+                    "provenienza": provenance,
+                    "rsi_provenienza": rsi_source,
+                    "rse_provenienza": rse_source,
+                }
+        return {
+            "U_W_m2K": None,
+            "stato": "VER_FALLBACK_MURATURA_CERTIFICATA_MANCANTE",
+            "origine": "codice prodotto non presente nel dataset certificato",
+            "muratura_certificata": str(prodotto),
+            "provenienza": provenance,
+        }
     tipo = element.get("tipo_serramento")
     if tipo:
         from ape.coefficienti import record

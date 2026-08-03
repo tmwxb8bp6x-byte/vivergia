@@ -76,3 +76,35 @@ def test_unknown_window_type_is_explicit_ver_fallback():
     result = _u_for({"tipo": "serramento", "tipo_serramento": "tipo_non_catalogato"})
     assert result["U_W_m2K"] is None
     assert result["stato"] == "VER_FALLBACK_U_SERRAMENTO_MANCANTE"
+
+
+def test_certified_masonry_uses_product_resistance_and_provenance():
+    from ape.motore import _u_for
+
+    result = _u_for({"tipo": "parete", "muratura_certificata": "medico_thermoblocco_300_portante"})
+    assert result["R_muratura_m2K_W"] == 2.79
+    assert result["U_W_m2K"] == 0.3378
+    assert result["stato"] == "OK_CERTIFICATO"
+    assert "Istituto Giordano" in result["origine"]
+    assert result["provenienza"]["stato"] == "OK_CERTIFICATO"
+
+
+def test_certified_masonry_can_use_direct_u_with_intonaco():
+    from ape.motore import _u_for
+
+    result = _u_for({
+        "tipo": "parete",
+        "muratura_certificata": "medico_thermoblocco_300_portante",
+        "muratura_certificata_modalita": "U_CON_INTONACO",
+    })
+    assert result["U_W_m2K"] == 0.336
+    assert result["modalita"] == "U_CON_INTONACO"
+    assert result["stato"] == "OK_CERTIFICATO"
+
+
+def test_unknown_certified_masonry_is_explicit_ver_fallback():
+    from ape.motore import _u_for
+
+    result = _u_for({"tipo": "parete", "muratura_certificata": "prodotto_non_catalogato"})
+    assert result["U_W_m2K"] is None
+    assert result["stato"] == "VER_FALLBACK_MURATURA_CERTIFICATA_MANCANTE"
