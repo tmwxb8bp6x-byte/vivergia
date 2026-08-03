@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .clima import lookup_climate
+from .clima import lookup_climate, seasonal_irradiation
 from .materiali import stratigraphy_u
 from .riferimento import calculate_reference_building
 
@@ -339,6 +339,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     q_internal, internal_details = _internal_gains_kwh(building, area, heating_days)
     q_solar = 0.0
     solar_details = []
+    solar_data_incomplete = False
     for window in building.get("serramenti", []):
         area_w = float(window.get("area_m2", 0))
         g_gl = float(window.get("g_gl_n", window.get("g_gl", 0.65)))
@@ -348,22 +349,25 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         f_sh = float(window.get("f_sh", 1.0))
         irradiation = window.get("irraggiamento_kwh_m2")
         irradiation_period = window.get("irraggiamento_periodo", "STAGIONE_RISCALDAMENTO" if irradiation is not None else None)
+        irradiation_provenance = {"stato": "VER", "origine": "input termotecnico"} if irradiation is not None else None
         if irradiation is None:
             orientation = str(window.get("orientamento", "S")).upper()
-            irradiation = (building.get("I_sol_kwh_m2_by_orientation") or {}).get(orientation)
+            official = seasonal_irradiation(str(building["comune"]), orientation, climate=climate)
+            irradiation = official.get("irraggiamento_kwh_m2")
+            irradiation_provenance = official
             if irradiation is not None:
-                irradiation_period = "STAGIONE_RISCALDAMENTO_INPUT_MAP"
+                irradiation_period = "STAGIONE_RISCALDAMENTO_UNI10349_APP_C"
         if irradiation is None:
-            annual_irradiation = climate.irraggiamento_annuo_kwh_m2 if hasattr(climate, "irraggiamento_annuo_kwh_m2") else climate_data["irraggiamento_annuo_kwh_m2"]
-            irradiation = annual_irradiation * heating_days / 365
-            irradiation_period = "STAGIONE_RISCALDAMENTO_STIMA_DA_ANNUO"
-        contribution = area_w * g_gl * f_frame * f_w * f_sh * float(irradiation) if f_w is not None else 0.0
+            solar_data_incomplete = True
+            irradiation_period = "STAGIONE_RISCALDAMENTO_NON_DISPONIBILE"
+        contribution = area_w * g_gl * f_frame * f_w * f_sh * float(irradiation) if f_w is not None and irradiation is not None else 0.0
         q_solar += contribution
-        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": float(irradiation), "I_sol_periodo": irradiation_period, "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39"})
+        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": None if irradiation is None else float(irradiation), "I_sol_periodo": irradiation_period, "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "irraggiamento_provenienza": irradiation_provenance, "citazione": "UNI 10349-1:2016 App.C; stagione DPR 412/1993"})
     q_gn = q_internal + q_solar
     eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
     q_h_nd = max(0.0, q_h_ht - eta * q_gn)
     solar_input_incomplete = not building.get("serramenti") or any(item["f_w_esposizione"] is None for item in solar_details)
+    solar_input_incomplete = solar_input_incomplete or solar_data_incomplete
     eff = building.get("rendimenti", {})
     eta_h = float(eff.get("generazione", 0.92)) * float(eff.get("regolazione", 0.98)) * float(eff.get("emissione", 0.95)) * float(eff.get("distribuzione", 0.95))
     if eta_h <= 0:
@@ -378,7 +382,10 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
         calculation_status = "EP_NON_CALCOLABILE_VER"
         reasons = []
         if solar_input_incomplete:
-            reasons.append("manca F_w di esposizione da prospetto 20")
+            if any(item["f_w_esposizione"] is None for item in solar_details):
+                reasons.append("manca F_w di esposizione da prospetto 20")
+            if solar_data_incomplete:
+                reasons.append("manca irraggiamento M6 per provincia/orientamento")
         if envelope_input_incomplete:
             reasons.append("manca U di uno o più elementi dell'involucro")
         if bridge_input_incomplete:

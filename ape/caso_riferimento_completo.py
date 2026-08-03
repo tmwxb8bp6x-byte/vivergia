@@ -40,10 +40,10 @@ def build_reference_building() -> dict[str, Any]:
             {"nome": "serramenti doppio vetro", "tipo": "serramento", "tipo_serramento": "doppio_bassoemissivo", "area_m2": 18.0},
         ],
         "serramenti": [
-            {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 100.0},
-            {"nome": "finestre Est", "orientamento": "E", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 210.0},
-            {"nome": "finestre Sud", "orientamento": "S", "area_m2": 7.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 330.0},
-            {"nome": "finestre Ovest", "orientamento": "W", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85, "irraggiamento_kwh_m2": 210.0},
+            {"nome": "finestre Nord", "orientamento": "N", "area_m2": 3.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85},
+            {"nome": "finestre Est", "orientamento": "E", "area_m2": 4.0, "g_gl_n": 0.67, "f_frame": 0.8, "f_w_esposizione": f_w, "f_sh": 0.85},
+            {"nome": "finestre Sud", "orientamento": "S", "area_m2": 7.0, "g_gl_n": 0.67, "f_w_esposizione": f_w, "f_sh": 0.85},
+            {"nome": "finestre Ovest", "orientamento": "O", "area_m2": 4.0, "g_gl_n": 0.67, "f_w_esposizione": f_w, "f_sh": 0.85},
         ],
         "ponti_termici": [
             {"nome": "ponti termici involucro", "psi_W_mK": 0.06, "lunghezza_m": 110.0},

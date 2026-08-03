@@ -7,6 +7,16 @@ import unicodedata
 from .coefficienti import record
 
 
+STAGIONE_IRRAGGIAMENTO_FRAZIONI = {
+    "A": {12: 1, 1: 1, 2: 1, 3: 0.484},
+    "B": {12: 1, 1: 1, 2: 1, 3: 1},
+    "C": {11: 0.533, 12: 1, 1: 1, 2: 1, 3: 1},
+    "D": {11: 1, 12: 1, 1: 1, 2: 1, 3: 1, 4: 0.5},
+    "E": {10: 0.548, 11: 1, 12: 1, 1: 1, 2: 1, 3: 1, 4: 0.5},
+    "F": {month: 1 for month in range(1, 13)},
+}
+
+
 @dataclass(frozen=True)
 class ClimateProfile:
     comune: str
@@ -83,3 +93,48 @@ def lookup_climate(comune: str, *, registry: dict[str, ClimateProfile] | None = 
         media_annua_c=official.get("media_annua_C"),
         gradiente_d=official.get("gradiente_d"),
     )
+
+
+def seasonal_irradiation(comune: str, orientamento: str, *, climate: ClimateProfile | dict[str, object] | None = None) -> dict[str, object]:
+    """Somma l'irradiamento M6 App.C sui mesi della stagione DPR 412."""
+    orientation = str(orientamento or "").upper()
+    if orientation not in {"N", "E", "S", "O"}:
+        return {"irraggiamento_kwh_m2": None, "stato": "VER_FALLBACK_ORIENTAMENTO_MANCANTE", "orientamento": orientation}
+    profile = climate or lookup_climate(comune)
+    climate_data = profile.as_dict() if hasattr(profile, "as_dict") else profile
+    province = str(climate_data.get("provincia", "VER"))
+    zone = str(climate_data.get("zona_climatica", "VER")).upper()
+    fractions = STAGIONE_IRRAGGIAMENTO_FRAZIONI.get(zone)
+    values, source = record("irraggiamento_uni10349-1.json", province)
+    if not isinstance(values, dict) or orientation not in values or not fractions:
+        return {
+            "irraggiamento_kwh_m2": None,
+            "stato": "VER_FALLBACK_IRRAGGIAMENTO_M6_MANCANTE",
+            "comune": comune,
+            "provincia": province,
+            "orientamento": orientation,
+            "zona_climatica": zone,
+            "provenienza": source,
+        }
+    monthly = values[orientation]
+    if not isinstance(monthly, list) or len(monthly) != 12:
+        return {
+            "irraggiamento_kwh_m2": None,
+            "stato": "VER_FALLBACK_IRRAGGIAMENTO_M6_NON_VALIDO",
+            "comune": comune,
+            "provincia": province,
+            "orientamento": orientation,
+            "zona_climatica": zone,
+            "provenienza": source,
+        }
+    total = sum(float(monthly[month - 1]) * fraction for month, fraction in fractions.items())
+    return {
+        "irraggiamento_kwh_m2": round(total, 3),
+        "stato": source.get("stato", "VER"),
+        "comune": comune,
+        "provincia": province,
+        "orientamento": orientation,
+        "zona_climatica": zone,
+        "mesi_frazioni": fractions,
+        "provenienza": source,
+    }

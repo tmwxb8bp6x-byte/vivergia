@@ -10,9 +10,9 @@ def test_complete_reference_exercises_absolute_ep_and_class():
     assert 0 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 300
     assert result["bilancio"]["EP_H_nren_kWh_m2_anno"] is not None
     assert result["classe"]["classe"] in {"A4", "A3", "A2", "A1", "B", "C", "D", "E", "F", "G"}
-    assert 20 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 30
-    assert result["EP_gl_nren_kWh_m2_anno"] == 60.243
-    assert result["classe"]["classe"] == "B"
+    assert 15 < result["bilancio"]["EP_H_nd_kWh_m2_anno"] < 25
+    assert result["EP_gl_nren_kWh_m2_anno"] == 54.976
+    assert result["classe"]["classe"] == "A1"
     assert result["avvisi"] == []
 
 
@@ -134,6 +134,41 @@ def test_unknown_junction_is_explicit_ver_fallback():
     result = _bridge_for({"tipo": "UNKNOWN", "lunghezza_m": 10})
     assert result["psi_W_mK"] is None
     assert result["stato"] == "VER_FALLBACK_PSI_GIUNZIONE_MANCANTE"
+
+
+def test_official_seasonal_irradiation_uses_province_and_zone():
+    from ape.clima import seasonal_irradiation
+
+    south = seasonal_irradiation("Genova", "S")
+    east = seasonal_irradiation("Genova", "E")
+    north = seasonal_irradiation("Genova", "N")
+    assert south["irraggiamento_kwh_m2"] == 439.15
+    assert east["irraggiamento_kwh_m2"] == 259.35
+    assert north["irraggiamento_kwh_m2"] == 108.25
+    assert south["stato"] == east["stato"] == north["stato"] == "OK_M6"
+
+
+def test_explicit_irradiation_is_ver_input():
+    from ape.motore import calculate_ape
+
+    result = calculate_ape({
+        "comune": "Genova",
+        "superficie_utile_m2": 80,
+        "volume_m3": 240,
+        "involucro": [{"nome": "pareti", "area_m2": 100, "U_W_m2K": 0.8}],
+        "serramenti": [{"orientamento": "S", "area_m2": 10, "f_w_esposizione": 0.9, "irraggiamento_kwh_m2": 123.0}],
+    })
+    detail = result["bilancio"]["Q_sol_dettaglio"][0]
+    assert detail["I_sol_kWh_m2"] == 123.0
+    assert detail["irraggiamento_provenienza"]["stato"] == "VER"
+
+
+def test_missing_irradiation_province_is_explicit_ver_fallback():
+    from ape.clima import seasonal_irradiation
+
+    result = seasonal_irradiation("Comune non mappato", "S")
+    assert result["irraggiamento_kwh_m2"] is None
+    assert result["stato"].startswith("VER_FALLBACK")
 
 
 def test_junction_h_is_sum_of_length_times_external_psi():
