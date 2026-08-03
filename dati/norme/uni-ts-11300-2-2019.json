@@ -1,0 +1,33 @@
+{
+  "norma": "UNI/TS 11300-2",
+  "anno": 2019,
+  "versione_dato": "2019",
+  "fonte": "UNI/TS 11300-2:2019, copia licenziata detenuta dal committente; ACS residenziale da 11300-2:2014/DM 26/06/2015",
+  "data_ingest": "2026-08-03",
+  "coefficienti": {
+    "emissione": {
+      "radiatori_parete_esterno_isolato": {"fino_a_4m": [0.98, 0.97, 0.95], "oltre_4m": [0.98, 0.97, 0.95], "citazione": "prospetti 17-18, pagg. 21-22"},
+      "pannelli_pavimento": {"fino_a_4m": [0.99, 0.98, 0.97], "oltre_4m": [0.99, 0.98, 0.97], "citazione": "prospetti 17-18, pagg. 21-22"},
+      "ventilconvettori": {"fino_a_4m": [0.96, 0.95, 0.94], "oltre_4m": [0.96, 0.95, 0.94], "citazione": "prospetti 17-18, pagg. 21-22"}
+    },
+    "regolazione": {
+      "climatica": [1.0, 0.98, 0.94],
+      "zona_on_off_a_pid": [0.93, 0.99],
+      "singolo_ambiente_climatica_max": 0.995,
+      "citazione": "prospetto 20, pag. 24"
+    },
+    "distribuzione": {"temperature_riferimento_C": "80/60", "correzioni_temperatura": {"70/55": 0.92, "55/45": 0.77}, "citazione": "prospetti 21-24, pagg. 29-33"},
+    "generazione": {
+      "caldaia_atmosferica_B": 0.90,
+      "caldaia_stagna_C": 0.93,
+      "caldaia_soffiata": 0.90,
+      "condensazione_delta_T_fumi_inferiore_12": 1.04,
+      "condensazione_delta_T_fumi_12_24": 1.01,
+      "condensazione_delta_T_fumi_superiore_24": 0.99,
+      "aria_calda_diretta": [0.90, 0.93, 1.00],
+      "correzioni": "F1-F7",
+      "citazione": "prospetti 25-29, pagg. 35-36"
+    }
+  },
+  "stato": "VER_FONTE_VERSIONATA_DA_RISCONTRARE_SU_EDIZIONE_LICENZIATA"
+}

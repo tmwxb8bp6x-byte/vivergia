@@ -1,0 +1,46 @@
+{
+  "norma": "UNI/TS 11300-1",
+  "anno": 2014,
+  "versione_dato": "2014",
+  "fonte": "UNI/TS 11300-1:2014, copia licenziata detenuta dal committente",
+  "data_ingest": "2026-08-03",
+  "coefficienti": {
+    "apporti_interni_residenziale": {
+      "fino_a_m2": {"soglia": 120, "formula": "7.987*Af - 0.0353*Af^2", "unita": "W", "citazione": "eq. 48, §13.1.1, pag. 34"},
+      "oltre_m2": {"valore": 450, "unita": "W", "citazione": "eq. 48, §13.1.1, pag. 34"}
+    },
+    "apporti_interni_non_residenziale": {
+      "uffici": {"valore": 6, "unita": "W/m2", "citazione": "prospetto E.3, pag. 63"},
+      "scuole": {"valore": 4, "unita": "W/m2", "citazione": "prospetto E.3, pag. 63"}
+    },
+    "fattore_utilizzazione_apporti": {"a_H_0": 1, "tau_H_0_h": 15, "citazione": "§15.1.1, eq. 56, pag. 43"},
+    "setpoint": {"riscaldamento_C": 20, "raffrescamento_C": 26, "umidita_relativa": 0.5, "citazione": "§8.1, pagg. 19-20"},
+    "durata_stagione_riscaldamento_giorni": {"A": 105, "B": 121, "C": 137, "D": 166, "E": 183, "F": 200, "citazione": "prospetto 6, pag. 21"},
+    "b_tr": {
+      "parete_una_est": 0.4,
+      "pareti_almeno_due_senza_serramento": 0.5,
+      "pareti_almeno_due_con_serramento": 0.6,
+      "tre_pareti": 0.8,
+      "interrato_senza_finitura": 0.5,
+      "interrato_con_finitura": 0.8,
+      "sottotetto_molto_ventilato": 1.0,
+      "sottotetto_non_isolato": 0.9,
+      "sottotetto_isolato": 0.7,
+      "controterra": 0.45,
+      "soletta_su_vespaio": 0.8,
+      "citazione": "prospetto 7, pag. 24"
+    },
+    "solari": {
+      "frazione_vetrata_telaio": {"valore": 0.8, "citazione": "§14.3.2, pag. 39"},
+      "fattore_esposizione_F_w": {"stato": "VER_DA_LEGGERE_DAL_PROSPETTO_PER_ORIENTAMENTO", "citazione": "prospetto 20, pag. 39"},
+      "g_gl_n_fallback": {"singolo": 0.85, "doppio": 0.75, "basso_emissivo": 0.67, "triplo": 0.70, "triplo_basso_emissivo": 0.50, "citazione": "prospetto B.5"},
+      "F_sh_ob": "F_hor * min(F_ov, F_fin)",
+      "citazione_F_sh_ob": "§14.3.2, pag. 39"
+    },
+    "ventilazione": {
+      "minimo_ricambi_ora": 0.5,
+      "naturale": {"bassa_permeabilita": 0.5, "media_permeabilita": "0.6-0.7", "alta_permeabilita": "0.9-1.2"},
+      "citazione": "prospetti 12-13, pag. 32"
+    }
+  }
+}

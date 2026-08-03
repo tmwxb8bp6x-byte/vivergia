@@ -1,0 +1,194 @@
+"""Calcolo preliminare APE su metodo pubblico DM 26/06/2015 + 11300.
+
+Non sostituisce un software certificato o la firma del termotecnico. I
+coefficienti semplificati sono sempre esposti con stato VER.
+"""
+from __future__ import annotations
+
+from math import exp, log
+import json
+from pathlib import Path
+from typing import Any
+
+from .clima import lookup_climate
+from .materiali import stratigraphy_u
+from .riferimento import calculate_reference_building
+
+
+CARTIGLIO = "bozza DA VALIDARE TERMOTECNICO - il software non firma"
+
+
+def _load_coefficients() -> dict[str, Any]:
+    root = Path(__file__).resolve().parents[1] / "dati" / "norme"
+    part1 = json.loads((root / "uni-ts-11300-1-2014.json").read_text(encoding="utf-8"))
+    part2 = json.loads((root / "uni-ts-11300-2-2019.json").read_text(encoding="utf-8"))
+    return {
+        "versioni": {"11300-1": part1["versione_dato"], "11300-2": part2["versione_dato"]},
+        "aria_Wh_m3K": {"value": 0.34, "stato": "VER", "fonte": "UNI/TS 11300-1:2014; proprieta' aria umida, valore codificato"},
+        "eta_utilizzazione_apporti": {"value": 1, "tau_H_0_h": 15, "stato": "VER_FONTE_UNI_TS", "citazione": "UNI/TS 11300-1:2014, §15.1.1, eq. 56, pag. 43"},
+        "apporti_interni": part1["coefficienti"]["apporti_interni_residenziale"],
+        "apporti_interni_non_residenziale": part1["coefficienti"]["apporti_interni_non_residenziale"],
+        "f_w": {"telaio": part1["coefficienti"]["solari"]["frazione_vetrata_telaio"], "esposizione": part1["coefficienti"]["solari"]["fattore_esposizione_F_w"]},
+        "f_sh": {"formula": part1["coefficienti"]["solari"]["F_sh_ob"], "stato": "VER_FONTE_UNI_TS", "citazione": part1["coefficienti"]["solari"]["citazione_F_sh_ob"]},
+        "ventilazione": part1["coefficienti"]["ventilazione"],
+        "parte_2": part2["coefficienti"],
+        "fP_nren": {"gas": {"value": 0.70, "stato": "VER_DA_RISCONTRARE_M6"}, "elettricita": {"value": 1.95, "stato": "VER_DA_RISCONTRARE_M6"}},
+    }
+
+
+COEFFICIENTI = _load_coefficients()
+
+
+def _internal_gains_kwh(building: dict[str, Any], area: float) -> tuple[float, dict[str, Any]]:
+    if building.get("apporti_interni_w") is not None:
+        watts = float(building["apporti_interni_w"])
+        hours = float(building.get("apporti_interni_ore_anno", 8760))
+        return watts * hours / 1000, {"metodo": "potenza specifica/input", "Phi_int_W": watts, "ore_anno": hours, "stato": "VER"}
+    if building.get("apporti_interni_kwh") is not None:
+        return float(building["apporti_interni_kwh"]), {"metodo": "input aggregato", "stato": "VER"}
+    destination = str(building.get("destinazione", "")).lower()
+    if "scuol" in destination:
+        watts = 4.0 * area
+        citation = "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"
+        method = "UNI/TS 11300-1 E.3 scuola"
+    elif "uffici" in destination or "ufficio" in destination:
+        watts = 6.0 * area
+        citation = "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"
+        method = "UNI/TS 11300-1 E.3 uffici"
+    elif "residen" in destination or not destination:
+        if area <= 120:
+            watts = 7.987 * area - 0.0353 * area**2
+        else:
+            watts = 450.0
+        citation = "UNI/TS 11300-1:2014, eq. 48, §13.1.1, pag. 34"
+        method = "UNI/TS 11300-1 E.1 residenziale"
+    else:
+        return 0.0, {"metodo": "profilo non mappato", "stato": "VER_PROFILO_APPORTI_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto E.3, pag. 63"}
+    return watts * 8760 / 1000, {"metodo": method, "Phi_int_W": round(watts, 3), "ore_anno": 8760, "stato": "VER_FONTE_UNI_TS", "citazione": citation}
+
+
+def _ventilation_flow(building: dict[str, Any]) -> tuple[float, dict[str, Any]]:
+    volume = float(building.get("volume_m3") or 0)
+    explicit = building.get("portata_ventilazione_m3_h")
+    if explicit is None or volume <= 0:
+        return float(explicit or 0), {"stato": "VER", "metodo": "portata esplicita"}
+    requested_n = float(building.get("ricambi_ora", float(explicit) / volume))
+    min_n = 0.5
+    effective_n = max(requested_n, min_n)
+    return effective_n * volume, {"ricambi_ora_input": requested_n, "ricambi_ora_applicati": effective_n, "portata_m3_h": effective_n * volume, "minimo_applicato": requested_n < min_n, "stato": "VER_FONTE_UNI_TS", "citazione": "UNI/TS 11300-1:2014, prospetti 12-13, pag. 32"}
+
+
+def _utilization_factor(q_gn: float, q_h_ht: float, h_total: float, building: dict[str, Any]) -> tuple[float, dict[str, Any]]:
+    tau_h0 = float(building.get("tau_H_0_h", 15.0))
+    a_h0 = float(building.get("a_H_0", 1.0))
+    if h_total <= 0:
+        return 1.0, {"gamma": 0.0, "tau_h": None, "a": a_h0, "stato": "VER"}
+    capacity = building.get("capacita_termica_Wh_K")
+    if capacity is None:
+        capacity = area_capacity = float(building.get("capacita_termica_Wh_m2K", 100.0)) * float(building["superficie_utile_m2"])
+        capacity_source = "stima massa edilizia per superficie - VER"
+    else:
+        capacity_source = "input termotecnico"
+    tau_h = float(capacity) / h_total
+    a = a_h0 + tau_h / tau_h0
+    gamma = q_gn / q_h_ht if q_h_ht > 0 else 0.0
+    if abs(gamma - 1.0) < 1e-12:
+        eta = a / (a + 1.0)
+    elif gamma <= 0:
+        eta = 1.0
+    elif gamma > 1.0:
+        # Forma equivalente per gamma > 1; evita overflow nei casi CENED
+        # con tau molto grande e apporti aggregati di default.
+        log_gamma = log(gamma)
+        log_den = (a + 1.0) * log_gamma
+        eta = 1.0 / gamma if log_den > 700 else (exp(a * log_gamma) - 1.0) / (exp(log_den) - 1.0)
+    else:
+        eta = (1.0 - gamma**a) / (1.0 - gamma**(a + 1.0))
+    return max(0.0, min(1.0, eta)), {"gamma": round(gamma, 6), "capacita_termica_Wh_K": round(float(capacity), 2), "tau_h": round(tau_h, 3), "a": round(a, 3), "a_H_0": a_h0, "tau_H_0_h": tau_h0, "capacita_fonte": capacity_source, "stato": "VER"}
+
+
+def _u_for(element: dict[str, Any]) -> dict[str, Any]:
+    if element.get("U_W_m2K") is not None:
+        return {"U_W_m2K": float(element["U_W_m2K"]), "stato": "VER", "origine": "input termotecnico"}
+    return stratigraphy_u(element["stratigrafia"])
+
+
+def _class_from_reference(ep_gl_nren: float, ep_ref: float) -> dict[str, Any]:
+    if ep_ref <= 0:
+        raise ValueError("EP di riferimento deve essere positivo")
+    ratio = ep_gl_nren / ep_ref
+    bands = ((0.40, "A4"), (0.60, "A3"), (0.80, "A2"), (1.00, "A1"), (1.20, "B"), (1.50, "C"), (2.00, "D"), (2.60, "E"), (3.50, "F"))
+    classe = next((name for limit, name in bands if ratio <= limit), "G")
+    return {"classe": classe, "ep_ref_kwh_m2_anno": ep_ref, "rapporto": round(ratio, 4), "soglie_stato": "VER", "fonte": "DM 26/06/2015 App. A; verificare con software regionale"}
+
+
+def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
+    area = float(building["superficie_utile_m2"])
+    if area <= 0:
+        raise ValueError("superficie_utile_m2 deve essere positiva")
+    climate = building.get("clima") or lookup_climate(str(building["comune"]))
+    climate_data = climate.as_dict() if hasattr(climate, "as_dict") else climate
+    envelope = building["involucro"]
+    h_tr = 0.0
+    envelope_details = []
+    if building.get("yie_w_m2k") is not None:
+        yie = float(building["yie_w_m2k"])
+        h_tr = yie * area
+        envelope_details.append({"nome": "involucro aggregato YIE", "area_m2": area, "YIE_W_m2K": yie, "H_W_K": round(h_tr, 3), "stato": "VER", "note": "YIE reale APE; scomposizione U non pubblicata."})
+    else:
+        for element in envelope:
+            u = _u_for(element)
+            h = u["U_W_m2K"] * float(element["area_m2"]) * float(element.get("b_tr", 1.0))
+            h_tr += h
+            envelope_details.append({"nome": element["nome"], "area_m2": element["area_m2"], "U": u, "H_W_K": round(h, 3)})
+    h_ponte = sum(float(item.get("psi_W_mK", 0)) * float(item.get("lunghezza_m", 0)) for item in building.get("ponti_termici", []))
+    h_tr += h_ponte
+    q_ve, ventilation_details = _ventilation_flow(building)
+    h_ve = COEFFICIENTI["aria_Wh_m3K"]["value"] * q_ve
+    # I gradi-giorno incorporano gia' il Delta-T climatico: non si deve
+    # moltiplicare per (theta_int - theta_ext) ne' dividerli per 20 K.
+    q_h_ht = (h_tr + h_ve) * float(climate.gradi_giorno if hasattr(climate, "gradi_giorno") else climate_data["gradi_giorno"]) * 24 / 1000
+    q_internal, internal_details = _internal_gains_kwh(building, area)
+    q_solar = 0.0
+    solar_details = []
+    for window in building.get("serramenti", []):
+        area_w = float(window.get("area_m2", 0))
+        g_gl = float(window.get("g_gl_n", window.get("g_gl", 0.65)))
+        f_frame = float(window.get("f_frame", COEFFICIENTI["f_w"]["telaio"]["valore"]))
+        f_w_input = window.get("f_w_esposizione", window.get("f_w"))
+        f_w = float(f_w_input) if f_w_input is not None else None
+        f_sh = float(window.get("f_sh", 1.0))
+        irradiation = window.get("irraggiamento_kwh_m2")
+        if irradiation is None:
+            orientation = str(window.get("orientamento", "S")).upper()
+            irradiation = (building.get("I_sol_kwh_m2_by_orientation") or {}).get(orientation)
+        if irradiation is None:
+            irradiation = climate.irraggiamento_annuo_kwh_m2 if hasattr(climate, "irraggiamento_annuo_kwh_m2") else climate_data["irraggiamento_annuo_kwh_m2"]
+        contribution = area_w * g_gl * f_frame * f_w * f_sh * float(irradiation) if f_w is not None else 0.0
+        q_solar += contribution
+        solar_details.append({"orientamento": window.get("orientamento"), "area_m2": area_w, "I_sol_kWh_m2": float(irradiation), "g_gl_n": g_gl, "f_telaio": f_frame, "f_w_esposizione": f_w, "f_sh": f_sh, "Q_sol_kWh": round(contribution, 2), "stato": "VER_FONTE_UNI_TS" if f_w is not None else "VER_F_W_ESPOSIZIONE_MANCANTE", "citazione": "UNI/TS 11300-1:2014, prospetto 20, pag. 39"})
+    q_gn = q_internal + q_solar
+    eta, eta_details = _utilization_factor(q_gn, q_h_ht, h_tr + h_ve, building)
+    q_h_nd = max(0.0, q_h_ht - eta * q_gn)
+    eff = building.get("rendimenti", {})
+    eta_h = float(eff.get("generazione", 0.92)) * float(eff.get("regolazione", 0.98)) * float(eff.get("emissione", 0.95)) * float(eff.get("distribuzione", 0.95))
+    if eta_h <= 0:
+        raise ValueError("rendimenti impianto devono essere positivi")
+    vettore = str(building.get("vettore_riscaldamento", "gas")).lower()
+    fp = float(building.get("fP_nren", COEFFICIENTI["fP_nren"].get(vettore, COEFFICIENTI["fP_nren"]["gas"])["value"]))
+    ep_h = q_h_nd / eta_h * fp / area
+    services = {"H": round(ep_h, 3), "W": round(float(building.get("EP_W_nren") or 0), 3), "C": round(float(building.get("EP_C_nren") or 0), 3), "V": round(float(building.get("EP_V_nren") or 0), 3), "ill": round(float(building.get("EP_ill_nren") or 0), 3)}
+    ep_gl = round(sum(services.values()), 3)
+    reference = calculate_reference_building(building, climate_data)
+    classification = _class_from_reference(ep_gl, float(reference["EP_gl_nren_rif_kWh_m2_anno"]))
+    return {"cartiglio": CARTIGLIO, "stato": "BOZZA", "edificio": {"comune": building["comune"], "superficie_utile_m2": area}, "clima": climate_data, "involucro": envelope_details, "coefficienti": COEFFICIENTI, "bilancio": {"H_tr_W_K": round(h_tr, 3), "H_ponte_termico_W_K": round(h_ponte, 3), "H_ve_W_K": round(h_ve, 3), "ventilazione_dettaglio": ventilation_details, "Q_H_ht_kWh": round(q_h_ht, 2), "Q_int_kWh": round(q_internal, 2), "Q_int_dettaglio": internal_details, "Q_sol_kWh": round(q_solar, 2), "Q_sol_dettaglio": solar_details, "Q_gn_kWh": round(q_gn, 2), "eta_H_gn": round(eta, 6), "eta_H_gn_dettaglio": eta_details, "Q_H_nd_kWh": round(q_h_nd, 2), "EP_H_nd_kWh_m2_anno": round(q_h_nd / area, 3), "eta_generazione_regolazione_emissione_distribuzione": round(eta_h, 5)}, "servizi_EP_gl_nren": services, "EP_gl_nren_kWh_m2_anno": ep_gl, "edificio_riferimento": reference, "classe": classification, "validazione_docet": {"stato": "NON ESEGUITA", "motivo": "Serve export DOCET dello stesso edificio; nessun risultato DOCET inventato."}}
+
+
+def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | None, tolerance: float = 0.10) -> dict[str, Any]:
+    """Compare an imported DOCET result; does not fabricate a reference."""
+    if not reference or reference.get("EP_gl_nren_kWh_m2_anno") is None:
+        return {"stato": "NON ESEGUITA", "motivo": "Manca un export DOCET dello stesso edificio."}
+    actual = float(result["EP_gl_nren_kWh_m2_anno"])
+    expected = float(reference["EP_gl_nren_kWh_m2_anno"])
+    delta = abs(actual - expected) / expected if expected else None
+    return {"stato": "PASS" if delta is not None and delta <= tolerance else "FAIL", "valore_vivergia": actual, "valore_docet": expected, "scostamento": round(delta, 4) if delta is not None else None, "tolleranza": tolerance}
