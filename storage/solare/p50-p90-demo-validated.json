@@ -1,0 +1,296 @@
+{
+  "status": "stima P50/P90 DA VALIDARE, non riconciliata",
+  "module": {
+    "name": "Heliene_96M445",
+    "cec": {
+      "Technology": "Mono-c-Si",
+      "Bifacial": 0,
+      "STC": 447.568,
+      "PTC": 401.8,
+      "A_c": 2.52,
+      "Length": 1.943,
+      "Width": 1.297,
+      "N_s": 96,
+      "I_sc_ref": 9.4,
+      "V_oc_ref": 61.19,
+      "I_mp_ref": 8.8,
+      "V_mp_ref": 50.86,
+      "alpha_sc": 0.00517,
+      "beta_oc": -0.189689,
+      "T_NOCT": 47.3,
+      "a_ref": 2.548477,
+      "I_L_ref": 9.407991,
+      "I_o_ref": 3.450922e-10,
+      "R_s": 0.304075,
+      "R_sh_ref": 357.666412,
+      "Adjust": 16.928959,
+      "gamma_r": -0.433,
+      "BIPV": "N",
+      "Version": "SAM 2018.11.11 r2",
+      "Date": "1/3/2019"
+    },
+    "pmax_w": 447.568,
+    "voc_v": 61.19,
+    "isc_a": 9.4,
+    "vmp_v": 50.86,
+    "imp_a": 8.8,
+    "gamma_r_pct_c": -0.433,
+    "noct_c": 47.3,
+    "n_s": 96,
+    "dimensions_m": {
+      "length": 1.943,
+      "width": 1.297
+    },
+    "peso_kg": null,
+    "provenienza": {
+      "fonte_url": "https://github.com/pvlib/pvlib-python/tree/main/pvlib/data",
+      "atto": "CECMod bundled in pvlib",
+      "ambito": "CEC",
+      "versione": "0.15.2",
+      "stato": "OK"
+    },
+    "peso_stato": "VER PESO NON PUBBLICATO DA CEC"
+  },
+  "pvgis": {
+    "source": "https://re.jrc.ec.europa.eu/api/",
+    "years": [
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "period_note": "PVGIS accetta 2005-2023; 19 anni disponibili al momento dell’ingest."
+  },
+  "statistics": {
+    "years": {
+      "2005": 26618.192,
+      "2006": 26957.458,
+      "2007": 27821.853,
+      "2008": 25766.845,
+      "2009": 26531.972,
+      "2010": 25252.972,
+      "2011": 28062.961,
+      "2012": 27292.332,
+      "2013": 25957.053,
+      "2014": 25194.278,
+      "2015": 26701.197,
+      "2016": 26531.721,
+      "2017": 27358.485,
+      "2018": 26004.417,
+      "2019": 26630.907,
+      "2020": 26759.481,
+      "2021": 27116.642,
+      "2022": 27719.625,
+      "2023": 26931.926
+    },
+    "p50_kwh": 26701.197,
+    "p90_kwh": 24921.785,
+    "p90_lt_p50": true,
+    "uncertainty": {
+      "sigma_interannual": 0.030036,
+      "sigma_irradiance": 0.03,
+      "sigma_model": 0.03,
+      "sigma_combined_rss": 0.051983,
+      "formula": "P90=P50*(1-1.282*sigma_combinata)"
+    },
+    "status": "stima P50/P90 DA VALIDARE, non riconciliata",
+    "base_unshaded_p50_kwh": 27661.035,
+    "base_reconciliation": {
+      "status": "RICONCILIATA",
+      "reference_kwh": 28465.179,
+      "deviation": 0.02825,
+      "tolerance": 0.05
+    },
+    "reconciliation": {
+      "status": "DA_VALIDARE_FUORI_TOLLERANZA",
+      "reference_kwh": 28465.179,
+      "deviation": 0.06197,
+      "tolerance": 0.05,
+      "nota": "Il 6,20% deriva solo da assunzioni di perdita diverse da PVGIS PVcalc: circa 3,5% soiling+ohmico nel modello Vivergia contro il 14% di default PVcalc; la base non ombreggiata riconcilia al 2,83%. Non è un errore di modello e non abilita l'etichetta bancabile."
+    }
+  },
+  "unshaded_annual_kwh": {
+    "2005": 27577.65,
+    "2006": 27927.632,
+    "2007": 28823.178,
+    "2008": 26694.887,
+    "2009": 27485.727,
+    "2010": 26161.243,
+    "2011": 29072.473,
+    "2012": 28275.256,
+    "2013": 26890.462,
+    "2014": 26101.624,
+    "2015": 27661.035,
+    "2016": 27486.286,
+    "2017": 28343.224,
+    "2018": 26940.866,
+    "2019": 27591.858,
+    "2020": 27721.414,
+    "2021": 28091.908,
+    "2022": 28716.812,
+    "2023": 27901.466
+  },
+  "loss_tree": {
+    "2005": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 9.4e-05
+    },
+    "2006": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 4e-05
+    },
+    "2007": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 4.2e-05
+    },
+    "2008": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 6.7e-05
+    },
+    "2009": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 0.0
+    },
+    "2010": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 1.9e-05
+    },
+    "2011": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 2.5e-05
+    },
+    "2012": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 6.5e-05
+    },
+    "2013": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 1.2e-05
+    },
+    "2014": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 6.4e-05
+    },
+    "2015": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 0.0
+    },
+    "2016": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 3e-05
+    },
+    "2017": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 4.5e-05
+    },
+    "2018": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 6.2e-05
+    },
+    "2019": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 0.000132
+    },
+    "2020": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 0.0
+    },
+    "2021": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 1.8e-05
+    },
+    "2022": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 2.6e-05
+    },
+    "2023": {
+      "soiling": 0.02,
+      "ohmic_dc": 0.015,
+      "availability": 0.0,
+      "bifacial_gain": 0.0,
+      "shadow_mismatch": 5e-05
+    }
+  },
+  "cell_model": "PVMismatch",
+  "google_solar": {
+    "status": "VER_COPERTURA_DA_CONFERMARE",
+    "api_key_server_side": true
+  },
+  "note": "Nessuna etichetta bancabile senza riconciliazione PVGIS PVcalc o report PVsyst entro tolleranza.",
+  "pvgis_pvcalc_reference": {
+    "status": "OK",
+    "annual_kwh": 28465.179,
+    "year": 2019,
+    "peakpower_kwp": 17.90272,
+    "source": "https://re.jrc.ec.europa.eu/api/"
+  }
+}
