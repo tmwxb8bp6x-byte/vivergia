@@ -82,12 +82,30 @@ def _internal_gains_kwh(building: dict[str, Any], area: float, heating_days: int
 def _ventilation_flow(building: dict[str, Any]) -> tuple[float, dict[str, Any]]:
     volume = float(building.get("volume_m3") or 0)
     explicit = building.get("portata_ventilazione_m3_h")
-    if explicit is None or volume <= 0:
-        return float(explicit or 0), {"stato": "VER", "metodo": "portata esplicita"}
-    requested_n = float(building.get("ricambi_ora", float(explicit) / volume))
+    explicit_n = building.get("ricambi_ora")
+    ventilation_type = str(building.get("tipo_ventilazione", "naturale")).lower()
+    has_explicit_input = explicit is not None or explicit_n is not None
+    if volume <= 0:
+        return float(explicit or 0), {"stato": "VER", "metodo": "portata esplicita", "tipo": ventilation_type}
+    if explicit_n is not None:
+        requested_n = float(explicit_n)
+    elif explicit is not None:
+        requested_n = float(explicit) / volume
+    else:
+        requested_n = 0.5
+    # Il minimo tabellare vale solo per ventilazione naturale senza dato reale.
+    if has_explicit_input or "vmc" in ventilation_type or "meccan" in ventilation_type:
+        effective_n = requested_n
+        minimum_applied = False
+        method = "input reale esplicito"
+    else:
+        effective_n = max(requested_n, 0.5)
+        minimum_applied = requested_n < 0.5
+        method = "minimo UNI/TS per naturale senza input"
     min_n = 0.5
-    effective_n = max(requested_n, min_n)
-    return effective_n * volume, {"ricambi_ora_input": requested_n, "ricambi_ora_applicati": effective_n, "portata_m3_h": effective_n * volume, "minimo_applicato": requested_n < min_n, "stato": "VER_FONTE_UNI_TS", "citazione": "UNI/TS 11300-1:2014, prospetti 12-13, pag. 32"}
+    recovery = float(building.get("eta_vent", building.get("efficienza_recupero_ventilazione", 0.0)) or 0.0)
+    recovery = max(0.0, min(1.0, recovery))
+    return effective_n * volume, {"ricambi_ora_input": requested_n, "ricambi_ora_applicati": effective_n, "portata_m3_h": effective_n * volume, "minimo_applicato": minimum_applied, "tipo": ventilation_type, "eta_vent": recovery, "fattore_perdite_ventilazione": 1.0 - recovery, "metodo": method, "stato": "VER_FONTE_UNI_TS", "citazione": "UNI/TS 11300-1:2014, prospetti 12-13, pag. 32"}
 
 
 def _utilization_factor(q_gn: float, q_h_ht: float, h_total: float, building: dict[str, Any]) -> tuple[float, dict[str, Any]]:
@@ -156,7 +174,7 @@ def calculate_ape(building: dict[str, Any]) -> dict[str, Any]:
     h_ponte = sum(float(item.get("psi_W_mK", 0)) * float(item.get("lunghezza_m", 0)) for item in building.get("ponti_termici", []))
     h_tr += h_ponte
     q_ve, ventilation_details = _ventilation_flow(building)
-    h_ve = COEFFICIENTI["aria_Wh_m3K"]["value"] * q_ve
+    h_ve = COEFFICIENTI["aria_Wh_m3K"]["value"] * q_ve * float(ventilation_details.get("fattore_perdite_ventilazione", 1.0))
     # I gradi-giorno incorporano gia' il Delta-T climatico: non si deve
     # moltiplicare per (theta_int - theta_ext) ne' dividerli per 20 K.
     q_h_ht = (h_tr + h_ve) * float(climate.gradi_giorno if hasattr(climate, "gradi_giorno") else climate_data["gradi_giorno"]) * 24 / 1000
