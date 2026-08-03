@@ -232,7 +232,29 @@ def validate_against_docet(result: dict[str, Any], reference: dict[str, Any] | N
     """Compare an imported DOCET result; does not fabricate a reference."""
     if not reference or reference.get("EP_gl_nren_kWh_m2_anno") is None:
         return {"stato": "NON ESEGUITA", "motivo": "Manca un export DOCET dello stesso edificio."}
-    actual = float(result["EP_gl_nren_kWh_m2_anno"])
-    expected = float(reference["EP_gl_nren_kWh_m2_anno"])
-    delta = abs(actual - expected) / expected if expected else None
-    return {"stato": "PASS" if delta is not None and delta <= tolerance else "FAIL", "valore_vivergia": actual, "valore_docet": expected, "scostamento": round(delta, 4) if delta is not None else None, "tolleranza": tolerance}
+    actual_gl = float(result["EP_gl_nren_kWh_m2_anno"])
+    expected_gl = float(reference["EP_gl_nren_kWh_m2_anno"])
+    checks = {
+        "EP_gl_nren": {
+            "vivergia": actual_gl,
+            "docet": expected_gl,
+            "scostamento": abs(actual_gl - expected_gl) / expected_gl if expected_gl else None,
+        }
+    }
+    expected_h = reference.get("EP_H_nren_kWh_m2_anno", reference.get("EP_H"))
+    actual_h = result.get("bilancio", {}).get("EP_H_nren_kWh_m2_anno")
+    if expected_h is not None and actual_h is not None:
+        expected_h = float(expected_h)
+        actual_h = float(actual_h)
+        checks["EP_H"] = {
+            "vivergia": actual_h,
+            "docet": expected_h,
+            "scostamento": abs(actual_h - expected_h) / expected_h if expected_h else None,
+        }
+    expected_class = reference.get("classe")
+    actual_class = result.get("classe", {}).get("classe")
+    if expected_class is not None:
+        checks["classe"] = {"vivergia": actual_class, "docet": expected_class, "coincide": actual_class == expected_class}
+    numeric_ok = all(item.get("scostamento") is not None and item["scostamento"] <= tolerance for key, item in checks.items() if key != "classe")
+    class_ok = checks.get("classe", {}).get("coincide", True)
+    return {"stato": "PASS" if numeric_ok and class_ok else "FAIL", "checks": checks, "tolleranza": tolerance}
