@@ -13,6 +13,7 @@ def test_three_production_is_vendored_and_modules_are_addressable(tmp_path):
     html = (tmp_path / "modello-3d-three.html").read_text(encoding="utf-8")
     assert result["three_version"] == THREE_VERSION == "0.179.1"
     assert len(result["scene"]["modules"]) == 8
+    assert result["geometry_check"] == {"stato": "OK", "moduli": 8, "violazioni": []}
     assert "WebGLRenderer" in html
     assert "userData={moduleId" in html
     assert "<script src=" not in html

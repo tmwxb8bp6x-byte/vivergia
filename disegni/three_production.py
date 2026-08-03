@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import base64
+import math
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -27,33 +28,37 @@ def _production_html(scene: dict[str, Any], frames: list[dict[str, Any]]) -> str
     title = escape(STATO)
     app = r'''
 const THREE=await import('__MODULE_URL__');
-const {WebGLRenderer,Scene,Color,Fog,PerspectiveCamera,HemisphereLight,DirectionalLight,BoxGeometry,MeshStandardMaterial,Mesh,Group,DoubleSide,Raycaster,Vector2,Vector3,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap}=THREE;
+const {WebGLRenderer,Scene,Color,Fog,PerspectiveCamera,HemisphereLight,DirectionalLight,BoxGeometry,MeshStandardMaterial,Mesh,Group,Box3,DoubleSide,Raycaster,Vector2,Vector3,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap}=THREE;
 const DATA=__DATA__;
 const canvas=document.getElementById('view');
-const renderer=new WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+const renderer=new WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate=false;
 renderer.outputColorSpace=SRGBColorSpace; renderer.toneMapping=ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 const scene3d=new Scene(); scene3d.background=new Color(0x09131a); scene3d.fog=new Fog(0x09131a,80,180);
 const camera=new PerspectiveCamera(48,1,.1,300); let yaw=-.72,pitch=.62,distance=34,walking=false,drag=null;
 const target=new Vector3(0,0,2.5); camera.position.set(22,-22,18); camera.lookAt(target);
 const ambient=new HemisphereLight(0xc6e4ff,0x183323,1.5); scene3d.add(ambient);
-const sunLight=new DirectionalLight(0xfff1cf,2.4); sunLight.castShadow=true; sunLight.shadow.mapSize.set(2048,2048); sunLight.shadow.camera.left=-50;sunLight.shadow.camera.right=50;sunLight.shadow.camera.top=50;sunLight.shadow.camera.bottom=-50; sunLight.shadow.bias=-.0003; scene3d.add(sunLight); scene3d.add(sunLight.target);
+const sunLight=new DirectionalLight(0xfff1cf,2.4); sunLight.castShadow=true; sunLight.shadow.mapSize.set(1024,1024); sunLight.shadow.camera.left=-50;sunLight.shadow.camera.right=50;sunLight.shadow.camera.top=50;sunLight.shadow.camera.bottom=-50; sunLight.shadow.bias=-.0003; scene3d.add(sunLight); scene3d.add(sunLight.target);
 const ground=new Mesh(new BoxGeometry(64,.15,64),new MeshStandardMaterial({color:0x315c45,roughness:1}));ground.position.y=-.15;ground.receiveShadow=true;scene3d.add(ground);
-const R=DATA.scene.roof,w=R.width_m,l=R.length_m,h=DATA.scene.building.height_m;
-const building=new Mesh(new BoxGeometry(w,h,l),new MeshStandardMaterial({color:0x9b765c,roughness:.86}));building.position.set(0,h/2,0);building.castShadow=true;building.receiveShadow=true;scene3d.add(building);
-const roof=new Mesh(new BoxGeometry(w+.08,.16,l+.08),new MeshStandardMaterial({color:0x687b82,roughness:.9}));roof.position.set(0,h+.02,0);roof.rotation.z=-R.pitch_degrees*Math.PI/180;roof.receiveShadow=true;scene3d.add(roof);
-const moduleGroup=new Group(); moduleGroup.name='FV_MODULES_D4'; scene3d.add(moduleGroup); const moduleMeshes=[];
+const R=DATA.scene.roof,w=R.width_m,l=R.length_m,h=DATA.scene.building.height_m,pitchRad=R.pitch_degrees*Math.PI/180,azimuthRad=R.azimuth_degrees*Math.PI/180;
+const modelGroup=new Group(); modelGroup.name='FV_MODEL_D4'; modelGroup.rotation.y=azimuthRad; scene3d.add(modelGroup);
+const building=new Mesh(new BoxGeometry(w,h,l*Math.cos(pitchRad)),new MeshStandardMaterial({color:0x9b765c,roughness:.86}));building.position.set(0,h/2,l*Math.cos(pitchRad)/2);building.castShadow=true;building.receiveShadow=true;modelGroup.add(building);
+const roof=new Mesh(new BoxGeometry(w+.08,.16,l+.08),new MeshStandardMaterial({color:0x687b82,roughness:.9}));roof.position.set(0,h+Math.sin(pitchRad)*l/2,l*Math.cos(pitchRad)/2);roof.rotation.x=-pitchRad;roof.receiveShadow=true;modelGroup.add(roof);
+const moduleGroup=new Group(); moduleGroup.name='FV_MODULES_D4'; modelGroup.add(moduleGroup); const moduleMeshes=[];
 const moduleMaterial=new MeshStandardMaterial({color:0x1677a8,metalness:.2,roughness:.35,side:DoubleSide});
-DATA.scene.modules.forEach((m,index)=>{const mesh=new Mesh(new BoxGeometry(m.width_m,.055,m.length_m),moduleMaterial.clone());mesh.name=m.id;mesh.userData={moduleId:m.id,index,d4:true};mesh.position.set(m.center[0],m.center[2]+.07,m.center[1]);mesh.rotation.y=R.azimuth_degrees*Math.PI/180;mesh.rotation.z=-R.pitch_degrees*Math.PI/180;mesh.castShadow=true;mesh.receiveShadow=true;moduleGroup.add(mesh);moduleMeshes.push(mesh)});
+function d4ToLocal(m){const x=m.center[0]*Math.cos(azimuthRad)-m.center[1]*Math.sin(azimuthRad);const along=(m.center[0]*Math.sin(azimuthRad)+m.center[1]*Math.cos(azimuthRad))/Math.cos(pitchRad);return {x:x-w/2,y:h+Math.sin(pitchRad)*along+.07,z:Math.cos(pitchRad)*along}}
+DATA.scene.modules.forEach((m,index)=>{const mesh=new Mesh(new BoxGeometry(m.width_m,.055,m.length_m),moduleMaterial.clone());const local=d4ToLocal(m);mesh.name=m.id;mesh.userData={moduleId:m.id,index,d4:true};mesh.position.set(local.x,local.y,local.z);mesh.rotation.x=-pitchRad;mesh.castShadow=true;mesh.receiveShadow=true;moduleGroup.add(mesh);moduleMeshes.push(mesh)});
 const raycaster=new Raycaster(), pointer=new Vector2(); let selected=null, showShadows=true;
 function frameFor(month,hour){return DATA.frames.find(f=>f.date.slice(5,7)===String(month).padStart(2,'0')&&Math.abs(f.hour-hour)<.01)||DATA.frames[0]}
-function updateSun(){const month=+document.getElementById('month').value,hour=+document.getElementById('hour').value,F=frameFor(month,hour),sv=F.sun_vector;document.getElementById('monthOut').value=month;document.getElementById('hourOut').value=String(hour).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');document.getElementById('legend').textContent=`Sole 21/${String(month).padStart(2,'0')} · ${String(hour).padStart(2,'0')}:${String(Math.round(hour%1*60)).padStart(2,'0')} · az ${F.sun.azimuth_degrees.toFixed(1)}° · elev ${F.sun.elevation_degrees.toFixed(1)}° · ombra ${F.shadow_length_m.toFixed(1)} m · moduli ${moduleMeshes.length}`;sunLight.visible=showShadows&&F.sun.visible;if(F.sun.visible){sunLight.position.set(sv[0]*45,sv[2]*45,sv[1]*45);sunLight.target.position.set(0,0,0)};renderer.shadowMap.enabled=showShadows}
+function updateSun(){const month=+document.getElementById('month').value,hour=+document.getElementById('hour').value,F=frameFor(month,hour),sv=F.sun_vector;document.getElementById('monthOut').value=month;document.getElementById('hourOut').value=String(hour).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');document.getElementById('legend').textContent=`Sole 21/${String(month).padStart(2,'0')} · ${String(hour).padStart(2,'0')}:${String(Math.round(hour%1*60)).padStart(2,'0')} · az ${F.sun.azimuth_degrees.toFixed(1)}° · elev ${F.sun.elevation_degrees.toFixed(1)}° · ombra ${F.shadow_length_m.toFixed(1)} m · moduli ${moduleMeshes.length}`;sunLight.visible=showShadows&&F.sun.visible;if(F.sun.visible){sunLight.position.set(sv[0]*45,sv[2]*45,sv[1]*45);sunLight.target.position.set(0,0,0)};renderer.shadowMap.enabled=showShadows;renderer.shadowMap.needsUpdate=true}
 function resize(){const width=innerWidth,height=innerHeight;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}
-function orbit(){const e=Math.cos(pitch)*distance;camera.position.set(Math.cos(yaw)*e,Math.sin(yaw)*e,Math.sin(pitch)*distance+6);camera.lookAt(target)}
-function animate(now){requestAnimationFrame(animate);if(walking){camera.position.y+=0;camera.lookAt(new Vector3(camera.position.x+Math.cos(yaw),camera.position.y+Math.sin(yaw),camera.position.z))}renderer.render(scene3d,camera);document.getElementById('fps').textContent=Math.round(1000/Math.max(1,now-(animate.last||now)))+' FPS';animate.last=now}
-document.getElementById('month').oninput=updateSun;document.getElementById('hour').oninput=updateSun;document.getElementById('shadow').onclick=()=>{showShadows=!showShadows;document.getElementById('shadow').textContent='Ombre: '+(showShadows?'ON':'OFF');updateSun()};document.getElementById('walk').onclick=()=>{walking=!walking;document.getElementById('walk').textContent=walking?'Modalita orbit':'Modalita camminata';pitch=walking?.2:.62;distance=walking?16:34;orbit()};document.getElementById('reset').onclick=()=>{yaw=-.72;pitch=.62;distance=34;target.set(0,0,2.5);orbit()};
+function orbit(){const e=Math.cos(pitch)*distance;camera.position.set(Math.cos(yaw)*e,target.y+Math.sin(pitch)*distance,Math.sin(yaw)*e);camera.lookAt(target)}
+function fitToView(){const bounds=new Box3().setFromObject(modelGroup);const center=bounds.getCenter(new Vector3());const size=bounds.getSize(new Vector3());const maxDim=Math.max(size.x,size.y,size.z);target.copy(center);distance=maxDim/(2*Math.tan(camera.fov*Math.PI/360))*1.7;camera.near=Math.max(.05,distance/100);camera.far=Math.max(300,distance*8);camera.updateProjectionMatrix();yaw=-.72;pitch=.62;orbit()}
+function animate(now){requestAnimationFrame(animate);if(walking){camera.lookAt(new Vector3(camera.position.x+Math.cos(yaw),camera.position.y,camera.position.z+Math.sin(yaw)))}renderer.render(scene3d,camera);document.getElementById('fps').textContent=Math.round(1000/Math.max(1,now-(animate.last||now)))+' FPS';animate.last=now}
+document.getElementById('month').oninput=updateSun;document.getElementById('hour').oninput=updateSun;document.getElementById('shadow').onclick=()=>{showShadows=!showShadows;document.getElementById('shadow').textContent='Ombre: '+(showShadows?'ON':'OFF');updateSun()};document.getElementById('walk').onclick=()=>{walking=!walking;document.getElementById('walk').textContent=walking?'Modalita orbit':'Modalita camminata';pitch=walking?.2:.62;distance=walking?16:34;orbit()};document.getElementById('reset').onclick=()=>{walking=false;document.getElementById('walk').textContent='Modalita camminata';fitToView()};
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];orbit()});canvas.addEventListener('wheel',e=>{distance=Math.max(7,Math.min(100,distance+e.deltaY*.04));orbit()},{passive:true});canvas.addEventListener('pointerdown',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(moduleMeshes)[0];if(selected)selected.material.emissive?.setHex(0);if(hit){selected=hit.object;selected.material.emissive?.setHex(0x153d52);document.getElementById('selected').textContent='Modulo: '+selected.userData.moduleId}else document.getElementById('selected').textContent='Nessun modulo selezionato'});
-addEventListener('resize',()=>{resize();orbit()});resize();updateSun();orbit();requestAnimationFrame(animate);
+const query=new URLSearchParams(location.search);if(query.has('month'))document.getElementById('month').value=query.get('month');if(query.has('hour'))document.getElementById('hour').value=query.get('hour');addEventListener('resize',()=>{resize();orbit()});resize();updateSun();fitToView();requestAnimationFrame(animate);
 '''.replace('__DATA__', data).replace('__MODULE_URL__', module_url)
     return f'''<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
@@ -62,11 +67,30 @@ addEventListener('resize',()=>{resize();orbit()});resize();updateSun();orbit();r
 <script type="module">{app}</script></body></html>'''
 
 
+def validate_module_placement(scene: dict[str, Any]) -> dict[str, Any]:
+    """Verifica in coordinate D4 che ogni modulo resti dentro la falda."""
+    roof = scene["roof"]
+    pitch = math.radians(float(roof["pitch_degrees"]))
+    azimuth = math.radians(float(roof["azimuth_degrees"]))
+    cos_pitch = math.cos(pitch)
+    violations = []
+    for module in scene["modules"]:
+        cx, cy = float(module["center"][0]), float(module["center"][1])
+        local_x = cx * math.cos(azimuth) - cy * math.sin(azimuth)
+        along = (cx * math.sin(azimuth) + cy * math.cos(azimuth)) / cos_pitch
+        half_w = float(module["width_m"]) / 2
+        half_l = float(module["length_m"]) / 2
+        if local_x - half_w < -1e-6 or local_x + half_w > roof["width_m"] + 1e-6 or along - half_l < -1e-6 or along + half_l > roof["length_m"] + 1e-6:
+            violations.append(module["id"])
+    return {"stato": "OK" if not violations else "BLOCCATA", "moduli": len(scene["modules"]), "violazioni": violations}
+
+
 def build_three_production_demo(layout: dict[str, Any], output_dir: str | Path, latitude: float, longitude: float) -> dict[str, Any]:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     scene = build_scene(layout, latitude, longitude)
     scene.update({"status": STATO, "engine": f"Three.js {THREE_VERSION}", "synthetic_data": True, "module_addressable": True})
+    geometry_check = validate_module_placement(scene)
     frames = []
     for month in range(1, 13):
         for step in range(57):
@@ -76,8 +100,8 @@ def build_three_production_demo(layout: dict[str, Any], output_dir: str | Path, 
     samples = [next(frame for frame in frames if frame["date"] == date and frame["hour"] == hour) for date in ("2026-06-21", "2026-12-21") for hour in (9, 12, 15)]
     pngs = []
     for frame in samples[::2]:
-        path = out / f"three-frame-{frame['date']}-{int(frame['hour']):02d}.png"
+        path = out / f"three-preview-{frame['date']}-{int(frame['hour']):02d}.png"
         render_frame_png(scene, frame, path)
         pngs.append(str(path))
-    (out / "three-scene.json").write_text(json.dumps({"scene": scene, "frames": frames}, indent=2, ensure_ascii=False), encoding="utf-8")
-    return {"html": str(html_path), "png": pngs, "scene": scene, "frames": frames, "three_version": THREE_VERSION, "status": STATO}
+    (out / "three-scene.json").write_text(json.dumps({"scene": scene, "frames": frames, "geometry_check": geometry_check}, indent=2, ensure_ascii=False), encoding="utf-8")
+    return {"html": str(html_path), "png": pngs, "scene": scene, "frames": frames, "three_version": THREE_VERSION, "geometry_check": geometry_check, "status": STATO}
