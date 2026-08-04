@@ -1,0 +1,72 @@
+{
+  "manifest": {
+    "id": "definizioni_tecniche_uniformi_ret",
+    "titolo": "42 Definizioni Tecniche Uniformi (DTU) — Regolamento Edilizio Tipo, DPCM/Intesa 20 ottobre 2016, Allegato A",
+    "versione": "2026-08-04",
+    "fonte": "DPCM 20/10/2016 (Intesa Conferenza Unificata) Allegato A — elenco delle 42 definizioni uniformi. Raccolto da Cowork da fonti pubbliche (MIT + studio tecnico).",
+    "stato": "OK_DA_FONTE_UFFICIALE",
+    "cogenza": "Le definizioni uniformi sono COGENTI: prevalgono sui regolamenti edilizi comunali difformi (recepite da tutte e 6 le regioni target, vedi normative_regionali.json). Sono il 'dizionario condiviso delle misure' su cui poggiano i controlli dimensionali.",
+    "uso_motore": "Le DIMENSIONALI (flag dimensionale=true) sono i parametri che il motore calcola/verifica una volta e valgono per ogni comune; il comune aggiunge solo i suoi VALORI-LIMITE. La mappa_parametri collega le chiavi usate nel codice/ruleset alle DTU ufficiali.",
+    "nota_sigle": "Alcune sigle nell'Allegato A si ripetono nel testo (es. SC = superficie coperta e superficie complessiva); qui conta il NOME ufficiale, la sigla e' indicativa."
+  },
+
+  "definizioni": [
+    {"n": 1, "nome": "Superficie territoriale", "sigla": "ST", "dimensionale": false},
+    {"n": 2, "nome": "Superficie fondiaria", "sigla": "SF", "dimensionale": false},
+    {"n": 3, "nome": "Indice di edificabilità territoriale", "sigla": "IT", "dimensionale": true},
+    {"n": 4, "nome": "Indice di edificabilità fondiaria", "sigla": "IF", "dimensionale": true},
+    {"n": 5, "nome": "Carico urbanistico", "sigla": "CU", "dimensionale": false},
+    {"n": 6, "nome": "Dotazioni territoriali", "sigla": "DT", "dimensionale": false},
+    {"n": 7, "nome": "Sedime", "sigla": null, "dimensionale": true},
+    {"n": 8, "nome": "Superficie coperta", "sigla": "SC", "dimensionale": true},
+    {"n": 9, "nome": "Superficie permeabile", "sigla": "SP", "dimensionale": true},
+    {"n": 10, "nome": "Indice di permeabilità", "sigla": "IPT/IPF", "dimensionale": true},
+    {"n": 11, "nome": "Indice di copertura", "sigla": "IC", "dimensionale": true},
+    {"n": 12, "nome": "Superficie totale", "sigla": "ST", "dimensionale": true},
+    {"n": 13, "nome": "Superficie lorda", "sigla": "SL", "dimensionale": true, "alias_motore": ["slp", "sul", "superficie_lorda"]},
+    {"n": 14, "nome": "Superficie utile", "sigla": "SU", "dimensionale": true, "alias_motore": ["superficie_utile", "su"]},
+    {"n": 15, "nome": "Superficie accessoria", "sigla": "SA", "dimensionale": true},
+    {"n": 16, "nome": "Superficie complessiva", "sigla": "SC", "dimensionale": true},
+    {"n": 17, "nome": "Superficie calpestabile", "sigla": null, "dimensionale": true},
+    {"n": 18, "nome": "Sagoma", "sigla": null, "dimensionale": true},
+    {"n": 19, "nome": "Volume totale o volumetria complessiva", "sigla": "V", "dimensionale": true, "alias_motore": ["volume", "volumetria"]},
+    {"n": 20, "nome": "Piano fuori terra", "sigla": null, "dimensionale": false},
+    {"n": 21, "nome": "Piano seminterrato", "sigla": null, "dimensionale": false},
+    {"n": 22, "nome": "Piano interrato", "sigla": null, "dimensionale": false},
+    {"n": 23, "nome": "Sottotetto", "sigla": null, "dimensionale": false, "alias_motore": ["recupero_sottotetto"]},
+    {"n": 24, "nome": "Soppalco", "sigla": null, "dimensionale": false},
+    {"n": 25, "nome": "Numero dei piani", "sigla": null, "dimensionale": true},
+    {"n": 26, "nome": "Altezza lorda", "sigla": null, "dimensionale": true},
+    {"n": 27, "nome": "Altezza del fronte", "sigla": null, "dimensionale": true},
+    {"n": 28, "nome": "Altezza dell'edificio", "sigla": null, "dimensionale": true, "alias_motore": ["altezza_fabbricato", "altezza_edificio"]},
+    {"n": 29, "nome": "Altezza utile", "sigla": null, "dimensionale": true, "alias_motore": ["altezza_utile", "altezza_media"]},
+    {"n": 30, "nome": "Distanze", "sigla": null, "dimensionale": true, "alias_motore": ["distanza", "distanze"]},
+    {"n": 31, "nome": "Volume tecnico", "sigla": null, "dimensionale": false},
+    {"n": 32, "nome": "Edificio", "sigla": null, "dimensionale": false},
+    {"n": 33, "nome": "Edificio unifamiliare", "sigla": null, "dimensionale": false},
+    {"n": 34, "nome": "Pertinenza", "sigla": null, "dimensionale": false},
+    {"n": 35, "nome": "Balcone", "sigla": null, "dimensionale": false},
+    {"n": 36, "nome": "Ballatoio", "sigla": null, "dimensionale": false},
+    {"n": 37, "nome": "Loggia/Loggiato", "sigla": null, "dimensionale": false},
+    {"n": 38, "nome": "Pensilina", "sigla": null, "dimensionale": false},
+    {"n": 39, "nome": "Portico/Porticato", "sigla": null, "dimensionale": false},
+    {"n": 40, "nome": "Terrazza", "sigla": null, "dimensionale": false},
+    {"n": 41, "nome": "Tettoia", "sigla": null, "dimensionale": false},
+    {"n": 42, "nome": "Veranda", "sigla": null, "dimensionale": false}
+  ],
+
+  "mappa_parametri": {
+    "descrizione": "Collega le chiavi parametro usate nel codice/ruleset comunale alla DTU ufficiale. Serve al motore per parlare la stessa lingua di ogni comune (base condivisa), lasciando al comune solo il VALORE-LIMITE.",
+    "voci": {
+      "slp_progetto_mq": {"dtu_n": 13, "dtu_nome": "Superficie lorda"},
+      "slp_esistente_mq": {"dtu_n": 13, "dtu_nome": "Superficie lorda"},
+      "superficie_utile_m2": {"dtu_n": 14, "dtu_nome": "Superficie utile"},
+      "altezza_fabbricato": {"dtu_n": 28, "dtu_nome": "Altezza dell'edificio"},
+      "altezza_media": {"dtu_n": 29, "dtu_nome": "Altezza utile"},
+      "distanza": {"dtu_n": 30, "dtu_nome": "Distanze"},
+      "volume": {"dtu_n": 19, "dtu_nome": "Volume totale"},
+      "superficie_coperta": {"dtu_n": 8, "dtu_nome": "Superficie coperta"},
+      "recupero_sottotetto": {"dtu_n": 23, "dtu_nome": "Sottotetto"}
+    }
+  }
+}
