@@ -1,0 +1,135 @@
+{
+  "manifest": {
+    "id": "geodati_regionali",
+    "titolo": "Connettori geodati regionali + nazionali (WMS/WFS/WCS) - 6 regioni / 12 citta target",
+    "versione": "2026-08-04",
+    "fonte": "Endpoint ufficiali dei geoportali regionali; VIVERGIA-DATI-GEODATI-DSM-REGIONI.md e verifiche Cowork",
+    "stato": "OK_DA_ENDPOINT_VERIFICATI",
+    "metodo": "M1 nessun dato inventato; M6 dato versionato con provenienza. Stato per endpoint esplicito.",
+    "architettura": {
+      "principio": "Catasto nazionale AdE; territorio, vincoli e urbanistica regionali; regole comunali nel ruleset comunale.",
+      "conseguenza": "Il connettore alimenta il motore territoriale e non sostituisce le regole comunali.",
+      "verdetto_ipotesi_loris": "Le sei regioni espongono geodati OGC; le regole comunali restano uno strato separato."
+    },
+    "citta_coperte": {
+      "piemonte": ["Torino", "Alessandria"],
+      "liguria": ["Genova", "Savona"],
+      "lombardia": ["Milano", "Bergamo", "Brescia"],
+      "veneto": ["Verona", "Vicenza", "Padova"],
+      "toscana": ["Firenze"],
+      "lazio": ["Roma"]
+    },
+    "nota_layer": "I nomi dei layer si scoprono a runtime via GetCapabilities."
+  },
+  "nazionali": {
+    "catasto_agenzia_entrate": {
+      "nome": "Agenzia delle Entrate - Cartografia catastale INSPIRE",
+      "tipo": "WMS pubblico nazionale",
+      "wms": "https://wms.cartografia.agenziaentrate.gov.it/inspire/wms/ows01.php",
+      "layer_chiave": ["CP.CadastralParcel", "CP.CadastralZoning"],
+      "crs": ["EPSG:6706", "EPSG:4258"],
+      "limite": "La cartografia e pubblica; intestatari, rendita e classamento richiedono SISTER/SPID del professionista.",
+      "stato": "IN_USO_MOTORE"
+    },
+    "pcn_mase_lidar_ortofoto": {
+      "nome": "Geoportale Nazionale MASE / PCN - LiDAR e ortofoto",
+      "tipo": "WMS",
+      "wms_lidar_pattern": "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_<REGIONE>.map&service=wms&request=getCapabilities&version=1.3.0",
+      "ortofoto_nazionale": "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=wms&request=getCapabilities&version=1.3.0",
+      "uso": "Fallback DSM/LiDAR dove manca il DSM regionale.",
+      "stato": "VERIFICATO_REPO",
+      "avviso": "Gli endpoint possono respingere client automatizzati: usare User-Agent browser-like o dato offline."
+    },
+    "geocoding": {
+      "nome": "Nominatim / OSM",
+      "wms": "https://nominatim.openstreetmap.org/search",
+      "uso": "Indirizzo -> coordinate di riferimento, non confine catastale.",
+      "stato": "IN_USO_MOTORE"
+    }
+  },
+  "connettori": {
+    "piemonte": {
+      "regione": "Piemonte", "citta_target": ["Torino", "Alessandria"],
+      "geoportale": "https://www.geoportale.piemonte.it/",
+      "tecnologia": "MapProxy/WMS + ArcGIS MapServer + CSI PRGC",
+      "wms_ctr_ortofoto": "https://geomap.reteunitaria.piemonte.it/mapproxy/service",
+      "vincoli_paesaggistici_ppr": "https://webgis.arpa.piemonte.it/server/services/pianificazione/PPR_Tavola_P2_webmap_WMS/MapServer/WMSServer",
+      "urbanistica_prgc": "https://opengis.csi.it/ws/cmtogis/cmto-01/cmtowmsniger/wms_mosaico_prgc",
+      "dsm_lidar": "DSM ICE 5 m, download dal Geoportale Piemonte",
+      "crs": ["EPSG:3003", "EPSG:4326", "EPSG:3857"],
+      "temi_attesi": ["BDTRE/CTR", "ortofoto ICE", "PPR", "PRGC", "DSM 5m"],
+      "piattaforma_pratiche": {"nome": "MUDE Open", "tipo": "SOAP per fruitori esterni", "stato": "DA_RECUPERARE"},
+      "stato": "IN_USO_MOTORE"
+    },
+    "liguria": {
+      "regione": "Liguria", "citta_target": ["Genova", "Savona"],
+      "geoportale": "https://geoportal.regione.liguria.it/",
+      "tecnologia": "GeoServer workspace per mappa",
+      "wms": "https://geoservizi.regione.liguria.it/geoserver/M56/wms?service=WMS&request=GetCapabilities",
+      "wms_pattern": "https://geoservizi.regione.liguria.it/geoserver/M<codice>/wms?version=1.3.0&request=GetCapabilities",
+      "dsm_lidar": "DTM 5 m e LiDAR 2009-11; DSM FIRST/LAST dove disponibile",
+      "crs": ["EPSG:3003", "EPSG:32632"],
+      "temi_attesi": ["CTR", "ortofoto", "vincoli", "DTM/DSM"],
+      "piattaforma_pratiche": {"nome": "-", "stato": "DA_MAPPARE"},
+      "stato": "VERIFICATO_REPO"
+    },
+    "lombardia": {
+      "regione": "Lombardia", "citta_target": ["Milano", "Bergamo", "Brescia"],
+      "geoportale": "https://www.geoportale.regione.lombardia.it/",
+      "tecnologia": "ArcGIS Esri",
+      "wms_dtm5": "https://www.cartografia.servizirl.it/arcgis/services/wms/DTM5_RL_wms/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+      "ortofoto_2021_wmts": "https://www.cartografia.servizirl.it/arcgis5/rest/services/BaseMap/Ortofoto2021/ImageServer/WMTS?service=WMTS",
+      "server_rest_base": "https://www.cartografia.servizirl.it/arcgis/rest/services/",
+      "dsm_lidar": "DSM regionale non pubblicato; fallback PCN LiDAR DSM parziale",
+      "crs": ["EPSG:32632"],
+      "temi_attesi": ["CTR", "ortofoto AGEA 2021", "DTM 5m", "vincoli", "PGT"],
+      "piattaforma_pratiche": {"nome": "-", "stato": "DA_MAPPARE"},
+      "stato": "VERIFICATO_REPO"
+    },
+    "veneto": {
+      "regione": "Veneto", "citta_target": ["Verona", "Vicenza", "Padova"],
+      "geoportale": "https://idt2.regione.veneto.it/",
+      "tecnologia": "GeoServer OWS",
+      "ows_base": "https://idt2-geoserver.regione.veneto.it/geoserver/ows",
+      "wms": "https://idt2-geoserver.regione.veneto.it/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+      "wfs": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+      "dsm_lidar": "DTM 5 m LiDAR; DSM regionale non pubblicato, fallback PCN",
+      "crs": ["EPSG:3857", "EPSG:4326", "EPSG:32632"],
+      "temi_attesi": ["CTR", "ortofoto AGEA 2024", "vincoli", "PTRC", "DTM"],
+      "piattaforma_pratiche": {"nome": "-", "stato": "DA_MAPPARE"},
+      "stato": "VERIFICATO_LIVE"
+    },
+    "toscana": {
+      "regione": "Toscana", "citta_target": ["Firenze"],
+      "geoportale": "https://www.regione.toscana.it/-/geoscopio",
+      "tecnologia": "WMS custom RTmap",
+      "wms_ctr": "https://www502.regione.toscana.it/ows_ctr/com.rt.wms.RTmap/ows?map=owsctr&",
+      "wms_morfologia_dsm": "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmsmorfologia&service=WMS&request=GetCapabilities",
+      "wms_pattern": "https://www502.regione.toscana.it/ows_<TEMA>/com.rt.wms.RTmap/ows?map=ows<TEMA>&",
+      "dsm_lidar": "DSM fotogrammetrico 2021 1 m e DTM LiDAR",
+      "crs": ["EPSG:3003", "EPSG:25832", "EPSG:4326"],
+      "temi_attesi": ["CTR", "DSM", "PIT-PPR", "ortofoto", "urbanistica"],
+      "piattaforma_pratiche": {"nome": "-", "stato": "DA_MAPPARE"},
+      "stato": "VERIFICATO_REPO"
+    },
+    "lazio": {
+      "regione": "Lazio", "citta_target": ["Roma"],
+      "geoportale": "https://geoportale.regione.lazio.it/",
+      "tecnologia": "GeoServer OWS",
+      "ows_base": "https://geoportale.regione.lazio.it/geoserver/ows",
+      "wms": "https://geoportale.regione.lazio.it/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+      "wfs": "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+      "wms_secondario": "https://geoserver-terrig.regione.lazio.it/geoserver/websit/wms",
+      "dsm_lidar": "DTM/DSM LiDAR via PCN",
+      "crs": ["EPSG:32633", "EPSG:4326"],
+      "temi_attesi": ["geologia", "PTPR", "vincoli idrogeologici", "urbanistica"],
+      "piattaforma_pratiche": {"nome": "-", "stato": "DA_MAPPARE"},
+      "stato": "VERIFICATO_REPO"
+    }
+  },
+  "mappa_comune_regione": {
+    "torino": "piemonte", "alessandria": "piemonte", "genova": "liguria", "savona": "liguria",
+    "milano": "lombardia", "bergamo": "lombardia", "brescia": "lombardia", "verona": "veneto",
+    "vicenza": "veneto", "padova": "veneto", "firenze": "toscana", "roma": "lazio"
+  }
+}
