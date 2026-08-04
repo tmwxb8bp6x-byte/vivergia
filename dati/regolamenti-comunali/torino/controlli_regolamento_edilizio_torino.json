@@ -1,0 +1,174 @@
+{
+  "manifest": {
+    "fonte": "Diniego reale del Comune di Torino (ordine a non iniziare, prot. 13/11/2025) sulla SCIA Via Bidone prot. 0051135/2025 - studentato PNRR. Controlli dedotti dall'atto ufficiale del Comune, con gli articoli citati del Regolamento Edilizio di Torino e delle norme regionali/nazionali.",
+    "norma": "Regolamento Edilizio Citta' di Torino + LR Piemonte 16/2018 + DL 19/2024 (Salva Casa) + Reg. 239 Piano del Colore + DM 481/2024 (PNRR-MUR)",
+    "ambito": "ristrutturazione edilizia / recupero sottotetto / cambio d'uso a residenza universitaria (studentato) - Comune di Torino",
+    "data_estrazione": "2026-08-04",
+    "estratto_da": "Cowork - lettura del diniego reale Comune di Torino",
+    "stato": "OK_DA_DINIEGO_REALE",
+    "nota_onesta": "I controlli provengono da un ATTO UFFICIALE del Comune (garantiti nella sostanza). I testi esatti dei singoli articoli del Regolamento Edilizio vanno confermati sul R.E. pubblico di Torino. Il ruleset si arricchisce caso per caso: NON e' l'intero regolamento, sono i controlli provati dai casi reali."
+  },
+  "schema": {
+    "controllo": "{codice, articolo, descrizione, tipo, parametro_progetto, operatore, limite, unita, gravita, esito_violazione, citazione, riscontro_via_bidone}"
+  },
+  "controlli": [
+    {
+      "codice": "TO_RE_ART127_INTERCAPEDINE_LARGH",
+      "articolo": "Regolamento Edilizio Torino art. 127 c.2",
+      "descrizione": "Larghezza massima delle intercapedini interrate su suolo pubblico o privato",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "intercapedine_interrata_larghezza_max_m",
+      "operatore": "<=",
+      "limite": 1.2,
+      "unita": "m",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Intercapedine interrata oltre 1,20 m: non ammissibile.",
+      "citazione": "R.E. Torino art. 127 c.2",
+      "riscontro_via_bidone": {
+        "valore": 4.17,
+        "esito": "VIOLAZIONE (4,17 m > 1,20 m) - contestato dal Comune"
+      }
+    },
+    {
+      "codice": "TO_RE_ART127_INTERCAPEDINE_SUOLO_PUBBLICO",
+      "articolo": "Regolamento Edilizio Torino art. 127 c.4",
+      "descrizione": "Intercapedini interrate su suolo pubblico: richiedono permesso precario, non ammesse con SCIA",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "intercapedine_su_suolo_pubblico",
+      "condizione": "se True",
+      "adempimento": "PERMESSO_PRECARIO_SU_SUOLO_PUBBLICO",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Intercapedine su suolo pubblico: serve permesso precario ai competenti uffici; non autorizzabile con la SCIA.",
+      "citazione": "R.E. Torino art. 127 c.4",
+      "riscontro_via_bidone": {
+        "valore": true,
+        "esito": "CONTESTATO (intercapedine su via Ormea)"
+      }
+    },
+    {
+      "codice": "TO_RE_ART82_PARCHEGGI_BICI",
+      "articolo": "Regolamento Edilizio Torino art. 82",
+      "descrizione": "Parcheggi per biciclette in cortili/parti comuni: >= 5% della SLP oggetto di intervento, minimo 2,5 mq",
+      "tipo": "limite_numerico_relativo",
+      "parametro_progetto": "parcheggio_bici_mq",
+      "operatore": ">=",
+      "limite_formula": "max(2.5, 0.05 * slp_intervento_mq)",
+      "dipende_da": [
+        "slp_intervento_mq"
+      ],
+      "unita": "mq",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Parcheggi bici insufficienti: minimo 5% della SLP (>= 2,5 mq).",
+      "citazione": "R.E. Torino art. 82",
+      "riscontro_via_bidone": {
+        "esito": "DA_VERIFICARE - richiesto dal Comune"
+      }
+    },
+    {
+      "codice": "LR16_2018_ALTEZZA_MEDIA",
+      "articolo": "LR Piemonte 16/2018 art. 6 c.3",
+      "descrizione": "Altezza media interna dei locali abitabili (volume interno netto / superficie interna netta); locali accessori (disimpegni, servizi) altezza media minima 2,00 m",
+      "tipo": "verifica_richiesta",
+      "parametro_progetto": "altezze_medie_locali_verificate",
+      "adempimento": "CALCOLO_ALTEZZE_MEDIE_PER_LOCALE",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Altezze medie interne non dimostrate per singolo locale.",
+      "citazione": "LR 16/2018 art. 6 c.3",
+      "riscontro_via_bidone": {
+        "esito": "DA_VERIFICARE - richiesto dal Comune"
+      }
+    },
+    {
+      "codice": "DL19_2024_LIMITE_35_SLP",
+      "articolo": "DL 19/2024 art. 17",
+      "descrizione": "Ristrutturazione edilizia: incremento di SLP ammesso non superiore al 35% della SLP esistente legittima",
+      "tipo": "limite_numerico_relativo",
+      "parametro_progetto": "incremento_slp_percento",
+      "operatore": "<=",
+      "limite": 35.0,
+      "unita": "%",
+      "dipende_da": [
+        "slp_progetto_mq",
+        "slp_esistente_mq"
+      ],
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Incremento di SLP oltre il 35% della SLP esistente.",
+      "citazione": "DL 19/2024 art. 17",
+      "riscontro_via_bidone": {
+        "esito": "DA_DIMOSTRARE - il Comune chiede la dimostrazione esplicita del limite 35%"
+      }
+    },
+    {
+      "codice": "TO_RE_REG239_VERBALE_COLORE",
+      "articolo": "Regolamento n. 239 - Piano del Colore",
+      "descrizione": "Acquisizione preventiva di idoneo verbale colore (Ufficio Colore)",
+      "tipo": "adempimento_richiesto",
+      "parametro_progetto": "verbale_colore_acquisito",
+      "adempimento": "VERBALE_PIANO_DEL_COLORE",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Manca il verbale del Piano del Colore (da acquisire preventivamente).",
+      "citazione": "Reg. 239 Piano del Colore, Comune di Torino",
+      "riscontro_via_bidone": {
+        "esito": "RICHIESTO - poi prodotto (comunicazione Ufficio Colore)"
+      }
+    },
+    {
+      "codice": "TO_RE_VERIFICHE_VOLUME_PROGETTO",
+      "articolo": "Regolamento Edilizio Torino (verifiche volumetriche)",
+      "descrizione": "Le verifiche volumetriche vanno condotte sul volume in PROGETTO (non stato di fatto); altezza del fabbricato = estradosso ultimo solaio / filo gronda",
+      "tipo": "verifica_metodo",
+      "parametro_progetto": "verifiche_volume_su_progetto",
+      "adempimento": "VERIFICHE_SU_VOLUME_PROGETTO",
+      "gravita": "AVVISO",
+      "esito_violazione": "Verifiche volumetriche condotte sullo stato di fatto anziche' sul progetto.",
+      "citazione": "R.E. Torino (rif. art. da confermare)",
+      "riscontro_via_bidone": {
+        "esito": "DA_CORREGGERE - richiesto dal Comune"
+      }
+    },
+    {
+      "codice": "LR16_2018_SUL_SU_SOTTOTETTO",
+      "articolo": "LR Piemonte 16/2018 (recupero sottotetto)",
+      "descrizione": "Indicazione corretta di SUL del sottotetto recuperato (per contributo oneri urbanizzazione) e SU per singolo locale al netto murature interne (per costo di costruzione)",
+      "tipo": "adempimento_richiesto",
+      "parametro_progetto": "sul_su_sottotetto_indicate",
+      "adempimento": "SUL_E_SU_SOTTOTETTO_RECUPERATO",
+      "gravita": "AVVISO",
+      "esito_violazione": "SUL/SU del sottotetto recuperato non correttamente indicate.",
+      "citazione": "LR 16/2018",
+      "riscontro_via_bidone": {
+        "esito": "DA_INTEGRARE - richiesto dal Comune"
+      }
+    },
+    {
+      "codice": "PNRR_MUR_APPROVAZIONE",
+      "articolo": "DM 481/2024 - PNRR studentati",
+      "descrizione": "Per progetti con fondi PNRR: approvazione del progetto da parte del MUR/provveditorato (comporta sospensione dei termini SCIA)",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "progetto_pnrr",
+      "condizione": "se True",
+      "adempimento": "APPROVAZIONE_MUR + SOSPENSIONE_TERMINI",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Progetto PNRR senza approvazione MUR allegata / sospensione termini gestita.",
+      "citazione": "DM 481/2024; L. 338/2000",
+      "riscontro_via_bidone": {
+        "esito": "GESTITO - comunicazione PNRR con richiesta sospensione termini 'sine tempore'"
+      }
+    },
+    {
+      "codice": "VVF_ANTINCENDIO_STUDENTATO",
+      "articolo": "DPR 151/2011 (attivita' soggette VVF)",
+      "descrizione": "Studentato/residenza universitaria: attivita' soggetta a controllo dei Vigili del Fuoco - pratica antincendio (valutazione progetto PIN) separata e parallela",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "condizione": "se True",
+      "adempimento": "PRATICA_ANTINCENDIO_VVF_SEPARATA",
+      "gravita": "BLOCCANTE",
+      "esito_violazione": "Studentato senza pratica antincendio VVF (valutazione progetto).",
+      "citazione": "DPR 151/2011 (categoria da confermare)",
+      "riscontro_via_bidone": {
+        "esito": "PRESENTE - PIN 1/2023 valutazione progetto + oneri VVF"
+      }
+    }
+  ]
+}
