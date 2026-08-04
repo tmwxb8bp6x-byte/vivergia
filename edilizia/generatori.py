@@ -61,17 +61,39 @@ def genera_visura(pratica: PraticaEdilizia, out: Path) -> dict[str, Any]:
     return _status(path, payload["stato"], missing) | {"pdf": str(out / "VISURA-catastale.pdf")}
 
 
+def _prezzo_prezzario(voce_key: str) -> dict[str, Any] | None:
+    """Prezzo unitario VERO dal prezzario regionale (Piemonte 2025) per la voce-lavoro.
+    Onesto: prezzo dal prezzario, quantita' dal progetto. Voce senza match o DB assente -> None."""
+    keyword = {"demolizioni_m2": "demolizione", "murature_m2": "muratura", "copertura_m2": "manto di copertura"}
+    kw = keyword.get(voce_key)
+    if not kw:
+        return None
+    try:
+        from .connettori import search_prices
+        hits = search_prices(kw, limit=1)
+        return hits[0] if hits else None
+    except Exception:
+        return None
+
+
 def genera_computo(pratica: PraticaEdilizia, out: Path) -> dict[str, Any]:
     quantities = pratica.intervento.superfici_m2
-    rows = [["Voce", "Unita", "Quantita", "Prezzo", "Importo", "Stato"]]
+    rows = [["Voce", "Unita", "Quantita", "Codice prezzario", "Descrizione", "Prezzo unitario EUR", "Stato"]]
+    con_prezzo = 0
     for key, label, unit in (("esistente", "Superficie esistente", "m2"), ("ampliamento", "Superficie ampliamento", "m2"), ("recupero_sottotetto", "Superficie recupero sottotetto", "m2"), ("demolizioni_m2", "Demolizioni", "m2"), ("murature_m2", "Murature", "m2"), ("copertura_m2", "Copertura", "m2"), ("impianti", "Impianti", "corpo")):
         quantity = quantities.get(key, "DA COMPLETARE")
-        rows.append([label, unit, quantity, "DA COMPLETARE", "DA COMPLETARE", "VER / PREZZARIO DA COLLEGARE"])
-    rows.append(["Cartiglio", "", "", "", "", CARTIGLIO])
+        prezzo = _prezzo_prezzario(key)
+        if prezzo:
+            con_prezzo += 1
+            rows.append([label, unit, quantity, prezzo.get("codice", ""), str(prezzo.get("descrizione", ""))[:60], prezzo.get("prezzo_eur", ""), "PREZZO_DA_PREZZARIO - QUANTITA_DA_PROGETTO"])
+        else:
+            rows.append([label, unit, quantity, "-", "-", "DA COMPLETARE", "VER / VOCE DA ASSOCIARE AL PREZZARIO"])
+    rows.append(["Cartiglio", "", "", "", "", "", CARTIGLIO])
     path = out / "CME-computo-metrico.xlsx"
     write_xlsx(path, "Computo", rows)
-    _write_report_pdf(out / "CME-computo-metrico.pdf", "Computo metrico estimativo · bozza", [("Voci", str(len(rows) - 2)), ("Quantità", "DA COMPLETARE da rilievo/progetto"), ("Prezzi", "DA COMPLETARE da prezzario regionale"), ("Stato", CARTIGLIO)])
-    return _status(path, "GENERATO_DA_COMPLETARE", ["voci analitiche e misure da progetto", "prezzario regionale Piemonte", "prezzi unitari"]) | {"pdf": str(out / "CME-computo-metrico.pdf")}
+    stato = "GENERATO_CON_PREZZI_PREZZARIO_DA_COMPLETARE" if con_prezzo else "GENERATO_DA_COMPLETARE"
+    _write_report_pdf(out / "CME-computo-metrico.pdf", "Computo metrico estimativo · bozza", [("Voci", str(len(rows) - 2)), ("Prezzi unitari dal prezzario Piemonte", str(con_prezzo)), ("Quantità", "DA COMPLETARE da rilievo/progetto"), ("Stato", CARTIGLIO)])
+    return _status(path, stato, ["quantita' e misure dal progetto del tecnico", "voci senza match da associare al prezzario"]) | {"pdf": str(out / "CME-computo-metrico.pdf"), "prezzi_dal_prezzario": con_prezzo}
 
 
 def genera_aeroilluminazione(pratica: PraticaEdilizia, out: Path) -> dict[str, Any]:
