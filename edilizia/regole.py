@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from .modello import Elaborato, Firmatario, Intervento, PraticaEdilizia, TitoloEdilizio
 from .regolamento_comunale import verifica_regolamento_comunale
+from .normative_regionali import normativa_per_comune
+from .connettori_regionali import connettore_per_comune
 
 
 def _titolo(intervento: Intervento) -> TitoloEdilizio:
@@ -73,12 +75,62 @@ def _firmatari(titolo: str, intervento: Intervento) -> list[Firmatario]:
     ]
 
 
+def _cita(voce: object) -> str | None:
+    if not isinstance(voce, dict):
+        return None
+    num = voce.get("num") or voce.get("atto")
+    titolo = voce.get("titolo")
+    if num and titolo:
+        return f"{num} — {titolo}"
+    return num or None
+
+
+def _riferimenti_normativi(comune: str | None) -> list[str]:
+    """Costruisce i riferimenti regionali dal dataset versionato.
+
+    I riferimenti statali restano sempre presenti; se il comune non è mappato
+    viene esplicitato il gap invece di applicare una regione per default.
+    """
+    base = [
+        "DPR 380/2001 art. 22 (SCIA)",
+        "DPR 380/2001 art. 6-bis (CILA)",
+        "DL 69/2024 conv. L. 105/2024 (Salva Casa)",
+        "D.Lgs. 81/2008 (sicurezza cantieri)",
+    ]
+    if not comune:
+        return base
+
+    normativa = normativa_per_comune(comune)
+    if normativa.get("stato_copertura") != "MAPPATO":
+        return base + [
+            f"[{comune}] normativa regionale non mappata - verifica manuale del tecnico"
+        ]
+
+    regione = normativa.get("normativa") or {}
+    etichetta = regione.get("regione", comune)
+    dinamici: list[str] = []
+    for chiave in (
+        "legge_madre_urbanistica",
+        "ret",
+        "sottotetti",
+        "rigenerazione",
+        "salva_casa",
+    ):
+        citazione = _cita(regione.get(chiave))
+        if citazione:
+            voce = f"[{etichetta}] {citazione}"
+            if voce not in dinamici:
+                dinamici.append(voce)
+    return base + dinamici
+
+
 def genera_quadro_riepilogativo(pratica: PraticaEdilizia) -> dict:
     titolo = _titolo(pratica.intervento)
     pratica.titolo = titolo
     pratica.elaborati = _elaborati_scia() if titolo.codice == "SCIA_ART_22" else _elaborati_cila()
     pratica.firmatari = _firmatari(titolo.codice, pratica.intervento)
-    pratica.riferimenti_normativi = ["DPR 380/2001 art. 22", "DPR 380/2001 art. 6-bis", "L.R. Piemonte 16/2018", "D.L. 69/2024 Salva Casa", "D.Lgs. 81/2008"]
+    comune = getattr(pratica.immobile, "comune", None)
+    pratica.riferimenti_normativi = _riferimenti_normativi(comune)
     pratica.stato = pratica.stato.REGOLA_GENERATA
     pratica.audit_event("QUADRO_RIEPILOGATIVO_GENERATO", {"titolo": titolo.codice, "elaborati": len(pratica.elaborati), "firmatari": len([f for f in pratica.firmatari if f.richiesto])})
     return {
@@ -87,5 +139,7 @@ def genera_quadro_riepilogativo(pratica: PraticaEdilizia) -> dict:
         "firmatari": pratica.firmatari,
         "riferimenti_normativi": pratica.riferimenti_normativi,
         "regolamento_comunale": verifica_regolamento_comunale(pratica),
+        "normativa_regionale": normativa_per_comune(comune) if comune else {"stato_copertura": "COMUNE_NON_MAPPATO"},
+        "connettore_geodati": connettore_per_comune(comune) if comune else {"stato_copertura": "COMUNE_NON_MAPPATO"},
         "cartiglio": pratica.cartiglio,
     }
