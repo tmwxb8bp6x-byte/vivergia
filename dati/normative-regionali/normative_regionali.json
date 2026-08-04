@@ -1,0 +1,86 @@
+{
+  "manifest": {
+    "id": "normative_regionali_edilizia",
+    "titolo": "Normative regionali edilizia/urbanistica - 6 regioni",
+    "versione": "2026-08-04",
+    "fonte": "Banche dati ufficiali dei Consigli regionali, BUR regionali e normattiva.it; ricerca Cowork",
+    "stato": "OK_DA_FONTI_UFFICIALI",
+    "metodo": "M1 nessun numero inventato; M6 dato versionato con provenienza; M3 il software prepara BOZZA e non firma.",
+    "come_leggere": "Legge madre, disciplina edilizia, RET, sottotetti/rigenerazione e Salva Casa sono dati distinti; il testo resta presso la fonte ufficiale.",
+    "note_trasversali": {
+      "titoli_abilitativi": "CILA, SCIA, PdC ed edilizia libera restano regolati dal DPR 380/2001; le regioni incidono su procedure, definizioni e regimi territoriali.",
+      "definizioni_uniformi_RET": "Le 42 Definizioni Tecniche Uniformi dell'Intesa 20/10/2016 sono il riferimento per le verifiche dimensionali.",
+      "salva_casa": "Recepimento della modulistica unificata post DL 69/2024 conv. L.105/2024 da verificare per singolo atto.",
+      "L_182_2025": "Non recepimento regionale non confermato al 2026-08-04: VER e da monitorare."
+    }
+  },
+  "regioni": {
+    "piemonte": {
+      "regione": "Piemonte", "citta_target": ["Torino", "Alessandria"],
+      "legge_madre_urbanistica": {"num": "LR 56/1977", "data": "1977-12-05", "titolo": "Tutela ed uso del suolo", "vigente": true, "ultima_mod_nota": "testo coordinato, da ultimo LR 5/2020", "url": "http://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn:nir:regione.piemonte:legge:1977;56", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "LR 19/1999", "data": "1999-07-08", "titolo": "Norme in materia edilizia e modifiche alla LR 56/1977", "ruolo": "norme regionali edilizie", "url": "https://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn%3Anir%3Aregione.piemonte%3Alegge%3A1999%3B19%402022-05-22", "stato": "CONFERMATO"}, {"num": "LR 20/2009", "data": "2009-07-14", "titolo": "Snellimento delle procedure in materia di edilizia e urbanistica", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DCR 247-45856", "data": "2017-11-28", "titolo": "Recepimento Intesa 20/10/2016 - Regolamento Edilizio Tipo", "definizioni_uniformi_cogenti": true, "url": "https://www.regione.piemonte.it/web/temi/ambiente-territorio/territorio/edilizia/regolamento-edilizio-tipo", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 16/2018", "articolo": "art. 6", "titolo": "Riuso, riqualificazione dell'edificato e rigenerazione urbana", "predecessore_abrogato": "LR 21/1998 (VER abrogazione formale)", "url": "https://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn%3Anir%3Aregione.piemonte%3Alegge%3A2018-10-04%3B16%402018-10-26", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 16/2018", "titolo": "Riuso, riqualificazione dell'edificato e rigenerazione urbana", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "DGR 1118", "data": "2025-05-20", "titolo": "Modulistica edilizia unificata", "recepisce": "L.105/2024", "url": "https://www.mude.piemonte.it/site/1021-modulistica-edilizia-unificata-aggiornata-al-decreto-legge-29-maggio-2024-n-69-cd-salva-casa", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "piattaforma_deposito": "MUDE Piemonte", "banca_dati_testi": "Arianna Consiglio regionale Piemonte + BUR"
+    },
+    "liguria": {
+      "regione": "Liguria", "citta_target": ["Genova", "Savona"],
+      "legge_madre_urbanistica": {"num": "LR 36/1997", "data": "1997-09-04", "titolo": "Legge urbanistica regionale", "vigente": true, "ultima_mod_nota": "testo coordinato, da ultimo LR 6/2021", "url": "https://lrv.regione.liguria.it/liguriass_prod/articolo?urndoc=urn:nir:regione.liguria:legge:1997-09-04;36", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "LR 16/2008", "data": "2008-06-06", "titolo": "Disciplina dell'attivita edilizia", "ruolo": "testo unico regionale dell'edilizia", "url": "https://www.regione.liguria.it/homepage-urbanistica-e-territorio/item/3177-testo-unico-dell-edilizia-legge-regionale-n-16-2008-disciplina-attivita-edilizia.html", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DGR 316/2017", "data": "2017-04-14", "titolo": "Regolamento Edilizio Tipo", "definizioni_uniformi_cogenti": true, "url": "https://www.lavoripubblici.it/documenti2017/lvpb4/DGR_14_04_2017_316.pdf", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 24/2001", "data": "2001-08-06", "titolo": "Recupero ai fini abitativi dei sottotetti esistenti", "url": "https://lrv.regione.liguria.it/liguriass_prod/articolo?urndoc=urn:nir:regione.liguria:legge:2001-08-06;24", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 23/2018", "data": "2018-11-29", "titolo": "Rigenerazione urbana e recupero del territorio agricolo", "url": "https://lrv.regione.liguria.it/liguriass_prod/articolo?urndoc=urn:nir:regione.liguria:legge:2018-11-29;23", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "Decreto DG Territorio 3295/2025 + DGR 2025-AM-5628", "data": "2025", "titolo": "Linee guida e modulistica edilizia unificata", "recepisce": "L.105/2024", "url": "https://www.regione.liguria.it/homepage-urbanistica-e-territorio/cosa-cerchi/urbanistica/argomenti-urbanistica/moduli-segnalazioni-istanze.html", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "banca_dati_testi": "Raccolta Normativa Regione Liguria"
+    },
+    "lombardia": {
+      "regione": "Lombardia", "citta_target": ["Milano", "Bergamo", "Brescia"],
+      "legge_madre_urbanistica": {"num": "LR 12/2005", "data": "2005-03-11", "titolo": "Legge per il governo del territorio", "vigente": true, "url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/main.aspx?view=showdoc&iddoc=lr002005031100012", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "LR 12/2005", "articoli": "PdC artt. 33-40; SCIA alternativa artt. 41-42", "ruolo": "titoli edilizi maggiori; CILA/SCIA ordinaria per rinvio a DPR 380/2001", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DGR XI/695", "data": "2018-10-24", "titolo": "Recepimento Regolamento Edilizio Tipo", "definizioni_uniformi_cogenti": true, "url": "https://www.regione.lombardia.it/wps/portal/istituzionale/HP/DettaglioServizio/servizi-e-informazioni/enti-e-operatori/territorio/pianificazione-comunale-e-provinciale/regolamento-edilizio-tipo", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 12/2005", "articoli": "Parte II, Titolo IV, Capo I, artt. 63-65", "titolo": "Recupero sottotetti", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 18/2019", "data": "2019-11-26", "titolo": "Rigenerazione urbana e territoriale", "url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/main.aspx?view=showdoc&iddoc=lr002019112600018", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "DGR XII/4246", "data": "2025-04-15", "titolo": "Modulistica edilizia unificata", "recepisce": "L.105/2024", "url": "https://www.regione.lombardia.it/wps/wcm/connect/4d8e367a-422b-4fb5-9f94-97fa44d02b09/dgr-4246-2025-adeguamento-moduli-edilizi-scia-pdc-cila.pdf", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "banca_dati_testi": "Norme Lombardia + BURL"
+    },
+    "veneto": {
+      "regione": "Veneto", "citta_target": ["Verona", "Vicenza", "Padova"],
+      "legge_madre_urbanistica": {"num": "LR 11/2004", "data": "2004-04-23", "titolo": "Norme per il governo del territorio e in materia di paesaggio", "vigente": true, "url": "https://www.consiglioveneto.it/leggi-regionali", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "DPR 380/2001 (statale)", "ruolo": "titoli abilitativi; nessun codice edilizio regionale autonomo", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DGR 1896/2017 + DGR 669/2018", "data": "2017-11-22 / 2018-05-15", "titolo": "Recepimento RET e definizioni uniformi", "definizioni_uniformi_cogenti": true, "url": "https://bur.regione.veneto.it/BurvServices/pubblica/DettaglioDgr.aspx?id=370300", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 51/2019", "data": "2019-12-23", "titolo": "Recupero sottotetti a fini abitativi", "abroga": "LR 12/1999", "modificata_da": "LR 6/2025 art. 23", "url": "https://bur.regione.veneto.it/BurvServices/pubblica/DettaglioLegge.aspx?id=410576", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 14/2019", "data": "2019-04-04", "titolo": "Veneto 2050", "url": "https://www.consiglioveneto.it/web/crv/dettaglio-legge?numeroDocumento=14&id=1756211&tab=vigente", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "LR 6/2025 + modulistica nazionale unificata", "data": "2025-05-20", "titolo": "Adeguamento Salva Casa", "recepisce": "L.105/2024", "url": "https://www.regione.veneto.it/web/ambiente-e-territorio/modulistica-unificata", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "banca_dati_testi": "Consiglio Veneto + BUR Veneto"
+    },
+    "toscana": {
+      "regione": "Toscana", "citta_target": ["Firenze"],
+      "legge_madre_urbanistica": {"num": "LR 65/2014", "data": "2014-11-10", "titolo": "Norme per il governo del territorio", "vigente": true, "url": "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2014-11-10%3B65", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "DPGR 39/R/2018", "data": "2018-07-24", "titolo": "Unificazione dei parametri urbanistici ed edilizi", "stato": "CONFERMATO"}, {"num": "DPGR 88/R/2020", "data": "2020-08-12", "titolo": "Documentazione ed elaborati progettuali", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DGR 524/2018 + DPGR 39/R/2018", "data": "2018", "titolo": "Recepimento schema RET e definizioni uniformi", "definizioni_uniformi_cogenti": true, "url": "https://www.regione.toscana.it/-/regolamenti-attuativi", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 5/2010", "data": "2010-02-08", "titolo": "Recupero abitativo dei sottotetti", "url": "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2010-02-08%3B5", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 65/2014", "titolo": "Rigenerazione delle aree urbane degradate", "articoli": "Titolo V", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "LR 51/2025 + DD 23162/2025", "data": "2025-08-20", "titolo": "Semplificazioni edilizie e modulistica", "recepisce": "L.105/2024", "url": "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "banca_dati_testi": "Consiglio regionale Toscana + BURT"
+    },
+    "lazio": {
+      "regione": "Lazio", "citta_target": ["Roma"],
+      "legge_madre_urbanistica": {"num": "LR 38/1999", "data": "1999-12-22", "titolo": "Norme sul governo del territorio", "vigente": true, "url": "https://www.consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=7647&sv=vigente", "stato": "CONFERMATO"},
+      "disciplina_edilizia": [{"num": "LR 7/2017", "data": "2017-07-18", "titolo": "Rigenerazione urbana e recupero edilizio", "ruolo": "titoli e premialita", "url": "https://www.consiglio.regione.lazio.it/?vw=leggiregionalidettaglio&id=9313&sv=vigente", "stato": "CONFERMATO"}, {"num": "LR 12/2025", "data": "2025-07-30", "titolo": "Semplificazioni e misure incentivanti", "url": "https://www.consiglio.regione.lazio.it/?vw=leggiregionalidettaglio&id=9514&sv=vigente", "stato": "CONFERMATO"}, {"num": "DPR 380/2001 (statale)", "ruolo": "titoli edilizi base", "stato": "CONFERMATO"}],
+      "ret": {"atto": "DGR 243/2017", "data": "2017-05-19", "titolo": "Recepimento Regolamento Edilizio Tipo", "definizioni_uniformi_cogenti": true, "url": "http://www.regione.lazio.it/rl_urbanistica/?vw=contenutiDettaglio&cat=1&id=224", "stato": "CONFERMATO"},
+      "sottotetti": {"num": "LR 13/2009", "data": "2009-04-16", "titolo": "Recupero abitativo dei sottotetti", "aggiornata_da": "LR 12/2025", "url": "https://www.consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=9224&sv=vigente", "stato": "CONFERMATO"},
+      "rigenerazione": {"num": "LR 7/2017", "titolo": "Rigenerazione urbana e recupero edilizio", "aggiornata_da": "LR 12/2025", "stato": "CONFERMATO"},
+      "salva_casa": {"atto": "Det. G05745/2025", "data": "2025-05-09", "titolo": "Modulistica edilizia unificata", "recepisce": "L.105/2024", "url": "https://www.regione.lazio.it/documenti/85987", "L_182_2025": "VER non recepita", "stato": "CONFERMATO"},
+      "roma_capitale": {"regolamento_edilizio_roma": "https://www.comune.roma.it/web/it/dettaglio-regolamento.page?contentId=REG1517715", "stato": "CONFERMATO"},
+      "banca_dati_testi": "Consiglio regionale Lazio + BURL"
+    }
+  },
+  "validazione_citazioni_motore": {
+    "esiti": [
+      {"citazione_nel_motore": "LR 16/2018 (ruleset Torino)", "risolve_a": "Piemonte - LR 4/10/2018 n. 16, art. 6 sottotetti", "vigente": true, "esito": "CONFERMATO_RISOLVE"},
+      {"citazione_nel_motore": "DL 19/2024 art. 17 (ruleset Torino)", "risolve_a": "DL 2/03/2024 n. 19, statale", "esito": "OK_STATALE"}
+    ]
+  }
+}
