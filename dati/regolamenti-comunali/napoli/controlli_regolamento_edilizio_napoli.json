@@ -3,242 +3,106 @@
     "id": "controlli_regolamento_edilizio_napoli",
     "comune": "Napoli",
     "regione": "Campania",
-    "titolo": "Controlli edilizi Napoli — v1 (quadro regionale Campania + strumento comunale)",
-    "fonte": "Quadro regionale Campania: LR Campania 16/2004, PUC (Piano Urbanistico Comunale), sismica, PAI, paesaggio; Regolamento Edilizio del Comune di Napoli (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 17,
-    "nota_copertura": "v1 sul quadro regionale reale della Campania (LR Campania 16/2004, PUC (Piano Urbanistico Comunale)). Gli articoli specifici dello strumento urbanistico e del Regolamento Edilizio di Napoli sono da arricchire dal PDF ufficiale. Il tecnico valida; il software non firma."
+    "titolo": "Controlli edilizi Napoli — pieno (Regolamento Edilizio reale + LR Campania 16/2004)",
+    "fonte": "Regolamento Edilizio del Comune di Napoli (articoli citati puntualmente); LR Campania 16/2004; quadro regionale campano (sismica Genio Civile, PAI, rischio vulcanico Vesuvio/Campi Flegrei).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 18,
+    "nota_copertura": "Controlli estratti dal Regolamento Edilizio di Napoli (numeri di articolo reali) + quadro regionale campano (LR 16/2004) + rischio vulcanico. Il tecnico valida; il software non attesta conformità né firma.",
+    "quadro_regionale": "Campania: LR 16/2004 (PUC), sismica (Genio Civile, LR 9/1983), PAI Appennino Meridionale, rischio vulcanico (Vesuvio/Campi Flegrei)."
   },
   "controlli": [
-    {
-      "codice": "NA_CONFORMITA_STRUMENTO",
-      "articolo": "LR Campania 16/2004; PUC (Piano Urbanistico Comunale) Napoli",
-      "descrizione": "Verifica di conformità dell'intervento allo strumento urbanistico generale (PUC (Piano Urbanistico Comunale)) e alle relative norme di attuazione.",
-      "tipo": "verifica",
-      "parametro_progetto": "conformita_strumento_urbanistico",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Campania 16/2004; PUC (Piano Urbanistico Comunale) del Comune di Napoli",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "conformità al PUC (Piano Urbanistico Comunale) di Napoli presupposto di ogni titolo (LR Campania 16/2004)"
-      }
-    },
-    {
-      "codice": "NA_DESTINAZIONE_USO",
-      "articolo": "PUC (Piano Urbanistico Comunale) Napoli; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo lo strumento urbanistico.",
-      "tipo": "verifica",
-      "parametro_progetto": "destinazione_uso_coerente",
-      "gravita": "ALTA",
-      "citazione": "PUC (Piano Urbanistico Comunale) di Napoli; DPR 380/2001 art. 23-ter",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
-      }
-    },
-    {
-      "codice": "NA_STRUMENTO_ATTUATIVO",
-      "articolo": "LR Campania 16/2004",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: PUA (Piano Urbanistico Attuativo) o permesso convenzionato con convenzione urbanistica.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "richiede_strumento_attuativo",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Campania 16/2004 (PUA (Piano Urbanistico Attuativo) o permesso convenzionato)",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "PUA (Piano Urbanistico Attuativo) o permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "strumento_attuativo_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza piano/convenzione approvati"
-    },
-    {
-      "codice": "NA_CENTRO_STORICO",
-      "articolo": "PUC (Piano Urbanistico Comunale) Napoli (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici: categorie di intervento e prescrizioni di tutela dello strumento urbanistico e del Regolamento Edilizio.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "PUC (Piano Urbanistico Comunale) di Napoli; disciplina dei centri storici",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti alle categorie di tutela dello strumento urbanistico"
-      }
-    },
-    {
-      "codice": "NA_COMMISSIONE_PAESAGGIO",
-      "articolo": "D.Lgs 42/2004; Commissione locale per il Paesaggio",
-      "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_commissione_paesaggio",
-      "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; Commissione locale per il Paesaggio",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "parere della Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"
-      }
-    },
-    {
-      "codice": "NA_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
-      "tipo": "adempimento",
-      "parametro_progetto": "autorizzazione_paesaggistica",
-      "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica per aree vincolate"
-      }
-    },
-    {
-      "codice": "NA_SISMICA",
-      "articolo": "Campania ad alta sismicità; autorizzazione/deposito al Genio Civile (LR Campania 9/1983); NTC 2018",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica secondo la classificazione regionale; collaudo statico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "deposito_sismico",
-      "gravita": "BLOCCANTE",
-      "citazione": "Campania ad alta sismicità; autorizzazione/deposito al Genio Civile (LR Campania 9/1983); NTC 2018",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "deposito/autorizzazione sismica e collaudo statico per le opere strutturali"
-      }
-    },
-    {
-      "codice": "NA_RISCHIO_IDROGEOLOGICO",
-      "articolo": "PAI Autorità di Bacino Distrettuale Appennino Meridionale; rischio idrogeologico",
-      "descrizione": "Verifica di compatibilità con la pericolosità/rischio idraulico e idrogeologico dell'area (PAI e strumenti di difesa del suolo).",
-      "tipo": "adempimento",
-      "parametro_progetto": "compatibilita_idrogeologica",
-      "gravita": "ALTA",
-      "citazione": "PAI Autorità di Bacino Distrettuale Appennino Meridionale; rischio idrogeologico",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "compatibilità con la pericolosità idraulica/idrogeologica (PAI) dell'area"
-      }
-    },
-    {
-      "codice": "NA_PARERE_ASL",
-      "articolo": "Regolamento Edilizio del Comune di Napoli; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL Napoli quando richiesti dall'intervento.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_ats",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio del Comune di Napoli; ASL Napoli; T.U. Leggi Sanitarie 1265/1934",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "parere igienico-sanitario ASL Napoli per gli interventi che lo richiedono"
-      }
-    },
-    {
-      "codice": "NA_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio del Comune di Napoli; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
-      "tipo": "limite_numerico",
-      "parametro_progetto": "altezza_utile_abitabile_m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio del Comune di Napoli; DM 05/07/1975",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
-    },
-    {
-      "codice": "NA_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
-      "tipo": "adempimento",
-      "parametro_progetto": "requisiti_energetici_fer",
-      "gravita": "MEDIA",
-      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Campania",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
-      }
-    },
-    {
-      "codice": "NA_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "relazione_accessibilita",
-      "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
-      }
-    },
-    {
-      "codice": "NA_VVF_ANTINCENDIO",
-      "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "attivita_soggetta_vvf",
-      "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
-    },
-    {
-      "codice": "NA_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
-      "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Napoli",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
-      }
-    },
-    {
-      "codice": "NA_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Napoli",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Napoli",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
-      }
-    },
-    {
-      "codice": "NA_STANDARD_DOTAZIONI",
-      "articolo": "LR Campania 16/2004 (standard); PUC (Piano Urbanistico Comunale) Napoli",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo lo strumento urbanistico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
-      "gravita": "MEDIA",
-      "citazione": "LR Campania 16/2004 (standard urbanistici); PUC (Piano Urbanistico Comunale) di Napoli",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo lo strumento"
-      }
-    },
-    {
-      "codice": "NA_RISCHIO_VULCANICO",
-      "articolo": "Zonazione rischio vulcanico Vesuvio/Campi Flegrei; PUC/PRG Napoli",
-      "descrizione": "Zone a rischio vulcanico (Vesuvio e Campi Flegrei): vincoli e limitazioni edificatorie. Verificare la zonazione (zona rossa/gialla) e i relativi divieti/prescrizioni.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "zona_rischio_vulcanico",
-      "gravita": "BLOCCANTE",
-      "citazione": "Piani di emergenza e zonazione del rischio vulcanico (Vesuvio, Campi Flegrei); strumenti urbanistici del Comune di Napoli",
-      "riscontro_quadro_campania": {
-        "esito": "PRESCRITTO",
-        "valore": "limitazioni edificatorie nelle zone a rischio vulcanico (verifica zona rossa/gialla)"
-      },
-      "adempimento": "verifica_zonazione_vulcanica",
-      "esito_violazione": "Intervento in zona rossa vulcanica in contrasto con i divieti"
-    }
+    {"codice": "NA_TITOLO_EDILIZIO", "articolo": "Regolamento Edilizio Napoli artt. 26-27, 35-36, 40-41; DPR 380/2001",
+     "descrizione": "Individuazione del titolo edilizio corretto (permesso di costruire per nuove costruzioni/ristrutturazioni; SCIA/DIA per interventi specifici; autorizzazione per opere infrastrutturali) secondo il RE e il DPR 380/2001.",
+     "tipo": "verifica", "parametro_progetto": "titolo_edilizio_corretto", "gravita": "ALTA",
+     "citazione": "RE Napoli artt. 26-27 (permesso), 35-36 (SCIA/DIA), 40-41 (autorizzazione); DPR 380/2001",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "artt. 26-27/35-36/40-41 RE: titolo per nuove costruzioni, interventi specifici e opere infrastrutturali"}},
+    {"codice": "NA_CONFORMITA_PUC", "articolo": "LR Campania 16/2004; PUC Napoli",
+     "descrizione": "Verifica di conformità al Piano Urbanistico Comunale (PUC) di Napoli e alle relative norme.",
+     "tipo": "verifica", "parametro_progetto": "conformita_strumento_urbanistico", "gravita": "BLOCCANTE",
+     "citazione": "LR Campania 16/2004; PUC del Comune di Napoli",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "conformità al PUC presupposto di ogni titolo"}},
+    {"codice": "NA_COMMISSIONE_EDILIZIA", "articolo": "Regolamento Edilizio Napoli artt. 16-19",
+     "descrizione": "Parere della Commissione Edilizia (organo di consulenza tecnica) per i titoli edilizi e le opere pubbliche, ove previsto.",
+     "tipo": "adempimento", "parametro_progetto": "parere_commissione_edilizia", "gravita": "MEDIA",
+     "citazione": "RE Napoli artt. 16-19 (Commissione Edilizia)",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "artt. 16-19 RE: parere della Commissione Edilizia ove previsto"}},
+    {"codice": "NA_PARERE_IGIENICO", "articolo": "Regolamento Edilizio Napoli artt. 1, 58; T.U. LL.SS. 1265/1934",
+     "descrizione": "Conformità igienico-sanitaria e parere ASL Napoli quando richiesto; il RE disciplina igiene, sicurezza e fruibilità.",
+     "tipo": "adempimento", "parametro_progetto": "parere_ats", "gravita": "ALTA",
+     "citazione": "RE Napoli art. 1 (igiene/sicurezza/fruibilità) e art. 58 (conformità igienico-sanitaria); ASL Napoli",
+     "riscontro_re_napoli": {"esito": "OBBLIGATORIO", "valore": "art. 58 RE: dichiarazione di conformità igienico-sanitaria; parere ASL ove richiesto"}},
+    {"codice": "NA_ALTEZZE_MINIME", "articolo": "Regolamento Edilizio Napoli art. 15; DM 05/07/1975",
+     "descrizione": "Altezze interne utili minime dei locali abitabili (>= 2,70 m) e requisiti dei vani secondo il RE e il DM 5/7/1975.",
+     "tipo": "limite_numerico", "parametro_progetto": "altezza_utile_abitabile_m", "operatore": ">=", "limite": 2.70, "unita": "m",
+     "gravita": "ALTA", "citazione": "RE Napoli art. 15 (altezze minime, rif. art. 43 L. 457/78); DM 05/07/1975",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "art. 15 RE: altezze minime dei locali abitativi (>= 2,70 m)"}},
+    {"codice": "NA_CORTILI_DISTANZE", "articolo": "Regolamento Edilizio Napoli art. 3",
+     "descrizione": "Requisiti di corti, cortili, chiostrine e cavedi e delle distanze tra i fronti (proiezioni verticali delle pareti finestrate).",
+     "tipo": "adempimento", "parametro_progetto": "cortili_distanze", "gravita": "ALTA",
+     "citazione": "RE Napoli art. 3 (definizioni corte/cortile/chiostrina/cavedio; distanza tra i fronti)",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "art. 3 RE: distanza tra i fronti misurata tra le proiezioni delle pareti finestrate"}},
+    {"codice": "NA_CENTRO_STORICO_RESTAURO", "articolo": "Regolamento Edilizio Napoli artt. 5, 7, 35",
+     "descrizione": "Nel centro storico (sito UNESCO) e nelle zone di vincolo ambientale: restauro conservativo per gli edifici storici e prescrizioni specifiche (es. tinteggiatura); DIA per gli immobili nei perimetri dei centri storici.",
+     "tipo": "verifica", "parametro_progetto": "ambito_centro_storico", "gravita": "ALTA",
+     "citazione": "RE Napoli art. 7 (restauro conservativo edifici storici), art. 5 (tinteggiatura zone di vincolo), art. 35 (DIA centri storici)",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "artt. 5/7/35 RE: restauro conservativo e prescrizioni nelle zone di vincolo/centri storici"}},
+    {"codice": "NA_AGIBILITA", "articolo": "Regolamento Edilizio Napoli art. 58; DPR 380/2001 art. 24",
+     "descrizione": "A fine lavori: certificato/Segnalazione Certificata di Agibilità con relazione tecnica, collaudo e dichiarazioni di conformità impianti.",
+     "tipo": "adempimento", "parametro_progetto": "agibilita_sue", "gravita": "MEDIA",
+     "citazione": "RE Napoli art. 58 (agibilità); DPR 380/2001 art. 24",
+     "riscontro_re_napoli": {"esito": "PRESCRITTO", "valore": "art. 58 RE: agibilità con relazione tecnica, collaudo e conformità impianti"}},
+    {"codice": "NA_AUTORIZZAZIONE_PAESAGGISTICA", "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+     "descrizione": "Per immobili/aree con vincolo paesaggistico (a Napoli esteso: collina, costa, centro antico): autorizzazione paesaggistica (ordinaria o semplificata).",
+     "tipo": "adempimento", "parametro_progetto": "autorizzazione_paesaggistica", "gravita": "BLOCCANTE",
+     "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+     "riscontro_re_napoli": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"}},
+    {"codice": "NA_COMMISSIONE_PAESAGGIO", "articolo": "D.Lgs 42/2004; Commissione locale per il Paesaggio",
+     "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+     "tipo": "adempimento", "parametro_progetto": "parere_commissione_paesaggio", "gravita": "ALTA",
+     "citazione": "D.Lgs 42/2004; Commissione locale per il Paesaggio del Comune di Napoli",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "parere Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"}},
+    {"codice": "NA_SISMICA", "articolo": "LR Campania 9/1983; NTC 2018",
+     "descrizione": "Campania ad alta sismicità: autorizzazione/deposito sismico al Genio Civile secondo la classificazione; collaudo statico.",
+     "tipo": "adempimento", "parametro_progetto": "deposito_sismico", "gravita": "BLOCCANTE",
+     "citazione": "LR Campania 9/1983; Genio Civile; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "autorizzazione/deposito sismico al Genio Civile e collaudo statico per le opere strutturali"}},
+    {"codice": "NA_RISCHIO_VULCANICO", "articolo": "Zonazione rischio vulcanico Vesuvio/Campi Flegrei; PUC Napoli",
+     "descrizione": "Napoli è tra Vesuvio e Campi Flegrei: nelle zone a rischio vulcanico vigono vincoli e limitazioni edificatorie; verifica della zonazione (zona rossa/gialla).",
+     "tipo": "adempimento_condizionato", "parametro_progetto": "zona_rischio_vulcanico",
+     "adempimento": "verifica_zonazione_vulcanica", "esito_violazione": "Intervento in zona rossa vulcanica in contrasto con i divieti",
+     "gravita": "BLOCCANTE", "citazione": "Piani di emergenza e zonazione del rischio vulcanico Vesuvio e Campi Flegrei; PUC di Napoli",
+     "riscontro_quadro_campania": {"esito": "CONDIZIONATO", "valore": "limitazioni edificatorie nelle zone a rischio vulcanico (verifica zona rossa/gialla)"}},
+    {"codice": "NA_RISCHIO_IDROGEOLOGICO", "articolo": "PAI Appennino Meridionale",
+     "descrizione": "Verifica di compatibilità con la pericolosità idraulica/idrogeologica (versanti collinari napoletani a rischio frana): PAI.",
+     "tipo": "adempimento", "parametro_progetto": "compatibilita_idrogeologica", "gravita": "ALTA",
+     "citazione": "PAI Autorità di Bacino Distrettuale Appennino Meridionale",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "compatibilità con il PAI (rischio frana dei versanti collinari)"}},
+    {"codice": "NA_STRUMENTO_ATTUATIVO", "articolo": "LR Campania 16/2004 (PUA)",
+     "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione.",
+     "tipo": "adempimento_condizionato", "parametro_progetto": "richiede_strumento_attuativo",
+     "adempimento": "pua_convenzionato", "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato",
+     "gravita": "BLOCCANTE", "citazione": "LR Campania 16/2004 (Piano Urbanistico Attuativo)",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione"}},
+    {"codice": "NA_EFFICIENZA_ENERGETICA_FER", "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+     "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+     "tipo": "adempimento", "parametro_progetto": "requisiti_energetici_fer", "gravita": "MEDIA",
+     "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Campania",
+     "riscontro_quadro_campania": {"esito": "PRESCRITTO", "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"}},
+    {"codice": "NA_BARRIERE_ARCHITETTONICHE", "articolo": "L. 13/1989; DM 236/1989",
+     "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+     "tipo": "adempimento", "parametro_progetto": "relazione_accessibilita", "gravita": "ALTA",
+     "citazione": "L. 13/1989; DM 236/1989",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità al superamento delle barriere architettoniche"}},
+    {"codice": "NA_VVF_ANTINCENDIO", "articolo": "DPR 151/2011",
+     "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+     "tipo": "adempimento_condizionato", "parametro_progetto": "attivita_soggetta_vvf",
+     "adempimento": "pratica_antincendio_vvf", "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+     "gravita": "BLOCCANTE", "citazione": "DPR 151/2011",
+     "riscontro_quadro_campania": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette"}},
+    {"codice": "NA_CONTRIBUTO_COSTRUZIONE", "articolo": "DPR 380/2001 artt. 16-19",
+     "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+     "tipo": "adempimento", "parametro_progetto": "contributo_costruzione", "gravita": "MEDIA",
+     "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Napoli",
+     "riscontro_quadro_campania": {"esito": "PRESCRITTO", "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"}}
   ]
 }

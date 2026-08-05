@@ -3,173 +3,188 @@
     "id": "controlli_regolamento_edilizio_firenze",
     "comune": "Firenze",
     "regione": "Toscana",
-    "titolo": "Controlli edilizi Firenze — v1 (quadro regionale Toscana + strumento comunale)",
-    "fonte": "Quadro regionale Toscana: LR Toscana 65/2014, Piano Operativo e Piano Strutturale, sismica, PAI, paesaggio; Regolamento Edilizio del Comune di Firenze (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale reale della Toscana (LR Toscana 65/2014, Piano Operativo e Piano Strutturale). Gli articoli specifici dello strumento urbanistico e del Regolamento Edilizio di Firenze sono da arricchire dal PDF ufficiale. Il tecnico valida; il software non firma."
+    "titolo": "Controlli edilizi Firenze — pieno (NTA del PRG/Piano Operativo reali + LR Toscana 65/2014)",
+    "fonte": "Norme Tecniche di Attuazione del Comune di Firenze (articoli citati puntualmente); LR Toscana 65/2014 (governo del territorio); PIT-PPR Toscana; centro storico UNESCO. Fonte diretta dello strumento urbanistico comunale.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 19,
+    "nota_copertura": "Controlli urbanistici estratti dalle NTA di Firenze (numeri di articolo reali) + quadro regionale toscano (LR 65/2014, PIT-PPR, sismica, rischio idraulico). Firenze è centro storico UNESCO: tutela fortissima. Il tecnico valida; il software non attesta conformità né firma.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Operativo + Piano Strutturale), PIT-PPR, vigilanza sismica (Genio Civile), rischio idraulico LR 41/2018/PGRA."
   },
   "controlli": [
     {
       "codice": "FI_CONFORMITA_STRUMENTO",
-      "articolo": "LR Toscana 65/2014; Piano Operativo e Piano Strutturale Firenze",
-      "descrizione": "Verifica di conformità dell'intervento allo strumento urbanistico generale (Piano Operativo e Piano Strutturale) e alle relative norme di attuazione.",
+      "articolo": "NTA Firenze art. 11; LR Toscana 65/2014",
+      "descrizione": "Verifica di conformità allo strumento urbanistico (Piano Operativo/NTA): l'intervento si attua per intervento diretto oppure, ove prescritto, previa approvazione di un Piano Urbanistico Esecutivo.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_strumento_urbanistico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Toscana 65/2014; Piano Operativo e Piano Strutturale del Comune di Firenze",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "conformità al Piano Operativo e Piano Strutturale di Firenze presupposto di ogni titolo (LR Toscana 65/2014)"
-      }
+      "citazione": "NTA Firenze art. 11 (modalità di attuazione); LR Toscana 65/2014",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "art. 11: attuazione per intervento diretto o, ove prescritto, previo Piano Urbanistico Esecutivo"}
     },
     {
       "codice": "FI_DESTINAZIONE_USO",
-      "articolo": "Piano Operativo e Piano Strutturale Firenze; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo lo strumento urbanistico.",
+      "articolo": "NTA Firenze artt. 8, 28",
+      "descrizione": "Verifica della destinazione d'uso ammessa; nei tessuti consolidati e nei centri storici è ammesso il cambio d'uso per il ripristino/conseguimento della funzione residenziale.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano Operativo e Piano Strutturale di Firenze; DPR 380/2001 art. 23-ter",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
-      }
+      "citazione": "NTA Firenze art. 8 (cambio d'uso residenziale) e art. 28 (zone B); DPR 380/2001 art. 23-ter",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "art. 8: cambio d'uso per funzione residenziale ammesso nei tessuti consolidati e centri storici"}
     },
     {
-      "codice": "FI_STRUMENTO_ATTUATIVO",
-      "articolo": "LR Toscana 65/2014",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Attuativo o permesso convenzionato con convenzione urbanistica.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "richiede_strumento_attuativo",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Toscana 65/2014 (Piano Attuativo o permesso convenzionato)",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "Piano Attuativo o permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "strumento_attuativo_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza piano/convenzione approvati"
-    },
-    {
-      "codice": "FI_CENTRO_STORICO",
-      "articolo": "Piano Operativo e Piano Strutturale Firenze (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici: categorie di intervento e prescrizioni di tutela dello strumento urbanistico e del Regolamento Edilizio.",
+      "codice": "FI_CENTRO_STORICO_UNESCO",
+      "articolo": "NTA Firenze artt. 15, 5.2, 17-25",
+      "descrizione": "Nel Centro Storico (sito UNESCO) gli interventi seguono l'articolazione in ambiti (edifici monumentali, centro storico entro/fuori le mura) e le classi di valore 0-9, con interventi differenziati; nel centro storico monumentale non sono consentiti alcuni interventi di manutenzione straordinaria.",
       "tipo": "verifica",
       "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "Piano Operativo e Piano Strutturale di Firenze; disciplina dei centri storici",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti alle categorie di tutela dello strumento urbanistico"
-      }
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA Firenze art. 15 (ambiti), art. 5.2 (centro storico monumentale), artt. 17-25 (classi 0-9); Firenze sito UNESCO",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "classi 0-9 con interventi differenziati per valore storico-architettonico; nel centro storico monumentale limiti agli interventi (art. 5.2)"}
     },
     {
-      "codice": "FI_COMMISSIONE_PAESAGGIO",
-      "articolo": "D.Lgs 42/2004; PIT-PPR Toscana; Commissione comunale per il Paesaggio",
-      "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "codice": "FI_EDIFICI_VINCOLATI",
+      "articolo": "NTA Firenze art. 6.1; D.Lgs 42/2004 (ex L. 1089/1939)",
+      "descrizione": "Per gli edifici vincolati (già L. 1089/1939, ora D.Lgs 42/2004) sono ammessi solo interventi atti a garantirne la conservazione secondo le indicazioni delle Carte del Restauro; autorizzazione della Soprintendenza.",
       "tipo": "adempimento",
-      "parametro_progetto": "parere_commissione_paesaggio",
+      "parametro_progetto": "autorizzazione_soprintendenza",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA Firenze art. 6.1; D.Lgs 42/2004 (beni culturali, ex L. 1089/1939); Carte del Restauro",
+      "riscontro_nta_firenze": {"esito": "OBBLIGATORIO", "valore": "art. 6.1: edifici vincolati, solo interventi di conservazione secondo le Carte del Restauro; autorizzazione Soprintendenza"}
+    },
+    {
+      "codice": "FI_INDICI_PARAMETRI",
+      "articolo": "NTA Firenze artt. 31.2, 32",
+      "descrizione": "Verifica degli indici e parametri edilizi per zona (Utilizzazione Fondiaria U.F., Indice Fondiario I.F., altezza massima), es. zone B2.1 e B2.2.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
       "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; PIT-PPR Toscana; Commissione comunale per il Paesaggio",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "parere della Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"
-      }
+      "citazione": "NTA Firenze art. 31.2 (zone B2.1: U.F.=0,75 mq/mq, I.F.=2,5 mc/mq, h max 13 m) e art. 32 (zone B2.2: U.F.=0,45, h max 7 m)",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "artt. 31.2/32: indici U.F./I.F. e altezze massime per zona"}
+    },
+    {
+      "codice": "FI_ALTEZZA_MASSIMA",
+      "articolo": "NTA Firenze art. 29.2",
+      "descrizione": "Rispetto dell'altezza massima ammessa (max 13 m in zone B1, ridotta a 7 m se il nuovo edificio si colloca all'interno di un isolato).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA Firenze art. 29.2 (altezza max 13 m; 7 m all'interno di un isolato)",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "art. 29.2: altezza massima 13 m (7 m all'interno di un isolato)"}
+    },
+    {
+      "codice": "FI_PUE_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA Firenze artt. 11, 12",
+      "descrizione": "Per gli interventi di nuovo impianto e ristrutturazione urbanistica: Piano Urbanistico Esecutivo (PUE) con convenzione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pue_convenzionato",
+      "esito_violazione": "Intervento di nuovo impianto/ristrutturazione urbanistica senza PUE approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA Firenze artt. 11 e 12 (PUE strumento attuativo)",
+      "riscontro_nta_firenze": {"esito": "OBBLIGATORIO", "valore": "art. 12: il PUE è lo strumento attuativo degli interventi di nuovo impianto e ristrutturazione urbanistica"}
+    },
+    {
+      "codice": "FI_STANDARD_PARCHEGGI",
+      "articolo": "NTA Firenze artt. 29.3, 34.2; L. 122/1989",
+      "descrizione": "Dotazione obbligatoria di parcheggi e standard: parcheggi pertinenziali secondo le norme vigenti; almeno metà delle superfici per servizi a verde pubblico e/o parcheggi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA Firenze art. 29.3 (parcheggi) e art. 34.2 (standard); L. 122/1989",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "art. 29.3 parcheggi; art. 34.2 almeno metà delle superfici a verde pubblico/parcheggi"}
+    },
+    {
+      "codice": "FI_TUTELA_VERDE_GEOLOGIA",
+      "articolo": "NTA Firenze artt. 58-61",
+      "descrizione": "Nelle zone T: tutela del verde, salvaguardia delle alberature e prescrizioni geologiche (indagini geologico-tecniche).",
+      "tipo": "adempimento",
+      "parametro_progetto": "tutela_verde_geologia",
+      "gravita": "ALTA",
+      "citazione": "NTA Firenze artt. 58-61 (zone T: verde, alberature, prescrizioni geologiche)",
+      "riscontro_nta_firenze": {"esito": "PRESCRITTO", "valore": "artt. 58-61: tutela verde/alberature e prescrizioni geologiche nelle zone T"}
     },
     {
       "codice": "FI_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PIT-PPR Toscana",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "articolo": "D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (a Firenze estesissimo): autorizzazione paesaggistica (ordinaria o semplificata), coerente col PIT-PPR.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PIT-PPR Toscana",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica per aree vincolate"
-      }
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_nta_firenze": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 coerente col PIT-PPR (vincolo esteso su Firenze)"}
+    },
+    {
+      "codice": "FI_COMMISSIONE_PAESAGGIO",
+      "articolo": "D.Lgs 42/2004; LR Toscana 65/2014; Commissione comunale per il Paesaggio",
+      "descrizione": "Parere della Commissione comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 42/2004; LR Toscana 65/2014; Commissione comunale per il Paesaggio di Firenze",
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "parere della Commissione comunale per il Paesaggio per interventi con incidenza paesaggistica"}
     },
     {
       "codice": "FI_SISMICA",
-      "articolo": "LR Toscana 65/2014 (vigilanza sismica); deposito al Genio Civile regionale; NTC 2018",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica secondo la classificazione regionale; collaudo statico.",
+      "articolo": "LR Toscana 65/2014 (vigilanza sismica); NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica al Genio Civile regionale secondo la classificazione; collaudo statico.",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Toscana 65/2014 (vigilanza sismica); deposito al Genio Civile regionale; NTC 2018",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "deposito/autorizzazione sismica e collaudo statico per le opere strutturali"
-      }
+      "citazione": "LR Toscana 65/2014 (Capo vigilanza sismica); Genio Civile Toscana; NTC 2018; DPR 380/2001 Parte II",
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "deposito/autorizzazione sismica al Genio Civile e collaudo statico per le opere strutturali"}
     },
     {
-      "codice": "FI_RISCHIO_IDROGEOLOGICO",
-      "articolo": "rischio idraulico LR Toscana 41/2018; PGRA; PAI",
-      "descrizione": "Verifica di compatibilità con la pericolosità/rischio idraulico e idrogeologico dell'area (PAI e strumenti di difesa del suolo).",
+      "codice": "FI_RISCHIO_IDRAULICO",
+      "articolo": "LR Toscana 41/2018; PGRA; PAI Arno",
+      "descrizione": "Verifica di compatibilità con il rischio idraulico (Firenze attraversata dall'Arno): pericolosità e prescrizioni ex LR 41/2018, PGRA e PAI.",
       "tipo": "adempimento",
-      "parametro_progetto": "compatibilita_idrogeologica",
+      "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "rischio idraulico LR Toscana 41/2018; PGRA; PAI",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "compatibilità con la pericolosità idraulica/idrogeologica (PAI) dell'area"
-      }
+      "citazione": "LR Toscana 41/2018 (rischio alluvioni); PGRA; PAI Arno",
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "compatibilità con il rischio idraulico dell'Arno (LR 41/2018, PGRA, PAI)"}
     },
     {
       "codice": "FI_PARERE_ASL",
-      "articolo": "Regolamento Edilizio del Comune di Firenze; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza Azienda USL Toscana quando richiesti dall'intervento.",
+      "articolo": "Regolamento Edilizio Firenze; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza Azienda USL Toscana Centro quando richiesti dall'intervento.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio del Comune di Firenze; Azienda USL Toscana; T.U. Leggi Sanitarie 1265/1934",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "parere igienico-sanitario Azienda USL Toscana per gli interventi che lo richiedono"
-      }
+      "citazione": "Regolamento Edilizio del Comune di Firenze; Azienda USL Toscana Centro; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario USL per gli interventi che lo richiedono"}
     },
     {
       "codice": "FI_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio del Comune di Firenze; DM 05/07/1975",
+      "articolo": "Regolamento Edilizio Firenze; DM 05/07/1975",
       "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.70,
+      "unita": "m",
       "gravita": "ALTA",
       "citazione": "Regolamento Edilizio del Comune di Firenze; DM 05/07/1975",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
+      "riscontro_quadro_toscana": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili"}
     },
     {
       "codice": "FI_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; LR Toscana",
       "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
       "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Toscana",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
-      }
+      "riscontro_quadro_toscana": {"esito": "PRESCRITTO", "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"}
     },
     {
       "codice": "FI_BARRIERE_ARCHITETTONICHE",
       "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità (con attenzione ai vincoli del centro storico).",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
       "citazione": "L. 13/1989; DM 236/1989",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
-      }
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità al superamento delle barriere architettoniche"}
     },
     {
       "codice": "FI_VVF_ANTINCENDIO",
@@ -177,53 +192,21 @@
       "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
-      "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
       "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_toscana": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette"}
     },
     {
-      "codice": "FI_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+      "codice": "FI_CONTRIBUTO_E_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; SUE Firenze",
+      "descrizione": "Contributo di costruzione ove dovuto; presentazione telematica al SUE; a fine lavori Segnalazione Certificata di Agibilità.",
       "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
+      "parametro_progetto": "contributo_e_agibilita",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Firenze",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
-      }
-    },
-    {
-      "codice": "FI_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Firenze",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Firenze",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
-      }
-    },
-    {
-      "codice": "FI_STANDARD_DOTAZIONI",
-      "articolo": "LR Toscana 65/2014 (standard); Piano Operativo e Piano Strutturale Firenze",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo lo strumento urbanistico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
-      "gravita": "MEDIA",
-      "citazione": "LR Toscana 65/2014 (standard urbanistici); Piano Operativo e Piano Strutturale di Firenze",
-      "riscontro_quadro_toscana": {
-        "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo lo strumento"
-      }
+      "citazione": "DPR 380/2001 artt. 16-19 (contributo) e art. 24 (agibilità); Sportello Unico Edilizia del Comune di Firenze",
+      "riscontro_quadro_toscana": {"esito": "PRESCRITTO", "valore": "contributo di costruzione ove dovuto; SCA a fine lavori; istanze telematiche al SUE"}
     }
   ]
 }
