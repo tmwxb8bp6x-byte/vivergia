@@ -1,0 +1,295 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_novara",
+    "comune": "Novara",
+    "regione": "Piemonte",
+    "titolo": "Controlli edilizi Novara — pieno (Norme di Attuazione del PRG + quadro regionale Piemonte)",
+    "fonte": "Norme di Attuazione del Piano Regolatore Generale del Comune di Novara (approvazione G.R. n. 51-8996 del 16/06/2008, aggiornamento luglio 2025), artt. 1-39. Quadro regionale Piemonte: LR 56/1977 (PRGC), classificazione sismica e settore geologico regionale, PAI Autorità di Bacino del Po.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 21,
+    "nota_copertura": "Pieno sugli articoli reali delle Norme di Attuazione del PRG di Novara (parametri e distanze art. 11; tipi di intervento art. 12; destinazioni art. 13; ambiti C/U/A/T art. 14-18 con indici e altezze; standard art. 10; tutela beni culturali art. 22-27; pericolosità geomorfologica art. 28-39) integrati con il quadro regionale piemontese. Alcuni indici sono ambito-dipendenti (schede art. 20): il controllo indica l'articolo e il valore reale, il tecnico verifica sull'ambito specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Piemonte: LR 56/1977 (PRGC), classificazione sismica regionale + NTC 2018, PAI Autorità di Bacino del Po, autorizzazione paesaggistica D.Lgs 42/2004."
+  },
+  "controlli": [
+    {
+      "codice": "NO_CONFORMITA_PRGC",
+      "articolo": "PRG Novara artt. 1-4 (disposizioni generali, elaborati, rapporti); LR 56/1977",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale Comunale (PRGC). Gli artt. 1-4 definiscono le disposizioni generali, gli elaborati del PRG e i rapporti con gli strumenti sovraordinati e con i SUE approvati. In Piemonte lo strumento urbanistico generale è il PRGC (LR 56/1977).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Novara artt. 1-4; LR Piemonte 56/1977",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PRGC di Novara presupposto di ogni titolo (artt. 1-4 NdA; LR 56/1977)"
+      }
+    },
+    {
+      "codice": "NO_PRG_CENTRO_STORICO",
+      "articolo": "PRG Novara artt. 14-15 (ambiti C — valorizzazione del patrimonio storico)",
+      "descrizione": "Per gli immobili negli ambiti C (di valorizzazione del patrimonio culturale/storico, art. 14-15): centro storico con If = 5 mc/mq (interventi di tipo Sv, sostituzione con vincolo tipologico); nuclei storici minori con If = 2 mc/mq. Si applicano prevalentemente interventi di restauro e risanamento conservativo con tutela tipologica.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara art. 15 (ambiti C: centro storico If 5 mc/mq, nuclei storici minori If 2 mc/mq)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "regime ambiti C centro storico (If 5 mc/mq) e nuclei minori (If 2 mc/mq) — art. 15 NdA Novara"
+      }
+    },
+    {
+      "codice": "NO_PRG_INDICI_AMBITI",
+      "articolo": "PRG Novara artt. 16, 18 (ambiti U riqualificazione urbana e T tematici — indici)",
+      "descrizione": "Verifica degli indici edificatori reali per l'ambito: Urbano 3 IF = 3 mc/mq (H max 16,50 m); Urbano 2,5 IF = 2,5 mc/mq (H 16,50 m); Urbano 2 IF = 2 mc/mq (H 13,50 m); Urbano 1,5 IF = 1,5 mc/mq (H 10,50 m); tessuto urbano a progetto SUE It = 0,6 mc/mq (H 10,50 m); verde privato IF = 0,15 mc/mq; produttivo esistente UF = 1 mq/mq. Ambiti tematici (art. 18): T2 polo industriale UT = 0,25 mq/mq con standard pubblico 50% St; T3 centro interscambio It = 0,25 mq/mq.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara art. 16 (Urbano 3/2,5/2/1,5: IF 3-1,5 mc/mq; produttivo UF 1 mq/mq), art. 18 (T2 UT 0,25)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "indici IF/UT per ambito urbano/tematico (artt. 16, 18 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_PRG_ALTEZZE",
+      "articolo": "PRG Novara art. 16 (altezze massime per ambito)",
+      "descrizione": "Verifica dell'altezza massima reale per l'ambito di riqualificazione urbana: Urbano 3 e Urbano 2,5 H max 16,50 m; Urbano 2 H max 13,50 m; Urbano 1,5 e tessuto urbano a progetto SUE H max 10,50 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara art. 16 (H max 16,50 m Urbano 3/2,5; 13,50 m Urbano 2; 10,50 m Urbano 1,5/SUE)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per ambito da 10,50 m a 16,50 m (art. 16 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_PRG_DISTANZE",
+      "articolo": "PRG Novara art. 11 (parametri urbanistici — distanze)",
+      "descrizione": "Verifica delle distanze minime reali (art. 11): distanze tra edifici (D) secondo il DM 1444/1968; distanza dai confini (DC) pari a metà di D con un minimo di m 5,00; distanza dal ciglio stradale (DS) minimo m 4,00.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Novara art. 11 (D secondo DM 1444/68; DC metà D min 5,00 m; DS min 4,00 m)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime tra edifici, dai confini (min 5 m) e dal ciglio stradale (min 4 m) — art. 11 NdA Novara"
+      }
+    },
+    {
+      "codice": "NO_PRG_COPERTURA_PERMEABILITA",
+      "articolo": "PRG Novara art. 11 (rapporto di copertura e permeabilità)",
+      "descrizione": "Verifica del rapporto di copertura e della permeabilità reali (art. 11): rapporto di copertura minimo 40% negli ambiti urbani (IF x 20), 70% per il produttivo esistente e 50% per il produttivo di nuovo impianto; superficie permeabile minima 30%.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Novara art. 11 (rapporto copertura 40% urbano / 70% produttivo; permeabilità minima 30%)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto di copertura e permeabilità minima 30% (art. 11 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_PRG_TIPI_INTERVENTO",
+      "articolo": "PRG Novara art. 12 (tipi di intervento)",
+      "descrizione": "Verifica del tipo di intervento ammesso secondo la classificazione dell'art. 12: gruppi 1-2 restauro e risanamento conservativo (R-RC), gruppi 3-4 ristrutturazione edilizia (RE), gruppo 5 sostituzione con vincolo tipologico (Sv). Il tipo ammesso dipende dalla classificazione dell'edificio.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "PRG Novara art. 12 (gruppi 1-5: R-RC, RE, Sv con vincolo tipologico)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "tipo di intervento ammesso secondo la classe dell'edificio (art. 12 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_DESTINAZIONE_USO",
+      "articolo": "PRG Novara art. 13 (destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le classi dell'art. 13: A residenza, B ricettive, C commercio/servizi, D produzione, E agricola. Discipline specifiche per le aree di pianificazione commerciale (art. 20bis).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara art. 13 (classi A-E); art. 20bis (aree commerciali); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per classe A-E (art. 13 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Novara artt. 5-9 (strumenti di attuazione); LR 56/1977",
+      "descrizione": "Per gli interventi che lo richiedono: Strumento Urbanistico Esecutivo (SUE, art. 7) o intervento edilizio diretto (art. 8); SUE di iniziativa pubblica (art. 9). Le norme sull'edificabilità (art. 5) e sugli strumenti/programmi di attuazione (art. 6) definiscono quando è necessario lo strumento esecutivo con cessione di aree e standard.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "sue_o_intervento_diretto_convenzionato",
+      "esito_violazione": "Intervento soggetto a SUE senza strumento urbanistico esecutivo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Novara artt. 5-9 (SUE, intervento diretto, SUE iniziativa pubblica); LR Piemonte 56/1977",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "SUE / intervento diretto convenzionato secondo l'ambito (artt. 5-9 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_PRG_STANDARD",
+      "articolo": "PRG Novara art. 10 (cessione aree e standard pubblici)",
+      "descrizione": "Reperimento o cessione degli standard urbanistici reali (art. 10): per la residenza parcheggi 3,5 mq/abitante e attrezzature/verde 21,5 mq (per SUE/IEU); per il produttivo parcheggi 5% e verde 15% della superficie fondiaria. Abitante insediabile calcolato con rapporto 1/90 sulla volumetria (art. 11).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Novara art. 10 (parcheggi 3,5 mq/ab, verde 21,5 mq/ab; produttivo parcheggi 5%, verde 15%)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici (parcheggi 3,5 mq/ab, verde 21,5 mq/ab) — art. 10 NdA Novara"
+      }
+    },
+    {
+      "codice": "NO_PRG_TUTELA_BENI",
+      "articolo": "PRG Novara artt. 22-27, 27bis-27sexies (tutela beni culturali/ambientali e Piano Paesistico)",
+      "descrizione": "Verifica delle procedure di tutela dei beni culturali e ambientali (artt. 22-27: acque, rischi, paesaggio, patrimonio edificato) e della disciplina del Piano Paesistico del Terrazzo Novara-Vespolate (artt. 27bis-27sexies) ove applicabili al lotto.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara artt. 22-27 (tutela beni culturali/ambientali), artt. 27bis-27sexies (Piano Paesistico Terrazzo Novara-Vespolate)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "tutela beni culturali/ambientali e disciplina paesistica (artt. 22-27bis NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_PERICOLOSITA_GEOMORFOLOGICA",
+      "articolo": "PRG Novara artt. 28-39 (pericolosità geomorfologica); PAI Po",
+      "descrizione": "Verifica della classe di idoneità all'utilizzazione urbanistica (componente geologica, artt. 28-39) e delle aree di salvaguardia delle captazioni idropotabili; rispetto del PAI dell'Autorità di Bacino del Po. Relazione geologica e geotecnica secondo la classe di pericolosità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRG Novara artt. 28-39 (classi di idoneità edilizia, salvaguardia captazioni); PAI Autorità di Bacino del Po",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica della classe di idoneità geologica e PAI (artt. 28-39 NdA Novara)"
+      }
+    },
+    {
+      "codice": "NO_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Piemonte 56/1977; D.Lgs 42/2004; Commissione Locale per il Paesaggio",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Piemonte 56/1977; D.Lgs 42/2004; Commissione Locale per il Paesaggio del Comune di Novara",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "NO_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (inclusi gli ambiti del Piano Paesistico art. 27bis): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+      }
+    },
+    {
+      "codice": "NO_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018; classificazione sismica Regione Piemonte",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la classificazione sismica regionale del Piemonte e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Piemonte; DPR 380/2001 Parte II",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale e NTC 2018"
+      }
+    },
+    {
+      "codice": "NO_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Piemonte (energetico); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa regionale piemontese, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Piemonte in materia energetica; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "NO_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "NO_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "NO_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Novara; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Novara; DM 05/07/1975",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "NO_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Novara; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Novara; ASL territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "NO_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; SUE Novara",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Novara",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
+    }
+  ]
+}
