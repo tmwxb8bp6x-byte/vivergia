@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_rimini",
+    "comune": "Rimini",
+    "regione": "Emilia-Romagna",
+    "titolo": "Controlli edilizi Rimini — pieno (RUE Regolamento Urbanistico Edilizio + quadro regionale Emilia-Romagna)",
+    "fonte": "Norme del RUE (Regolamento Urbanistico Edilizio) del Comune di Rimini, approvato con Delibera di Consiglio Comunale n. 16 del 15/03/2016 (in vigore dal 06/04/2016), adottato con DCC n. 66 del 29/03/2011, testo coordinato a seguito della variante approvata con DCC n. 9 del 25/03/2021. Fonte primaria: elaborato RUE.N (Norme), file RUE_N.pdf pubblicato sul sito istituzionale comune.rimini.it (Amministrazione trasparente - Pianificazione e governo del territorio; sezione RUE Norme e Tavole). Quadro regionale Emilia-Romagna: LR 24/2017 (governo del territorio, PUG in itinere), LR 15/2013 (titoli edilizi, CQAP, SCEA), LR 19/2008 (riduzione rischio sismico, Genio Civile), DGR 967/2015 (requisiti energetici), PAI/PGRA Autorità di Bacino Distrettuale del Fiume Po.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle Norme del RUE di Rimini (RUE.N): oggetto e conformità artt. 1-6; superfici permeabili SP >= 30% SF art. 9 c.3; definizioni/DTU e indici IT/UF artt. 13-16; interventi artt. 18-26; usi art. 27; distanze D1/D4 artt. 28-33; dotazioni e Aree U artt. 34-39, 43 bis; parcheggi P1/P2/P3 artt. 36, 40-41; città storica e categorie di tutela A/B/C1/C2 artt. 48-50 con criteri costruttivi artt. 101-108; ambiti urbani consolidati AUC_U e sub-ambiti Auc.1-Auc.6 artt. 51-56; ambiti costieri turistici AUC_T e sub-ambiti Auc.T1-Auc.T7 e colonie marine artt. 57-65; ambiti da riqualificare e ANS artt. 66, 73; PUA artt. 110-111; CQAP art. 109; recupero sottotetti art. 122; rischio sismico art. 123; fotovoltaico art. 126; titoli e agibilità artt. 115-118. Integrati con il quadro regionale emiliano. Gli indici edificatori e le altezze massime sono definiti per singolo sub-ambito nelle tavole/schede del RUE (tessuto-dipendenti): il controllo indica l'articolo reale e il valore va verificato dal tecnico sul sub-ambito specifico. Il sistema di Rimini è PSC/RUE/POC (LR 20/2000) in regime transitorio della LR 24/2017; il nuovo PUG è in fase di avvio (2025). M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Emilia-Romagna: LR 24/2017 (governo del territorio; PUG in itinere a Rimini); LR 15/2013 (titoli edilizi, CQAP art. 6, SCEA); sismica LR 19/2008 (Genio Civile, Rimini zona sismica 2); energetico DGR 967/2015; compatibilità idraulica PAI/PGRA Autorità di Bacino Distrettuale del Fiume Po."
+  },
+  "controlli": [
+    {
+      "codice": "RN_CONFORMITA_RUE",
+      "articolo": "RUE Rimini artt. 1, 3, 4, 6 (oggetto, validità ed efficacia, prevalenza degli elaborati, rapporto con norme sovraordinate); LR 24/2017",
+      "descrizione": "Verifica di conformità dell'intervento al RUE (Regolamento Urbanistico Edilizio) del Comune di Rimini, approvato con Delibera di C.C. n. 16 del 15/03/2016 (in vigore dal 06/04/2016). L'art. 1 definisce l'oggetto del RUE, l'art. 3 la validità ed efficacia, l'art. 4 la prevalenza normativa degli elaborati costitutivi e l'art. 6 il rapporto con normative sovraordinate, piani e regolamenti comunali. Il sistema di pianificazione di Rimini è PSC/RUE/POC (LR 20/2000), fatto salvo dal regime transitorio della LR 24/2017; il nuovo PUG è in fase di avvio (2025).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "RUE Rimini artt. 1, 3, 4, 6; DCC n. 16 del 15/03/2016; LR Emilia-Romagna 24/2017",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al RUE di Rimini (DCC 16/2016) presupposto di ogni titolo edilizio (artt. 1-6 RUE; LR 24/2017)"
+      }
+    },
+    {
+      "codice": "RN_CITTA_STORICA",
+      "articolo": "RUE Rimini artt. 48-50 (Città storica: disposizioni, categorie di tutela, usi) e artt. 101-108 (criteri di intervento nella città storica)",
+      "descrizione": "Per gli immobili nella Città storica e negli edifici tutelati esterni si applica la disciplina speciale del CAPO 9: art. 48 disposizioni generali, art. 49 categorie di tutela (sottocategorie A, B, C1, C2), art. 50 tipi d'uso ammessi e condizioni. Gli interventi seguono inoltre i criteri costruttivi del CAPO 17: art. 101 disposizioni generali, art. 102 materiali ed elementi costruttivi, art. 103 strutture portanti orizzontali, art. 104 coperture, art. 105 elementi decorativi e facciate, art. 106 infissi esterni, art. 107 manufatti tecnologici, art. 108 recinzioni.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 48 (disposizioni), art. 49 (categorie di tutela A/B/C1/C2), art. 50 (usi), artt. 101-108 (criteri costruttivi città storica)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Città storica: categorie di tutela A/B/C1/C2 e criteri costruttivi (artt. 48-50 e 101-108 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_AMBITI_TESSUTI_INDICI",
+      "articolo": "RUE Rimini artt. 51-56 (ambiti urbani consolidati AUC_U e sub-ambiti Auc.1-Auc.6); artt. 14-16 (indici IT/UF, sub-ambiti, computo)",
+      "descrizione": "Verifica degli indici e dei parametri edificatori reali per l'ambito/sub-ambito: l'art. 14 definisce l'indice di edificabilità territoriale (IT) e fondiaria (UF), l'art. 15 i sub-ambiti, l'art. 16 il computo degli indici nelle unità di intervento. Gli ambiti urbani consolidati prevalentemente residenziali (AUC_U, art. 51) sono articolati in sub-ambiti Auc.1 (tessuti di vecchio impianto con edifici di pregio o privi di indice edificatorio, art. 52), Auc.2 e Auc.3 (tessuti eterogenei residenziali/misti, frange urbane e località minori, art. 53), Auc.4 (esiti di piani attuativi unitari, art. 54), Auc.5 (funzioni specialistiche, art. 55), Auc.6 (aree libere o parzialmente edificate, art. 56). I valori puntuali di indice e altezza sono definiti per sub-ambito nelle tavole/schede del RUE e vanno verificati sul tessuto specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 14 (IT/UF), art. 15 (sub-ambiti), art. 51 (AUC_U), artt. 52-56 (Auc.1-Auc.6)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici IT/UF e disciplina dei sub-ambiti consolidati Auc.1-Auc.6 (artt. 14, 51-56 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_ALTEZZE",
+      "articolo": "RUE Rimini art. 13 (definizioni tecniche uniformi DTU, incl. altezze) e artt. di ambito 51-75",
+      "descrizione": "Verifica dell'altezza massima degli edifici. L'art. 13 recepisce le definizioni tecniche uniformi (DTU) regionali per i parametri edilizi, tra cui altezza del fronte (HF), altezza dell'edificio (HG) e numero dei piani. Il valore massimo di altezza è stabilito per ciascun ambito/sub-ambito nelle norme del Titolo II (artt. 51-75) e nelle relative tavole/schede; il controllo verifica il rispetto del limite proprio del sub-ambito dell'intervento.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 13 (DTU: HF, HG, numero piani); altezze massime per ambito artt. 51-75",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima definita per ambito/sub-ambito (art. 13 DTU e artt. 51-75 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_DISTANZE",
+      "articolo": "RUE Rimini artt. 28-33 (distanze: definizioni, D1 dai confini, D4 tra edifici, deroghe); DM 1444/1968",
+      "descrizione": "Verifica delle distanze minime: art. 28 definizioni, art. 29 distanze dal confine di proprietà (D1), art. 32 distanze tra edifici (D4), art. 33 deroghe alle distanze. Per i valori metrici le distanze rimandano alla disciplina di ambito del Titolo II e ai minimi inderogabili del DM 1444/1968 (10 m tra pareti finestrate). Il controllo verifica D1 e D4 rispetto al sub-ambito dell'intervento.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 28 (definizioni), art. 29 (D1 confini), art. 32 (D4 tra edifici), art. 33 (deroghe); DM 1444/1968",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze D1 dai confini e D4 tra edifici (artt. 28-33 RUE Rimini; DM 1444/1968)"
+      }
+    },
+    {
+      "codice": "RN_PERMEABILITA_SP",
+      "articolo": "RUE Rimini art. 9 (condizioni per le trasformazioni e superfici permeabili SP), art. 45 (superfici permeabili in territorio rurale)",
+      "descrizione": "Verifica della dotazione di superficie permeabile (SP). L'art. 9, comma 3 prescrive per gli interventi NC, DR, AM orizzontale e RE con modifica della SP una superficie permeabile pari ad almeno il 30% della superficie fondiaria (SF) interessata; ove la SP esistente sia superiore al 30% va mantenuta, ove inferiore va mantenuta o portata al 30%. Il comma 3 bis ammette il concorso di tetti verdi e/o vasche di raccolta interrate ai fini dell'invarianza idraulica; il comma 4 riferisce la SP all'intera area di provenienza per i frazionamenti successivi al 29/03/2011. L'art. 45 disciplina strade e parcheggi privati in territorio rurale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 9 c.3 (SP >= 30% SF), c.3 bis (tetti verdi/vasche per invarianza), c.4 (frazionamenti), art. 45",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile minima 30% della SF (art. 9 c.3 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_DESTINAZIONE_USO",
+      "articolo": "RUE Rimini art. 27 (casistica delle destinazioni e dei tipi d'uso del territorio), art. 50 (usi in città storica); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo la casistica dei tipi d'uso del territorio (art. 27) e, per la città storica, i tipi d'uso ammessi e le condizioni (art. 50). I mutamenti d'uso urbanisticamente rilevanti seguono l'art. 23-ter del DPR 380/2001 e la disciplina di ambito (residenziale, turistico-ricettivo, produttivo, commerciale, direzionale).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 27 (tipi d'uso), art. 50 (usi città storica); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni e mutamenti d'uso secondo la casistica dei tipi d'uso (art. 27 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_STRUMENTO_ATTUATIVO",
+      "articolo": "RUE Rimini art. 66 (ambiti da riqualificare fuori POC), art. 73 (ANS: interventi in assenza di PUA), artt. 110-111 (PUA), art. 117 (PdC convenzionati)",
+      "descrizione": "Verifica dello strumento attuativo richiesto. Negli ambiti per nuovi insediamenti (ANS) e in quelli da riqualificare gli interventi sono di norma subordinati a Piano Urbanistico Attuativo (PUA, artt. 110-111) e alla programmazione del POC; l'art. 66 individua gli interventi ammessi negli ambiti da riqualificare al di fuori del POC, l'art. 73 quelli ammessi negli ANS in assenza di PUA. I Permessi di Costruire Convenzionati seguono l'art. 117. Il sistema resta PSC/RUE/POC (LR 20/2000) nel regime transitorio della LR 24/2017.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pua_o_poc_o_pdc_convenzionato",
+      "esito_violazione": "Intervento in ambito ANS/da riqualificare eccedente gli interventi diretti ammessi (artt. 66, 73) senza PUA/POC o PdC convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "RUE Rimini art. 66, art. 73, artt. 110-111 (PUA), art. 117 (PdC convenzionato)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA/POC o PdC convenzionato secondo l'ambito (artt. 66, 73, 110-111, 117 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_DOTAZIONI_STANDARD",
+      "articolo": "RUE Rimini art. 34 (infrastrutture per l'urbanizzazione), art. 35 (aree per attrezzature e spazi collettivi - Aree U), art. 38 (caratteristiche e localizzazione), art. 39 (monetizzazione), art. 43 bis (dotazioni ecologiche)",
+      "descrizione": "Reperimento o monetizzazione delle dotazioni territoriali: infrastrutture per l'urbanizzazione degli insediamenti (art. 34), aree per attrezzature e spazi collettivi - Aree U (art. 35), con caratteristiche e localizzazione (art. 38) e casi di monetizzazione (art. 39); dotazioni territoriali ed ecologiche (art. 43 bis). Gli standard quantitativi sono commisurati all'uso e all'ambito dell'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 34, art. 35 (Aree U), art. 38, art. 39 (monetizzazione), art. 43 bis",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni territoriali (Aree U) e loro eventuale monetizzazione (artt. 34-39, 43 bis RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_PARCHEGGI",
+      "articolo": "RUE Rimini art. 36 (articolazione parcheggi P1/P2/P3), art. 40 (parcheggi pertinenziali P3: dotazioni minime), art. 41 (norme particolari); L. 122/1989",
+      "descrizione": "Verifica della dotazione di parcheggi. L'art. 36 articola i parcheggi in P1 (pubblici di urbanizzazione primaria), P2 (pubblici di urbanizzazione secondaria) e P3 (privati pertinenziali). Gli artt. 40 e 41 fissano le dotazioni minime e le norme particolari dei parcheggi pertinenziali privati P3, nel rispetto del minimo di legge (art. 41 sexies L. 1150/1942, come introdotto dalla L. 122/1989: 1 mq ogni 10 mc di costruzione).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 36 (P1/P2/P3), art. 40 (P3 dotazioni minime), art. 41; L. 122/1989",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali P3 e standard pubblici P1/P2 (artt. 36, 40, 41 RUE Rimini; L. 122/1989)"
+      }
+    },
+    {
+      "codice": "RN_CQAP",
+      "articolo": "RUE Rimini art. 109 (competenze e funzionamento della CQAP); LR Emilia-Romagna 15/2013 art. 6",
+      "descrizione": "Parere della Commissione per la Qualità Architettonica e il Paesaggio (CQAP), disciplinata quanto a competenze e funzionamento dall'art. 109 del RUE e istituita ai sensi dell'art. 6 della LR 15/2013, sugli interventi che incidono sull'aspetto esteriore dei luoghi e degli edifici (in particolare nella città storica e sugli immobili tutelati).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 109 (CQAP); LR Emilia-Romagna 15/2013 art. 6",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere CQAP sugli interventi incidenti sull'aspetto dei luoghi (art. 109 RUE Rimini; LR 15/2013 art. 6)"
+      }
+    },
+    {
+      "codice": "RN_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 142 e 146; DPR 31/2017",
+      "descrizione": "Per gli immobili e le aree con vincolo paesaggistico è richiesta l'autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. A Rimini rilevano in particolare i territori costieri compresi nella fascia di 300 m dalla linea di battigia (art. 142 c.1 lett. a D.Lgs 42/2004) e le fasce di 150 m dei corsi d'acqua (lett. c), oltre agli immobili dichiarati di notevole interesse pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 art. 142 (fascia costiera 300 m, fluviale 150 m) e art. 146; DPR 31/2017",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per le aree tutelate ex art. 142 (incl. fascia costiera 300 m)"
+      }
+    },
+    {
+      "codice": "RN_SISMICA_DEPOSITO",
+      "articolo": "RUE Rimini art. 123 (riduzione del rischio sismico); LR Emilia-Romagna 19/2008; NTC 2018",
+      "descrizione": "Per le opere strutturali: adempimenti di riduzione del rischio sismico ai sensi della LR 19/2008 (deposito/autorizzazione presso il Genio Civile) e delle NTC 2018, con collaudo statico. L'art. 123 del RUE disciplina gli edifici di interesse strategico e le opere infrastrutturali rilevanti. Il Comune di Rimini è classificato in zona sismica 2.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "RUE Rimini art. 123; LR Emilia-Romagna 19/2008; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici LR 19/2008 e NTC 2018 (Rimini zona sismica 2; art. 123 RUE)"
+      }
+    },
+    {
+      "codice": "RN_COMPATIBILITA_IDRAULICA",
+      "articolo": "PAI/PGRA Autorità di Bacino Distrettuale del Fiume Po; RUE Rimini art. 9 c.3 bis (invarianza idraulica), art. 8 c.5 (fascia di tutela acque)",
+      "descrizione": "Per le nuove trasformazioni e impermeabilizzazioni: verifica di compatibilità/invarianza idraulica secondo il PAI/PGRA dell'Autorità di Bacino Distrettuale del Fiume Po e la disciplina regionale, coordinata con l'invarianza idraulica dell'art. 9 c.3 bis del RUE (tetti verdi e/o vasche di raccolta interrate). Rileva inoltre la fascia di tutela dei corsi d'acqua pubblici (art. 8 c.5 RUE: 10 m).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PAI/PGRA Autorità di Bacino Distrettuale del Po; RUE Rimini art. 9 c.3 bis, art. 8 c.5 (fascia 10 m)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilità/invarianza idraulica per le nuove impermeabilizzazioni (PAI/PGRA Po; art. 9 c.3 bis RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "RUE Rimini art. 126 (localizzazione impianti fotovoltaici); DGR Emilia-Romagna 967/2015; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo l'atto di coordinamento regionale (DGR 967/2015 e ss.mm.), APE quando dovuto e obbligo di quota da fonti rinnovabili (D.Lgs 199/2021). L'art. 126 del RUE disciplina la localizzazione degli impianti fotovoltaici, con attenzione all'inserimento negli ambiti tutelati e nella città storica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 126 (fotovoltaico); DGR Emilia-Romagna 967/2015; D.Lgs 199/2021; D.Lgs 192/2005",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici regionali (DGR 967/2015) e obbligo FER; localizzazione FV art. 126 RUE Rimini"
+      }
+    },
+    {
+      "codice": "RN_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996 (edifici pubblici)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "RN_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta a controllo VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "RN_PARERE_AUSL",
+      "articolo": "RUE Rimini - Norme igieniche di interesse edilizio (Allegato A); AUSL della Romagna; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza AUSL della Romagna quando richiesti dall'intervento; in Emilia-Romagna il parere è sostituito da autocertificazione nei casi previsti. Il RUE di Rimini è integrato dalle Norme igieniche di interesse edilizio (Allegato A).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini - Norme igieniche di interesse edilizio (All. A); AUSL della Romagna; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere/autocertificazione igienico-sanitaria AUSL della Romagna (Norme igieniche All. A RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "RUE Rimini - Norme igieniche di interesse edilizio (Allegato A); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m, ai sensi delle Norme igieniche di interesse edilizio del RUE (Allegato A) e del DM 05/07/1975; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini - Norme igieniche di interesse edilizio (All. A); DM 05/07/1975",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (Norme igieniche All. A RUE Rimini; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "RN_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "RUE Rimini artt. 115-118 (elaborati, riesame, PdC convenzionati, inizio lavori); DPR 380/2001 artt. 16-19 e 24; LR 15/2013 (SCEA)",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia (SUE) del Comune di Rimini (artt. 115-118 RUE); a fine lavori Segnalazione Certificata di Conformità Edilizia e Agibilità (SCEA, LR 15/2013).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini artt. 115-118; DPR 380/2001 artt. 16-19 e 24; LR Emilia-Romagna 15/2013 (SCEA); SUE del Comune di Rimini",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e SCEA/agibilità; istanze telematiche al SUE (artt. 115-118 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_AMBITI_COSTIERI_TURISTICI_ARENILE",
+      "articolo": "RUE Rimini artt. 57-65 (ambiti urbani consolidati costieri a marcata caratterizzazione turistica AUC_T e colonie marine)",
+      "descrizione": "Per gli immobili negli ambiti costieri a marcata caratterizzazione turistica (AUC_T, art. 57) si applica la disciplina speciale dei sub-ambiti: Auc.T1 tessuti di impianto storicizzato con prevalenza di villini (art. 58), Auc.T2 ambiti a marcata caratterizzazione ricettiva (art. 59), Auc.T3 a ridotta caratterizzazione ricettiva (art. 60), Auc.T4 aree libere limitrofe al Lungomare (art. 61), Auc.T5 ambiti già destinati a campeggi (art. 62), Auc.T6 aree libere o parzialmente edificate (art. 63), Auc.T7 ambiti ricadenti nella 'Zona di riqualificazione della costa e dell'arenile' (art. 64); l'art. 65 disciplina le colonie marine. Il controllo verifica l'ammissibilità dell'intervento e la tutela della funzione turistico-ricettiva nel sub-ambito costiero.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "RUE Rimini art. 57 (AUC_T), artt. 58-64 (Auc.T1-Auc.T7, incl. arenile art. 64), art. 65 (colonie marine)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "disciplina speciale degli ambiti costieri turistici AUC_T e dell'arenile (artt. 57-65 RUE Rimini)"
+      }
+    },
+    {
+      "codice": "RN_RECUPERO_SOTTOTETTI",
+      "articolo": "RUE Rimini art. 122 (recupero a fini abitativi dei sottotetti)",
+      "descrizione": "Il recupero a fini abitativi dei sottotetti esistenti è ammesso alle condizioni dell'art. 122 del RUE (requisiti dimensionali e igienico-edilizi, condizioni negli ambiti tutelati). L'intervento deve rispettare i requisiti di abitabilità (in particolare l'altezza utile) e la disciplina dell'ambito di appartenenza.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "requisiti_recupero_sottotetto_art122",
+      "esito_violazione": "Recupero abitativo del sottotetto senza i requisiti dell'art. 122 RUE (dimensionali/igienici) o in contrasto con la tutela dell'ambito",
+      "gravita": "MEDIA",
+      "citazione": "RUE Rimini art. 122 (recupero a fini abitativi dei sottotetti)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "recupero abitativo dei sottotetti alle condizioni dell'art. 122 RUE Rimini"
+      }
+    }
+  ]
+}

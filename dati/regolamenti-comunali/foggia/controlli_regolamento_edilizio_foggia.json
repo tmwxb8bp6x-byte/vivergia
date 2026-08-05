@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_foggia",
+    "comune": "Foggia",
+    "regione": "Puglia",
+    "titolo": "Controlli edilizi Foggia — pieno (Norme Tecniche di Attuazione / normativa tecnica di esecuzione del PRG vigente + quadro regionale Puglia)",
+    "fonte": "Piano Regolatore Generale (PRG) del Comune di Foggia — normativa tecnica di esecuzione (Norme Tecniche di Attuazione), Citta di Foggia Servizio Urbanistica (fonte primaria: comune.foggia.it, pagina 'Piano Regolatore Generale'). Titolo I disposizioni generali: finalita delle norme art. 1, ambito di applicazione art. 2 (qualsiasi trasformazione urbanistica ed edilizia del Comune di Foggia), elaborati/efficacia/zonizzazione artt. 3-5, categorie di intervento edilizio art. 6, parametri stereometrici art. 7 (altezza minima 2,70 m per locali abitabili; superficie coperta; volume; distacchi; distanze dai confini; arretramenti stradali; lotto), indici art. 8 (If densita fondiaria mc/mq, It densita territoriale mc/mq, Rc rapporto di copertura), destinazioni d'uso art. 9 (16 categorie). Zone di uso pubblico e standard artt. 10-14: aree SP servizi locali art. 10 (rapporto di copertura 1/3; standard 18 mq/abitante: istruzione 4,50; attrezzature comuni 2; verde e sport 9; parcheggi 2,50), urbanizzazioni primarie art. 11, urbanizzazioni secondarie art. 12, zone F attrezzature di interesse generale art. 13 (sanitarie If 1 mc/mq, rapporto di copertura 1/3), fasce di rispetto stradali/ferroviarie inedificabili art. 14. Zone D produttive art. 15: D1 grandi industrie (If 3 mc/mq, H 12,00 m, distanza confini 7,00 m, distacco 14,00 m, cigli stradali 10,00 m, Rc 1/2), D3 commercio all'ingrosso (If 1,5 mc/mq, piano particolareggiato/lottizzazione), D4 laboratori artigianali (H 11,00 m, distanza confini 5,00 m, distacco 10,00 m, Rc 1/2), D5 turistico-direzionali (If 1,5 mc/mq, 1 posto auto per stanza). Zona E agricola artt. 16-28: edifici rurali abitativi art. 17 (If 0,03 mc/mq, H 9,00 m, distanza confini 10,00 m, lotto minimo 10.000 mq), annessi e stalle art. 18 (20,00 m da residenze agricole, 100,00 m da zone residenziali), trasformazione prodotti agricoli art. 22 (lotto minimo 20.000 mq, If 0,10 mc/mq, H 12,00 m). Zone residenziali artt. 29-36: usi ammessi in zone B e C con ristoro max 150 mq di superficie netta utile art. 30, zona A1 Citta Murata/centro storico art. 32 (disciplina per tipologie edilizie e modalita di intervento, tavole in scala 1:500), zona A2 sobborghi antichi art. 33, zona B aree urbane edificate di recente impianto B1-B4 art. 34, zona C edilizia residenziale di espansione C1-C3 con piano esecutivo art. 35. Titolo III attuazione del PRG: modalita di attuazione art. 37, programma pluriennale di attuazione art. 38, strumenti urbanistici esecutivi (piani particolareggiati, piani di lottizzazione, comparti) art. 39, interventi edilizi diretti art. 40, comparto e fasi di attuazione art. 41, onerosita della concessione edilizia art. 42; mutamento/cambiamento di destinazione di zona art. 48. Quadro regionale Puglia: PRG/PUG ex LR Puglia 20/2001; PPTR Puglia; PAI Autorita di Bacino Distrettuale dell'Appennino Meridionale; sismica NTC 2018 (DM 17/01/2018), Comune di Foggia in zona sismica 2; D.Lgs 192/2005 e D.Lgs 199/2021; L. 13/1989 e DM 236/1989; DPR 151/2011; DM 05/07/1975; T.U. Leggi Sanitarie 1265/1934; DI 1444/68.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali della normativa tecnica di esecuzione (NTA) del PRG vigente di Foggia: conformita al PRG artt. 1-5; parametri e indici If/It/Rc art. 8; categorie di intervento art. 6; centro storico A1 Citta Murata art. 32 e A2 sobborghi antichi art. 33; zone residenziali B art. 34 e C art. 35; destinazioni e cambio d'uso artt. 9, 30, 48; attuazione e strumenti esecutivi artt. 37-41; onerosita concessione art. 42; standard urbanistici e servizi artt. 10-13 (18 mq/abitante DI 1444/68); parcheggi 2,50 mq/abitante art. 10; zone D produttive art. 15 e zona E agricola artt. 17-22; fasce di rispetto art. 14. Integrati con il quadro regionale pugliese (PPTR, PAI dell'Appennino Meridionale, NTC 2018, D.Lgs 192/2005 e 199/2021, L. 13/1989, DPR 151/2011, DM 05/07/1975). M1: nessun numero inventato; tutti gli articoli e i valori sono trascritti dalla NTA del PRG di Foggia. Gli indici If e le altezze delle zone residenziali A/B/C non sono tabellati nel testo delle NTA e sono demandati alle tavole di zonizzazione (scala 1:500-1:2000) e alle schede: il controllo cita l'articolo e la zona, il valore puntuale e verificato dal tecnico sulle tavole. M3: il software produce la BOZZA istruttoria, non firma ne trasmette. Nota strumento vigente: il nuovo PUG di Foggia e alla fase delle sole linee di indirizzo (Giunta), pertanto lo strumento urbanistico vigente resta il PRG.",
+    "quadro_regionale": "Puglia: PRG/PUG ex LR Puglia 20/2001; PPTR (Piano Paesaggistico Territoriale Regionale) della Puglia; PAI dell'Autorita di Bacino Distrettuale dell'Appennino Meridionale; sismica NTC 2018 (DM 17/01/2018), Comune di Foggia in zona sismica 2, deposito/autorizzazione agli uffici sismici regionali (Genio Civile Puglia); energetico D.Lgs 192/2005 e D.Lgs 199/2021; barriere architettoniche L. 13/1989 e DM 236/1989; antincendio DPR 151/2011; igiene DM 05/07/1975 e T.U. Leggi Sanitarie 1265/1934; standard urbanistici DI 1444/68."
+  },
+  "controlli": [
+    {
+      "codice": "FG_CONFORMITA_PRG",
+      "articolo": "NTA PRG Foggia artt. 1-5 (finalita delle norme, ambito di applicazione, elaborati costitutivi, efficacia, zonizzazione); LR Puglia 20/2001",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Regolatore Generale (PRG) di Foggia. L'art. 1 stabilisce che le norme integrano le previsioni delle tavole grafiche del PRG; l'art. 2 estende l'applicazione a qualsiasi intervento che comporti trasformazione urbanistica ed edilizia del Comune di Foggia; gli artt. 3-5 definiscono elaborati, efficacia e zonizzazione. In Puglia lo strumento urbanistico e disciplinato dalla LR 20/2001 e deve risultare coerente con gli strumenti sovraordinati (PPTR, PAI). Il nuovo PUG e alla sola fase delle linee di indirizzo: lo strumento vigente resta il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PRG Foggia artt. 1-5; LR Puglia 20/2001",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PRG di Foggia (artt. 1-5 NTA; LR Puglia 20/2001)"
+      }
+    },
+    {
+      "codice": "FG_ZONE_RESIDENZIALI_INDICI",
+      "articolo": "NTA PRG Foggia art. 8 (indici If/It/Rc), art. 34 (zona B - aree urbane edificate di recente impianto B1-B4), art. 35 (zona C - edilizia residenziale di espansione C1-C3)",
+      "descrizione": "Verifica della zona omogenea residenziale di appartenenza e dei relativi parametri edificatori. L'art. 8 definisce l'indice di fabbricabilita fondiaria If (mc/mq), l'indice territoriale It (mc/mq per i piani esecutivi) e il rapporto di copertura Rc. La zona B (art. 34) e articolata in B1-B4, la zona C (art. 35) in C1-C3. Gli indici If e le altezze puntuali delle zone residenziali A/B/C non sono tabellati nel testo delle NTA e sono demandati alle tavole di zonizzazione (scala 1:500-1:2000): il tecnico verifica il valore sulla tavola/scheda della zona specifica.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 8 (If/It/Rc), art. 34 (zona B), art. 35 (zona C)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/It/Rc e parametri della zona residenziale (B art. 34, C art. 35); valori puntuali nelle tavole (art. 8 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_ALTEZZA_MASSIMA",
+      "articolo": "NTA PRG Foggia art. 7 (parametri stereometrici - altezza H), art. 15 (zone D: D1 H 12,00 m, D4 H 11,00 m), art. 17 (zona E agricola H 9,00 m)",
+      "descrizione": "Verifica del rispetto dell'altezza massima ammessa. L'art. 7 definisce l'altezza H come distanza verticale dall'intradosso del solaio al livello del suolo. Le altezze massime tabellate dalla NTA sono: zona D1 grandi industrie 12,00 m e zona D4 laboratori artigianali 11,00 m (art. 15), zona E agricola 9,00 m (art. 17). Per le zone residenziali A/B/C l'altezza massima e demandata alle tavole di zonizzazione e va verificata sull'elaborato di zona.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 7 (altezza H), art. 15 (D1 12,00 m; D4 11,00 m), art. 17 (E 9,00 m)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona (D1 12,00 m; D4 11,00 m; E 9,00 m art. 15/17); zone A/B/C sulle tavole (art. 7 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_CENTRO_STORICO_A1_A2",
+      "articolo": "NTA PRG Foggia art. 32 (zona A1 - Citta Murata, centro storico) e art. 33 (zona A2 - sobborghi antichi)",
+      "descrizione": "Per gli immobili nel centro storico si applica la disciplina speciale della zona A1 Citta Murata (art. 32) e della zona A2 sobborghi antichi (art. 33). La disciplina e articolata per tipologie edilizie e modalita di intervento (manutenzione, restauro, ristrutturazione, ripristino filologico e tipologico) con rinvio alle tavole di dettaglio in scala 1:500; e vietata la nuova costruzione salvo ricostruzione di edifici storici perduti. I tipi edilizi antichi sono identificati anche sulla base della pianta storica della citta.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 32 (A1 Citta Murata), art. 33 (A2 sobborghi antichi); tavole di dettaglio 1:500",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime del centro storico A1 Citta Murata (art. 32) e A2 sobborghi antichi (art. 33 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_DESTINAZIONE_USO",
+      "articolo": "NTA PRG Foggia art. 9 (destinazioni d'uso - 16 categorie), art. 30 (usi ammessi in zone B e C), art. 48 (cambiamento di destinazione di zona)",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 9 classifica 16 categorie di destinazione (residenza, artigianato, commercio, direzionale, ristoro, servizi, agricola, industriale, ecc.). L'art. 30 disciplina gli usi ammessi in zone B e C (artigianato di servizio, commercio, direzionale, ristoro fino a un massimo di 150 mq di superficie netta utile; escluse industrie e autotrasporto). L'art. 48 disciplina il cambiamento di destinazione di zona con valutazione di compatibilita urbanistica.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 9 (16 categorie d'uso), art. 30 (usi zone B/C; ristoro max 150 mq sup. netta utile), art. 48 (cambio destinazione)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse e cambio d'uso; ristoro max 150 mq in zone B/C (artt. 9, 30, 48 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_DISTANZE_MINIME",
+      "articolo": "NTA PRG Foggia art. 7 (distacchi tra edifici, distanze dai confini, arretramenti stradali); art. 15 (D1 confini 7,00 m, distacco 14,00 m, cigli stradali 10,00 m; D4 confini 5,00 m, distacco 10,00 m); DI 1444/68 art. 9",
+      "descrizione": "Verifica del rispetto delle distanze minime. L'art. 7 definisce il distacco tra edifici (distanza minima tra superfici coperte), la distanza dai confini e l'arretramento dai cigli stradali. Valori tabellati dalla NTA: zona D1 distanza dai confini 7,00 m, distacco tra edifici 14,00 m, arretramento dai cigli stradali 10,00 m; zona D4 distanza dai confini 5,00 m, distacco 10,00 m; zona E distanza dai confini 10,00 m (art. 15/17). Nelle zone residenziali si applica il minimo di 10,00 m tra pareti finestrate ai sensi del DI 1444/68 art. 9.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 7 (distacchi/confini/arretramenti), art. 15 (D1 confini 7,00 m/distacco 14,00 m; D4 confini 5,00 m); DI 1444/68 art. 9 (10 m tra pareti finestrate)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime (confini, distacchi, arretramenti) art. 7/15 NTA Foggia; 10 m tra pareti finestrate DI 1444/68 art. 9"
+      }
+    },
+    {
+      "codice": "FG_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA PRG Foggia art. 37 (modalita di attuazione), art. 39 (strumenti urbanistici esecutivi: piani particolareggiati, piani di lottizzazione, comparti), art. 40 (interventi edilizi diretti), art. 41 (comparto e fasi di attuazione)",
+      "descrizione": "Verifica della modalita di attuazione. L'art. 37 disciplina le modalita generali di attuazione del PRG; l'art. 39 individua gli strumenti urbanistici esecutivi (piani particolareggiati, piani di lottizzazione, comparti) richiesti per le zone soggette ad attuazione indiretta (tra cui la zona C art. 35 e le zone D3); l'art. 40 ammette l'intervento edilizio diretto nelle aree gia urbanizzate; l'art. 41 disciplina il comparto e le fasi di attuazione. In assenza dello strumento esecutivo richiesto l'intervento non e attuabile.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "strumento_urbanistico_esecutivo",
+      "esito_violazione": "Intervento in attuazione indiretta privo dello strumento urbanistico esecutivo richiesto (piano particolareggiato/lottizzazione/comparto) ai sensi degli artt. 37, 39, 41",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PRG Foggia art. 37 (modalita di attuazione), art. 39 (strumenti esecutivi), art. 40 (interventi diretti), art. 41 (comparto)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento urbanistico esecutivo (piano particolareggiato/lottizzazione/comparto) per l'attuazione indiretta (artt. 37, 39, 41 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_STANDARD_URBANISTICI",
+      "articolo": "NTA PRG Foggia art. 10 (aree SP servizi locali), art. 12 (urbanizzazioni secondarie), art. 13 (zone F attrezzature di interesse generale); DI 1444/68",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici e delle dotazioni di servizi. L'art. 10 fissa la dotazione complessiva di 18 mq per abitante, articolata in istruzione 4,50 mq/ab, attrezzature di interesse comune 2 mq/ab, verde attrezzato e sport 9 mq/ab e parcheggi 2,50 mq/ab (DI 1444/68), con rapporto di copertura delle aree SP non superiore a 1/3. Per gli insediamenti commerciali/direzionali si applica lo standard del DI 1444/68 art. 5 (80 mq di spazio ogni 100 mq di superficie lorda, almeno meta a parcheggio).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PRG Foggia art. 10 (18 mq/ab: istruzione 4,50; attrezzature 2; verde/sport 9; parcheggi 2,50), art. 12, art. 13; DI 1444/68 artt. 3-5",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "standard 18 mq/abitante (art. 10 NTA Foggia; DI 1444/68); commerciale/direzionale DI 1444/68 art. 5"
+      }
+    },
+    {
+      "codice": "FG_VERDE_PERMEABILITA",
+      "articolo": "NTA PRG Foggia art. 10 (verde attrezzato, rapporto di copertura non superiore a 1/3), art. 13 (zone F: parchi urbani e territoriali, verde)",
+      "descrizione": "Verifica della dotazione di verde e della permeabilita. L'art. 10 prevede il verde attrezzato tra i servizi locali (quota 9 mq/abitante insieme allo sport) e limita la superficie coperta da edifici nelle aree SP a non oltre 1/3 dell'area; l'art. 13 disciplina le zone F con parchi urbani e territoriali. La quota di verde e permeabilita va reperita in funzione delle funzioni insediate o, ove ammesso, monetizzata.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTA PRG Foggia art. 10 (verde attrezzato 9 mq/ab con sport; copertura aree SP max 1/3), art. 13 (zone F, parchi urbani)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di verde attrezzato e permeabilita (art. 10 verde/sport 9 mq/ab; art. 13 NTA Foggia)"
+      }
+    },
+    {
+      "codice": "FG_PARCHEGGI",
+      "articolo": "NTA PRG Foggia art. 10 (parcheggi pubblici 2,50 mq/abitante), art. 15 (D5: 1 posto auto per stanza); L. 122/1989 (parcheggi pertinenziali privati)",
+      "descrizione": "Verifica delle dotazioni di parcheggio. L'art. 10 fissa la quota di parcheggi pubblici pari a 2,50 mq per abitante (DI 1444/68); per le attrezzature turistiche/direzionali di zona D5 l'art. 15 prescrive 1 posto auto per stanza. I parcheggi pertinenziali privati sono dovuti ai sensi della L. 122/1989 (1 mq ogni 10 mc di costruzione). La quota va reperita o, ove ammesso, monetizzata.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PRG Foggia art. 10 (parcheggi pubblici 2,50 mq/ab), art. 15 (D5 1 posto/stanza); L. 122/1989 (parcheggi privati)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pubblici 2,50 mq/abitante (art. 10 NTA Foggia) e parcheggi pertinenziali L. 122/1989"
+      }
+    },
+    {
+      "codice": "FG_PAESAGGISTICA_PPTR",
+      "articolo": "D.Lgs 42/2004 art. 146; PPTR Puglia; DPR 31/2017; NTA PRG Foggia (aree ed elementi tutelati in zonizzazione)",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico o ricadenti negli ambiti/ulteriori contesti tutelati dal PPTR della Puglia: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo edilizio, ai sensi del D.Lgs 42/2004 art. 146 e del DPR 31/2017, in coerenza con il Piano Paesaggistico Territoriale Regionale della Puglia.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; PPTR Puglia; DPR 31/2017",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 in coerenza col PPTR Puglia (D.Lgs 42/2004; DPR 31/2017)"
+      }
+    },
+    {
+      "codice": "FG_COMMISSIONE_PAESAGGIO",
+      "articolo": "Commissione Locale per il Paesaggio del Comune di Foggia; LR Puglia 20/2001; D.Lgs 42/2004",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate o di rilevanza paesaggistica, ove previsto dalla disciplina comunale e regionale a supporto del procedimento di autorizzazione paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "Commissione Locale per il Paesaggio del Comune di Foggia; LR Puglia 20/2001; D.Lgs 42/2004",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica (Comune di Foggia)"
+      }
+    },
+    {
+      "codice": "FG_VINCOLI_FASCE_RISPETTO",
+      "articolo": "NTA PRG Foggia art. 14 (fasce di rispetto stradali e ferroviarie inedificabili); D.Lgs 42/2004 Parte II (beni culturali)",
+      "descrizione": "Verifica dei vincoli e delle fasce di rispetto. L'art. 14 individua le aree di rispetto stradali e ferroviarie come inedificabili, nelle quali per gli edifici esistenti sono ammessi solo manutenzione e ristrutturazione. Per i beni tutelati ai sensi del D.Lgs 42/2004 Parte II e richiesta l'autorizzazione della Soprintendenza. Vanno verificati inoltre gli ulteriori vincoli (idrogeologico, cimiteriale, elettrodotti) eventualmente gravanti sull'area.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 14 (fasce di rispetto stradali/ferroviarie inedificabili); D.Lgs 42/2004 Parte II",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "fasce di rispetto inedificabili (art. 14 NTA Foggia) e autorizzazione Soprintendenza per beni tutelati (D.Lgs 42/2004 Parte II)"
+      }
+    },
+    {
+      "codice": "FG_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Puglia (Comune di Foggia zona sismica 2); uffici sismici regionali (Genio Civile)",
+      "descrizione": "Per le opere strutturali: adempimenti sismici (deposito/autorizzazione agli uffici sismici regionali - Genio Civile) secondo la classificazione sismica (Comune di Foggia in zona sismica 2) e le NTC 2018 (DM 17/01/2018); relazione sui materiali e, ove dovuto, collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); Comune di Foggia zona sismica 2; uffici sismici regionali Puglia (Genio Civile)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici (deposito/autorizzazione Genio Civile), Foggia zona sismica 2, NTC 2018"
+      }
+    },
+    {
+      "codice": "FG_PAI_IDRAULICA",
+      "articolo": "PAI dell'Autorita di Bacino Distrettuale dell'Appennino Meridionale; NTA PRG Foggia (compatibilita con vincoli sovraordinati)",
+      "descrizione": "Verifica della compatibilita idraulica e geomorfologica secondo il Piano di Assetto Idrogeologico (PAI) dell'Autorita di Bacino Distrettuale dell'Appennino Meridionale, competente per il territorio di Foggia (Capitanata). Per gli interventi in aree a pericolosita/rischio idraulico o geomorfologico e richiesto lo studio di compatibilita idraulica e il rispetto delle norme del PAI in funzione della classe di pericolosita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PAI Autorita di Bacino Distrettuale dell'Appennino Meridionale; studio di compatibilita idraulica",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilita idraulica/geomorfologica e conformita al PAI dell'Appennino Meridionale per le aree a pericolosita"
+      }
+    },
+    {
+      "codice": "FG_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Puglia",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti energetiche rinnovabili (FER) per nuovi edifici e ristrutturazioni rilevanti, ai sensi del D.Lgs 192/2005 e del D.Lgs 199/2021.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Puglia",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e obbligo FER per nuovi edifici e ristrutturazioni rilevanti (D.Lgs 192/2005 e 199/2021)"
+      }
+    },
+    {
+      "codice": "FG_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita (L. 13/1989 e DM 236/1989); adeguamento obbligatorio per edifici pubblici e privati aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (L. 13/1989; DM 236/1989)"
+      }
+    },
+    {
+      "codice": "FG_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli di prevenzione incendi: progetto antincendio e SCIA antincendio ai Vigili del Fuoco (DPR 151/2011).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF priva di pratica antincendio (DPR 151/2011)",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette (DPR 151/2011)"
+      }
+    },
+    {
+      "codice": "FG_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "NTA PRG Foggia art. 7 (altezza minima 2,70 m per i locali abitabili); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi. L'art. 7 delle NTA prescrive per i locali abitabili un'altezza interna utile minima pari a 2,70 m. Vanno inoltre rispettate le superfici minime e i rapporti aeroilluminanti secondo il DM 05/07/1975 e il Regolamento Edilizio comunale.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Foggia art. 7 (altezza minima 2,70 m per locali abitabili); DM 05/07/1975",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 7 NTA Foggia; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "FG_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "NTA PRG Foggia art. 42 (onerosita della concessione edilizia); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione ove dovuto: l'art. 42 delle NTA prevede la concessione onerosa per le nuove costruzioni e gli ampliamenti e l'autorizzazione non onerosa per gli interventi di restauro; il contributo (oneri di urbanizzazione e costo di costruzione) e determinato ai sensi del DPR 380/2001 artt. 16-19. Le istanze sono presentate in via telematica allo Sportello Unico per l'Edilizia (SUE) del Comune di Foggia; a fine lavori Segnalazione Certificata di Agibilita (SCA) ex art. 24 DPR 380/2001.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "NTA PRG Foggia art. 42 (onerosita concessione); DPR 380/2001 artt. 16-19 e 24; SUE Comune di Foggia",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione (art. 42 NTA Foggia; DPR 380/2001 artt. 16-19) e Segnalazione Certificata di Agibilita; istanze telematiche al SUE"
+      }
+    },
+    {
+      "codice": "FG_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Foggia; T.U. Leggi Sanitarie 1265/1934; ASL Foggia",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL Foggia quando richiesti dall'intervento (Regolamento Edilizio comunale; T.U. Leggi Sanitarie 1265/1934), in particolare per attivita produttive, sanitarie e insediamenti con rilevanza igienico-sanitaria.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Foggia; ASL Foggia; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL Foggia per gli interventi che lo richiedono (T.U. LL.SS. 1265/1934)"
+      }
+    },
+    {
+      "codice": "FG_ZONA_E_AGRICOLA",
+      "articolo": "NTA PRG Foggia art. 17 (zona E - edifici rurali abitativi: If 0,03 mc/mq, H 9,00 m, distanza confini 10,00 m, lotto minimo 10.000 mq), art. 18 (annessi e stalle), art. 22 (trasformazione prodotti agricoli: lotto minimo 20.000 mq, If 0,10 mc/mq)",
+      "descrizione": "Per gli interventi in zona E agricola: verifica dei parametri specifici. L'art. 17 fissa per gli edifici rurali abitativi l'indice If massimo 0,03 mc/mq, l'altezza massima 9,00 m, la distanza dai confini 10,00 m e il lotto minimo di 10.000 mq. L'art. 18 disciplina gli annessi agricoli e le stalle (distanza 20,00 m dalle residenze agricole e 100,00 m dalle zone residenziali). L'art. 22 (trasformazione dei prodotti agricoli) richiede un lotto minimo di 20.000 mq con If 0,10 mc/mq e H 12,00 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "MEDIA",
+      "citazione": "NTA PRG Foggia art. 17 (E residenza: If 0,03 mc/mq, H 9,00 m, lotto min 10.000 mq), art. 18 (stalle 20,00 m/100,00 m), art. 22 (lotto min 20.000 mq, If 0,10)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri zona E agricola (art. 17: If 0,03 mc/mq, H 9,00 m, lotto min 10.000 mq; art. 22: lotto min 20.000 mq NTA Foggia)"
+      }
+    }
+  ]
+}

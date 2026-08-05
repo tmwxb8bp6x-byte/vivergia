@@ -1,0 +1,314 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_siracusa",
+    "comune": "Siracusa",
+    "regione": "Sicilia",
+    "titolo": "Controlli edilizi Siracusa — pieno (Norme Tecniche di Attuazione del PRG vigente D.D.G. ARTA 669/2007, Piano Particolareggiato di Ortigia e quadro regionale Sicilia)",
+    "fonte": "Piano Regolatore Generale del Comune di Siracusa approvato con D.D.G. A.R.T.A. n. 669 del 03/08/2007 e rettificato con D.D.G. n. 898 del 23/10/2007 (archivio ufficiale S.I.T.R. Regione Siciliana); Norme Tecniche di Attuazione articolate per zone territoriali omogenee — Zona A (centro storico di Ortigia), A1 (citta Umbertina), B1.1/B1.2/B2 (tessuti consolidati e contemporanei), C (espansione residenziale), D (produttivo/commerciale, ASI Targia e zone artigianali), E/F/RN (agricolo, ambientale, riserva naturale) — con edificabilita definita dalle Schede Norma tramite Superficie Lorda Ammissibile (SLA) e Zona di Concentrazione Volumetrica (ZCV). Piano Particolareggiato di Ortigia (NTA ex LL.RR. 70/1976 e 34/1985, Comune di Siracusa): art. 2 suddivisione dell'isola in comparti; art. 14.e altezza libera minima 3,75 m al piano terra e 2,70 m alle elevazioni superiori; art. 19 parcheggi in sotterraneo (minimo 2 piani); numero di piani da Tav. C18. Piano Particolareggiato della Borgata. Regolamento Edilizio comunale (approvato il 06/06/2013). Quadro regionale siciliano: PRG ex legislazione urbanistica siciliana; Soprintendenza regionale ai BB.CC.AA. di Siracusa; Genio Civile regionale per la sismica; PAI Sicilia (Autorita di Bacino del Distretto Idrografico della Sicilia).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli strumenti reali e verificati del Comune di Siracusa: PRG vigente (D.D.G. ARTA 669/2007, rettifica 898/2007 — archivio S.I.T.R. Regione Siciliana), Piano Particolareggiato di Ortigia (NTA ufficiali sul sito del Comune, artt. 2, 14.e, 19), Piano Particolareggiato della Borgata, Regolamento Edilizio 2013, integrati con il quadro regionale siciliano. VALORI PRIMARI VERIFICATI usati nei controlli: articoli e altezze reali del PP di Ortigia (3,75 m al piano terra e 2,70 m alle elevazioni superiori, art. 14.e; comparti, art. 2; parcheggi sotterranei, art. 19); classificazione sismica reale del Comune (ZONA SISMICA 1 per aggiornamento Regione Siciliana D.G.R. n. 81 del 24/02/2022 e n. 64 del 11/03/2022, ag 0,25-0,35 g, in luogo della precedente Zona 2 dell'OPCM 3274/2003); riferimenti reali del PAI Sicilia per il territorio di Siracusa (Autorita di Bacino del Distretto Idrografico della Sicilia, Del. n. 4 del 28/05/2019; bacini F. Cassibile 089, F. Anapo 091 e aree contermini; classi di pericolosita P2/P3/P4). Il PRG del 2007 di Siracusa attua l'edificabilita tramite Schede Norma (SLA e ZCV) e non tramite indici di fabbricabilita uniformi di zona: i controlli-zona indicano la zona reale e rinviano alla scheda norma della sottozona del lotto per gli indici, le altezze e le distanze puntuali (il testo integrale delle NTA generali del PRG non e stato scaricabile da fonte primaria durante la ricognizione — reindirizzamento http/https del mirror e blocco del portale ufficiale — pertanto non sono stati inseriti indici numerici di zona non verificati). Per gli standard, le distanze e i requisiti generali sono richiamati i valori nazionali cogenti (DM 1444/1968, DM 05/07/1975) che il PRG deve rispettare. In Sicilia la competenza paesaggistica e della Soprintendenza regionale ai BB.CC.AA. e non di una Commissione comunale del Paesaggio. M1: usati solo dati reali (articoli del PP di Ortigia, decreto di approvazione del PRG, classificazione sismica e PAI verificati, leggi nazionali citate); nessun indice di zona inventato. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Sicilia: PRG ex legislazione urbanistica siciliana (PRG Siracusa D.D.G. ARTA 669/2007); Soprintendenza regionale ai Beni Culturali e Ambientali di Siracusa (autorizzazione paesaggistica e parere zone A/vincolate; competenza regionale, non Commissione comunale del Paesaggio); Siracusa in ZONA SISMICA 1 (aggiornamento Regione Siciliana D.G.R. 81/2022, ag 0,25-0,35 g; in precedenza Zona 2 OPCM 3274/2003) con deposito/autorizzazione al Genio Civile regionale e NTC 2018; PAI Sicilia (Autorita di Bacino del Distretto Idrografico della Sicilia; bacini F. Cassibile/F. Anapo per Siracusa; rischio frane e idraulico); energetico D.Lgs 192/2005 e 199/2021; barriere L. 13/1989 e DM 236/1989; antincendio DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "SR_CONFORMITA_PRG",
+      "articolo": "PRG Siracusa — D.D.G. A.R.T.A. n. 669 del 03/08/2007 (rettifica D.D.G. n. 898 del 23/10/2007)",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Regolatore Generale vigente del Comune di Siracusa, approvato con D.D.G. A.R.T.A. n. 669 del 03/08/2007 e rettificato con D.D.G. n. 898 del 23/10/2007. La conformita alle Norme Tecniche di Attuazione del PRG e alla zona territoriale omogenea di appartenenza del lotto e presupposto di ogni titolo edilizio.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG del Comune di Siracusa approvato con D.D.G. A.R.T.A. n. 669 del 03/08/2007 e rettificato con D.D.G. n. 898 del 23/10/2007 (archivio S.I.T.R. Regione Siciliana); legislazione urbanistica regionale siciliana",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PRG di Siracusa (D.D.G. ARTA 669/2007, rettifica 898/2007) e alla zona omogenea del lotto, presupposto di ogni titolo edilizio"
+      }
+    },
+    {
+      "codice": "SR_ZONE_OMOGENEE_SCHEDE_NORMA",
+      "articolo": "PRG Siracusa — zone territoriali omogenee A, A1, B1.1, B1.2, B2, C, D, E, F, RN; attuazione tramite Schede Norma (SLA e ZCV)",
+      "descrizione": "Verifica degli indici e dei parametri urbanistici del lotto secondo la zona territoriale omogenea del PRG di Siracusa: Zona A (centro storico di Ortigia), Zona A1 (citta Umbertina), Zone B1.1/B1.2/B2 (tessuti urbani consolidati e contemporanei), Zona C (espansione residenziale), Zona D (produttivo/commerciale, ASI Targia e zone artigianali), Zone E/F/RN (agricolo, ambientale, riserva naturale). Il PRG del 2007 attua l'edificabilita tramite Schede Norma, che definiscono per ciascun ambito la Superficie Lorda Ammissibile (SLA) e la Zona di Concentrazione Volumetrica (ZCV): indici, altezze e distanze puntuali vanno letti sulla scheda norma della sottozona del lotto.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Siracusa — zone A/A1/B1.1/B1.2/B2/C/D/E/F/RN; edificabilita definita dalle Schede Norma tramite Superficie Lorda Ammissibile (SLA) e Zona di Concentrazione Volumetrica (ZCV)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici e parametri da verificare sulla scheda norma della zona/sottozona del lotto (SLA e ZCV); zone A (Ortigia), A1 (Umbertina), B1.1/B1.2/B2, C, D (ASI Targia/artigianale), E/F/RN"
+      }
+    },
+    {
+      "codice": "SR_DESTINAZIONE_USO",
+      "articolo": "PRG Siracusa — destinazioni d'uso per zona; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso rispetto alla zona territoriale omogenea del PRG di Siracusa e alla relativa scheda norma. In Zona A (Ortigia) e nei tessuti storici prevalgono le destinazioni residenziali e compatibili con il tessuto storico; nelle Zone D (produttivo/ASI Targia e artigianale) le destinazioni sono produttive/commerciali; il mutamento di destinazione d'uso urbanisticamente rilevante deve essere coerente con la categoria funzionale ammessa dalla zona (DPR 380/2001 art. 23-ter).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Siracusa — destinazioni d'uso ammesse per zona e scheda norma; DPR 380/2001 art. 23-ter (categorie funzionali)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione d'uso coerente con la categoria funzionale della zona del PRG e della scheda norma; mutamenti d'uso rilevanti ex DPR 380/2001 art. 23-ter"
+      }
+    },
+    {
+      "codice": "SR_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Siracusa — Schede Norma/comparti, Piano Particolareggiato di Ortigia e della Borgata, lottizzazioni convenzionate",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico attuativo obbligatorio prima del titolo edilizio. Nel centro storico di Ortigia opera il Piano Particolareggiato di Ortigia (attuazione per comparti, art. 2 delle relative NTA); per la Borgata il Piano Particolareggiato della Borgata; nelle zone di trasformazione l'attuazione avviene tramite le Schede Norma del PRG (con Zona di Concentrazione Volumetrica) e/o lottizzazione convenzionata con le relative opere di urbanizzazione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_particolareggiato_scheda_norma_o_lottizzazione_convenzionata",
+      "esito_violazione": "Intervento in ambito che richiede strumento attuativo (Piano Particolareggiato di Ortigia/Borgata, scheda norma con comparto/ZCV o lottizzazione convenzionata) senza strumento attuativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Siracusa — attuazione per Schede Norma/comparti; Piano Particolareggiato di Ortigia (NTA art. 2, comparti) e Piano Particolareggiato della Borgata; lottizzazioni convenzionate",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo obbligatorio ove previsto: Piano Particolareggiato di Ortigia (comparti, art. 2) o della Borgata, scheda norma/comparto con ZCV, o lottizzazione convenzionata"
+      }
+    },
+    {
+      "codice": "SR_ORTIGIA_CENTRO_STORICO",
+      "articolo": "PRG Siracusa — Zona A centro storico di Ortigia; Piano Particolareggiato di Ortigia (NTA artt. 2 e seguenti, LL.RR. 70/1976 e 34/1985)",
+      "descrizione": "Per gli immobili nel centro storico di Ortigia (Zona A): si applica il Piano Particolareggiato di Ortigia, che suddivide l'isola in comparti (art. 2 delle NTA) e disciplina prevalentemente interventi di restauro e risanamento conservativo del tessuto storico. Gli interventi sono subordinati alle prescrizioni del piano particolareggiato e alla tutela storico-monumentale del centro antico.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Siracusa Zona A (Ortigia); Piano Particolareggiato di Ortigia, NTA art. 2 (suddivisione dell'isola in comparti), LL.RR. 70/1976 e 34/1985",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "Ortigia (Zona A): Piano Particolareggiato per comparti (art. 2), interventi di restauro e risanamento conservativo del tessuto storico"
+      }
+    },
+    {
+      "codice": "SR_ORTIGIA_ALTEZZE_ART14",
+      "articolo": "Piano Particolareggiato di Ortigia — art. 14.e (altezze libere interne) e Tav. C18 (numero di piani)",
+      "descrizione": "Per gli interventi in Ortigia l'altezza massima degli edifici di nuova costruzione o ricostruzione e definita dal numero di piani fuori terra indicato nella Tav. C18 del Piano Particolareggiato; l'art. 14.e prescrive l'altezza libera interna minima di 3,75 m al piano terreno e 2,70 m per le elevazioni superiori. La verifica riguarda il rispetto del numero di piani ammesso e delle altezze interne prescritte.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "Piano Particolareggiato di Ortigia art. 14.e (altezza libera minima 3,75 m al piano terra e 2,70 m alle elevazioni superiori); numero di piani da Tav. C18",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "Ortigia: altezza degli edifici per numero di piani (Tav. C18); altezza libera interna minima 3,75 m al piano terra e 2,70 m alle elevazioni superiori (art. 14.e)"
+      }
+    },
+    {
+      "codice": "SR_ORTIGIA_PARCHEGGI_ART19",
+      "articolo": "Piano Particolareggiato di Ortigia — art. 19 (parcheggi in sotterraneo); L. 122/1989",
+      "descrizione": "Verifica della dotazione di parcheggi pertinenziali. Nel Piano Particolareggiato di Ortigia l'art. 19 disciplina i parcheggi in sotterraneo, prevedendo la realizzabilita di parcheggi con un minimo di due piani utili sotterranei. Per gli interventi si applica altresi la dotazione minima di parcheggi pertinenziali di legge (L. 122/1989).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "Piano Particolareggiato di Ortigia art. 19 (parcheggi in sotterraneo, minimo 2 piani utili sotterranei); L. 122/1989 (parcheggi pertinenziali)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi: in Ortigia parcheggi in sotterraneo (min 2 piani utili, art. 19); dotazione pertinenziale minima ex L. 122/1989"
+      }
+    },
+    {
+      "codice": "SR_SOPRINTENDENZA_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; Soprintendenza regionale ai BB.CC.AA. di Siracusa",
+      "descrizione": "Per gli immobili e le aree soggetti a vincolo paesaggistico (tra cui il centro storico di Ortigia, il parco archeologico della Neapolis, la fascia costiera di 300 m ex art. 142 e le aree tutelate del territorio di Siracusa): autorizzazione paesaggistica preventiva rilasciata dalla Soprintendenza regionale ai Beni Culturali e Ambientali di Siracusa (competenza propria della Regione Siciliana), preliminare al titolo edilizio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "adempimento": "autorizzazione_paesaggistica_soprintendenza_regionale_bbccaa",
+      "esito_violazione": "Intervento su immobile/area soggetta a vincolo paesaggistico (D.Lgs 42/2004) senza autorizzazione paesaggistica della Soprintendenza regionale BB.CC.AA. di Siracusa",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; Soprintendenza regionale siciliana ai BB.CC.AA. di Siracusa; vincoli su Ortigia, Neapolis e fascia costiera (art. 142)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica della Soprintendenza regionale BB.CC.AA. di Siracusa (D.Lgs 42/2004 art. 146) per aree vincolate — in Sicilia non la Commissione comunale del Paesaggio"
+      }
+    },
+    {
+      "codice": "SR_PARERE_TUTELA_BENI_CULTURALI",
+      "articolo": "D.Lgs 42/2004 Parte II (artt. 21-22); Soprintendenza regionale ai BB.CC.AA. di Siracusa",
+      "descrizione": "Per gli interventi su beni culturali tutelati (immobili di interesse storico-artistico, in particolare nel centro storico di Ortigia e sugli edifici monumentali) e richiesta l'autorizzazione/parere preventivo degli enti di tutela: in Sicilia la competenza in materia paesaggistica e di beni culturali e della Soprintendenza regionale ai BB.CC.AA. e non di una Commissione comunale per il Paesaggio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "adempimento": "parere_soprintendenza_regionale_su_beni_tutelati",
+      "esito_violazione": "Intervento su bene culturale tutelato (D.Lgs 42/2004 Parte II) senza autorizzazione/parere della Soprintendenza regionale BB.CC.AA. di Siracusa",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 42/2004 artt. 21-22 (autorizzazione su beni culturali); Soprintendenza regionale BB.CC.AA. di Siracusa (in luogo della Commissione comunale del Paesaggio)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione/parere della Soprintendenza regionale BB.CC.AA. di Siracusa sui beni culturali tutelati (D.Lgs 42/2004 artt. 21-22); in Sicilia non opera la Commissione comunale del Paesaggio"
+      }
+    },
+    {
+      "codice": "SR_SISMICA_GENIO_CIVILE_ZONA1",
+      "articolo": "Classificazione sismica Regione Siciliana D.G.R. n. 81 del 24/02/2022 (Siracusa Zona 1); Genio Civile regionale; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "descrizione": "Il Comune di Siracusa e classificato in ZONA SISMICA 1 (massima pericolosita, ag 0,25-0,35 g) per effetto dell'aggiornamento della classificazione sismica regionale (Regione Siciliana D.G.R. n. 81 del 24/02/2022 e n. 64 del 11/03/2022), in luogo della precedente Zona 2 (OPCM 3274/2003). Per le opere strutturali sono obbligatori il deposito/autorizzazione sismica al Genio Civile regionale della Regione Siciliana e la progettazione secondo le NTC 2018; collaudo statico a fine opere.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "Regione Siciliana D.G.R. n. 81 del 24/02/2022 e n. 64 del 11/03/2022 (Siracusa Zona sismica 1, ag 0,25-0,35 g; ex Zona 2 OPCM 3274/2003); Genio Civile regionale; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "zona sismica 1 (D.G.R. Sicilia 81/2022, ag 0,25-0,35 g): deposito/autorizzazione al Genio Civile regionale e collaudo statico secondo NTC 2018"
+      }
+    },
+    {
+      "codice": "SR_PAI_COMPATIBILITA_IDRAULICA",
+      "articolo": "PAI Sicilia — Autorita di Bacino del Distretto Idrografico della Sicilia (Del. n. 4 del 28/05/2019); bacini F. Cassibile (089) e F. Anapo (091) e aree contermini",
+      "descrizione": "Verifica di compatibilita idraulica e geomorfologica con il Piano per l'Assetto Idrogeologico (PAI) della Sicilia per il territorio di Siracusa, che ricade nei bacini del F. Cassibile (089), del F. Anapo (091) e nelle aree intermedie (Cassibile-Anapo 090, Anapo-S. Leonardo 092). Nelle aree perimetrate a pericolosita/rischio (classi P2, P3, P4 per frane ed erosione costiera) gli interventi sono subordinati alle prescrizioni del PAI e a relazione geologica/idraulica; ente competente: Autorita di Bacino del Distretto Idrografico della Sicilia.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "verifica_compatibilita_pai_e_relazione_geologico_idraulica",
+      "esito_violazione": "Intervento in area perimetrata dal PAI Sicilia (pericolosita P2/P3/P4 per frana o rischio idraulico) senza verifica di compatibilita e relazione geologico-idraulica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PAI Sicilia (Autorita di Bacino del Distretto Idrografico della Sicilia, Del. n. 4 del 28/05/2019); bacini F. Cassibile 089, F. Anapo 091, aree 090/092; classi di pericolosita P2/P3/P4",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "compatibilita con il PAI Sicilia nei bacini F. Cassibile/F. Anapo di Siracusa; nelle aree P2/P3/P4 prescrizioni PAI e relazione geologico-idraulica"
+      }
+    },
+    {
+      "codice": "SR_VINCOLI_ASSOLUTI",
+      "articolo": "Vincoli sovraordinati sul territorio di Siracusa — fasce di rispetto e aree tutelate",
+      "descrizione": "Verifica di compatibilita con i vincoli sovraordinati e le fasce di rispetto che interessano il territorio di Siracusa: aree archeologiche (Parco Archeologico della Neapolis, Ortigia), Riserva Naturale del Fiume Ciane e Saline di Siracusa, fascia di rispetto cimiteriale, fasce di rispetto stradale, demanio marittimo e fascia costiera. In tali ambiti valgono i divieti e le limitazioni di legge, da verificare prima del titolo edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "BLOCCANTE",
+      "citazione": "Territorio di Siracusa — aree archeologiche (Neapolis, Ortigia), Riserva Naturale Fiume Ciane e Saline, fasce di rispetto (cimiteriale, stradale, demanio marittimo/costiera)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica dei vincoli sovraordinati e delle fasce di rispetto (aree archeologiche, riserva Ciane, cimiteriale, stradale, demanio marittimo) sul lotto"
+      }
+    },
+    {
+      "codice": "SR_DISTANZE_DM1444",
+      "articolo": "PRG Siracusa (distanze di zona/scheda norma); DM 1444/1968 art. 9",
+      "descrizione": "Verifica delle distanze minime: tra pareti finestrate e pareti di edifici antistanti minimo 10,00 m (DM 1444/1968 art. 9, prescrizione inderogabile per le zone diverse dalla A); distanze dai confini e dalle strade secondo la scheda norma della zona del PRG di Siracusa. Nelle zone A (Ortigia) valgono le distanze e gli allineamenti preesistenti del tessuto storico secondo il piano particolareggiato.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "DM 1444/1968 art. 9 (min 10,00 m tra pareti finestrate); PRG Siracusa — distanze da confini/strade per zona e scheda norma; zone A allineamenti del tessuto storico",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanza minima 10,00 m tra pareti finestrate (DM 1444/1968 art. 9); distanze da confini/strade da scheda norma; in Ortigia allineamenti preesistenti"
+      }
+    },
+    {
+      "codice": "SR_STANDARD_URBANISTICI_DM1444",
+      "articolo": "DM 1444/1968 artt. 3-5; PRG Siracusa (standard e schede norma)",
+      "descrizione": "Verifica del reperimento degli standard urbanistici e delle dotazioni di servizi. Il DM 1444/1968 fissa lo standard minimo di 18 mq/abitante di aree per attrezzature pubbliche (di cui quote per istruzione, verde, parcheggi e attrezzature di interesse comune) per gli insediamenti residenziali, e standard specifici per gli insediamenti produttivi e direzionali/commerciali. Gli interventi in Zona C e nelle zone di trasformazione del PRG di Siracusa devono garantire le dotazioni della relativa scheda norma nel rispetto dei minimi del DM 1444/1968.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "DM 1444/1968 artt. 3-5 (18 mq/abitante di standard per la residenza; standard per attivita produttive e direzionali/commerciali); PRG Siracusa — dotazioni della scheda norma",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici minimi 18 mq/abitante (DM 1444/1968) e dotazioni di servizi della scheda norma del PRG di Siracusa"
+      }
+    },
+    {
+      "codice": "SR_VERDE_PERMEABILITA",
+      "articolo": "DM 1444/1968 (standard a verde); invarianza idraulica e permeabilita — PAI/RE Siracusa",
+      "descrizione": "Verifica della dotazione di verde e della permeabilita dei suoli: rispetto delle quote di verde pubblico/attrezzato degli standard urbanistici (DM 1444/1968) e mantenimento di adeguata superficie permeabile del lotto, in coerenza con le esigenze di invarianza idraulica del territorio di Siracusa (aree soggette a rischio idraulico del PAI Sicilia) e con il Regolamento Edilizio comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "DM 1444/1968 (quote a verde degli standard); invarianza idraulica/permeabilita in coerenza con PAI Sicilia e Regolamento Edilizio del Comune di Siracusa",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di verde (standard DM 1444/1968) e superficie permeabile del lotto coerente con l'invarianza idraulica (PAI Sicilia)"
+      }
+    },
+    {
+      "codice": "SR_ENERGETICO_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Sicilia",
+      "descrizione": "Requisiti minimi di prestazione energetica, Attestato di Prestazione Energetica (APE) quando dovuto e obbligo di copertura di una quota dei consumi da fonti energetiche rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale della Regione Siciliana",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici minimi, APE e obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "SR_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita ai requisiti di accessibilita, visitabilita e adattabilita; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996 (edifici pubblici)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (L. 13/1989, DM 236/1989)"
+      }
+    },
+    {
+      "codice": "SR_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli di prevenzione incendi dei Vigili del Fuoco: valutazione del progetto e/o SCIA antincendio al Comando VVF competente per Siracusa.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF (DPR 151/2011) senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo di prevenzione incendi)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "SR_IGIENE_ALTEZZA_UTILE",
+      "articolo": "DM 05/07/1975; Regolamento Edilizio del Comune di Siracusa; Piano Particolareggiato di Ortigia art. 14.e",
+      "descrizione": "Requisito igienico-edilizio sull'altezza interna utile dei locali abitabili. Il DM 05/07/1975 fissa la soglia nazionale a 2,70 m (soglia usata dal motore). Il Piano Particolareggiato di Ortigia (art. 14.e) prescrive per gli edifici del centro storico un'altezza libera interna minima di 2,70 m alle elevazioni superiori e di 3,75 m al piano terreno; il tecnico verifica il valore piu restrittivo applicabile secondo la zona e il Regolamento Edilizio comunale.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975 (2,70 m); Piano Particolareggiato di Ortigia art. 14.e (2,70 m alle elevazioni superiori, 3,75 m al piano terra); Regolamento Edilizio Comune di Siracusa",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m (DM 1975, soglia motore); in Ortigia altezza libera minima 2,70 m alle elevazioni e 3,75 m al piano terra (PP art. 14.e)"
+      }
+    },
+    {
+      "codice": "SR_PARERE_ASP",
+      "articolo": "Regolamento Edilizio del Comune di Siracusa (2013); T.U. Leggi Sanitarie 1265/1934; ASP Siracusa",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza dell'ASP di Siracusa quando richiesti dall'intervento (requisiti dei locali, insediamenti produttivi, strutture soggette), in coerenza con il Regolamento Edilizio comunale approvato il 06/06/2013.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Siracusa (approvato 06/06/2013); ASP Siracusa; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASP Siracusa per gli interventi che lo richiedono (Regolamento Edilizio 2013)"
+      }
+    },
+    {
+      "codice": "SR_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; SUE Comune di Siracusa",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione e costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia del Comune di Siracusa; a fine lavori Segnalazione Certificata di Agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 (contributo di costruzione) e art. 24 (agibilita); Sportello Unico Edilizia del Comune di Siracusa",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita; istanze telematiche al SUE di Siracusa"
+      }
+    },
+    {
+      "codice": "SR_BORGATA_PP",
+      "articolo": "PRG Siracusa — Piano Particolareggiato della Borgata (ambito storico di Santa Lucia/Borgata)",
+      "descrizione": "Per gli immobili ricadenti nell'ambito storico della Borgata (Santa Lucia) si applica il Piano Particolareggiato della Borgata, strumento attuativo del PRG per il tessuto storico esterno a Ortigia: gli interventi sono subordinati alle prescrizioni del piano particolareggiato e alla tutela del tessuto storico dell'ambito.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "MEDIA",
+      "citazione": "PRG Siracusa — Piano Particolareggiato della Borgata (ambito storico di Santa Lucia)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ambito storico della Borgata: prescrizioni del Piano Particolareggiato della Borgata per gli interventi sul tessuto storico"
+      }
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_salerno",
+    "comune": "Salerno",
+    "regione": "Campania",
+    "titolo": "Controlli edilizi Salerno — pieno (Norme Tecniche d'Attuazione del PUC 2005 + quadro regionale Campania)",
+    "fonte": "Norme Tecniche d'Attuazione (NTA) del Piano Urbanistico Comunale (PUC) 2005 del Comune di Salerno, approvato con D.P.G.P. n. 147/2006, vigente dal 24/01/2007, e successive varianti fino all'Adeguamento alla Variante Normativa 2024 (delibera del Commissario Straordinario con poteri di C.C. n. 8 del 08/04/2026), artt. 1-185. Articoli reali citati: art. 1-2 (principi, composizione PUC ex LR Campania 16/2004), art. 6 (regime interventi), artt. 39-44 e 47 (destinazioni d'uso DA/DT/DP/DTR/DAG/URB), art. 49 e 118 (standard e monetizzazione), art. 56 (ristrutturazione urbanistica), art. 62 (barriere), art. 63 (sottotetti/altezze), art. 65 (parcheggi pertinenziali), artt. 69-71bis (verde privato e di rispetto), art. 73 (qualità architettura ed energia), artt. 74-82 (zona A centro storico), artt. 83-93 (zona B e sottozone B1, sottozona B2 fascia costiera), artt. 94-122 (zone C, D, E agricole con indici), artt. 149-162 (perequazione, PUA, AT/AS, IEp, IU, QST), art. 175 (assetto idrogeologico/PSAI), art. 182-bis (PdC convenzionato e parere Autorità di Bacino), art. 182-quater (RIR).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PUC di Salerno: destinazioni d'uso (artt. 39-44, 47); indici perequativi IEp 0,15-0,7 mq/mq (art. 157) e IU 0,3-1,2 mq/mq (artt. 161-162); zona A centro storico con distanze pareti finestrate 10 m e confini 5 m (art. 79); zona B densità territoriale >1,5 mc/mq (art. 84) e sottozone B1 Ift 3,5 mc/mq (art. 93); zone agricole E con IF 0,03 mc/mq abitazioni e 0,07 mc/mq annessi, H max 7,50 m, lotto minimo 1 ha, distanze 10-20 m (artt. 119-120); sottozona B2 fascia costiera max 200 mq coperta, +35% volumetria, 900 mc e H 4,00 m aree libere (art. 90); standard e monetizzazione (artt. 49, 118); assetto idrogeologico PSAI fasce fluviali categoria B (art. 175), fasce fluviali inedificabili 10 m (art. 158). Molti parametri di dettaglio (altezze e distanze ordinarie di zona A/B, altezza utile) sono demandati al RUEC comunale e alle schede di Comparto (art. 174, valore indicativo): il controllo cita l'articolo NTA reale e il valore quando presente, il tecnico verifica su comparto/scheda e RUEC. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Campania: PUC ex LR 16/2004; PTCP della Provincia di Salerno (adeguamento PUC 2014, art. 185 NTA); classificazione sismica (Salerno zona sismica 2) con deposito/autorizzazione al Settore Provinciale del Genio Civile della Campania e NTC 2018; PAI dell'Autorità di Bacino Distrettuale dell'Appennino Meridionale (Piano Stralcio per l'Assetto Idrogeologico — ex Bacino Dx Sele); energetico D.Lgs 192/2005 e 199/2021; barriere L. 13/1989 e DM 236/1989; antincendio DPR 151/2011; autorizzazione paesaggistica D.Lgs 42/2004."
+  },
+  "controlli": [
+    {
+      "codice": "SA_CONFORMITA_PUC",
+      "articolo": "PUC Salerno artt. 1-2, 6 NTA (principi e scopi, composizione del PUC, regime degli interventi edilizi); LR Campania 16/2004",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Urbanistico Comunale (PUC) di Salerno. L'art. 1 richiama l'uso e la trasformazione del territorio ai sensi della L. 1150/42 e delle LL.RR. Campania 14/82 e 16/2004; l'art. 2 stabilisce che il PUC è costituito da disposizioni strutturali e disposizioni programmatiche/operative (LR 16/2004); l'art. 6 disciplina il regime degli interventi edilizi. La conformità al PUC è presupposto di ogni titolo edilizio.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Salerno artt. 1-2 e 6 NTA; LR Campania 16/2004 (art. 1: L. 1150/42, LR 14/82, LR 16/2004)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESUPPOSTO",
+        "valore": "conformità al PUC di Salerno presupposto di ogni titolo (artt. 1-2 e 6 NTA; LR Campania 16/2004)"
+      }
+    },
+    {
+      "codice": "SA_DESTINAZIONE_USO",
+      "articolo": "PUC Salerno artt. 39-44 e 47 NTA (destinazioni d'uso DA/DT/DP/DTR/DAG/URB); artt. 82, 92, 97, 102, 106, 110 (usi consentiti per zona); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le classi funzionali degli artt. 39-44: DA (abitative), DT/1-DT/12 (terziarie), DP/1-DP/3 (produttive), DTR/1-DTR/6 (turistico-ricettive), DAG/1-DAG/6 (agricole), URB/1-URB/2 (infrastrutture e servizi). Le destinazioni consentite variano per zona omogenea (usi zona A art. 82, zona B art. 92, zona C art. 97, zona D art. 102, zone E art. 106 e 110). L'art. 47 disciplina le destinazioni degli edifici esistenti (titolo abilitante o classamento catastale).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno artt. 39-44 e 47 NTA (classi DA/DT/DP/DTR/DAG/URB); artt. 82/92/97/102/106/110 (usi per zona); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per classe funzionale e per zona omogenea (artt. 39-44, 47 e usi di zona NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_STRUMENTO_ATTUATIVO_PUA",
+      "articolo": "PUC Salerno artt. 149-151, 155 NTA (perequazione, Piano Urbanistico Attuativo PUA, Aree di Trasformazione AT, Comparto edificatorio); LR Campania 16/2004 art. 24",
+      "descrizione": "Per gli interventi nelle Aree di Trasformazione (AT) e nei Comparti: obbligo di Piano Urbanistico Attuativo (PUA) approvato dalla Giunta Comunale, elaborato nel rispetto degli indici e delle destinazioni fissati per ciascuna AT (art. 150). Il sistema perequativo (art. 149) ripartisce l'edificabilità tra AT, Aree Standard (AS) e viabilità (AV); l'edificazione si concentra nelle sole AT (art. 151: AT_R residenziale 70%, AT_PS produttivo 70% o esclusivamente produttivo 100%). Il Comparto (art. 155) è ambito a gestione unitaria attuato con PUA. In alternativa, per aree non inserite nei Comparti perequativi, Permesso di Costruire Convenzionato (art. 182-bis).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pua_o_pdc_convenzionato",
+      "esito_violazione": "Intervento in Area di Trasformazione/Comparto privo di PUA approvato o di PdC Convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Salerno artt. 149-151 e 155 NTA (PUA, AT, Comparto); art. 182-bis (PdC convenzionato); LR Campania 16/2004",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA approvato (o PdC Convenzionato) per interventi in AT/Comparto (artt. 149-151, 155, 182-bis NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_INDICI_PEREQUAZIONE",
+      "articolo": "PUC Salerno artt. 157, 161-162 NTA (Indice di Edificabilità propria IEp, Indice Urbanistico IU, Quantità di solaio QST); art. 93 (sottozone B1)",
+      "descrizione": "Verifica degli indici reali del meccanismo perequativo. Indice di Edificabilità propria IEp (art. 157, mq SLS/mq ST) per Ambito di Equivalenza: Consolidato A 0,7 mq/mq; Consolidato B 0,6 mq/mq; Semiconsolidato 0,5 mq/mq; Periferia 0,3 mq/mq; Extraurbano 0,15 mq/mq. Indice Urbanistico IU (art. 161, mq SLS/mq ST) delle Aree di Trasformazione: da 0,3 a 1,2 mq/mq, specificato nelle schede dei Comparti. QST = IU x ST (art. 162). Per le sottozone B1 (art. 93) indice di fabbricabilità territoriale Ift 3,5 mc/mq. Il DEp del proprietario deriva dall'IEp; l'IU non è capacità edificatoria del singolo proprietario (art. 161.3).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 157 (IEp 0,15-0,7 mq/mq), art. 161 (IU 0,3-1,2 mq/mq), art. 162 (QST=IU x ST), art. 93 (B1 Ift 3,5 mc/mq)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "IEp 0,15-0,7 mq/mq (art. 157) e IU 0,3-1,2 mq/mq (art. 161) per Ambito di Equivalenza/Comparto — NTA Salerno"
+      }
+    },
+    {
+      "codice": "SA_CENTRO_STORICO_ZONA_A",
+      "articolo": "PUC Salerno artt. 74, 76-82 NTA (zona A — centro storico); D.I. 1444/68",
+      "descrizione": "Per gli immobili in zona A (centro antico, parte del territorio a carattere storico, artistico e di particolare pregio ambientale ex D.I. 1444/68 — art. 77): categorie di intervento ammesse dalle tavole P3.n articolate in A manutenzione ordinaria, B manutenzione straordinaria, C1 restauro, C2 risanamento conservativo, D ristrutturazione edilizia, E ristrutturazione urbanistica, E1 demolizione senza ricostruzione (art. 78). Ristrutturazione edilizia/urbanistica (cat. D-E) ammessa solo per fabbricati privi di esigenze di conservazione o incongrui (art. 79). Ambiti di riqualificazione A.1/A.2/A.4 con PUA o PdC Convenzionato (art. 80). Opere su beni culturali subordinate ad autorizzazione della Soprintendenza (art. 81). Usi consentiti art. 82 (DA, DT/1-6/9/10, DP/1-2, DTR/1-3, URB), uso abitativo dei piani terra vietato se prospettante su spazi pubblici.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno artt. 76-82 NTA (zona A: categorie A-E1 art. 78; cat. D-E art. 79; ambiti riqualificazione art. 80; usi art. 82)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "regime zona A centro storico: categorie intervento A-E1, restauro/risanamento prevalenti, autorizzazione Soprintendenza (artt. 76-82 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_DISTANZE_MINIME",
+      "articolo": "PUC Salerno artt. 79, 120, 158 NTA (distanze in zona A, annessi rurali, fasce fluviali); D.I. 1444/68 artt. 8-9",
+      "descrizione": "Verifica delle distanze minime reali. In zona A, per i nuovi fabbricati derivanti da ristrutturazione urbanistica (art. 79.3): distanza minima tra pareti finestrate m 10, distanza dai confini di proprietà m 5, costruzione in aderenza ammessa rispetto a edifici preesistenti a confine. Per gli annessi rurali in zona E (art. 120): distanza dai confini e dai fabbricati residenziali >= 20 m. Alle aree comprese nelle fasce fluviali, per un'ampiezza di m 10 misurata dall'asse del corso d'acqua, non è riconosciuto alcun diritto edificatorio (art. 158.3). Restano fermi gli artt. 8-9 D.I. 1444/68.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PUC Salerno art. 79.3 (pareti finestrate 10 m, confini 5 m), art. 120 (annessi rurali >=20 m), art. 158.3 (fasce fluviali 10 m inedificabili)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: pareti finestrate 10 m e confini 5 m (art. 79), annessi rurali 20 m (art. 120), fasce fluviali 10 m (art. 158) — NTA Salerno"
+      }
+    },
+    {
+      "codice": "SA_ALTEZZA_MASSIMA",
+      "articolo": "PUC Salerno artt. 119, 90, 84 NTA (altezze zone E, sottozona B2, deroga rigenerazione); D.M. 1444/68 art. 8",
+      "descrizione": "Verifica dell'altezza massima reale ove fissata dalle NTA. Nelle zone agricole E, per le nuove abitazioni H max <= 7,50 m (art. 119.1) e autorimessa pertinenziale interrata di altezza <= 2,40 m (art. 119.2); in demolizione e ricostruzione le altezze non possono superare le preesistenti se maggiori di 7,50 m (art. 119.3). Nella sottozona B2 fascia costiera, per le aree libere di proprietà privata altezza massima m 4,00 rispetto alla quota del Lungomare (art. 90.6). In zona B, per gli interventi di rigenerazione urbana (art. 33-quater LR 16/2004) è consentito derogare ai limiti di altezza dell'art. 8 D.M. 1444/68 (art. 84.4). Le altezze ordinarie di zona A e B sono definite dal RUEC e dalle schede di Comparto.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 119.1 (zone E H max 7,50 m), art. 90.6 (B2 aree libere H max 4,00 m), art. 84.4 (deroga altezza rigenerazione)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima 7,50 m nuove abitazioni zone E (art. 119) e 4,00 m aree libere B2 (art. 90.6) — NTA Salerno; altezze ordinarie da RUEC/scheda"
+      }
+    },
+    {
+      "codice": "SA_ZONE_AGRICOLE_E",
+      "articolo": "PUC Salerno artt. 103-122 NTA (zone E agricole — indici e parametri artt. 114, 118-120)",
+      "descrizione": "Per gli interventi nelle zone agricole E (E1 periurbane, E2 produttive, E3 boschive/incolte/pascolive — art. 104): nuove abitazioni riservate agli imprenditori agricoli (art. 117), nel limite massimo di 500 mc, con lotto minimo 1 ha e IF fondiario 0,03 mc/mq per ordinamento olivicolo/viticolo/frutticolo/orticolo/floricolo/vivaistico e 0,003 mc/mq per boschivo/pascolivo/incolto, H max <= 7,50 m e distanza dai confini >= 10 m (art. 119). Annessi rurali: lotto minimo 1 ha, IF territoriale 0,07 mc/mq, distanza dai confini e dai fabbricati residenziali >= 20 m, indice di copertura 0,05 mq/mq (art. 120). Ampliamenti dell'esistente per esigenze igienico-sanitarie max 20% della cubatura (art. 114). Monetizzazione standard 6 mq/ab (D.I. 1444/68 art. 4) su parametro 80 mc/ab (art. 118). Accorpamento suoli con area edificabile non inferiore a 10.000 mq (art. 121.3).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_zone_agricole",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 119 (abitazioni: max 500 mc, IF 0,03/0,003 mc/mq, lotto 1 ha, H 7,50 m, confini 10 m), art. 120 (annessi: IF 0,07 mc/mq, copertura 0,05 mq/mq, 20 m), art. 114 (ampliamenti 20%)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone E: abitazioni IF 0,03 mc/mq max 500 mc (art. 119), annessi IF 0,07 mc/mq copertura 0,05 mq/mq (art. 120) — NTA Salerno"
+      }
+    },
+    {
+      "codice": "SA_FASCIA_COSTIERA_B2",
+      "articolo": "PUC Salerno art. 90 NTA (sottozona B2 — Fascia Costiera)",
+      "descrizione": "Per gli interventi nella sottozona B2 (fascia costiera tra il fiume Irno e il centro Gallotta): gli interventi volumetrici degli stabilimenti balneari sono contenuti nel limite di 200 mq di superficie coperta con aumento della volumetria preesistente non superiore al 35%, e ad ogni struttura deve corrispondere un tratto di arenile di circa 100-150 metri lineari (art. 90.4); le sole strutture fisse configurano volumetria. Per le aree libere di proprietà privata sono ammessi solo nuovi stabilimenti balneari con volumetria non superiore a 900 mc entro 200 mq di superficie coperta e altezza massima m 4,00 rispetto alla quota del Lungomare (art. 90.6). Destinazioni ammesse DT/9, DT/12, DTR/1, DTR/2, DTR/5, URB (art. 90.7). I progetti richiedono PUA o PdC Convenzionato (art. 90.11) e devono garantire la permeabilità dei suoli (art. 90.7 bis). Si applicano le Linee Guida per la Fascia Costiera 2012 nelle more delle nuove.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_fascia_costiera",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 90 NTA (B2: max 200 mq superficie coperta, +35% volumetria, arenile 100-150 ml; aree libere max 900 mc e H 4,00 m)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "sottozona B2 fascia costiera: 200 mq coperta, +35% volumetria, aree libere 900 mc e H 4,00 m (art. 90 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_VERDE_PERMEABILITA",
+      "articolo": "PUC Salerno artt. 69-71bis, 90.7bis, 150.3 NTA (verde privato, verde di rispetto ambientale, permeabilità)",
+      "descrizione": "Verifica delle dotazioni di verde e della permeabilità dei suoli reali. Nelle zone A e B i giardini, orti e aree private a verde sono oggetto di riqualificazione e potenziamento della vegetazione (art. 69); il verde di rispetto ambientale in prossimità di corsi d'acqua o su forte acclività è soggetto a tutela con manutenzione e potenziamento del verde e acquisizione dei nulla-osta idrogeologici (art. 71); il verde di rispetto e valorizzazione ambientale consente interventi con PUA su ambiti non inferiori a 1 ha (art. 71 bis). Negli interventi di ristrutturazione edilizia in fascia costiera B2 vanno previste aree a verde che garantiscano la permeabilità dei suoli ed evitino le isole di calore (art. 90.7 bis). Il PUA deve indicare l'indice di permeabilità (art. 150.3).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PUC Salerno artt. 69 e 71 (verde privato e di rispetto), art. 71 bis (PUA verde min 1 ha), art. 90.7 bis (permeabilità suoli B2), art. 150.3 (indice di permeabilità nel PUA)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "tutela del verde privato/di rispetto e indice di permeabilità del PUA (artt. 69-71bis, 90.7bis, 150.3 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_STANDARD_DOTAZIONI",
+      "articolo": "PUC Salerno artt. 49 e 118 NTA (standard urbanistici e monetizzazione); D.I. 1444/68 artt. 3-5",
+      "descrizione": "Reperimento/cessione degli standard urbanistici o loro monetizzazione. In caso di incremento del carico urbanistico (o riuso di edifici dismessi da oltre tre anni) è obbligatoria la cessione gratuita delle aree per urbanizzazione primaria e secondaria nelle quantità di legge (art. 49.1); in luogo della cessione è ammessa la monetizzazione, purché il maggior carico non riduca gli standard sotto i minimi di legge per abitante (art. 49.2). Almeno il 50% dello standard complessivo deve essere destinato a parcheggi ex art. 5 D.I. 1444/68 (art. 49.10). Per i fabbricati rurali residenziali standard 6 mq/ab (D.I. 1444/68 art. 4 punto 4) calcolato su 80 mc/ab (art. 118).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PUC Salerno art. 49 (standard e monetizzazione, 50% a parcheggi ex art. 5 DI 1444/68), art. 118 (6 mq/ab, 80 mc/ab zone E)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici di legge, monetizzazione ammessa nei limiti minimi, 50% a parcheggi (artt. 49, 118 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_PARCHEGGI_PERTINENZIALI",
+      "articolo": "PUC Salerno art. 65 NTA (parcheggi pertinenziali); L. 122/89; art. 49.10-49.11 (parcheggi pubblici)",
+      "descrizione": "Gli interventi di ricostruzione devono garantire i parcheggi pertinenziali nella misura prescritta dalle norme vigenti in relazione alle destinazioni d'uso (art. 65.1). Ove non sia possibile l'accesso veicolare, i parcheggi pertinenziali dovuti vanno reperiti/realizzati nel sottosuolo di aree in zona B, asservite ex L. 122/89 e non cedibili separatamente dall'unità immobiliare (art. 65.2); l'obbligo non si applica alle ricostruzioni a parità di volume e superficie utile (art. 65.3). Le aree per parcheggi pubblici possono articolarsi su più livelli anche nel sottosuolo delle aree a verde attrezzato (art. 49.10-49.11).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PUC Salerno art. 65 NTA (parcheggi pertinenziali secondo destinazione d'uso; asservimento L. 122/89); art. 49.10",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali nella misura dovuta per destinazione d'uso (art. 65 NTA Salerno; L. 122/89)"
+      }
+    },
+    {
+      "codice": "SA_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PUC Salerno art. 81.1 NTA",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo edilizio. Le NTA subordinano l'esecuzione di opere su beni culturali all'autorizzazione del soprintendente (art. 81.1). Il PUC è dotato di Carta del Paesaggio (elaborato P6) in adeguamento al PTCP della Provincia di Salerno.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PUC Salerno art. 81.1 NTA (autorizzazione Soprintendenza)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (richiamata da art. 81.1 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_SOPRINTENDENZA_PAESAGGIO",
+      "articolo": "PUC Salerno artt. 81.1 e 76 NTA (parere/autorizzazione Soprintendenza per beni culturali); D.Lgs 42/2004 art. 20",
+      "descrizione": "Per gli interventi su beni culturali e negli ambiti tutelati (in particolare zona A centro storico, schedatura della Soprintendenza per i B.A.PP.S.A.E. richiamata all'art. 76): l'esecuzione di opere di qualunque genere su beni culturali è subordinata ad autorizzazione del soprintendente e il mutamento di destinazione d'uso è comunicato al soprintendente ai fini dell'art. 20, comma 1, del D.Lgs 42/2004 (art. 81.1). Le soluzioni per l'accessibilità sugli edifici tutelati vanno concordate con la Soprintendenza B.A.PP.S.A.E. (art. 81.2).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "adempimento": "autorizzazione_soprintendenza",
+      "esito_violazione": "Opere su bene culturale/ambito tutelato prive di autorizzazione della Soprintendenza",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 81.1 NTA (autorizzazione soprintendente; art. 20 c.1 D.Lgs 42/2004); art. 76 (schedatura Soprintendenza B.A.PP.S.A.E.)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione della Soprintendenza per opere su beni culturali (art. 81.1 NTA Salerno; art. 20 D.Lgs 42/2004)"
+      }
+    },
+    {
+      "codice": "SA_SISMICA_GENIO_CIVILE",
+      "articolo": "PUC Salerno — studi di microzonazione sismica (Serie 1, Idrogeologia e sismica); NTC 2018; classificazione sismica Campania (Salerno zona sismica 2)",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Settore Provinciale del Genio Civile della Campania e adempimenti secondo le NTC 2018, essendo Salerno classificato in zona sismica 2. Il PUC è corredato dagli studi di microzonazione sismica del territorio comunale adeguati alla classificazione sismica 2004 (elaborati Serie 1 — Idrogeologia e sismica); l'art. 76 richiama gli interventi post-sismici ex L. 219/81 nel centro antico. Collaudo statico a fine opera.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Campania (Salerno zona 2); Genio Civile Campania; DPR 380/2001 Parte II; PUC Salerno studi microzonazione sismica",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "deposito/autorizzazione al Genio Civile della Campania e adempimenti NTC 2018 in zona sismica 2 (microzonazione sismica del PUC Salerno)"
+      }
+    },
+    {
+      "codice": "SA_PAI_COMPATIBILITA",
+      "articolo": "PUC Salerno artt. 175, 61.2, 63.1, 112, 158.3, 182-bis.02 NTA (assetto idrogeologico/PSAI); PAI Autorità di Bacino Distrettuale dell'Appennino Meridionale",
+      "descrizione": "Verifica di compatibilità idraulica e geomorfologica con il Piano Stralcio per l'Assetto Idrogeologico (PSAI) dell'Autorità di Bacino Distrettuale dell'Appennino Meridionale (ex Bacino Dx Sele). Per le aree in fasce fluviali di categoria B l'esecutività delle previsioni di PUC per gli interventi privati è differita al declassamento della fascia, anche mediante opere di mitigazione del rischio (art. 175). I mutamenti d'uso dei sottotetti sono ammessi solo se non confliggono con le norme del PSAI per le zone di pericolosità/rischio di livello 3 e 4 (art. 63.1). Interventi di sistemazione del suolo, consolidamento versanti e opere in zona E con tecniche di ingegneria naturalistica del Quaderno delle Opere Tipo del PSAI (artt. 61.2, 112). Alle fasce fluviali per 10 m dall'asse del corso d'acqua nessun diritto edificatorio (art. 158.3). Il PdC Convenzionato richiede il preventivo parere dell'Autorità di Bacino ove previsto dal PAI (art. 182-bis.02).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "compatibilita_idraulica_geomorfologica_pai",
+      "esito_violazione": "Intervento in fascia fluviale/area a pericolosità PSAI (liv. 3-4) privo di compatibilità o parere dell'Autorità di Bacino",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Salerno art. 175 (fasce fluviali cat. B PSAI, art. 32), art. 63.1 (PSAI pericolosità liv. 3-4), artt. 61.2 e 112 (PSAI, ingegneria naturalistica), art. 158.3 (fasce fluviali 10 m), art. 182-bis.02 (parere Autorità di Bacino)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "compatibilità con il PSAI dell'Autorità di Bacino Distrettuale dell'Appennino Meridionale e parere ove previsto (artt. 175, 63.1, 182-bis.02 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_ENERGETICO_FER",
+      "articolo": "PUC Salerno art. 73.1 NTA (qualità dell'architettura — contenimento energetico e fonti rinnovabili); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. Le NTA promuovono materiali e tecniche ecocompatibili della bioarchitettura rivolti al contenimento dei consumi energetici e all'uso di energie rinnovabili, anche con incentivi (art. 73.1). Si applicano il D.Lgs 192/2005 e il D.Lgs 199/2021 e la normativa energetica regionale della Campania.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "PUC Salerno art. 73.1 NTA (bioarchitettura, contenimento consumi energetici, energie rinnovabili); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e quota FER (art. 73.1 NTA Salerno; D.Lgs 192/2005 e 199/2021)"
+      }
+    },
+    {
+      "codice": "SA_BARRIERE_ARCHITETTONICHE",
+      "articolo": "PUC Salerno artt. 62 e 81.2 NTA (abbattimento delle barriere architettoniche); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: l'eliminazione è consentita in tutti gli edifici ed è obbligatoria per quelli destinati ad attività, anche private, aperte al pubblico (art. 62.1). Per gli edifici soggetti a restauro le soluzioni tecniche vanno concordate con le Soprintendenze e con il Comune (art. 62.2); analoga disciplina in zona A (art. 81.2). Il Comune promuove il piano dei percorsi senza barriere (art. 62.3). Relazione e verifica di conformità ex L. 13/1989 e DM 236/1989.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 62 NTA (barriere architettoniche); L. 13/1989; DM 236/1989",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "eliminazione barriere architettoniche obbligatoria per attività aperte al pubblico (art. 62 NTA Salerno; L. 13/1989)"
+      }
+    },
+    {
+      "codice": "SA_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; PUC Salerno art. 182-quater NTA (attività a Rischio di Incidente Rilevante — RIR); D.Lgs 105/2015",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF ex DPR 151/2011. Per gli impianti/attività a Rischio di Incidente Rilevante presenti o insediandi nel territorio, i titoli edilizi devono essere corredati degli elaborati previsti dal D.Lgs 105/2015 e il PUC recepisce automaticamente le specifiche del piano di emergenza esterna (art. 182-quater).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF (o RIR) senza pratica antincendio / elaborati D.Lgs 105/2015",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF); PUC Salerno art. 182-quater NTA (RIR, D.Lgs 105/2015)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per attività soggette ex DPR 151/2011; elaborati RIR ex art. 182-quater NTA Salerno per attività D.Lgs 105/2015"
+      }
+    },
+    {
+      "codice": "SA_REQUISITI_IGIENE",
+      "articolo": "PUC Salerno art. 63 NTA (sottotetti — altezze minime); RUEC del Comune di Salerno; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. Il recupero abitativo dei sottotetti legittimi è ammesso, anche con traslazione dell'ultimo solaio, al fine di ottenere le altezze minime previste, purché compatibile con la tutela degli edifici e con il PSAI (art. 63). I parametri igienico-edilizi di dettaglio sono demandati al Regolamento Urbanistico Edilizio Comunale (RUEC) e al DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno art. 63 NTA (sottotetti/altezze minime); RUEC Comune di Salerno; DM 05/07/1975",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 63 NTA Salerno; RUEC; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "SA_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; PUC Salerno art. 183 NTA (rapporto NTA-RUEC); Sportello Unico Edilizia del Comune di Salerno",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico dell'Edilizia; a fine lavori Segnalazione Certificata di Agibilità (art. 24 DPR 380/2001). Le procedure edilizie di dettaglio sono disciplinate dal RUEC comunale, che non può confliggere con le NTA né modificarne i parametri (art. 183).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; PUC Salerno art. 183 NTA (RUEC); Sportello Unico Edilizia del Comune di Salerno",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE (DPR 380/2001; art. 183 NTA Salerno)"
+      }
+    },
+    {
+      "codice": "SA_PARERE_ASL",
+      "articolo": "PUC Salerno artt. 82.3 e 92.3 NTA (rispetto delle norme igienico-sanitarie); RUEC del Comune di Salerno; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL quando richiesti dall'intervento. Le NTA subordinano l'uso dei piani seminterrati al rispetto delle norme igienico-sanitarie e di accessibilità (artt. 82.3 e 92.3 per zone A e B). Il parere ASL e i requisiti igienico-sanitari di dettaglio sono disciplinati dal RUEC e dal T.U. delle Leggi Sanitarie 1265/1934.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PUC Salerno artt. 82.3 e 92.3 NTA (norme igienico-sanitarie); RUEC Comune di Salerno; ASL Salerno; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL per gli interventi che lo richiedono (artt. 82.3/92.3 NTA Salerno; T.U. 1265/1934)"
+      }
+    }
+  ]
+}

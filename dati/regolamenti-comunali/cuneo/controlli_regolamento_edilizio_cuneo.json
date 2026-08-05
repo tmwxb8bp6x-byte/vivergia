@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_cuneo",
+    "comune": "Cuneo",
+    "regione": "Piemonte",
+    "titolo": "Controlli edilizi Cuneo - pieno (Norme di Attuazione del PRGC + quadro regionale Piemonte)",
+    "fonte": "Norme di Attuazione del Piano Regolatore Generale Comunale di Cuneo (elaborato P1 - n.d.a.), artt. 1-89. PRG approvato con D.G.R. n. 40-9137 del 07/07/2008 (B.U.R. Piemonte n. 29 del 17/07/2008); testo delle norme pubblicato sul portale urbanistica.comune.cuneo.it (agg. novembre 2025). Quadro regionale Piemonte: LR 56/1977 (PRGC), classificazione sismica regionale + NTC 2018, PAI Autorita di Bacino del Po, autorizzazione paesaggistica D.Lgs 42/2004 + Commissione Locale per il Paesaggio.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle Norme di Attuazione del PRG di Cuneo (piano di tipo strutturale: Citta Storica artt. 27-36, Citta Consolidata artt. 37-47, Citta della Trasformazione artt. 48-54, sistema del verde/servizi artt. 55-74, sistema ambientale/agricolo artt. 75-84, norme speciali artt. 85-89) integrati con il quadro regionale piemontese. Le NdA definiscono parametri, usi, tipi di intervento e regole (art. 8.01 indici; art. 20.01 parcheggi; art. 22.04 permeabilita; art. 6.03 Ci=Sul/30; art. 21 mutamento d'uso soglia 700 mc); gli indici numerici If/Ut/Rc, le altezze e le distanze per singolo tessuto sono rinviati alle schede/tavole di PRG e al Regolamento Edilizio Comunale (artt. 7.01 e 8bis): il controllo indica l'articolo e il valore reale, il tecnico verifica sull'area normativa specifica. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Piemonte: LR 56/1977 (PRGC), classificazione sismica regionale + NTC 2018, PAI Autorita di Bacino del Po, autorizzazione paesaggistica D.Lgs 42/2004 + Commissione Locale per il Paesaggio."
+  },
+  "controlli": [
+    {
+      "codice": "CN_CONFORMITA_PRGC",
+      "articolo": "NdA PRG Cuneo artt. 1-5 (disposizioni generali, elaborati, attuazione); art. 2.01; art. 3.02; LR 56/1977",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Regolatore Generale Comunale (PRGC) di Cuneo, approvato con D.G.R. n. 40-9137 del 07/07/2008. L'art. 2.01 stabilisce che le Norme di Attuazione dettano la disciplina urbanistica ed edilizia per l'attuazione del P.R.G. del Comune di Cuneo; l'art. 3.02 dispone che, in caso di contrasto tra elaborati a scala diversa, prevale l'elaborato a scala piu dettagliata. In Piemonte lo strumento urbanistico generale e il PRGC (LR 56/1977).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NdA PRG Cuneo artt. 1-5 (art. 2.01, 3.02); LR Piemonte 56/1977; PRG approvato D.G.R. 40-9137 del 07/07/2008",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PRGC di Cuneo presupposto di ogni titolo (artt. 1-5 NdA; D.G.R. 40-9137/2008; LR 56/1977)"
+      }
+    },
+    {
+      "codice": "CN_DESTINAZIONE_USO",
+      "articolo": "NdA PRG Cuneo artt. 18-21 (usi del territorio); art. 18.01; art. 19.02; art. 21; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 18.01 articola gli usi in cinque raggruppamenti di categorie funzionali: a) abitativi, b) terziari, c) alberghieri e congressuali, d) produttivi e manifatturieri, e) agricoli e ricettivi extralberghieri. L'art. 19.02 classifica gli usi (U1 abitativi, U2 terziari, U3 alberghieri, U4 produttivi, U5 agricoli) con carico urbanistico Cu basso/medio/alto. Il mutamento di destinazione d'uso di unita fino a 700 mc senza opere e consentito previa comunicazione (art. 21.02); oltre 700 mc richiede titolo abilitativo e reperimento dei parcheggi per la quota in differenza (art. 21.03).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo art. 18.01 (5 categorie funzionali), art. 19.02 (usi U1-U5, Cu B/M/A), art. 21.02-21.03 (mutamento d'uso, soglia 700 mc); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "categorie funzionali e usi U1-U5 (artt. 18-19 NdA); mutamento d'uso soglia 700 mc (art. 21 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_STRUMENTO_ATTUATIVO",
+      "articolo": "NdA PRG Cuneo art. 22 (attuazione e gestione); art. 49 (ambiti di trasformazione, norme generali); LR 56/1977",
+      "descrizione": "Per gli interventi che lo richiedono: intervento diretto tramite Permesso di Costruire per Citta Storica, Citta Consolidata, servizi e ambiti agricoli (art. 22.02-22.03); intervento indiretto mediante Strumento Urbanistico Esecutivo (SUE) con convenzione per gli ambiti di valorizzazione della Citta Storica e per gli ambiti della Citta della Trasformazione (art. 22.05-22.07), con applicazione della perequazione urbanistica per l'equa ripartizione dei diritti edificatori e degli oneri. L'art. 49 detta le norme generali degli ambiti di trasformazione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "gravita": "BLOCCANTE",
+      "citazione": "NdA PRG Cuneo art. 22.02-22.07 (intervento diretto PdC / SUE convenzionato, perequazione), art. 49 (ambiti di trasformazione); LR Piemonte 56/1977",
+      "adempimento": "sue_o_permesso_di_costruire_convenzionato",
+      "esito_violazione": "Intervento in ambito di trasformazione/valorizzazione soggetto a SUE realizzato senza strumento urbanistico esecutivo approvato e convenzionato",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "SUE convenzionato per ambiti di valorizzazione/trasformazione, intervento diretto altrove (art. 22 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_COMMISSIONE_PAESAGGIO",
+      "articolo": "NdA PRG Cuneo art. 87 (vincoli ambientali di salvaguardia); D.Lgs 42/2004 art. 148; LR 56/1977; Commissione Locale per il Paesaggio",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio del Comune di Cuneo per gli interventi ricadenti in aree tutelate o di rilevanza paesaggistica (compresi i territori a valenza paesaggistica e ambientale artt. 78-79 e i vincoli di salvaguardia dell'art. 87).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo art. 87; D.Lgs 42/2004 art. 148; LR Piemonte 56/1977; Commissione Locale per il Paesaggio del Comune di Cuneo",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere della Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica (art. 87 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NdA PRG Cuneo artt. 78-79, 87 (territori e vincoli paesaggistici); D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "descrizione": "Per gli immobili e le aree con vincolo paesaggistico (inclusi i Territori agricoli a valenza paesaggistica TAVP art. 78, i Territori a valenza ambientale e paesaggistica TVAP art. 79 e i vincoli di salvaguardia degli strumenti sovraordinati art. 87): autorizzazione paesaggistica ordinaria o semplificata preliminare al titolo edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; NdA PRG Cuneo artt. 78-79 e 87",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per le aree vincolate (artt. 78-79, 87 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Piemonte; DPR 380/2001 Parte II (Capo IV)",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici presso lo sportello competente secondo la classificazione sismica regionale del Piemonte e le NTC 2018; collaudo statico ove dovuto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Piemonte; DPR 380/2001 Parte II",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale del Piemonte e le NTC 2018"
+      }
+    },
+    {
+      "codice": "CN_GEOLOGIA_FATTIBILITA",
+      "articolo": "NdA PRG Cuneo art. 75 (criteri generali sistema ambientale), art. 87 (vincoli sovraordinati); Circ. PGR 7/LAP 1996; PAI Autorita di Bacino del Po",
+      "descrizione": "Verifica della classe di idoneita all'utilizzazione urbanistica (componente geologica del PRG, redatta secondo la Circolare PGR 7/LAP del 1996) e relazione geologica/geotecnica commisurata alla classe di pericolosita geomorfologica del lotto; rispetto delle prescrizioni geologiche del PRG e degli strumenti sovraordinati (art. 87).",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo art. 75, art. 87; Circolare PGR 7/LAP del 06/05/1996; PAI Autorita di Bacino del Po",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica della classe di idoneita geologica e relazione geologica secondo la Circ. 7/LAP (art. 75 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_COMPATIBILITA_IDRAULICA",
+      "articolo": "NdA PRG Cuneo art. 80 (territori a parco fluviale TPF), art. 81 (reticolo idrografico e fasce di rispetto), art. 84 (Parco fluviale Gesso e Stura); PAI Po",
+      "descrizione": "Per gli interventi ricadenti in fascia fluviale, nel reticolo idrografico o nelle relative fasce di rispetto (art. 81), nei territori a parco fluviale (art. 80) e nel Parco fluviale Gesso e Stura (art. 84): verifica di compatibilita idraulica e rispetto delle norme del PAI dell'Autorita di Bacino del Po.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo artt. 80-81, 84; Piano per l'Assetto Idrogeologico (PAI) Autorita di Bacino del Po",
+      "adempimento": "verifica_compatibilita_idraulica_pai",
+      "esito_violazione": "Intervento in fascia fluviale/reticolo idrografico o area a pericolosita idraulica senza verifica di compatibilita idraulica ai sensi del PAI",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica di compatibilita idraulica per lotti in fascia fluviale/reticolo idrografico (artt. 80-81, 84 NdA Cuneo; PAI Po)"
+      }
+    },
+    {
+      "codice": "CN_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NdA PRG Cuneo art. 13 (interventi energetico-ambientali MEA/RIS/RAS); D.Lgs 192/2005; D.Lgs 199/2021; DGR Piemonte",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa regionale piemontese e nazionale, APE quando dovuto e obbligo di copertura di una quota dei consumi da fonti energetiche rinnovabili. L'art. 13 disciplina le categorie di intervento energetico-ambientale (miglioramento energetico-ambientale MEA, risanamento igienico-sanitario RIS, rigenerazione ambientale spazi aperti RAS).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NdA PRG Cuneo art. 13; D.Lgs 192/2005; D.Lgs 199/2021; DGR Piemonte in materia energetica",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti (art. 13 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "CN_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli di prevenzione incendi dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF senza pratica antincendio (SCIA/valutazione progetto)",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "CN_ALTEZZA_UTILE_IGIENE",
+      "articolo": "Regolamento Edilizio Comunale di Cuneo (richiamato dagli artt. 7.01 e 8bis NdA); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. Gli artt. 7.01 e 8bis delle NdA rinviano al Regolamento Edilizio Comunale vigente per l'altezza dei fronti e i requisiti dimensionali.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Cuneo (artt. 7.01 e 8bis NdA di rinvio); DM 05/07/1975",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (Regolamento Edilizio di Cuneo; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "CN_STANDARD_URBANISTICI",
+      "articolo": "NdA PRG Cuneo artt. 56-58 (verde e servizi pubblici; art. 57 = art. 21 LUR 56/1977, art. 58 = art. 22 LUR 56/1977); art. 6.03 (capacita insediativa)",
+      "descrizione": "Reperimento o cessione degli standard urbanistici. Gli artt. 56-58 disciplinano il verde, i servizi e le attrezzature pubbliche o di uso pubblico a livello comunale (art. 57, in attuazione dell'art. 21 LUR 56/1977) e d'interesse generale (art. 58, art. 22 LUR 56/1977); la LR 56/1977 art. 21 fissa lo standard minimo di 25 mq/abitante per la residenza. L'abitante insediabile e calcolato convenzionalmente con capacita insediativa Ci = Sul/30 mq (art. 6.03).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NdA PRG Cuneo artt. 56-58 e 6.03 (Ci = Sul/30); LR Piemonte 56/1977 artt. 21 (25 mq/ab) e 22",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici ex LR 56/1977 art. 21 (25 mq/ab); abitante insediabile Ci = Sul/30 (art. 6.03 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_STANDARD_PARCHEGGI",
+      "articolo": "NdA PRG Cuneo art. 20.01 (dotazioni di parcheggio pertinenziale); L. 122/1989",
+      "descrizione": "Verifica delle dotazioni minime di parcheggio pertinenziale reali (art. 20.01), parametrate al carico urbanistico e alla Superficie utile lorda (Sul): Cu B (abitativi) 4 mq/10 mq Sul privati + 1 mq/10 mq Sul pubblici; Cu M (terziario) 3 mq/10 mq Sul privati + 5 mq/10 mq Sul pubblici; Cu A (terziario/alberghiero) 4 mq/10 mq Sul privati + 8 mq/10 mq Sul pubblici; in ogni caso il parcheggio pertinenziale minimo di 1 mq ogni 10 mc (L. 122/1989).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NdA PRG Cuneo art. 20.01 (Cu B 4+1, Cu M 3+5, Cu A 4+8 mq/10 mq Sul); L. 122/1989 (1 mq/10 mc)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali per classe di carico urbanistico (art. 20.01 NdA Cuneo); minimo L. 122/89 1 mq/10 mc"
+      }
+    },
+    {
+      "codice": "CN_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Cuneo",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia; a fine lavori Segnalazione Certificata di Agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Cuneo",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita; istanze telematiche al SUE di Cuneo"
+      }
+    },
+    {
+      "codice": "CN_PARERE_ASL",
+      "articolo": "Regolamento Edilizio Comunale di Cuneo; ASL CN1; T.U. Leggi Sanitarie 1265/1934",
+      "descrizione": "Parere o accertamenti igienico-sanitari di competenza dell'ASL (ASL CN1) quando richiesti dalla natura dell'intervento (attivita produttive, sanitarie, allevamenti, insediamenti soggetti a parere).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Cuneo; ASL CN1; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL CN1 per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "CN_VINCOLI_SOVRAORDINATI",
+      "articolo": "NdA PRG Cuneo art. 86 (siti archeologici), art. 87 (vincoli ambientali di salvaguardia degli strumenti sovraordinati e del PRG); PPR Piemonte; PTCP Cuneo",
+      "descrizione": "Verifica dei vincoli sovraordinati e di salvaguardia: siti archeologici (art. 86) e vincoli ambientali di salvaguardia degli strumenti sovraordinati e del PRG (art. 87), inclusa la coerenza con il Piano Paesaggistico Regionale (PPR) del Piemonte e con il Piano Territoriale di Coordinamento Provinciale (PTCP) della Provincia di Cuneo.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo artt. 86-87; PPR Regione Piemonte; PTCP Provincia di Cuneo",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli di salvaguardia sovraordinati, siti archeologici e coerenza PPR/PTCP (artt. 86-87 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_CENTRO_STORICO",
+      "articolo": "NdA PRG Cuneo artt. 27-36 (Citta Storica): art. 28 (norme generali), artt. 29-33 (tessuti TS1-TS5), artt. 34-35 (edifici speciali), art. 36 (ambiti di valorizzazione VCS)",
+      "descrizione": "Per gli immobili nella Citta Storica (Capo II, artt. 27-36): l'art. 27 ne definisce obiettivi e componenti; l'art. 28 detta le norme generali di tessuti, nuclei ed edifici. I tessuti sono distinti in TS1 di origine medioevale (art. 29), TS2 di matrice barocca (art. 30), TS3 di espansione ottocentesca (art. 31), TS4 di espansione novecentesca (art. 32) e TS5 nuclei storici nelle frazioni (art. 33); gli edifici e complessi speciali sono disciplinati dagli artt. 34-35 e gli ambiti di valorizzazione (VCS) dall'art. 36. Prevalgono gli interventi conservativi (restauro e risanamento conservativo RC art. 10.07, ripristino tipologico RT art. 10.08). Per la Citta Storica l'art. 22.04 ammette lo scarico in sottosuolo della quota corrispondente al 20% della superficie fondiaria in luogo della permeabilita.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo artt. 27-36 (tessuti TS1-TS5, VCS), art. 10.07-10.08 (RC/RT), art. 22.04 (Citta Storica: scarico sottosuolo 20% Sf)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "regime della Citta Storica (tessuti TS1-TS5, artt. 27-36) con prevalenza di interventi conservativi (NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_INDICI_TESSUTI",
+      "articolo": "NdA PRG Cuneo art. 8.01 (parametri Ut/Uf/Rc/If/It), art. 8bis (rinvio al RE), artt. 39-47 (tessuti Citta Consolidata), art. 6.03 (Ci)",
+      "descrizione": "Verifica degli indici e parametri edificatori per l'area normativa. L'art. 8.01 definisce i parametri: indice di utilizzazione territoriale Ut, indice di utilizzazione fondiaria Uf, rapporto di copertura Rc, indice di densita edilizia fondiaria If e territoriale It. La Citta Consolidata e articolata in tessuti TC1 a isolato (art. 39), TC2 a impianto aperto/libero (art. 40), TC3 a unita insediative isolate (art. 41), TC4 residenziali delle frazioni (art. 42), TC5 di riordino urbanistico e ambientale (art. 43), TC6 per attivita polifunzionali (art. 45), TC7 per attivita produttive (art. 46) e TTC terziario-commerciali esistenti (art. 47). I valori numerici di If/Ut/Rc per ciascun tessuto sono contenuti nelle schede e nelle tavole di PRG; l'art. 8bis subordina gli artt. 6-7-8 al Regolamento Edilizio Comunale vigente. La capacita insediativa e Ci = Sul/30 mq (art. 6.03).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo art. 8.01 (Ut/Uf/Rc/If/It), artt. 39-47 (tessuti TC1-TC7, TTC), art. 6.03 (Ci = Sul/30), art. 8bis (rinvio RE)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/Ut/Rc per tessuto (art. 8.01; artt. 39-47) con valori nelle schede/tavole di PRG e RE (NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_ALTEZZA_MASSIMA",
+      "articolo": "NdA PRG Cuneo art. 7.01 (altezza dei fronti Hf, rinvio al RE), art. 7.02 (altezza virtuale 3,00 m), art. 8bis",
+      "descrizione": "Verifica dell'altezza massima. L'art. 7.01 definisce l'altezza dei fronti (Hf) e rinvia al Regolamento Edilizio Comunale per la disciplina di dettaglio; l'art. 7.02 fissa l'altezza virtuale convenzionale di 3,00 m per il calcolo della superficie utile virtuale (Suv = volume fuori terra / 3,00 m); l'art. 8bis subordina tali parametri al Regolamento Edilizio vigente. Le altezze massime per ciascun tessuto/ambito sono definite dal Regolamento Edilizio e dalle schede di PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NdA PRG Cuneo art. 7.01 (Hf, rinvio al RE), art. 7.02 (altezza virtuale 3,00 m), art. 8bis",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza dei fronti Hf disciplinata dal RE; altezza virtuale 3,00 m per la Suv (art. 7.01-7.02 NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_DISTANZE",
+      "articolo": "NdA PRG Cuneo art. 7.01 (distanze D, Dc, Ds, rinvio al RE); DM 1444/1968; art. 66 (fasce di ambientazione), art. 81 (fasce di rispetto reticolo)",
+      "descrizione": "Verifica delle distanze minime. L'art. 7.01 definisce la distanza tra costruzioni (D), dal confine (Dc) e dal ciglio stradale (Ds) e ne rinvia la disciplina quantitativa al Regolamento Edilizio Comunale, nel rispetto del DM 1444/1968. Si applicano inoltre le fasce di ambientazione stradale e ferroviaria (art. 66) e le fasce di rispetto del reticolo idrografico (art. 81).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NdA PRG Cuneo art. 7.01 (D/Dc/Ds, rinvio al RE), art. 66 (fasce di ambientazione), art. 81 (fasce di rispetto); DM 1444/1968",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze D/Dc/Ds disciplinate dal RE nel rispetto del DM 1444/68; fasce di rispetto artt. 66 e 81 (NdA Cuneo)"
+      }
+    },
+    {
+      "codice": "CN_PERMEABILITA_VERDE",
+      "articolo": "NdA PRG Cuneo art. 6.02 (superficie permeabile Sp), art. 8.02 (indice di permeabilita Ip), art. 22.04 (quote di permeabilita/verde), art. 15 (verde urbano)",
+      "descrizione": "Verifica della permeabilita e delle dotazioni di verde. L'art. 6.02 definisce la superficie permeabile Sp come quota della superficie fondiaria da conservare/rendere permeabile e l'art. 8.02 l'indice di permeabilita Ip (rapporto minimo tra superficie permeabile e superficie territoriale/fondiaria). L'art. 22.04 prescrive, per la Citta Consolidata e per gli Ambiti di Trasformazione, che l'indice di permeabilita sia costituito per almeno il 50% da verde privato, e per la Citta Storica ammette lo scarico in sottosuolo della quota pari al 20% della superficie fondiaria. L'art. 15 disciplina la tutela e lo sviluppo del verde urbano secondo il Regolamento del verde comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NdA PRG Cuneo art. 6.02 (Sp), art. 8.02 (Ip), art. 22.04 (Ip >= 50% verde privato; Citta Storica 20% Sf), art. 15",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "indice di permeabilita Ip con almeno 50% da verde privato (art. 22.04); Citta Storica 20% Sf (NdA Cuneo)"
+      }
+    }
+  ]
+}
