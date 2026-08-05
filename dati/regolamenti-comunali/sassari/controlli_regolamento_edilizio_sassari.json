@@ -1,0 +1,338 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_sassari",
+    "comune": "Sassari",
+    "regione": "Sardegna",
+    "titolo": "Controlli edilizi Sassari — pieno (Norme Tecniche di Attuazione del PUC + quadro regionale Sardegna)",
+    "fonte": "Norme Tecniche di Attuazione (Allegato E) del Piano Urbanistico Comunale (PUC) del Comune di Sassari adeguato al PPR e al PAI, artt. 1-38 (portale ufficiale puc.comune.sassari.it). PUC adottato in via definitiva con DCC n. 43 del 26.07.2012, verifica di coerenza RAS Det. DG n. 3280 del 02.12.2014, vigente dalla pubblicazione nel BURAS n. 58 dell'11.12.2014 (ha sostituito il PRG approvato con Decreto n. 1064/U del 17.10.1986); varianti successive (n. 10 con DCC 13/2023, nn. 12, 13, 16). Quadro regionale Sardegna: LR Sardegna 45/1989 (PUC), D.A. 2266/U del 20.12.1983 (standard urbanistici), PPR (Piano Paesaggistico Regionale) della Sardegna, PAI Sardegna, NTC 2018 (Sassari zona sismica 4).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PUC di Sassari (Allegato E): disposizioni generali e adeguamento al PPR (artt. 1-3); PAI (art. 5); definizioni e strumenti di attuazione (artt. 7-8); categorie d'intervento I.1-I.12 (art. 9); destinazioni d'uso d0-d14 (art. 10); dimensionamento, aree S, perequazione e trasferimento di volumetria (artt. 11-15); Zona A/Centro Matrice (artt. 16-18); catalogo beni e rischio archeologico/geologico (artt. 19, 19bis, 19ter); zone B con indici, altezze, distanze (artt. 20-27); zone C con indici e altezze (artt. 28-35); zona D con indici, distanze e standard (artt. 36-38). Integrati con il quadro regionale sardo (PPR, PAI, D.A. 2266/U, NTC 2018) e le norme nazionali (D.Lgs 42/2004, DPR 380/2001, D.Lgs 192/2005 e 199/2021, L. 13/1989, DPR 151/2011). Molti indici sono zona/Progetto-Norma-dipendenti: il controllo indica la zona e il valore reale, il tecnico verifica sulla sottozona specifica del lotto. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Sardegna: LR 45/1989 (PUC), D.A. 2266/U del 20.12.1983 (limiti e rapporti per la formazione degli strumenti urbanistici — standard), PPR (Piano Paesaggistico Regionale) con competenza di Soprintendenza/Ufficio Tutela del Paesaggio, PAI Sardegna (rischio frana e piena), NTC 2018 (Sassari zona sismica 4 — bassa sismicità), autorizzazione paesaggistica D.Lgs 42/2004, energetico D.Lgs 192/2005 e 199/2021, barriere L. 13/1989, antincendio DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "SS_CONFORMITA_PUC",
+      "articolo": "NTA PUC Sassari artt. 1-3 (contenuti delle NTA; obiettivi generali; contenuti del PUC adeguato al PPR); LR Sardegna 45/1989",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Urbanistico Comunale (PUC) di Sassari, adeguato al PPR e al PAI. Gli artt. 1-3 delle NTA definiscono i contenuti delle norme, gli obiettivi generali e i contenuti del PUC in adeguamento al PPR. Il PUC è stato adottato in via definitiva con DCC n. 43 del 26.07.2012, ha ottenuto la verifica di coerenza RAS (Det. DG n. 3280 del 02.12.2014) ed è vigente dalla pubblicazione nel BURAS n. 58 dell'11.12.2014, in sostituzione del PRG approvato con Decreto n. 1064/U del 17.10.1986. In Sardegna lo strumento urbanistico generale è il PUC ex LR 45/1989.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PUC Sassari artt. 1-3 (DCC 43/2012; BURAS 58/2014); LR Sardegna 45/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PUC di Sassari adeguato al PPR (vigente da BURAS 58 dell'11.12.2014) presupposto di ogni titolo (artt. 1-3 NTA; DCC 43/2012)"
+      }
+    },
+    {
+      "codice": "SS_DESTINAZIONE_USO",
+      "articolo": "NTA PUC Sassari art. 10 (destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa secondo l'art. 10 delle NTA, che raggruppa le sottodestinazioni d0-d14 in cinque categorie edilizie (residenziale, produttiva, direzionale, agricola, di interesse generale): d0 residenza, d1 uffici/direzionale, d2 commercio, d3 ricettivo, d4 artigianato di servizio, d5 industria, d6 depositi. Il mutamento di destinazione d'uso è vietato se in contrasto con le norme della zona; i mutamenti rilevanti seguono l'art. 23-ter DPR 380/2001.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari art. 10 (categorie d0-d14: residenziale/produttiva/direzionale/agricola/interesse generale); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione d'uso coerente con la zona; mutamento vietato se in contrasto con le norme di zona (art. 10 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA PUC Sassari artt. 7-8 (strumenti di attuazione: PUA, Progetti Norma, UMI) e artt. 17-18, 23, 24, 26, 30 (zone soggette a Piano Particolareggiato/PUA); LR Sardegna 45/1989",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico attuativo. L'art. 7 definisce PUA, Progetti Norma e Unità Minime di Intervento; l'art. 8 disciplina accordi di programma e programmi integrati. Le sottozone A1/A2 (artt. 17-18) e le B3 interne al Centro Matrice (artt. 24, 26) si attuano con Piano Particolareggiato; le zone B2 (art. 23) e C3 (art. 30) con PUA su Progetti Norma. In assenza di PUA in zona C3 sono ammessi solo interventi I1-I3, I4bis, I9, I12 sull'esistente (art. 30).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_intervento_diretto",
+      "esito_violazione": "Intervento in zona soggetta a strumento attuativo (Piano Particolareggiato/PUA) senza piano approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PUC Sassari artt. 7-8, 17-18, 23, 24, 26, 30; LR Sardegna 45/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo secondo la zona: Piano Particolareggiato in Zona A e B3 Centro Matrice, PUA/Progetto Norma in B2 e C3 (artt. 7-8, 17-18, 23, 24, 26, 30 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTA PUC Sassari artt. 1, 3 (PUC adeguato al PPR, recepimento prescrizioni PPR) e art. 19 (beni paesaggistici); PPR Sardegna; D.Lgs 42/2004 artt. 142, 146",
+      "descrizione": "Per immobili o aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria ex art. 146 D.Lgs 42/2004 o semplificata ex DPR 31/2017) preliminare al titolo. Le NTA sono elaborate in adeguamento al PPR (artt. 1, 3) e recepiscono le prescrizioni del PPR della Sardegna; l'art. 19 disciplina l'assetto storico-culturale e i beni paesaggistici in copianificazione MIBAC-RAS-Comune. Competenza di Soprintendenza / Ufficio Tutela del Paesaggio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PPR Sardegna; D.Lgs 42/2004 artt. 142 e 146; DPR 31/2017; NTA PUC Sassari artt. 1, 3, 19",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (PPR Sardegna; artt. 1, 3, 19 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_COMPATIBILITA_PAESISTICA",
+      "articolo": "NTA PUC Sassari art. 19 (assetto storico-culturale, catalogo beni, tutela integrale/condizionata in copianificazione MIBAC-RAS-Comune); PPR Sardegna",
+      "descrizione": "Per gli interventi sui beni identitari, architettonici e archeologici catalogati (tavole serie 6.2, allegati E2-E3) con perimetri di tutela integrale o condizionata: parere/valutazione della Soprintendenza e dell'Ufficio Tutela del Paesaggio in regime di copianificazione MIBAC-RAS-Comune (art. 19 NTA) e verifica di coerenza con il PPR della Sardegna.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari art. 19 (catalogo beni, tutela integrale/condizionata, copianificazione MIBAC-RAS-Comune); PPR Sardegna; Soprintendenza/Ufficio Tutela del Paesaggio",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Soprintendenza/UTP e verifica tutela integrale/condizionata per i beni catalogati (art. 19 NTA Sassari; PPR)"
+      }
+    },
+    {
+      "codice": "SS_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Sardegna (Sassari zona 4); DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo le NTC 2018; Sassari è classificata in zona sismica 4 (bassa sismicità). Progetto strutturale e, ove dovuto, collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Sardegna — Sassari zona 4; DPR 380/2001 Parte II",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici NTC 2018 in zona 4 (bassa sismicità) e collaudo statico ove dovuto"
+      }
+    },
+    {
+      "codice": "SS_PAI_COMPATIBILITA",
+      "articolo": "NTA PUC Sassari art. 5 (prescrizione del PAI); PAI Sardegna (Norme di Attuazione PAI — L. 183/89, D.L. 180/98, DPR n. 35 del 21.03.2008)",
+      "descrizione": "L'art. 5 delle NTA prescrive che le costruzioni e le opere interessate da aree a diversa pericolosità idrogeologica sono disciplinate dalle disposizioni sovraordinate contenute nelle Norme di Attuazione del PAI. Verifica delle classi di pericolosità/rischio (frana e piena) e, ove prescritto, studio di compatibilità idraulica/geologica preventivo all'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari art. 5; PAI Sardegna (NdA PAI — L. 183/89, D.L. 180/98, DPR 35/2008)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica classi PAI (frana/piena) e studio di compatibilità idraulica ove prescritto (art. 5 NTA Sassari; PAI Sardegna)"
+      }
+    },
+    {
+      "codice": "SS_FATTIBILITA_GEOLOGICA",
+      "articolo": "NTA PUC Sassari art. 19ter (beni geologici e geomorfologici); studio geologico-tecnico (NTC 2018; PAI)",
+      "descrizione": "L'art. 19ter tutela i beni geologici e geomorfologici: nelle aree classificate A1, I1, I2, M1 (carte serie 2.6) sono vietati gli interventi di nuova edificazione e le modifiche dello stato dei luoghi (scavi, movimenti di terra). Per gli interventi ammessi: studio geologico-tecnico di fattibilità a corredo del progetto secondo le NTC 2018 e il PAI.",
+      "tipo": "verifica",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari art. 19ter (aree A1/I1/I2/M1: divieto di nuova edificazione e movimenti di terra); NTC 2018; PAI Sardegna",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica beni geologici/geomorfologici (aree A1/I1/I2/M1) e studio geologico-tecnico di fattibilità (art. 19ter NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti, secondo il D.Lgs 192/2005 e il D.Lgs 199/2021.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021 (obbligo FER)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "SS_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "SS_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "SS_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Sassari; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. Le NTA del PUC non disciplinano l'altezza utile interna (non presente negli artt. 1-38): si applicano il Regolamento Edilizio comunale e il DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Sassari; DM 05/07/1975 (altezza utile abitabili 2,70 m)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (RE Sassari; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "SS_STANDARD_URBANISTICI",
+      "articolo": "NTA PUC Sassari artt. 13-15 (vincoli espropriativi e aree S; perequazione; trasferimento di volumetria); D.A. 2266/U del 20.12.1983",
+      "descrizione": "L'art. 13 individua le aree S per le dotazioni minime di spazi pubblici secondo il D.A. 2266/U del 20.12.1983; gli artt. 14-15 disciplinano la perequazione urbanistica e il trasferimento di volumetria. Per gli ambiti con trasferimento di volumetria (art. 15) le cessioni di standard non possono essere inferiori a 27,65 mq per abitante. Il dimensionamento residenziale è definito dall'art. 11 (mc/abitante per ZTO).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Sassari artt. 13-15 (aree S ex D.A. 2266/U 1983; cessioni standard >= 27,65 mq/ab, art. 15); art. 11 (dimensionamento)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di aree S e cessioni di standard (>= 27,65 mq/ab negli ambiti con trasferimento di volumetria) ex artt. 13-15 NTA Sassari e D.A. 2266/U"
+      }
+    },
+    {
+      "codice": "SS_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; Sportello Unico Edilizia del Comune di Sassari",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia del Comune di Sassari; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Sassari",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE di Sassari"
+      }
+    },
+    {
+      "codice": "SS_PARERE_ATS",
+      "articolo": "Parere igienico-sanitario ATS Sardegna; DPR 380/2001 art. 20",
+      "descrizione": "Ove prescritto (in particolare per attività produttive, insediamenti a rilevanza igienico-sanitaria o in assenza di autocertificazione del progettista sui requisiti igienico-sanitari), acquisizione del parere igienico-sanitario dell'ATS Sardegna nell'ambito del procedimento del titolo edilizio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "parere_ats",
+      "adempimento": "parere_igienico_sanitario_ats",
+      "esito_violazione": "Intervento che richiede il parere ATS senza acquisizione del parere igienico-sanitario",
+      "gravita": "MEDIA",
+      "citazione": "Parere igienico-sanitario ATS Sardegna; DPR 380/2001 art. 20",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ATS Sardegna ove prescritto (art. 20 DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "SS_ZONA_A_CENTRO_MATRICE",
+      "articolo": "NTA PUC Sassari artt. 16-18 (Zona A — ambiti di conservazione; Centro Matrice; sottozone A1 e A2); RAS Det. n. 1001/DG del 25.09.2007",
+      "descrizione": "Per gli immobili in Zona A (ambiti di conservazione), l'art. 16 individua il Centro Matrice secondo la Determinazione RAS n. 1001/DG del 25.09.2007 e il PPR. La sottozona A1 (tracce dell'impianto storico-architettonico, edifici monumentali; art. 17) e la sottozona A2 (contesti alterati; art. 18) si attuano con Piani Particolareggiati; in assenza di PP sono ammessi solo interventi I1-I4bis (A1) e I1-I3 (A2). L'indice fondiario della A1 non può superare quello medio della zona (art. 4 D.A. 2266/U/83).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 16-18 (Centro Matrice RAS 1001/DG 2007; A1 Piani Particolareggiati e I1-I4bis; A2 I1-I3)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "regime Zona A / Centro Matrice: Piani Particolareggiati e categorie I1-I4bis (A1) / I1-I3 (A2) — artt. 16-18 NTA Sassari"
+      }
+    },
+    {
+      "codice": "SS_INDICI_ZONA_B",
+      "articolo": "NTA PUC Sassari artt. 21-25 (Zone B1, B1*, B2, B3)",
+      "descrizione": "Verifica degli indici edificatori reali per le zone B: sottozone B1 (art. 21) indice fondiario da 0,15 a 6 mc/mq con rapporto di copertura 10-50% (SAL 0,04-1,74), attuazione con titolo diretto; B1* (art. 22) If 0,3-0,6 mc/mq con PUA; B2 (art. 23) indice fondiario massimo non superiore a 7 mc/mq (art. 3 D.A. 2266/U/83), attuazione con PUA su Progetti Norma; B3 esterne al Centro Matrice (art. 25) If 5-6 mc/mq con RC 40-50% (SAL 1,45-1,74).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 21-25 (B1 If 0,15-6 mc/mq RC 10-50%; B1* If 0,3-0,6; B2 If max 7 mc/mq; B3 est. If 5-6 mc/mq RC 40-50%)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone B: If fino a 6 mc/mq (B1) e max 7 mc/mq (B2); il tecnico verifica la sottozona/Progetto Norma del lotto (artt. 21-25 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_INDICI_ZONA_C",
+      "articolo": "NTA PUC Sassari artt. 31-35 (Zone C3a, C3b, C3b*, C3c, C3.b ERP)",
+      "descrizione": "Verifica degli indici reali per le zone C di nuovo intervento: C3a (art. 31) indici territoriali 0,59-1,50 mc/mq, Rc max 50%; C3b (art. 32) C3b1 If 0,35, C3b2 If 0,52, C3b3 If 0,69 mc/mq, Rc max 50%; C3b* (art. 33) If 0,35-0,69 mc/mq, Rc max 50%; C3c (art. 34) If 0,35 mc/mq, Rc max 30%; C3.b ERP (art. 35) indice territoriale 1,50 mc/mq, Rc max 50%. Ripartizione delle destinazioni: d0 70%, servizi pubblici 10%, servizi connessi 20%.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 31-35 (C3a It 0,59-1,50; C3b1 0,35 / C3b2 0,52 / C3b3 0,69; C3b* 0,35-0,69; C3c 0,35 Rc 30%; C3.b ERP 1,50 mc/mq)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone C: da 0,35 a 1,50 mc/mq secondo la sottozona/Progetto Norma (artt. 31-35 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_INDICI_ZONA_D",
+      "articolo": "NTA PUC Sassari artt. 36-38 (Zona D — produzione e commercio; D1, D2.1)",
+      "descrizione": "Verifica degli indici reali per la zona D: D1 (art. 37) lotto minimo 500 mq (H < 12 m) o 1000 mq (H >= 12 m) e rapporto di copertura massimo 50%; D2.1 (art. 38, attività produttive compatibili con la residenza) lotto minimo 500-1000 mq, attuazione con titolo diretto. La zona D richiede una dotazione minima di spazi pubblici pari almeno al 10% dell'intera superficie oggetto di intervento (art. 36).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 36-38 (D1 lotto min 500/1000 mq, RC max 50%; D2.1 lotto min 500/1000 mq; zona D dotazione min 10%)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zona D: RC max 50%, lotto minimo 500/1000 mq, dotazione pubblica min 10% (artt. 36-38 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_ALTEZZE_ZONE",
+      "articolo": "NTA PUC Sassari artt. 21, 32-35, 37 (altezze massime zone B, C, D)",
+      "descrizione": "Verifica dell'altezza massima reale: zone B1 (art. 21) H da 4,50 a 18 m secondo la sottozona; zone C3b (art. 32) C3b1 H 7,50 m (2 piani) e C3b2 H 10,50 m (3 piani); C3c (art. 34) H max 7,50 m (2 piani); C3.b ERP (art. 35) H 13,50 m (4 piani); zona D1 (art. 37) H max 18 m (capannone a un piano) o 10,50 m (edificio pluripiano).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 21, 32-35, 37 (B1 4,5-18 m; C3b1 7,50 / C3b2 10,50 m; C3.b ERP 13,50 m; C3c 7,50 m; D1 18/10,50 m)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima secondo la zona: B1 fino a 18 m; C3b 7,50-10,50 m; C3.b ERP 13,50 m; C3c 7,50 m; D1 18/10,50 m (artt. 21, 32-35, 37 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_DISTANZE_ZONE",
+      "articolo": "NTA PUC Sassari artt. 21, 33-34, 37 (distanze e distacchi)",
+      "descrizione": "Verifica dei distacchi reali. Zone B1 (art. 21): fronte strada disponibile non inferiore a 9 m. Zone C3b* e C3c (artt. 33-34): distanza dalle strade (da) maggiore di 5 m e distanza dai confini (dc) maggiore di 5 m. Zona D1 (art. 37): distanza dal ciglio stradale 6 m, dagli altri fabbricati 10 m, dai confini non inferiore a 5 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Sassari artt. 21 (fronte strada >= 9 m), 33-34 (da > 5 m, dc > 5 m), 37 (6 m dal ciglio, 10 m tra fabbricati, dc >= 5 m)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze: C3b*/C3c da > 5 m e dc > 5 m; D1 6 m dal ciglio, 10 m tra fabbricati, 5 m dai confini (artt. 21, 33-34, 37 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_DOTAZIONE_VERDE_PERMEABILITA",
+      "articolo": "NTA PUC Sassari art. 36 (zona D, dotazione minima 10%) e artt. 33-34 (C3b*/C3c, materiali permeabili)",
+      "descrizione": "Per gli interventi in zona D (art. 36): dotazione minima di spazi pubblici, a verde e parcheggi pari almeno al 10% dell'intera superficie oggetto di intervento. Per le zone C3b* e C3c (artt. 33-34): conservazione delle componenti naturalistiche e delle colture arboree e impiego di materiali permeabili per strade e spazi aperti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Sassari art. 36 (min 10% spazi pubblici/verde/parcheggi in zona D); artt. 33-34 (materiali permeabili in C3b*/C3c)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione minima 10% a spazi pubblici/verde/parcheggi in zona D e materiali permeabili in C3b*/C3c (artt. 33-34, 36 NTA Sassari)"
+      }
+    },
+    {
+      "codice": "SS_STANDARD_PARCHEGGI",
+      "articolo": "NTA PUC Sassari art. 36 (standard commerciale) e art. 13 (aree S); D.A. 2266/U art. 8",
+      "descrizione": "Per le destinazioni commerciali in zona D (art. 36): almeno 80 mq di superficie per spazi pubblici o ad uso pubblico ogni 100 mq di superficie lorda di pavimento, di cui metà destinata a parcheggio (art. 8 comma 1 D.A. 2266/U). Le aree a standard/parcheggio pubblico sono individuate come aree S (art. 13 NTA).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Sassari art. 36 (80 mq/100 mq Slp commerciale, metà a parcheggio) e art. 13; D.A. 2266/U art. 8",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "standard commerciale 80 mq ogni 100 mq di Slp (metà a parcheggio) in zona D (art. 36 NTA Sassari; D.A. 2266/U art. 8)"
+      }
+    },
+    {
+      "codice": "SS_VINCOLI_ARCHEOLOGICI_BENI",
+      "articolo": "NTA PUC Sassari artt. 19 e 19bis (catalogo beni architettonici/identitari/archeologici; aree a rischio archeologico)",
+      "descrizione": "Verifica della presenza di beni catalogati e di aree a rischio archeologico. L'art. 19 elenca nel catalogo (tavole serie 6.2, allegati E2-E3) i beni architettonici, identitari e archeologici con perimetri di tutela integrale e condizionata in copianificazione MIBAC-RAS-Comune. L'art. 19bis prescrive che, nelle aree a rischio archeologico, le modifiche dello stato dei luoghi con nuova edificazione richiedono la sorveglianza della Soprintendenza per i Beni Archeologici, con preavviso di almeno 15 giorni.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "verifica_beni_e_sorveglianza_archeologica",
+      "esito_violazione": "Nuova edificazione in area a rischio archeologico senza sorveglianza della Soprintendenza (preavviso 15 giorni)",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Sassari artt. 19 e 19bis (catalogo beni con tutela integrale/condizionata; sorveglianza Soprintendenza Archeologia, preavviso 15 gg)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica beni catalogati (art. 19) e sorveglianza archeologica con preavviso di 15 gg per nuova edificazione in aree a rischio (art. 19bis NTA Sassari)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_la spezia",
+    "comune": "La Spezia",
+    "regione": "Liguria",
+    "titolo": "Controlli edilizi La Spezia — pieno (Norme di conformità e congruenza del PUC + Norme geologiche di attuazione + quadro regionale Liguria)",
+    "fonte": "Norme di conformità e congruenza del Piano Urbanistico Comunale (PUC 2003) del Comune della Spezia, redatte marzo 2002 ai sensi della LR Liguria 36/1997, in vigore dal 17.01.2007 con variante all'art. 7 (Delibere C.C. n. 3 del 22.01.2010 e n. 35 del 10.10.2011), artt. 1-16; Norme geologiche di attuazione (Elaborato P3/b, marzo 2002). Fonte primaria: Sistema Informativo Territoriale del Comune della Spezia (sit.spezianet.it/wp-content/uploads/2018/06/norme.pdf e norme-geologiche-di-attuazione.pdf). Quadro regionale Liguria: LR 36/1997 e LR 16/2008, PTR/PTCP, Piano di Bacino/PAI e rischio frane, classificazione sismica (zona 3).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle Norme di conformità e congruenza del PUC della Spezia (definizioni e altezza abitabile art. 3; distanze e altezze art. 4; categorie di intervento e tipologie edilizie con indici e altezze art. 6; destinazioni d'uso e mutamenti art. 7-8; parcheggi art. 9; strumenti di attuazione/PUO art. 10; emergenze storiche art. 11; ambiti di conservazione/centro storico art. 12; ambiti di riqualificazione residenziale con indici collinari art. 13; ambiti produttivi art. 14; ricomposizione urbana art. 15; Distretti di trasformazione art. 16) e sulle Norme geologiche di attuazione (classi di suscettività A/C0-C3/L; rischio idraulico A1-A3), integrati con il quadro regionale ligure. Alcuni indici sono ambito-specifici: il controllo riporta l'articolo e il valore reale, il tecnico verifica sull'ambito puntuale. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Liguria: LR 36/1997 (legge urbanistica regionale, PUC/PUO) e LR 16/2008 (disciplina attività edilizia, parametri urbanistico-edilizi che prevalgono sul PUC); PTR/PTCP; Piano di Bacino/PAI e rischio frane (Liguria ad alta pericolosità geomorfologica); classificazione sismica (La Spezia zona 3); autorizzazione paesaggistica D.Lgs 42/2004 e Soprintendenza; energetico D.Lgs 192/2005 e 199/2021; barriere L. 13/1989; VVF DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "SP_CONFORMITA_PUC",
+      "articolo": "PUC La Spezia artt. 1-2 (Finalità del PUC; Elaborati del PUC); LR Liguria 36/1997 e LR 16/2008",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Urbanistico Comunale (PUC) vigente del Comune della Spezia (PUC 2003, Norme di conformità e congruenza in vigore dal 17.01.2007 con variante all'art. 7). Gli artt. 1-2 definiscono le finalità del PUC e gli elaborati costitutivi. In Liguria lo strumento urbanistico generale è il PUC (LR 36/1997); le definizioni dei parametri urbanistico-edilizi della LR 16/2008 prevalgono su quelle del PUC.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC La Spezia artt. 1-2 (Norme di conformità e congruenza); LR Liguria 36/1997; LR Liguria 16/2008",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PUC 2003 della Spezia presupposto di ogni titolo (artt. 1-2 Norme; LR 36/1997; parametri LR 16/2008)"
+      }
+    },
+    {
+      "codice": "SP_DESTINAZIONE_USO",
+      "articolo": "PUC La Spezia artt. 7-8 (Criteri generali destinazioni d'uso; Mutamento della destinazione d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo l'art. 7, che articola le funzioni in cinque raggruppamenti: U1 abitativa (U1/1, U1/2), U2 commerciali/terziarie/ricettive (U2/1÷U2/13 e U5 alberghiere), U3 produttive manifatturiere (U3/1, U3/2), U4 agricole (U4/1÷U4/4), con carico urbanistico CuB/CuM/CuA. Ai sensi dell'art. 8 non costituisce mutamento d'uso l'uso diverso che non interessi più del 30% della superficie netta dell'unità immobiliare e comunque non superi i 30 mq; i mutamenti verso categorie a carico urbanistico maggiore richiedono la dotazione differenziale di parcheggi (art. 9).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 7 (raggruppamenti U1-U5, carichi CuB/CuM/CuA), art. 8 (mutamento non rilevante < 30% superficie e < 30 mq); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per raggruppamento U1-U5 e disciplina dei mutamenti (artt. 7-8 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_STRUMENTO_ATTUATIVO",
+      "articolo": "PUC La Spezia art. 10 (Strumenti di attuazione del PUC) e art. 16 (Distretti di trasformazione); LR 36/1997 artt. 49-54",
+      "descrizione": "Per gli interventi che lo richiedono, il PUC si attua (art. 10) mediante Progetti Urbanistici Operativi (PUO, artt. 50-54 LR 36/1997), interventi edilizi diretti, concessione edilizia convenzionata (art. 49 LR 36/1997) e Progetto Urbano. Nei Distretti di trasformazione (art. 16: AC, AL, AD, API, APA, ASU, ATN, AM) l'attuazione avviene tramite PUO di iniziativa pubblica o privata (sub-distretti ammessi se pari ad almeno il 51% delle superfici utili), con mix funzionale minimo 40% Sul residenziale e 20% terziaria/commerciale/alberghiera.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "puo_o_intervento_diretto_convenzionato",
+      "esito_violazione": "Intervento in Distretto di trasformazione o in ambito soggetto a PUO senza Progetto Urbanistico Operativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC La Spezia art. 10 (PUO artt. 50-54 LR 36/1997; concessione convenzionata art. 49), art. 16 (Distretti di trasformazione, mix funzionale 40% res./20% terz.)",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUO / intervento diretto convenzionato secondo l'ambito e i Distretti di trasformazione (artt. 10 e 16 Norme PUC La Spezia; LR 36/1997)"
+      }
+    },
+    {
+      "codice": "SP_CENTRO_STORICO",
+      "articolo": "PUC La Spezia art. 12 (Ambiti di conservazione in area urbanizzata — centro storico)",
+      "descrizione": "Per gli immobili negli ambiti di conservazione (art. 12) — centro storico articolato in nucleo medioevale, città ortogonale ottocentesca e quartiere operaio, oltre a quartiere Colli, nuclei storici periferici e collinari, aggregati storici e Tramonti (nel Parco Nazionale delle Cinque Terre) — gli interventi sono regolati dalla classificazione dell'edificio: A1 (vincolati, già D.Lgs 490/99 ora 42/2004) sola manutenzione qualitativa; A2/A3 manutenzione qualitativa + r1; A4 e B1 manutenzione qualitativa + r1, r2, r3 (r3 esclusa sulle dorsali); B2 manutenzione qualitativa + r1, r3 (esclusa r2B). Destinazioni sempre ammesse: U1/1, U1/2, U2/3, U2/4a, U2/5, U5/1.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 12 (centro storico: nucleo medioevale, città ortogonale, quartiere operaio; classi edifici A1-A4, B1-B2; Tramonti nel Parco Nazionale)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "regime degli ambiti di conservazione/centro storico e classi di intervento A1-B2 (art. 12 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_AMBITI_INDICI",
+      "articolo": "PUC La Spezia artt. 13, 14, 15 (ambiti di riqualificazione residenziale/produttiva e aree di ricomposizione urbana — indici)",
+      "descrizione": "Verifica degli indici edificatori reali per l'ambito. Ambiti di riqualificazione residenziale, tessuti collinari (art. 13): nuova costruzione nc1 a villino con Uf 0,12 mq/mq e lotto minimo 2.500 mq (consolidamento); Uf 0,10 mq/mq e lotto minimo 3.200 mq (Foce, Sarbia); Uf 0,20 mq/mq e lotto minimo 1.250 mq (S. Venerio, Carozzo, Biassa, Pitelli e altri), con Sul max 240-250 mq e Sul min 125 mq. Ambiti di riqualificazione produttiva (art. 14): Uf 0,6 mq/mq, Rc 0,5 mq/mq. Aree di ricomposizione urbana (art. 15): Uf 0,75 mq/mq per le classi RS/RV/RE, con aree di cessione entro il 40% della superficie fondiaria per verde e parcheggio pubblico.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 13 (nc1 villino Uf 0,12-0,20 mq/mq, lotto min 1.250-3.200 mq, Sul 125-250 mq), art. 14 (Uf 0,6; Rc 0,5), art. 15 (Uf 0,75; cessione ≤ 40% Sf)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "indici Uf/Rc per ambito di riqualificazione e ricomposizione (artt. 13-15 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_ALTEZZE",
+      "articolo": "PUC La Spezia artt. 4 e 6 (altezze massime per tipologia edilizia)",
+      "descrizione": "Verifica dell'altezza massima reale secondo la tipologia edilizia ammessa (art. 6): villino V1/V2 H max 7,50 m (2 piani); palazzina P1 H max 10,50 m (3 piani); edificio in linea L1 H max 14,00 m (3-4 piani). Tipologie-obiettivo di ristrutturazione urbanistica: P2/L2 H 7,50 m, P3/L3 H 10,50 m, P4/L4 H 13,50 m. Negli ambiti di riqualificazione produttiva (art. 14) H max 15,0 m. L'art. 4 disciplina il computo delle altezze in tutti gli ambiti del PUC.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 6 (V 7,50 m; P1 10,50 m; L1 14,00 m; P4/L4 13,50 m), art. 14 (produttivo 15,0 m)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per tipologia edilizia da 7,50 m a 15,0 m (artt. 4 e 6 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_DISTANZE",
+      "articolo": "PUC La Spezia art. 4 (Distanze e altezze)",
+      "descrizione": "Verifica delle distanze minime reali (art. 4): distanza minima di 10,00 m tra pareti finestrate antistanti in tutti gli ambiti del PUC, anche in presenza di una sola parete finestrata; distanza dai confini di proprietà pari a metà dell'altezza del fronte e comunque non inferiore a 5,00 m (ammesse costruzioni a muro cieco sul confine o in aderenza alle condizioni di norma); distanza dalle strade pubbliche 5,00 m negli ambiti di riqualificazione produttiva (aree f, g, h art. 14) e 3,00 m minimo nelle altre aree in assenza di allineamenti prescritti.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PUC La Spezia art. 4 (10,00 m tra pareti finestrate; confini h/2 e min 5,00 m; strade 5,00 m / 3,00 m)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: 10 m tra pareti finestrate, 5 m dai confini, 5/3 m dalle strade (art. 4 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_DOTAZIONE_VERDE_PERMEABILITA",
+      "articolo": "PUC La Spezia artt. 3, 6 e 15 (indice di permeabilità, superficie permeabile, aree di cessione)",
+      "descrizione": "Verifica della dotazione di verde e permeabilità reale: l'art. 3 definisce l'indice di permeabilità Ip (Sp/Sf o St) e il rapporto di copertura Rc; nelle tipologie di nuova costruzione (art. 6) è prescritta una superficie permeabile Sp pari ad almeno il 40% e una quota a verde Ve del 30%; nelle aree di ricomposizione urbana (art. 15) sono previste aree di cessione entro il 40% della superficie fondiaria per verde e parcheggio pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PUC La Spezia art. 6 (Sp ≥ 40%, Ve 30%), art. 3 (indice permeabilità Ip, Rc), art. 15 (cessione ≤ 40% Sf a verde/parcheggio)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile ≥ 40% e verde 30% nelle nuove costruzioni; cessioni a verde (artt. 3, 6, 15 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_STANDARD_PARCHEGGI",
+      "articolo": "PUC La Spezia art. 9 (Dotazione minima di parcheggi privati e di uso pubblico)",
+      "descrizione": "Reperimento della dotazione minima di parcheggi (art. 9), espressa in mq ogni 100 mq di SUL come somma della quota pertinenziale P1 e della quota di uso pubblico P2: residenza U1/1-U1/2 40 mq/100 mq SUL (P1 30 + P2 10); terziario diffusivo U2/3 50; medie strutture di vendita U2/6 fino a 130; grandi strutture di vendita U2/12 e centri congressuali U5/3 150; funzioni produttive U3/1-U3/2 30 mq/100 mq SUL. La verifica è correlata al carico urbanistico della destinazione.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PUC La Spezia art. 9 (residenza 40 mq/100 mq SUL; terziario 50; medie strutture 130; grandi strutture 150; produttivo 30)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione parcheggi P1+P2 per destinazione (40-150 mq/100 mq SUL) — art. 9 Norme PUC La Spezia"
+      }
+    },
+    {
+      "codice": "SP_STANDARD_SERVIZI",
+      "articolo": "PUC La Spezia artt. 15-16 (aree di cessione e standard nei Distretti di trasformazione); LR 36/1997",
+      "descrizione": "Reperimento o cessione degli standard urbanistici e delle dotazioni territoriali: nelle aree di ricomposizione urbana (art. 15) cessione entro il 40% della superficie fondiaria per verde e parcheggio pubblico; nei Distretti di trasformazione (art. 16) l'articolazione del territorio prevede la Superficie edificabile (Se), il Verde privato ecologico (Ve, con edificabilità aggiuntiva 0,10 mq/mq) e l'Area di cessione compensativa (Ac) destinata a standard di verde pubblico e parcheggi pubblici.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PUC La Spezia art. 15 (cessione ≤ 40% Sf), art. 16 (Se/Ve/Ac; Ve edificabilità aggiuntiva 0,10 mq/mq); LR 36/1997",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "standard e aree di cessione (verde e parcheggi pubblici) nei distretti e nelle ricomposizioni (artt. 15-16 Norme PUC La Spezia)"
+      }
+    },
+    {
+      "codice": "SP_EMERGENZE_STORICHE",
+      "articolo": "PUC La Spezia art. 11 (Emergenze storiche, architettoniche, testimoniali e ambientali); D.Lgs 42/2004",
+      "descrizione": "Verifica delle prescrizioni di tutela per le emergenze individuate dall'art. 11: edifici monumentali di valore storico-architettonico vincolati (già D.Lgs 490/99, ora D.Lgs 42/2004) con soli interventi di manutenzione qualitativa e opere autorizzate dalla Soprintendenza; complessi di valore storico-documentario (mura e fortificazioni); giardini e parchi di organismi a villa; gradonate (restauro dei muri di contenimento e delle pavimentazioni); grotte (vietati interventi non conservativi).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 11 (edifici monumentali vincolati D.Lgs 42/2004; mura e fortificazioni; giardini a villa; gradonate; grotte)",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "tutela delle emergenze storico-architettoniche, testimoniali e ambientali (art. 11 Norme PUC La Spezia; D.Lgs 42/2004)"
+      }
+    },
+    {
+      "codice": "SP_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PTCP Regione Liguria",
+      "descrizione": "Per immobili e aree con vincolo paesaggistico — molto diffuso nel territorio spezzino (Golfo dei Poeti, Parco Nazionale delle Cinque Terre a Tramonti, fasce costiere e crinali disciplinati dal PTCP della Liguria) — è richiesta l'autorizzazione paesaggistica (ordinaria ex art. 146 o semplificata ex DPR 31/2017) preliminare al titolo edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PTCP Regione Liguria",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per le aree vincolate (PTCP Liguria, Parco Cinque Terre, Golfo dei Poeti)"
+      }
+    },
+    {
+      "codice": "SP_COMMISSIONE_PAESAGGIO_SOPRINTENDENZA",
+      "articolo": "D.Lgs 42/2004 art. 146 c. 5; Commissione Locale per il Paesaggio; Soprintendenza ABAP La Spezia",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio del Comune della Spezia e parere vincolante della Soprintendenza Archeologia, Belle Arti e Paesaggio competente per territorio nel procedimento di autorizzazione paesaggistica e per gli interventi sui beni vincolati (art. 11 PUC).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 42/2004 art. 146 c. 5; Commissione Locale per il Paesaggio del Comune della Spezia; Soprintendenza ABAP",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "parere della Commissione Locale per il Paesaggio e della Soprintendenza per gli interventi a incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "SP_SISMICA",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Liguria (La Spezia zona 3); DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici presso la struttura regionale competente secondo la classificazione sismica della Regione Liguria — il Comune della Spezia è classificato in zona sismica 3 — e le NTC 2018; collaudo statico. Le Norme geologiche di attuazione del PUC (Elaborato P3/b) richiedono la caratterizzazione geologico-sismica del sito.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Liguria (zona 3); DPR 380/2001 Parte II",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale (zona 3) e NTC 2018"
+      }
+    },
+    {
+      "codice": "SP_FRANE_PAI",
+      "articolo": "PUC La Spezia — Norme geologiche di attuazione (Elaborato P3/b); Piano di Bacino/PAI",
+      "descrizione": "Verifica della classe di suscettività d'uso del suolo (pericolosità geomorfologica) delle Norme geologiche di attuazione del PUC (Elaborato P3/b): Classe A suscettività ampia (pericolosità bassa), Classi C0/C1/C2/C3 suscettività condizionata (da moderata ad alta, superabile con interventi di crescente difficoltà e onerosità), Classe L suscettività limitata (pericolosità elevata, aree interessate da fenomeni di dissesto attivi). È richiesta la relazione geologica commisurata alla classe (dalla Relazione Geologica Preliminare di 1° livello alla Relazione Geologico-Tecnica Esecutiva di 3° livello con verifica di stabilità del versante), coerente con il Piano di Bacino/PAI. La Liguria è ad alta pericolosità geomorfologica per frane.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia Norme geologiche di attuazione (P3/b): classi A, C0-C1-C2-C3, L; relazioni geologiche 1°-3° livello; Piano di Bacino/PAI",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica della classe di suscettività geomorfologica (A/C0-C3/L) e relazione geologica (Norme geologiche P3/b; Piano di Bacino/PAI)"
+      }
+    },
+    {
+      "codice": "SP_COMPATIBILITA_IDRAULICA",
+      "articolo": "PUC La Spezia — Norme geologiche di attuazione (Elaborato P3/b), Sezione 2 Norme sul rischio idraulico; Piano di Bacino/PAI",
+      "descrizione": "Per gli interventi in ambiti a rischio idraulico, la Sezione 2 delle Norme geologiche di attuazione (Elaborato P3/b) individua gli ambiti di pericolosità idraulica A1, A2, A3 e le relative limitazioni; è richiesto lo studio/verifica di compatibilità idraulica in coerenza con il Piano di Bacino/PAI dell'Autorità di Bacino competente.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "studio_compatibilita_idraulica",
+      "esito_violazione": "Intervento in ambito a pericolosità idraulica (A1/A2/A3) senza studio di compatibilità idraulica",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia Norme geologiche di attuazione (P3/b), Sezione 2 (ambiti rischio idraulico A1, A2, A3); Piano di Bacino/PAI",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "studio di compatibilità idraulica negli ambiti A1/A2/A3 (Norme geologiche P3/b Sez. 2; Piano di Bacino/PAI)"
+      }
+    },
+    {
+      "codice": "SP_ENERGETICO_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Liguria",
+      "descrizione": "Requisiti minimi di prestazione energetica degli edifici, attestato di prestazione energetica (APE) quando dovuto e obbligo di copertura di una quota dei consumi da fonti energetiche rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti, secondo il D.Lgs 192/2005, il D.Lgs 199/2021 e la disciplina energetica regionale ligure.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021 (obbligo FER); normativa energetica Regione Liguria",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "SP_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 380/2001 artt. 77-82",
+      "descrizione": "Superamento ed eliminazione delle barriere architettoniche: relazione e verifica di conformità ai sensi della L. 13/1989 e del DM 236/1989; adeguamento obbligatorio per gli edifici pubblici e privati aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 380/2001 artt. 77-82",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "SP_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi dei Vigili del Fuoco (allegato I al DPR 151/2011): valutazione del progetto ove prescritta e SCIA antincendio al Comando VVF di La Spezia.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo dei Vigili del Fuoco)",
+      "riscontro_quadro_liguria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "SP_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "PUC La Spezia art. 3 (altezza minima interna dei locali abitabili); DM 05/07/1975",
+      "descrizione": "Requisito igienico-edilizio: l'art. 3 delle Norme del PUC prescrive per le nuove costruzioni un'altezza minima interna dei locali adibiti ad abitazione non inferiore a 2,70 m (riducibile a 2,40 m per i locali accessori); per i soffitti non orizzontali altezza minima 2,00 m con media di 2,70 m. Coerente con il DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PUC La Spezia art. 3 (altezza minima locali abitabili 2,70 m, accessori 2,40 m); DM 05/07/1975",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 3 Norme PUC La Spezia; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "SP_PARERE_ASL",
+      "articolo": "Regolamento locale d'igiene; ASL 5 Spezzino; T.U. Leggi Sanitarie 1265/1934",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza dell'ASL 5 Spezzino quando richiesti dall'intervento (requisiti igienico-sanitari, rapporti aeroilluminanti, insediamenti produttivi), ai sensi del regolamento locale d'igiene e del T.U. Leggi Sanitarie 1265/1934.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento locale d'igiene; ASL 5 Spezzino; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL 5 Spezzino per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "SP_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune della Spezia",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione e costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia del Comune della Spezia; a fine lavori Segnalazione Certificata di Agibilità (SCA).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune della Spezia",
+      "riscontro_quadro_liguria": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE della Spezia"
+      }
+    }
+  ]
+}

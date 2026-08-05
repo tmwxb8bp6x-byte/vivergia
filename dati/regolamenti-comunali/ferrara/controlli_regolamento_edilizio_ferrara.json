@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_ferrara",
+    "comune": "Ferrara",
+    "regione": "Emilia-Romagna",
+    "titolo": "Controlli edilizi Ferrara - pieno (RUE - Regolamento Urbanistico Edilizio del Comune di Ferrara + quadro regionale Emilia-Romagna)",
+    "fonte": "RUE (Regolamento Urbanistico Edilizio) del Comune di Ferrara, strumento urbanistico vigente approvato dal Consiglio Comunale il 10/06/2013 in attuazione del PSC (2009) ai sensi della LR Emilia-Romagna 20/2000. Testo normativo: PARTE III 'Norme urbanistiche' (2a variante) - artt. 78-81 (dotazioni territoriali), 89 (parcheggi pertinenziali), 90-98 (contributo di costruzione), 99-102 (sistemi insediativi, indice di copertura e rapporto di verde, altezze, densita edilizia), 105 (destinazioni d'uso), 106-117 (sistema insediativo storico e classi degli edifici storici 1-7), 119 (distacchi e rispetti), 121-126 (diritti edificatori nei POC); e PARTE II 'Prestazioni degli edifici e degli spazi aperti' (variante approvata con delibera consiliare P.G. 155341 del 14/01/2019) - art. 63 c.5 (prestazione energetica), art. 69 (fonti rinnovabili). Fonte primaria PARTE III: https://servizife.comune.ferrara.it/6953/attach/territorio/docs/nta_rue_parte_3_2avariante.pdf . Quadro regionale Emilia-Romagna: LR 24/2017 (PUG; PUG di Ferrara adottato con DCC n. 2024-123 del 11/12/2024, non ancora approvato), LR 15/2013 (titoli edilizi, CQAP, SCEA), LR 19/2008 (sismica, Genio Civile), DGR 967/2015 (energetico), PAI/PGRA Autorita di Bacino Distrettuale del Po.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali del RUE di Ferrara (Parte III Norme urbanistiche e Parte II Prestazioni degli edifici) integrati con il quadro regionale emiliano. Valori reali estratti dal testo: altezze art. 101 (8-25 m; 2-8 piani); indice di copertura e rapporto di verde art. 100 (IC 35%/30%, Rv 20%/65%/90-95%); dotazioni art. 81 (residenza U1 15 + U2 100 mq/100 SU) e parcheggi pertinenziali art. 89 (1,5 posti auto/alloggio, 50 mq/100 SU); classi degli edifici storici artt. 110-116 (Classi 1-7); prestazione energetica art. 63 c.5 (EPH,nd -10% rispetto all'edificio di riferimento). NOTA: i valori puntuali dei distacchi dell'art. 119 e gli indici di densita dell'art. 102 sono definiti negli elaborati grafici/tavole e, per le aree assoggettate a POC, rimandano al POC (art. 99 c.4): il controllo cita l'articolo reale e il tecnico verifica il valore sul contesto specifico. Non e stato possibile estrarre i valori metrici puntuali dell'art. 119 dal PDF (oltre 5 MB) tramite gli strumenti disponibili, percio il relativo controllo non riporta metrature inventate. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Emilia-Romagna: LR 20/2000 (PSC/RUE/POC, regime vigente a Ferrara) e LR 24/2017 (PUG, regime transitorio; PUG di Ferrara adottato 11/12/2024 non ancora approvato); LR 15/2013 (titoli edilizi, CQAP art. 6, SCEA); sismica LR 19/2008 (Genio Civile); energetico DGR 967/2015; PAI/PGRA Autorita di Bacino Distrettuale del Po."
+  },
+  "controlli": [
+    {
+      "codice": "FE_CONFORMITA_RUE",
+      "articolo": "RUE Ferrara PARTE I, Titolo I artt. 1-3 (norme preliminari, definizioni); LR 20/2000; LR 24/2017 (regime transitorio)",
+      "descrizione": "Verifica di conformita dell'intervento al RUE (Regolamento Urbanistico Edilizio) del Comune di Ferrara, strumento urbanistico vigente approvato dal Consiglio Comunale il 10/06/2013 in attuazione del PSC (approvato nel 2009) ai sensi della LR Emilia-Romagna 20/2000. Il RUE articola il territorio nel sistema insediativo dell'abitare, nel sistema della produzione e nel territorio rurale (art. 99) e resta vigente nel regime transitorio della LR 24/2017 fino all'approvazione del PUG (adottato con Delibera di Consiglio Comunale n. 2024-123 del 11/12/2024, non ancora approvato).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "RUE Ferrara PARTE I artt. 1-3; PSC 2009; LR Emilia-Romagna 20/2000; LR 24/2017",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al RUE di Ferrara presupposto di ogni titolo (PARTE I; LR 20/2000; regime transitorio LR 24/2017)"
+      }
+    },
+    {
+      "codice": "FE_RUE_SISTEMA_STORICO_CLASSI",
+      "articolo": "RUE Ferrara PARTE III, Titolo V artt. 106-117 (sistema insediativo storico e classi degli edifici storici)",
+      "descrizione": "Per gli immobili del sistema insediativo storico si applica la disciplina speciale degli artt. 106-117: art. 106 beni culturali ed ambientali, art. 107 sistemi del paesaggio, art. 108 contesti identitari locali, art. 109 disposizioni generali, e la classificazione degli edifici storici in 7 classi che gradua gli interventi ammessi: Classe 1 (art. 110) edifici di rilevante importanza per specifici pregi o caratteri architettonici o artistici; Classe 2 (art. 111) edifici e manufatti storici di notevole rilevanza tipologica, strutturale e morfologica; Classe 3 (art. 112) edifici e manufatti storici significativi per tipologia, struttura e morfologia; Classe 4 (art. 113) edifici con fronti esterni di pregio storico testimoniale; Classe 5 (art. 114) edifici privi di valore storico ma appartenenti a tessuti insediativi di pregio storico testimoniale; Classe 6 (art. 115) edifici e manufatti incongrui; Classe 7 (art. 116) edifici fatiscenti o parzialmente demoliti di cui si permette la ricostruzione; art. 117 pertinenze di edifici storici.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "RUE Ferrara PARTE III artt. 106-117 (Classi 1-7 degli edifici storici; art. 110 Classe 1 ... art. 116 Classe 7; art. 117 pertinenze)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale del sistema insediativo storico e delle Classi 1-7 degli edifici storici (artt. 106-117 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_DENSITA_INDICI",
+      "articolo": "RUE Ferrara PARTE III artt. 99 e 102 (sistemi insediativi; densita edilizia)",
+      "descrizione": "Verifica degli indici edificatori reali applicabili al lotto: la densita edilizia (art. 102) e definita dai parametri individuati nelle tavole del RUE per il contesto specifico; le aree assoggettate dal PSC a POC (art. 99, comma 4) rimandano al Piano Operativo Comunale per la disciplina di dettaglio e per l'attribuzione dei diritti edificatori. Il tecnico verifica il valore puntuale dell'indice sul contesto insediativo di appartenenza (sistema dell'abitare, della produzione, territorio rurale).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "RUE Ferrara PARTE III art. 102 (densita edilizia, indici da tavole), art. 99 c.4 (aree assoggettate a POC)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici di densita edilizia per contesto (art. 102 RUE Ferrara); aree a POC rimandano al POC (art. 99 c.4)"
+      }
+    },
+    {
+      "codice": "FE_RUE_ALTEZZE",
+      "articolo": "RUE Ferrara PARTE III Art. 101 (Altezza degli edifici)",
+      "descrizione": "Verifica dell'altezza massima reale degli edifici in funzione della categoria di insediamento (art. 101): insediamenti contemporanei alti numero massimo 8 piani fuori terra e H max ml 25; medio alti 5 piani e H max ml 19; medio bassi 3 piani e H max ml 12; bassi 2 piani e H max ml 8.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "RUE Ferrara PARTE III art. 101 (H max 25 m/8 piani; 19 m/5 piani; 12 m/3 piani; 8 m/2 piani)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezze massime 8-25 m secondo la categoria di insediamento (art. 101 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_DISTANZE",
+      "articolo": "RUE Ferrara PARTE III Art. 119 (Distacchi e rispetti)",
+      "descrizione": "Verifica dei distacchi e delle fasce di rispetto secondo l'art. 119 'Distacchi e rispetti', che disciplina i distacchi tra edifici, dai confini di proprieta e dalle strade e le fasce di rispetto (stradale, ferroviario, ecc.). La variante al RUE ha riformulato il comma 11 eliminando la previsione di un rapporto minimo tra la distanza e la dimensione dei fronti. I valori puntuali dei distacchi vanno letti sull'articolo e sugli elaborati per il contesto specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III art. 119 (Distacchi e rispetti: distacchi tra edifici, dai confini, dalle strade; fasce di rispetto)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "distacchi tra edifici, dai confini e dalle strade e fasce di rispetto (art. 119 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_COPERTURA_VERDE",
+      "articolo": "RUE Ferrara PARTE III Art. 100 (Indice di Copertura e Rapporto di Verde)",
+      "descrizione": "Verifica dell'indice di copertura (IC) massimo e del rapporto di verde (Rv) minimo (permeabilita), differenziati per ambito (art. 100): aree del centro urbano e della prima corona IC max 35% e Rv min 20%; aree urbane del forese IC max 30% e Rv min 20%; aree della frangia urbana e delle corti storiche Rv min 65% (con ampliamento della superficie coperta una tantum di 50 mq complessivi per l'intero lotto); territorio rurale Rv min 90% per la parte di area fino a 1.000 mq e 95% per la parte rimanente.",
+      "tipo": "verifica",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III art. 100 (IC max 35%/30%; Rv min 20% centro/forese, 65% frangia e corti storiche, 90-95% territorio rurale)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "indice di copertura e rapporto di verde/permeabilita per ambito (art. 100 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_DESTINAZIONE_USO",
+      "articolo": "RUE Ferrara PARTE III Art. 105 (Destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo i raggruppamenti/gruppi funzionali degli usi definiti dal RUE (art. 105 e Allegato usi): raggruppamento 1 servizi al territorio, 2 usi del territorio rurale, 3 usi produttivi e per il commercio all'ingrosso, 4 residenza e usi assimilabili, 5-6 commercio al dettaglio, turistico-ricettivo e terziario-direzionale. Il mutamento di destinazione d'uso e ammesso nei limiti stabiliti per il contesto.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "RUE Ferrara PARTE III art. 105 (raggruppamenti funzionali 1-6); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso e mutamenti per raggruppamenti funzionali (art. 105 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_STRUMENTO_ATTUATIVO",
+      "articolo": "RUE Ferrara PARTE III artt. 99 c.4 e 121-126 (aree a POC; diritti edificatori nei POC)",
+      "descrizione": "Verifica dello strumento attuativo richiesto: le aree assoggettate dal PSC a POC (art. 99, comma 4) e gli interventi di nuovo insediamento e trasformazione urbanistica sono subordinati all'approvazione del Piano Operativo Comunale (POC) e del Piano Urbanistico Attuativo (PUA); il RUE detta i criteri per la determinazione dei diritti edificatori nella formazione dei POC (art. 121) e per i comparti perequativi (art. 123). Fino all'approvazione del POC sono ammessi solo interventi diretti sul patrimonio esistente.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "gravita": "BLOCCANTE",
+      "citazione": "RUE Ferrara PARTE III art. 99 c.4 (aree a POC), artt. 121-126 (diritti edificatori nei POC, comparti perequativi)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "POC/PUA per le aree assoggettate a POC e i nuovi insediamenti (artt. 99 c.4, 121-126 RUE Ferrara)"
+      },
+      "adempimento": "poc_o_pua_convenzionato",
+      "esito_violazione": "Area assoggettata dal PSC a POC o intervento di nuovo insediamento attuato senza POC/PUA approvato"
+    },
+    {
+      "codice": "FE_RUE_DOTAZIONI_STANDARD",
+      "articolo": "RUE Ferrara PARTE III, Titolo IV artt. 78-81 (Dotazioni territoriali)",
+      "descrizione": "Reperimento o monetizzazione delle dotazioni territoriali minime (parcheggi pubblici U1 e attrezzature/spazi collettivi U2) secondo la tabella dell'art. 81: residenza (uso 4) 15 mq/100 mq SU di parcheggi pubblici (U1) e 100 mq/100 mq SU di attrezzature e spazi collettivi (U2); usi produttivi (3) 5 mq/100 mq STER (U1) e 15 mq/100 mq STER (U2); commercio, turistico-ricettivo e direzionale (5-6) 30 mq/100 mq SU (U1) e 115 mq/100 mq SU (U2).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III artt. 78-81 (residenza U1 15 + U2 100 mq/100 SU; produttivo 5+15/100 STER; commercio/direz. 30+115/100 SU)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni territoriali U1/U2 per uso (artt. 78-81 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_PARCHEGGI_PERTINENZIALI",
+      "articolo": "RUE Ferrara PARTE III Art. 89 (Parcheggi privati a servizio degli insediamenti)",
+      "descrizione": "Verifica della dotazione minima di parcheggi pertinenziali privati (art. 89): per la residenza 50 mq/100 mq di SU con un minimo di 1,5 posti auto per ogni alloggio; per gli usi produttivi, commerciali, ricettivi e direzionali 50 mq/100 mq di SU; dimensione minima del posto auto 5,00 x 2,50 ml. Per le medie e grandi strutture di vendita si applicano le tariffe della delibera regionale in materia.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III art. 89 (residenza 50 mq/100 SU, min 1,5 posti auto/alloggio; posto min 5,00x2,50 ml)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali minimi 1,5 posti auto/alloggio e 50 mq/100 SU (art. 89 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_CQAP",
+      "articolo": "LR Emilia-Romagna 15/2013 art. 6 (CQAP); RUE del Comune di Ferrara",
+      "descrizione": "Parere della Commissione per la Qualita Architettonica e il Paesaggio (CQAP) sugli interventi di trasformazione edilizia e urbanistica che incidono sull'aspetto esteriore dei luoghi e degli edifici, ove previsto dal RUE, in particolare nel sistema insediativo storico e sugli immobili tutelati.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Emilia-Romagna 15/2013 art. 6 (CQAP); RUE del Comune di Ferrara",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere CQAP sugli interventi con incidenza sull'aspetto dei luoghi (LR 15/2013 art. 6)"
+      }
+    },
+    {
+      "codice": "FE_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "descrizione": "Per immobili e aree con vincolo paesaggistico (tra cui le zone di interesse storico, le mura estensi e gli ambiti fluviali/tutelati del territorio ferrarese): autorizzazione paesaggistica ordinaria o semplificata preliminare al titolo edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017 (procedimento semplificato)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+      }
+    },
+    {
+      "codice": "FE_SISMICA_DEPOSITO",
+      "articolo": "LR Emilia-Romagna 19/2008; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso la struttura tecnica competente (Genio Civile regionale) secondo la LR 19/2008 (riduzione del rischio sismico) e la classificazione sismica regionale; progettazione secondo le NTC 2018 e collaudo statico. Il territorio di Ferrara e classificato in zona sismica 3.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Emilia-Romagna 19/2008; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II (Ferrara zona sismica 3)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici ex LR 19/2008 e NTC 2018 per le opere strutturali (Genio Civile)"
+      }
+    },
+    {
+      "codice": "FE_COMPATIBILITA_IDRAULICA",
+      "articolo": "PAI/PGRA Autorita di Bacino Distrettuale del Fiume Po; invarianza idraulica regionale",
+      "descrizione": "Per le nuove trasformazioni e impermeabilizzazioni: verifica di compatibilita e invarianza idraulica secondo il PAI/PGRA dell'Autorita di Bacino Distrettuale del Fiume Po e la disciplina regionale, coordinata con il rapporto di verde/permeabilita del RUE (art. 100). Requisito particolarmente rilevante per il territorio ferrarese, di pianura e in gran parte di bonifica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PAI/PGRA Autorita di Bacino Distrettuale del Po; invarianza idraulica; RUE Ferrara art. 100 (Rv)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilita/invarianza idraulica per le nuove impermeabilizzazioni (PAI/PGRA Po)"
+      }
+    },
+    {
+      "codice": "FE_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Emilia-Romagna 967/2015 e ss.mm.; RUE Ferrara PARTE II art. 63 c.5; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo l'Atto di coordinamento tecnico regionale (DGR 967/2015 e ss.mm.), APE quando dovuto e obbligo di quota da fonti rinnovabili. Il RUE Ferrara (PARTE II, art. 63, comma 5) prescrive che l'indice di prestazione termica utile per riscaldamento EPH,nd risulti almeno del 10% piu performante rispetto al corrispondente indice determinato con il metodo dell'edificio di riferimento; l'art. 69 disciplina l'integrazione di pannelli solari e fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Emilia-Romagna 967/2015; RUE Ferrara PARTE II art. 63 c.5 (EPH,nd almeno 10% migliore dell'edificio di riferimento), art. 69; D.Lgs 199/2021",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici regionali + EPH,nd -10% e obbligo FER (DGR 967/2015; RUE Ferrara art. 63 c.5)"
+      }
+    },
+    {
+      "codice": "FE_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita ai sensi della L. 13/1989 e del DM 236/1989; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico (DPR 503/1996).",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (L. 13/1989, DM 236/1989)"
+      }
+    },
+    {
+      "codice": "FE_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli di prevenzione incendi dei Vigili del Fuoco (allegato I al DPR 151/2011): progetto antincendio e SCIA VVF preliminari all'esercizio dell'attivita.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      },
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF (allegato I DPR 151/2011) priva di pratica antincendio"
+    },
+    {
+      "codice": "FE_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "DM 05/07/1975; RUE Ferrara PARTE II art. 63 (requisiti igienico-sanitari)",
+      "descrizione": "Requisiti igienico-edilizi dei locali di abitazione: altezza interna utile minima dei locali abitabili non inferiore a 2,70 m (DM 05/07/1975), oltre a superfici minime e rapporti aeroilluminanti. Il RUE Ferrara (PARTE II, art. 63) rinvia al rispetto delle norme vigenti in materia igienico-sanitaria.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975 (altezza minima 2,70 m); RUE Ferrara PARTE II art. 63 (requisiti igienico-sanitari)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975; RUE Ferrara art. 63)"
+      },
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m"
+    },
+    {
+      "codice": "FE_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "RUE Ferrara PARTE III artt. 90-98 (contributo di costruzione); DPR 380/2001 artt. 16-19 e 24; LR 15/2013 (SCEA)",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione e costo di costruzione) ove dovuto, determinato secondo gli artt. 90-98 del RUE (versamento degli oneri al rilascio del titolo e del costo di costruzione all'inizio dei lavori, rateizzazione ammessa); presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Conformita Edilizia e Agibilita (SCEA) ai sensi della LR 15/2013.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III artt. 90-98 (contributo di costruzione, versamento art. 96); DPR 380/2001 artt. 16-19 e 24; LR Emilia-Romagna 15/2013 (SCEA)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione (artt. 90-98 RUE Ferrara) e SCEA/agibilita (LR 15/2013); istanze telematiche al SUE"
+      }
+    },
+    {
+      "codice": "FE_PARERE_AUSL",
+      "articolo": "RUE del Comune di Ferrara; LR Emilia-Romagna 15/2013; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza AUSL quando richiesti dall'intervento; in Emilia-Romagna, nei casi previsti dalla LR 15/2013, il parere preventivo e sostituito da autocertificazione del professionista sul rispetto dei requisiti igienico-sanitari.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "RUE del Comune di Ferrara; LR Emilia-Romagna 15/2013; T.U. Leggi Sanitarie 1265/1934; AUSL di Ferrara",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere/autocertificazione igienico-sanitaria AUSL per gli interventi che lo richiedono (LR 15/2013)"
+      }
+    },
+    {
+      "codice": "FE_VINCOLI_TUTELE",
+      "articolo": "RUE Ferrara PARTE III artt. 106-108 (beni culturali ed ambientali; sistemi del paesaggio; contesti identitari locali)",
+      "descrizione": "Verifica dei vincoli e delle tutele gravanti sull'immobile secondo il RUE: beni culturali ed ambientali (art. 106), sistemi del paesaggio (art. 107) e contesti identitari locali (art. 108), oltre ai vincoli sovraordinati (paesaggistici, monumentali, ecologici). Nelle aree e sugli immobili tutelati gli interventi sono subordinati alle prescrizioni di tutela e ai relativi pareri/autorizzazioni.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "RUE Ferrara PARTE III artt. 106 (beni culturali ed ambientali), 107 (sistemi del paesaggio), 108 (contesti identitari locali)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica di vincoli e tutele (beni culturali, sistemi del paesaggio, contesti identitari - artt. 106-108 RUE Ferrara)"
+      }
+    },
+    {
+      "codice": "FE_RUE_PEREQUAZIONE_POC",
+      "articolo": "RUE Ferrara PARTE III, Titolo VI artt. 121-126 (Diritti edificatori nei POC)",
+      "descrizione": "Per gli interventi attuati tramite POC: determinazione dei diritti edificatori nella formazione dei Piani Operativi Comunali (art. 121), disciplina dei comparti perequativi (art. 123) con equa distribuzione di diritti edificatori e oneri, individuazione degli interventi esclusi dalla perequazione (art. 125) e degli interventi non attuati (art. 126).",
+      "tipo": "adempimento",
+      "parametro_progetto": "perequazione_diritti_edificatori",
+      "gravita": "MEDIA",
+      "citazione": "RUE Ferrara PARTE III artt. 121-126 (diritti edificatori nei POC; art. 123 comparti perequativi; art. 125 esclusi; art. 126 non attuati)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "perequazione urbanistica e diritti edificatori nei comparti dei POC (artt. 121-126 RUE Ferrara)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_pisa",
+    "comune": "Pisa",
+    "regione": "Toscana",
+    "titolo": "Controlli edilizi Pisa - pieno (Norme Tecniche di Attuazione del Regolamento Urbanistico vigente + quadro regionale Toscana)",
+    "fonte": "Norme Tecniche di Attuazione del Regolamento Urbanistico del Comune di Pisa (Direzione Urbanistica) - variante generale approvata con Delibera di C.C. n. 20 del 04/05/2017 (pubblicata sul BURT n. 30 del 26/07/2017), testo coordinato con le varianti successive fino alla Delibera di C.C. n. 46 del 26/11/2019. Intestazione: 'COMUNE DI PISA - Direzione Urbanistica - REGOLAMENTO URBANISTICO - NORME'. Struttura: Parte 0 Disposizioni generali (artt. 0.1 Finalita, 0.2 Elaborati costitutivi, 0.3 Efficacia, 0.4 Norme e prescrizioni di riferimento generali con sub-articoli 0.4.3-0.4.16, 0.5 Tutela degli edifici e degli elementi di interesse storico); Parte 1 Trasformazioni fisiche e utilizzazioni compatibili (Titolo 1.0 tutela dell'integrita fisica del territorio, Capo 1.0.1 classi di fattibilita artt. 1.0.1.1-1.0.1.3 e Capo 1.0.2 fragilita ambientale artt. 1.0.2.1-1.0.2.6; Titolo 1.3 aree e attrezzature di interesse generale artt. 1.3.1.1-1.3.1.5; Titolo 1.5 vincoli/PIT-PPR art. 1.5.0; Titolo 1.6 ambiti di progettazione unitaria artt. 1.6.1-1.6.3); Parte 2 Attuazione (Titolo 2.1 piani attuativi artt. 2.1.1-2.1.3; Titolo 2.2 piani di settore artt. 2.2.1-2.2.7); Parte 4 Centro Storico (art. 4, schede-norma F1 all'art. 4.6.3); Parte 5 Definizioni. URL fonte: https://www.comune.pisa.it/ocmultibinary/download/15648/407159/15/4d6761b96395377db6dd877100a18148.pdf . Quadro regionale Toscana: LR 65/2014, PIT-PPR, invarianza idraulica LR 41/2018, classificazione sismica regionale. NB: il Piano Operativo di Pisa e' solo ADOTTATO (Delibera di C.C. n. 18 del 23/04/2026); lo strumento urbanistico VIGENTE resta pertanto il Regolamento Urbanistico.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del Regolamento Urbanistico vigente di Pisa: parametri edilizi generali (Rc 0,35 mq/mq, 0,40 con autorimesse; H max 15,00 ml; distanze 5,00 ml dai confini e dalle strade, 10,00 ml tra edifici - art. 0.4.3); nuova edificazione (Uf 0,50 mq/mq, lotto minimo 16x16 m o 350 mq, alloggio medio Sul >= 65 mq - art. 0.4.6); verde libero/permeabile >= 30% del lotto (art. 0.4.4); parcheggi 1 mq/10 mc di Sul, posto auto 25 mq (art. 0.4.12); destinazioni d'uso e mutamenti, divieto centri gioco entro 500 m (art. 0.4.13); tutela edifici storici categorie A/B/C/D/E (art. 0.5); classi di fattibilita geologica/idraulica/sismica (artt. 1.0.1.1-1.0.1.3); requisiti di fragilita ambientale ed energetici (artt. 1.0.2.1-1.0.2.6); ambiti di progettazione unitaria e schede-norma F1/F2 (artt. 1.6.1-1.6.3), piani attuativi (artt. 2.1.1-2.1.3); centro storico (Parte 4, art. 4). Integrati con il quadro regionale toscano (LR 65/2014, PIT-PPR, LR 41/2018 invarianza idraulica, classificazione sismica + NTC 2018). Valori dipendenti da tessuto/scheda-norma: il controllo indica l'articolo e il valore reale, il tecnico verifica sulla scheda specifica. M3: il software produce la BOZZA istruttoria, non firma ne' trasmette.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Strutturale + Regolamento Urbanistico/Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale + NTC 2018."
+  },
+  "controlli": [
+    {
+      "codice": "PI_CONFORMITA_RU_PS",
+      "articolo": "NTA RU Pisa artt. 0.1 (Finalita, contenuti ed ambito di applicazione) e 0.3 (Efficacia); LR Toscana 65/2014",
+      "descrizione": "Verifica di conformita dell'intervento al Regolamento Urbanistico (RU) vigente e al Piano Strutturale (PS). L'art. 0.1 definisce finalita, contenuti e ambito di applicazione (sviluppo sostenibile, tutela dell'integrita fisica e dell'identita culturale; e' esclusa l'area del Parco regionale di Migliarino, San Rossore e Massaciuccoli); l'art. 0.3 stabilisce l'efficacia del RU, che ha sostituito integralmente il PRG approvato il 13/06/1970. In Toscana lo strumento urbanistico e' la coppia Piano Strutturale + Regolamento Urbanistico/Piano Operativo (LR 65/2014).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA RU Pisa artt. 0.1 e 0.3; LR Toscana 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al Regolamento Urbanistico vigente e al Piano Strutturale di Pisa (artt. 0.1 e 0.3 NTA; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "PI_DESTINAZIONE_USO",
+      "articolo": "NTA RU Pisa art. 0.4.13 (Destinazioni d'uso e utilizzazioni); LR Toscana 65/2014 art. 99",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo l'art. 0.4.13, che declina le categorie funzionali della LR 65/2014 (art. 99): residenziale, industriale e artigianale, commercio al dettaglio, commercio all'ingrosso e depositi, turistico-ricettiva, direzionale e di servizio, agricola. I mutamenti d'uso senza opere (comma 2) richiedono la dimostrazione della sussistenza dei requisiti regolamentari, normativi e igienico-sanitari e dell'adeguatezza di standard e parcheggi; il comma 4 vieta l'apertura di centri di scommesse e spazi per il gioco ad una distanza inferiore a 500 metri da luoghi sensibili (istituti scolastici, luoghi di culto, strutture sanitarie).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa art. 0.4.13 (categorie funzionali, mutamenti d'uso, distanza 500 m centri gioco); LR 65/2014 art. 99",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categorie funzionali e mutamenti d'uso (art. 0.4.13 NTA Pisa; LR 65/2014 art. 99)"
+      }
+    },
+    {
+      "codice": "PI_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA RU Pisa Titolo 1.6 (ambiti di progettazione unitaria, artt. 1.6.1-1.6.3) e Titolo 2.1 (piani attuativi, artt. 2.1.1-2.1.3); LR 65/2014",
+      "descrizione": "Per gli interventi negli ambiti di progettazione unitaria e' richiesto lo strumento attuativo: art. 1.6.1 (ambiti disciplinati da piani attuativi approvati o in corso di approvazione), art. 1.6.2 (ambiti disciplinati da Schede Norma - F1 per il centro storico, F2 per il resto del territorio), art. 1.6.3 (ambiti soggetti a Piano di Recupero o a permesso di costruire convenzionato o con condizioni e prescrizioni). I piani attuativi sono disciplinati dagli artt. 2.1.1-2.1.3 (piani attuativi, elaborati costitutivi, procedimenti formativi). Le schede-norma hanno validita quinquennale per la presentazione dei piani/richieste (art. 0.3). La perequazione si attua nel quadro della LR 65/2014.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_scheda_norma",
+      "esito_violazione": "Intervento in ambito di progettazione unitaria (Schede Norma F1/F2, artt. 1.6.2/1.6.3) senza piano attuativo, Piano di Recupero o permesso di costruire convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA RU Pisa artt. 1.6.1-1.6.3 (ambiti di progettazione unitaria, Schede Norma F1/F2) e artt. 2.1.1-2.1.3 (piani attuativi); LR 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo/scheda-norma per gli ambiti di progettazione unitaria (artt. 1.6.1-1.6.3 e 2.1.1-2.1.3 NTA Pisa; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "PI_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTA RU Pisa artt. 1.5.0 (rinvio al PIT-PPR) e 0.4.9 (piani attuativi in zona a vincolo paesaggistico); D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo, in coerenza con il Piano di Indirizzo Territoriale con valenza di Piano Paesaggistico (PIT-PPR) richiamato dall'art. 1.5.0 delle NTA. L'art. 0.4.9 prevede che i piani attuativi ricadenti in zona a vincolo paesaggistico siano soggetti a conferenza dei servizi regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA RU Pisa artt. 1.5.0 e 0.4.9; D.Lgs 42/2004 artt. 146 e 167; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 (coerenza PIT-PPR; artt. 1.5.0 e 0.4.9 NTA Pisa) per aree vincolate"
+      }
+    },
+    {
+      "codice": "PI_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Toscana 65/2014 art. 153 (Commissione comunale per il paesaggio); NTA RU Pisa art. 0.4.9; D.Lgs 42/2004",
+      "descrizione": "Parere della Commissione Comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica, propedeutico al rilascio dell'autorizzazione paesaggistica, ove previsto (LR 65/2014 art. 153).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Toscana 65/2014 art. 153; D.Lgs 42/2004; NTA RU Pisa art. 0.4.9; Commissione Comunale per il Paesaggio del Comune di Pisa",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Comunale per il Paesaggio per interventi con incidenza paesaggistica (LR 65/2014 art. 153)"
+      }
+    },
+    {
+      "codice": "PI_FATTIBILITA_GEOLOGICA",
+      "articolo": "NTA RU Pisa Titolo 1.0, Capo 1.0.1: artt. 1.0.1.1 (Classi di fattibilita), 1.0.1.2 (opere sotto il piano di campagna), 1.0.1.3 (modifica dei suoli); Carta della fattibilita geologica (art. 0.2)",
+      "descrizione": "Verifica delle condizioni di fattibilita geologica, idraulica e sismica secondo l'art. 1.0.1.1 (classi di fattibilita delle trasformazioni) e la Carta della fattibilita geologica del RU (art. 0.2, n. 4 tavole in scala 1:5.000). L'art. 1.0.1.2 detta disposizioni per le opere sotto il piano di campagna e l'art. 1.0.1.3 per la modifica dei suoli. Le classi di fattibilita (1 senza limitazioni, 2 con normali vincoli, 3 condizionata, 4 limitata) seguono il quadro regionale toscano; relazioni geologica/idraulica/sismica secondo la classe assegnata.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa artt. 1.0.1.1-1.0.1.3 (classi di fattibilita, opere sotto il piano di campagna, modifica dei suoli); Carta della fattibilita geologica (art. 0.2); DPGR Toscana in materia geologica",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle classi di fattibilita geologica/idraulica/sismica (artt. 1.0.1.1-1.0.1.3 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_INVARIANZA_IDRAULICA",
+      "articolo": "NTA RU Pisa artt. 1.0.1.1 (classi di fattibilita) e 1.0.1.2 (opere sotto il piano di campagna); LR Toscana 41/2018 (invarianza idraulica)",
+      "descrizione": "Per le nuove trasformazioni: rispetto delle condizioni di fattibilita idraulica (art. 1.0.1.1) e delle disposizioni per le opere sotto il piano di campagna (art. 1.0.1.2), con applicazione del principio di invarianza idraulica e delle misure di laminazione/compensazione delle acque meteoriche ai sensi della LR Toscana 41/2018. I valori puntuali (franchi di sicurezza, volumi di laminazione) sono determinati in base alla classe di fattibilita idraulica e alla pericolosita idraulica del sito.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa artt. 1.0.1.1-1.0.1.2; LR Toscana 41/2018 (invarianza idraulica)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianza idraulica e compatibilita idraulica delle trasformazioni (artt. 1.0.1.1-1.0.1.2 NTA Pisa; LR 41/2018)"
+      }
+    },
+    {
+      "codice": "PI_SISMICA_DEPOSITO",
+      "articolo": "NTA RU Pisa art. 1.0.1.1 (fattibilita sismica); NTC 2018 (DM 17/01/2018); classificazione sismica Regione Toscana; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: verifica della fattibilita sismica (art. 1.0.1.1) e adempimenti sismici (deposito/autorizzazione al Genio Civile regionale) secondo la classificazione sismica della Toscana e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA RU Pisa art. 1.0.1.1; NTC 2018 (DM 17/01/2018); classificazione sismica Regione Toscana; DPR 380/2001 Parte II (Genio Civile Toscana)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e fattibilita sismica (art. 1.0.1.1 NTA; NTC 2018; Genio Civile Toscana)"
+      }
+    },
+    {
+      "codice": "PI_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NTA RU Pisa art. 1.0.2.4 (Riduzione dell'uso dei combustibili fossili per il riscaldamento); D.Lgs 192/2005; D.Lgs 199/2021; DGR Toscana in materia energetica",
+      "descrizione": "Requisiti minimi di prestazione energetica e riduzione dell'uso dei combustibili fossili per il riscaldamento (art. 1.0.2.4, Capo 1.0.2 'Requisiti richiesti in ragione di condizioni di fragilita ambientale'); APE quando dovuto e obbligo di quota di energia da fonti rinnovabili (D.Lgs 199/2021).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 1.0.2.4; D.Lgs 192/2005; D.Lgs 199/2021; DGR Toscana in materia energetica",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e obbligo FER (art. 1.0.2.4 NTA Pisa; D.Lgs 199/2021)"
+      }
+    },
+    {
+      "codice": "PI_BARRIERE_ARCHITETTONICHE",
+      "articolo": "NTA RU Pisa art. 0.4.16 (interventi per il superamento delle barriere architettoniche, anche in deroga); L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: l'art. 0.4.16 ammette gli interventi necessari al superamento delle barriere architettoniche, anche in deroga alle norme urbanistiche, con la documentazione prevista (compresa quella medica e con vincolo permanente); relazione e verifica di conformita ai sensi della L. 13/1989 e del DM 236/1989; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa art. 0.4.16; L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (art. 0.4.16 NTA Pisa; L. 13/1989)"
+      }
+    },
+    {
+      "codice": "PI_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF ai sensi del DPR 151/2011.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "PI_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Pisa; NTA RU Pisa art. 0.4.5 (rapporto aero-illuminante e abitabilita); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili non inferiore a 2,70 m (DM 05/07/1975; Regolamento Edilizio comunale). L'art. 0.4.5 delle NTA disciplina i requisiti di abitabilita (volume minimo corrispondente e rapporto aero-illuminante, anche per i sottotetti).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975; Regolamento Edilizio del Comune di Pisa; NTA RU Pisa art. 0.4.5",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975; Reg. Edilizio Pisa; art. 0.4.5 NTA)"
+      }
+    },
+    {
+      "codice": "PI_STANDARD_PARCHEGGI",
+      "articolo": "NTA RU Pisa artt. 0.4.12 (parcheggi pertinenziali) e 0.4.6 (dotazioni nuova edificazione); art. 2.2.4 (piano urbano dei parcheggi)",
+      "descrizione": "Dotazione minima di parcheggi: l'art. 0.4.12 prescrive per la nuova edificazione una dotazione di posti auto (coperti o scoperti) non inferiore a 1 mq ogni 10 mc di superficie utile lorda (posto auto convenzionale pari a 25 mq compresi gli spazi di manovra); l'art. 0.4.6 richiede almeno 1 posto auto per unita immobiliare con Sul inferiore a 65 mq e 2 posti auto per unita superiore a 65 mq. Il piano urbano dei parcheggi e' disciplinato dall'art. 2.2.4.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 0.4.12 (1 mq/10 mc di Sul; posto auto 25 mq), art. 0.4.6 (1-2 posti auto per unita secondo Sul minore/maggiore di 65 mq), art. 2.2.4",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione minima di parcheggi pertinenziali (artt. 0.4.12 e 0.4.6 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Pisa",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia; a fine lavori Segnalazione Certificata di Agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Pisa",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita; istanze telematiche al SUE"
+      }
+    },
+    {
+      "codice": "PI_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Pisa; T.U. Leggi Sanitarie 1265/1934; Azienda USL Toscana Nord Ovest",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL (Azienda USL Toscana Nord Ovest) quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Pisa; Azienda USL Toscana Nord Ovest; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL (USL Toscana Nord Ovest) per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "PI_CENTRO_STORICO",
+      "articolo": "NTA RU Pisa Parte 4 (Il Centro Storico), art. 4 (Disciplina degli interventi nel centro storico) e Schede-norma F1 (allegato all'art. 4.6.3)",
+      "descrizione": "Per gli immobili nel centro storico si applica la disciplina speciale della Parte 4 (art. 4 - Disciplina degli interventi nel centro storico) e delle Schede-norma F1 (allegato all'art. 4.6.3), orientata alla conservazione e riqualificazione dei caratteri storici; per il centro storico e' prevista una specifica tavola grafica di progetto in scala 1:2.000 (art. 0.2).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa Parte 4, art. 4 e schede-norma F1 (art. 4.6.3); tavola centro storico 1:2.000 (art. 0.2)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale del centro storico (Parte 4, art. 4 e schede F1 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_TESSUTI_PARAMETRI",
+      "articolo": "NTA RU Pisa artt. 0.4.3 (parametri: rapporto di copertura, altezza, distanze), 0.4.6 (condizioni per la nuova edificazione) e 0.4.11 (autorimesse/piscine)",
+      "descrizione": "Verifica degli indici e parametri urbanistico-edilizi: rapporto di copertura non superiore a 0,35 mq/mq (elevabile a 0,40 mq/mq nei casi con autorimesse, art. 0.4.11) ai sensi dell'art. 0.4.3; per la nuova edificazione su lotti liberi indice di utilizzazione fondiaria 0,50 mq/mq, superficie minima del lotto 16x16 m (ovvero fronte minimo 18,00 m e superficie minima 350 mq) e superficie utile lorda media degli alloggi residenziali non inferiore a 65 mq (art. 0.4.6). I valori puntuali possono variare per scheda-norma/ambito.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA RU Pisa art. 0.4.3 (Rc non superiore a 0,35 mq/mq; 0,40 con autorimesse art. 0.4.11), art. 0.4.6 (Uf 0,50 mq/mq; lotto minimo 16x16 m o 350 mq; alloggio medio Sul >= 65 mq)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "indici e parametri edilizi (Rc 0,35 mq/mq; Uf 0,50 mq/mq) (artt. 0.4.3 e 0.4.6 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_ALTEZZA_MASSIMA",
+      "articolo": "NTA RU Pisa art. 0.4.3 (altezza massima)",
+      "descrizione": "Verifica del rispetto dell'altezza massima degli edifici pari a 15,00 ml (l'art. 0.4.3 ammette in alternativa l'altezza maggiore degli edifici nei lotti confinanti e comunque un massimo di 15,00 ml, salvo le eccezioni per gli edifici esistenti di altezza superiore preesistente).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 0.4.3 (altezza massima 15,00 ml salvo preesistenze)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima 15,00 ml salvo preesistenze (art. 0.4.3 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_DISTANZE_MINIME",
+      "articolo": "NTA RU Pisa art. 0.4.3 (distanze); DM 1444/1968",
+      "descrizione": "Verifica del rispetto delle distanze minime: non inferiore a 5,00 ml dai confini di proprieta, 10,00 ml tra pareti di edifici (con le variazioni ammesse per le ristrutturazioni), non inferiore a 5,00 ml dalle strade pubbliche, ai sensi dell'art. 0.4.3 (fatte salve le prescrizioni del DM 1444/1968).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 0.4.3 (5,00 ml dai confini e dalle strade; 10,00 ml tra edifici); DM 1444/1968",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime 5,00 ml dai confini/strade e 10,00 ml tra edifici (art. 0.4.3 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_VERDE_PERMEABILITA",
+      "articolo": "NTA RU Pisa art. 0.4.4 (superficie a verde libera da edifici); art. 0.4.11 (piscine)",
+      "descrizione": "Verifica della dotazione minima di superficie a verde libera da edifici (permeabile) non inferiore al 30% della superficie del lotto, ai sensi dell'art. 0.4.4; l'art. 0.4.11 limita inoltre la superficie occupata dalle piscine a non piu dello 0,45 del lotto.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "operatore": ">=",
+      "limite": 30,
+      "unita": "%",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 0.4.4 (verde libero non inferiore al 30% del lotto); art. 0.4.11 (piscine non oltre 0,45 del lotto)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie a verde libera/permeabile non inferiore al 30% del lotto (art. 0.4.4 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_TUTELA_EDIFICI_STORICI",
+      "articolo": "NTA RU Pisa art. 0.5 (Tutela degli edifici e degli elementi di interesse storico)",
+      "descrizione": "Per gli edifici e i manufatti di interesse storico si applica la disciplina dell'art. 0.5, che li classifica in categorie: A) edifici/manufatti monumentali (vincolati ai sensi del Codice dei Beni Culturali), B) prenovecenteschi, C) novecenteschi, D) morfologici, E) elementi di interesse storico. Sono ammessi interventi fino alla ristrutturazione edilizia con mantenimento del volume, della superficie edilizia totale e del numero dei piani, restauro degli elementi architettonici originari e uso di materiali tradizionali; le finestre in falda sono ammesse fino a 2,00 mq cadauna e comunque non oltre 1/16 della superficie della falda.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa art. 0.5 (categorie A/B/C/D/E; interventi max ristrutturazione edilizia; finestre in falda max 2,00 mq e max 1/16 della falda)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "gradi di tutela degli edifici storici A/B/C/D/E (art. 0.5 NTA Pisa)"
+      }
+    },
+    {
+      "codice": "PI_DOTAZIONE_SERVIZI",
+      "articolo": "NTA RU Pisa Titolo 1.3 (aree e attrezzature di interesse generale, artt. 1.3.1.1-1.3.1.5) e art. 2.2.1 (piano del verde); DM 1444/1968",
+      "descrizione": "Reperimento/verifica delle dotazioni di standard urbanistici e attrezzature di interesse generale disciplinate dal Titolo 1.3 (fasce boscate art. 1.3.1.1, aree a verde attrezzato art. 1.3.1.2, aree a verde sportivo art. 1.3.1.3, altre attrezzature art. 1.3.1.4, verde di corredo alle infrastrutture art. 1.3.1.5) e dal piano del verde (art. 2.2.1), nel rispetto degli standard minimi del DM 1444/1968.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA RU Pisa artt. 1.3.1.1-1.3.1.5 (aree e attrezzature di interesse generale), art. 2.2.1 (piano del verde); DM 1444/1968",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni di standard e attrezzature di interesse generale (Titolo 1.3 e art. 2.2.1 NTA Pisa; DM 1444/1968)"
+      }
+    }
+  ]
+}
