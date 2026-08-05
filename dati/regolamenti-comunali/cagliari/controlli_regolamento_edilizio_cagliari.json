@@ -1,0 +1,334 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_cagliari",
+    "comune": "Cagliari",
+    "regione": "Sardegna",
+    "titolo": "Controlli edilizi Cagliari — pieno (Norme Tecniche di Attuazione del PUC + quadro regionale Sardegna)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Urbanistico Comunale (PUC) del Comune di Cagliari, approvato con DCC 64/2003, artt. 1-13 e zone omogenee A/B/C/D/G con indici reali; varianti approvate DCC 66/2006, 63/2012, 87/2012 (adozioni fino al 2019). Quadro regionale Sardegna: LR Sardegna 45/1989 (PUC), PPR (Piano Paesaggistico Regionale) della Sardegna, PAI Sardegna, NTC 2018 (Cagliari zona sismica 4).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PUC di Cagliari (disposizioni generali artt. 1-2; classificazione interventi art. 3; Zona A centro storico art. 5; strumenti attuativi artt. 6-8; destinazioni d'uso art. 10; standard art. 12; tipologie interventi art. 13; zone omogenee B/C/D con indici, altezze, distacchi, standard e cessioni reali) integrati con il quadro regionale sardo (PPR, PAI, NTC 2018). Alcuni indici sono zona-dipendenti: il controllo indica la zona e il valore reale, il tecnico verifica sulla sottozona specifica del lotto. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Sardegna: LR 45/1989 (PUC), PPR (Piano Paesaggistico Regionale) con competenza di Soprintendenza/Ufficio Tutela del Paesaggio, PAI Sardegna (rischio frana e piena), NTC 2018 (Cagliari zona sismica 4 — bassa sismicità), autorizzazione paesaggistica D.Lgs 42/2004, energetico D.Lgs 192/2005 e 199/2021, barriere L. 13/1989, antincendio DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "CA_CONFORMITA_PUC",
+      "articolo": "NTA PUC Cagliari artt. 1-2 (disposizioni generali e contenuti del PUC); LR Sardegna 45/1989",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Urbanistico Comunale (PUC) di Cagliari. Gli artt. 1-2 delle NTA definiscono le disposizioni generali e i contenuti del PUC, approvato con DCC 64/2003 e successive varianti (DCC 66/2006, 63/2012, 87/2012). In Sardegna lo strumento urbanistico generale è il PUC ex LR 45/1989.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PUC Cagliari artt. 1-2 (DCC 64/2003); LR Sardegna 45/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PUC di Cagliari presupposto di ogni titolo (artt. 1-2 NTA; DCC 64/2003; LR 45/1989)"
+      }
+    },
+    {
+      "codice": "CA_CLASSIFICAZIONE_INTERVENTI",
+      "articolo": "NTA PUC Cagliari art. 3 (classificazione degli interventi edilizi); DPR 380/2001",
+      "descrizione": "Verifica della corretta classificazione dell'intervento secondo l'art. 3 delle NTA: manutenzione, ristrutturazione, nuova costruzione, demolizione. La categoria d'intervento determina il titolo edilizio applicabile e i controlli conseguenti.",
+      "tipo": "verifica",
+      "parametro_progetto": "classificazione_intervento_edilizio",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Cagliari art. 3 (manutenzione, ristrutturazione, nuova costruzione, demolizione); DPR 380/2001",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "classificazione dell'intervento edilizio ex art. 3 NTA Cagliari"
+      }
+    },
+    {
+      "codice": "CA_ZONA_A_CENTRO_STORICO",
+      "articolo": "NTA PUC Cagliari art. 5 (Zona A — Centro storico)",
+      "descrizione": "Per gli immobili in Zona A (Centro storico), l'art. 5 delle NTA rinvia la disciplina di dettaglio al Piano Quadro del centro storico. Gli interventi devono conformarsi alle prescrizioni del Piano Quadro (tutela tipologica e conservativa); in assenza si applicano le limitazioni del regime di salvaguardia.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari art. 5 (Zona A Centro storico — disciplina rinviata al Piano Quadro)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "regime Zona A Centro storico con disciplina da Piano Quadro (art. 5 NTA Cagliari)"
+      }
+    },
+    {
+      "codice": "CA_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA PUC Cagliari artt. 6-8 (strumenti attuativi); LR Sardegna 45/1989",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico attuativo secondo gli artt. 6-8 delle NTA — interventi coordinati, piani particolareggiati, programmi integrati. Lo strumento attuativo è presupposto dell'edificazione nelle zone che ne prescrivono l'approvazione (in particolare zone C di espansione e comparti D).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_intervento_diretto",
+      "esito_violazione": "Intervento in zona soggetta a strumento attuativo senza piano particolareggiato/programma integrato approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PUC Cagliari artt. 6-8 (interventi coordinati, piani particolareggiati, programmi integrati); LR Sardegna 45/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo (piano particolareggiato/programma integrato) secondo la zona (artt. 6-8 NTA Cagliari)"
+      }
+    },
+    {
+      "codice": "CA_DESTINAZIONE_USO",
+      "articolo": "NTA PUC Cagliari art. 10 (destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa secondo l'art. 10 delle NTA: F1 artigianato di servizio, F2 artigianato produttivo, B1-B4 commerciale/pubblici esercizi, C3-C5 direzionale/terziario, G servizi generali. La destinazione deve essere coerente con la zona omogenea; i mutamenti d'uso rilevanti seguono l'art. 23-ter DPR 380/2001.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari art. 10 (F1, F2, B1-B4, C3-C5, G); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per categoria (F1/F2, B1-B4, C3-C5, G) — art. 10 NTA Cagliari"
+      }
+    },
+    {
+      "codice": "CA_TIPOLOGIE_INTERVENTI",
+      "articolo": "NTA PUC Cagliari art. 13 (tipologie di interventi consentiti)",
+      "descrizione": "Verifica che la tipologia di intervento sia tra quelle consentite dall'art. 13 delle NTA per la zona e la categoria dell'immobile. Il tipo ammesso dipende dalla classificazione dell'edificio e dalla zona omogenea.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Cagliari art. 13 (tipologie di interventi consentiti)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "tipologia di intervento consentita per zona/categoria (art. 13 NTA Cagliari)"
+      }
+    },
+    {
+      "codice": "CA_INDICI_ZONA_B",
+      "articolo": "NTA PUC Cagliari — Zone B1-B4 (consolidamento residenziale)",
+      "descrizione": "Verifica degli indici edificatori reali per le zone B: zone B1-B2-B3 di consolidamento residenziale If = 5 mc/mq; zona B4 residenziale rado (villini) If = 3 mc/mq con lotto minimo 600 mq, area coperta massima 360 mq e fronte massimo 30 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari zone B1-B3 (If 5 mc/mq), zona B4 (If 3 mc/mq, lotto min 600 mq, area coperta max 360 mq, fronte max 30 m)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone B: If 5 mc/mq (B1-B3) e 3 mc/mq (B4, lotto min 600 mq, area coperta max 360 mq, fronte max 30 m)"
+      }
+    },
+    {
+      "codice": "CA_INDICI_ZONA_C",
+      "articolo": "NTA PUC Cagliari — Zone C (espansione residenziale)",
+      "descrizione": "Verifica degli indici edificatori reali per le zone C di espansione residenziale: C1 If = 5 mc/mq; C2 If = 3 mc/mq; C3 If = 1 mc/mq; C4 If = 0,375 mc/mq; C5-ER (risanamento agricolo) If = 3 mc/mq.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari zone C (C1 If 5; C2 If 3; C3 If 1; C4 If 0,375; C5-ER If 3 mc/mq)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone C: If da 0,375 a 5 mc/mq secondo la sottozona (C1-C5-ER)"
+      }
+    },
+    {
+      "codice": "CA_INDICI_ZONA_D",
+      "articolo": "NTA PUC Cagliari — Zona D (industriale/artigianale)",
+      "descrizione": "Verifica degli indici reali per la zona D industriale/artigianale: indice fondiario If = 0,60 mc/mq e rapporto di copertura massimo 0,40.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari zona D (If 0,60 mc/mq; rapporto di copertura 0,40)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zona D: If 0,60 mc/mq, rapporto di copertura 0,40"
+      }
+    },
+    {
+      "codice": "CA_ALTEZZE_ZONA_B",
+      "articolo": "NTA PUC Cagliari — Zone B (altezze massime)",
+      "descrizione": "Verifica dell'altezza massima reale per le zone B: B1 H max 22 m; B2 H max 16 m; B3 H max 13 m; zona B4 (villini) H max 17 m corrispondente a 5 piani.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari zone B (B1 22 m, B2 16 m, B3 13 m; B4 17 m / 5 piani)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima zone B: 22/16/13 m (B1/B2/B3) e 17 m (B4)"
+      }
+    },
+    {
+      "codice": "CA_ALTEZZE_ZONA_C",
+      "articolo": "NTA PUC Cagliari — Zone C (altezze massime)",
+      "descrizione": "Verifica dell'altezza massima reale per le zone C: C1 H max 24 m; C2 H max 10,5 m; C3 H max 7,5 m; C4 H max 7,5 m; C5-ER H max 7,5 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari zone C (C1 24 m; C2 10,5 m; C3/C4/C5-ER 7,5 m)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima zone C: da 7,5 m (C3-C5-ER) a 24 m (C1)"
+      }
+    },
+    {
+      "codice": "CA_DISTACCHI",
+      "articolo": "NTA PUC Cagliari — Zone B e D (distacchi e distanze)",
+      "descrizione": "Verifica dei distacchi reali. Zone B1-B3: distacco dai confini 1/3 dell'altezza (minimo 5 m), distacco tra edifici 2/3 delle altezze (minimo 10 m), rapporto altezza/strada massimo 1,5. Zona B4: 9 m dall'asse stradale e 5 m dai confini. Zona D: distacco dalle strade minimo 15 m e dagli altri confini minimo 8 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Cagliari zone B1-B3 (confini 1/3 h min 5 m; tra edifici 2/3 h min 10 m; h/strada max 1,5), B4 (9 m asse stradale, 5 m confini), zona D (15 m strade, 8 m confini)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "distacchi zone B (confini 1/3 h min 5 m, tra edifici 2/3 h min 10 m) e D (15 m strade, 8 m confini)"
+      }
+    },
+    {
+      "codice": "CA_STANDARD_PARCHEGGI",
+      "articolo": "NTA PUC Cagliari art. 12 (standard) e Zona D (parcheggi)",
+      "descrizione": "Verifica della dotazione di parcheggi/standard per le destinazioni commerciali e direzionali: l'art. 12 delle NTA prescrive 80 mq ogni 100 mq di superficie lorda; in zona D i parcheggi sono pari a 80 mq ogni 100 mq di superficie utile (Su) commerciale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Cagliari art. 12 (80 mq/100 mq superficie lorda commerciale/direzionale); zona D (parcheggi 80 mq/100 mq Su commerciale)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "standard/parcheggi 80 mq ogni 100 mq di superficie (art. 12 NTA; zona D)"
+      }
+    },
+    {
+      "codice": "CA_CESSIONI_STANDARD",
+      "articolo": "NTA PUC Cagliari — Zone C e D (cessioni e standard)",
+      "descrizione": "Verifica delle cessioni di standard pubblici reali: zone C cessioni standard pari a 18 mq ogni 100 mc; zona D cessioni pubbliche pari ad almeno il 10% della superficie di intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PUC Cagliari zone C (18 mq/100 mc), zona D (cessioni pubbliche min 10% della superficie di intervento)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "cessioni standard: 18 mq/100 mc (zone C) e min 10% della superficie (zona D)"
+      }
+    },
+    {
+      "codice": "CA_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTA PUC Cagliari — Tutele paesaggistiche; PPR Sardegna; D.Lgs 42/2004 art. 146",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo, in coerenza con il PPR della Sardegna. Le NTA rinviano allo Studio di compatibilità paesistico-ambientale e alla competenza di Soprintendenza/Ufficio Tutela del Paesaggio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PPR Sardegna; D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; NTA PUC Cagliari (rinvio tutele paesaggistiche)",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (PPR Sardegna)"
+      }
+    },
+    {
+      "codice": "CA_COMPATIBILITA_PAESISTICA",
+      "articolo": "NTA PUC Cagliari — Tutele paesaggistiche (Studio di compatibilità paesistico-ambientale); PPR Sardegna",
+      "descrizione": "Per gli interventi in ambiti di rilevanza paesaggistica: Studio di compatibilità paesistico-ambientale e parere/valutazione della Soprintendenza e dell'Ufficio Tutela del Paesaggio, secondo il rinvio delle NTA e il PPR della Sardegna.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari (Studio di compatibilità paesistico-ambientale); PPR Sardegna; Soprintendenza/Ufficio Tutela del Paesaggio",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "Studio di compatibilità paesistico-ambientale e parere Soprintendenza/UTP per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "CA_VINCOLI_SIC_ZPS",
+      "articolo": "NTA PUC Cagliari — Tutele (zone SIC/ZPS); DPR 357/1997; Rete Natura 2000",
+      "descrizione": "Verifica della presenza di vincoli ambientali (siti Rete Natura 2000 — SIC/ZPS) sul lotto, richiamati dalle tutele delle NTA; ove pertinente, valutazione di incidenza ambientale (VIncA).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari (zone SIC/ZPS); DPR 357/1997 (valutazione di incidenza); Rete Natura 2000",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica vincoli SIC/ZPS e valutazione di incidenza ove pertinente (tutele NTA Cagliari)"
+      }
+    },
+    {
+      "codice": "CA_PAI_COMPATIBILITA",
+      "articolo": "NTA PUC Cagliari — Tutele (PAI rischio frana/piena); PAI Sardegna",
+      "descrizione": "Verifica della pericolosità/rischio idrogeologico secondo il PAI della Sardegna (rischio frana e piena), richiamato dalle tutele delle NTA; ove prescritto, studio di compatibilità idraulica/geologica preventivo all'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PUC Cagliari (rinvio PAI); PAI Sardegna (rischio frana e piena)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica classi PAI (frana/piena) e studio di compatibilità idraulica ove prescritto (PAI Sardegna)"
+      }
+    },
+    {
+      "codice": "CA_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018; classificazione sismica Regione Sardegna (Cagliari zona 4)",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo le NTC 2018; Cagliari è classificata in zona sismica 4 (bassa sismicità). Progetto strutturale e, ove dovuto, collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Sardegna — Cagliari zona 4; DPR 380/2001 Parte II",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici NTC 2018 in zona 4 (bassa sismicità) e collaudo statico ove dovuto"
+      }
+    },
+    {
+      "codice": "CA_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti, secondo il D.Lgs 192/2005 e il D.Lgs 199/2021.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021 (obbligo FER)",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "CA_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "CA_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_sardegna": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "CA_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Cagliari; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Cagliari; DM 05/07/1975",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "CA_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; SUE Cagliari",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Cagliari",
+      "riscontro_quadro_sardegna": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
+    }
+  ]
+}

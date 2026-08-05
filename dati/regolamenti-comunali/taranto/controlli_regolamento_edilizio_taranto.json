@@ -1,0 +1,341 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_taranto",
+    "comune": "Taranto",
+    "regione": "Puglia",
+    "titolo": "Controlli edilizi Taranto — pieno (Norme Tecniche di Attuazione del PUG, II Fase + quadro regionale Puglia)",
+    "fonte": "Norme Tecniche di Attuazione del PUG di Taranto, NTA II Fase (febbraio 2024): disposizioni generali artt. 1-7; definizioni e parcheggi artt. 8 e 11 (DI 1444/68); categorie di intervento artt. 12-13; modalita di attuazione art. 14; perequazione/compensazione/registro artt. 15-17; dotazioni pubbliche art. 18; destinazioni e cambio d'uso art. 19; invarianti di fragilita e sicurezza artt. 24-29 (pericolosita idraulica AP/MP/BP art. 25, reticolo idrografico art. 26, pericolosita geomorfologica art. 27, rischio incidente rilevante art. 28, vulnerabilita sismica art. 29); invarianti paesaggistiche/storico-culturali artt. 30-38 (art. 35, artt. 36-37); dotazioni urbane e territoriali artt. 42-49; contesti territoriali artt. 50-75 (CU.01 art. 52, CU.02 art. 53, CU.10 art. 64); assetto programmatico e zone omogenee artt. 78-83; criteri PUE art. 88; demolizione e ricostruzione art. 94; cambi d'uso art. 96; oneri di urbanizzazione art. 101. Quadro regionale Puglia: PUG ex LR Puglia 20/2001; PPTR Puglia; PAI Autorita di Bacino Distrettuale; sismica NTC 2018 (Taranto zona 3); Regolamento Edilizio Tipo regionale; D.Lgs 192/2005 e 199/2021; L. 13/1989; DPR 151/2011.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA II Fase del PUG di Taranto (feb 2024): conformita PUG art. 1-7; categorie di intervento art. 12-13; centro storico CU.01 Citta Vecchia art. 52 e contesti urbani CU.01-CU.10 artt. 50-75; zone omogenee A/B/C/D/E/F artt. 78-83; destinazioni e cambio d'uso art. 19 e art. 96; attuazione e PUE art. 14 e art. 88; perequazione/compensazione/registro artt. 15-17; dotazioni art. 18 e artt. 42-49; parcheggi art. 11; invarianti di fragilita idraulica/geomorfologica/reticolo idrografico/rischio incidente rilevante/sismica artt. 25-29; invarianti paesaggistiche e storico-culturali art. 35 e artt. 36-37; oneri art. 101. Integrati con il quadro regionale pugliese (PPTR, PAI, NTC 2018, D.Lgs 192/2005 e 199/2021, L. 13/1989, DPR 151/2011). M1: nessun numero inventato. Gli indici If/It e le altezze per singola zona/contesto sono demandati agli elaborati cartografici e alle schede: il controllo cita l'articolo e la zona/contesto, il valore puntuale e verificato dal tecnico sulle tavole. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Puglia: PUG ex LR Puglia 20/2001; PPTR (Piano Paesaggistico Territoriale Regionale); PAI dell'Autorita di Bacino Distrettuale dell'Appennino Meridionale; sismica NTC 2018 (DM 17/01/2018), Taranto zona sismica 3, deposito/autorizzazione agli uffici sismici regionali; Regolamento Edilizio Tipo regionale (DGR Puglia); energetico D.Lgs 192/2005 e D.Lgs 199/2021; barriere architettoniche L. 13/1989 e DM 236/1989; antincendio DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "TA_CONFORMITA_PUG",
+      "articolo": "NTA II Fase PUG Taranto (feb 2024) artt. 1-7 (oggetto, finalita, struttura, elaborati, efficacia, salvaguardia, pianificazioni sovraordinate); LR Puglia 20/2001",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Urbanistico Generale (PUG) di Taranto. Gli artt. 1-7 delle NTA definiscono oggetto, finalita, struttura del piano, elaborati, efficacia, misure di salvaguardia e rapporto con le pianificazioni sovraordinate. In Puglia il PUG e redatto ai sensi della LR 20/2001 e deve risultare coerente con gli strumenti sovraordinati (PPTR, PAI).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA II Fase PUG Taranto artt. 1-7; LR Puglia 20/2001",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PUG di Taranto (artt. 1-7 NTA; LR Puglia 20/2001)"
+      }
+    },
+    {
+      "codice": "TA_CU01_CITTA_VECCHIA",
+      "articolo": "NTA II Fase PUG Taranto Art. 52 (contesto urbano CU.01 Citta Vecchia-Isola Madre, centro storico)",
+      "descrizione": "Per gli immobili ricadenti nel contesto CU.01 Citta Vecchia-Isola Madre (art. 52) si applica la disciplina speciale del centro storico, orientata alla conservazione e al recupero dei caratteri tipologici e storici dell'Isola Madre. Nei centri storici CU.01-CU.02 valgono soglie ridotte per la monetizzazione dei parcheggi a standard (100 mq, art. 19).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 52 (CU.01 Citta Vecchia-Isola Madre, centro storico); cfr. art. 53 (CU.02 Citta Nuova-Borgo Umbertino)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime del centro storico CU.01 Citta Vecchia-Isola Madre (art. 52 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_CONTESTI_URBANI",
+      "articolo": "NTA II Fase PUG Taranto artt. 50-75 (contesti territoriali urbani CU.01-CU.10)",
+      "descrizione": "Verifica del contesto territoriale urbano di appartenenza e della relativa disciplina: CU.01 Citta Vecchia (art. 52), CU.02 Citta Nuova-Borgo Umbertino (art. 53), CU.03 Arsenale, CU.04 Citta consolidata, CU.05 Espansione recente (Salinella, Paolo VI), CU.06 Mar Piccolo/Mar Grande, CU.07 Citta in formazione, CU.08 Attrezzature portuali, CU.09 Attivita produttive, CU.10 Citta dell'industria (art. 64). Gli indici If/It e le altezze puntuali sono demandati agli elaborati cartografici e alle schede di contesto: il tecnico verifica il valore sulla tavola/scheda del contesto specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto artt. 50-75 (contesti urbani CU.01-CU.10; art. 53 CU.02; art. 64 CU.10)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "disciplina e indici del contesto urbano CU.xx; valori puntuali nelle tavole/schede (artt. 50-75 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_ZONE_OMOGENEE",
+      "articolo": "NTA II Fase PUG Taranto artt. 78-83 (assetto programmatico: zone omogenee A/B/C/D/E/F)",
+      "descrizione": "Verifica della zona omogenea di assetto programmatico e dei relativi parametri: zone A/B/C insediamenti (art. 78), zone D attivita produttive (art. 79), zone E rurali (art. 81), zone F attrezzature di interesse generale (art. 83), con la rete ecologica comunale (art. 82). Gli indici edificatori e le altezze massime per singola zona sono demandati agli elaborati cartografici: il valore puntuale va verificato sulle tavole/schede.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 78 (zone A/B/C), art. 79 (zone D), art. 81 (zone E), art. 83 (zone F), art. 82 (rete ecologica comunale)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri (altezze/indici) delle zone omogenee A/B/C/D/E/F; valori puntuali nelle tavole (artt. 78-83 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_CATEGORIE_INTERVENTO",
+      "articolo": "NTA II Fase PUG Taranto artt. 12-13 (categorie di intervento urbanistico-edilizio e ambientale)",
+      "descrizione": "Verifica della categoria di intervento ammessa secondo la classificazione degli artt. 12-13 (categorie di intervento urbanistico-edilizio e ambientale), in coerenza con il contesto e la zona di appartenenza. Il tipo ammesso dipende dal contesto territoriale e dalle prescrizioni di piano.",
+      "tipo": "verifica",
+      "parametro_progetto": "categoria_intervento_ammessa",
+      "gravita": "MEDIA",
+      "citazione": "NTA II Fase PUG Taranto artt. 12-13 (categorie di intervento urbanistico-edilizio e ambientale)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria di intervento ammessa per contesto/zona (artt. 12-13 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_DESTINAZIONE_USO",
+      "articolo": "NTA II Fase PUG Taranto art. 19 (criteri destinazioni d'uso e cambio d'uso) e art. 96 (cambi destinazione d'uso)",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso (artt. 19 e 96). La superficie minima monetizzabile a standard per i parcheggi e pari a 200 mq, ridotta a 100 mq nei centri storici CU.01-CU.02 (art. 19). I cambi di destinazione d'uso seguono l'art. 96.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 19 (destinazioni d'uso; monetizzazione parcheggi 200 mq, 100 mq CU.01-CU.02), art. 96 (cambi d'uso)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso e cambio d'uso; soglia monetizzazione parcheggi 200 mq (100 mq CU.01-CU.02) (artt. 19, 96 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_PUE_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA II Fase PUG Taranto art. 14 (modalita di attuazione) e art. 88 (criteri PUE)",
+      "descrizione": "Per gli interventi in attuazione indiretta e necessario il Piano Urbanistico Esecutivo (PUE) secondo i criteri dell'art. 88. L'art. 14 disciplina le modalita di attuazione: diretta, convenzionata e indiretta. In assenza del PUE richiesto l'intervento non e attuabile.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_urbanistico_esecutivo",
+      "esito_violazione": "Intervento in attuazione indiretta privo del Piano Urbanistico Esecutivo (PUE) richiesto (artt. 14, 88)",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA II Fase PUG Taranto art. 14 (attuazione diretta/convenzionata/indiretta), art. 88 (criteri PUE)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Piano Urbanistico Esecutivo (PUE) per l'attuazione indiretta (artt. 14, 88 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_PEREQUAZIONE",
+      "articolo": "NTA II Fase PUG Taranto artt. 15-17 (perequazione, compensazione e misure premiali, registro quantita edificatorie)",
+      "descrizione": "Per gli interventi che utilizzano diritti/quantita edificatorie: applicazione della perequazione urbanistica (art. 15), della compensazione e delle misure premiali (art. 16) e iscrizione al registro delle quantita edificatorie (art. 17).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "perequazione_compensazione",
+      "adempimento": "perequazione_e_registro_quantita_edificatorie",
+      "esito_violazione": "Utilizzo di quantita edificatorie senza applicazione della perequazione/compensazione o senza iscrizione al registro delle quantita edificatorie (artt. 15-17)",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 15 (perequazione), art. 16 (compensazione/premialita), art. 17 (registro quantita edificatorie)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "perequazione, compensazione e registro quantita edificatorie (artt. 15-17 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_STANDARD_DOTAZIONI",
+      "articolo": "NTA II Fase PUG Taranto art. 18 (soddisfacimento dotazioni pubbliche) e artt. 42-49 (dotazioni urbane e territoriali)",
+      "descrizione": "Reperimento o monetizzazione delle dotazioni pubbliche e degli standard urbanistici secondo l'art. 18 (soddisfacimento dotazioni pubbliche) e gli artt. 42-49 (dotazioni urbane e territoriali), in funzione delle funzioni insediate.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA II Fase PUG Taranto art. 18 (dotazioni pubbliche), artt. 42-49 (dotazioni urbane e territoriali)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "standard e dotazioni urbane/territoriali (art. 18, artt. 42-49 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_PARCHEGGI_ART11",
+      "articolo": "NTA II Fase PUG Taranto art. 11 (parcheggi; DI 1444/68)",
+      "descrizione": "Verifica delle dotazioni di parcheggio ai sensi dell'art. 11: parcheggi pubblici pari a 2,5 mq per abitante (DI 1444/68) e parcheggi privati pari a 1 mq ogni 10 mc di costruzione. La quota va reperita o, ove ammesso, monetizzata secondo le soglie dell'art. 19.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA II Fase PUG Taranto art. 11 (parcheggi pubblici 2,5 mq/abitante; privati 1 mq ogni 10 mc; DI 1444/68)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pubblici 2,5 mq/abitante e privati 1 mq ogni 10 mc (art. 11 NTA Taranto; DI 1444/68)"
+      }
+    },
+    {
+      "codice": "TA_PAESAGGISTICA_PPTR",
+      "articolo": "NTA II Fase PUG Taranto art. 35 (invarianti paesaggistiche); D.Lgs 42/2004 art. 146; PPTR Puglia",
+      "descrizione": "Per immobili/aree con vincolo o invariante paesaggistica (art. 35): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo, in coerenza con il Piano Paesaggistico Territoriale Regionale (PPTR) della Puglia.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA II Fase PUG Taranto art. 35 (invarianti paesaggistiche); D.Lgs 42/2004 artt. 146 e 167; PPTR Puglia; DPR 31/2017",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 in coerenza col PPTR Puglia (art. 35 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_COMMISSIONE_PAESAGGIO",
+      "articolo": "NTA II Fase PUG Taranto art. 35; LR Puglia 20/2001; Commissione Locale per il Paesaggio",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica (art. 35), ove previsto dalla disciplina comunale e regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 35; LR Puglia 20/2001; Commissione Locale per il Paesaggio del Comune di Taranto",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica (art. 35 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_VINCOLI_STORICO_CULTURALI",
+      "articolo": "NTA II Fase PUG Taranto artt. 36-37 (invarianti storico-culturali e storico-culturali urbane)",
+      "descrizione": "Verifica dei vincoli e delle invarianti storico-culturali (art. 36) e storico-culturali urbane (art. 37); per i beni tutelati ai sensi del D.Lgs 42/2004 Parte II e richiesta l'autorizzazione della Soprintendenza.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 36 (invarianti storico-culturali), art. 37 (storico-culturali urbane); D.Lgs 42/2004 Parte II",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianti storico-culturali e urbane; autorizzazione Soprintendenza per beni tutelati (artt. 36-37 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_SISMICA_DEPOSITO",
+      "articolo": "NTA II Fase PUG Taranto art. 29 (vulnerabilita sismica); NTC 2018; Taranto zona sismica 3",
+      "descrizione": "Per le opere strutturali: verifica della vulnerabilita sismica (art. 29) e adempimenti sismici (deposito/autorizzazione agli uffici sismici regionali) secondo la classificazione sismica (Taranto zona 3) e le NTC 2018 (DM 17/01/2018); collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA II Fase PUG Taranto art. 29; NTC 2018 (DM 17/01/2018); Taranto zona sismica 3; uffici sismici regionali Puglia",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici (deposito/autorizzazione uffici sismici regionali), Taranto zona 3, NTC 2018 (art. 29 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_PAI_IDRAULICA",
+      "articolo": "NTA II Fase PUG Taranto art. 25 (pericolosita idraulica classi AP/MP/BP); PAI Autorita di Bacino Distrettuale",
+      "descrizione": "Verifica della compatibilita idraulica secondo la pericolosita idraulica (art. 25), articolata nelle classi AP (alta pericolosita), MP (media pericolosita) e BP (bassa pericolosita), e rispetto delle norme del PAI dell'Autorita di Bacino Distrettuale dell'Appennino Meridionale; studio di compatibilita idraulica in funzione della classe.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 25 (pericolosita idraulica AP/MP/BP); PAI Autorita di Bacino Distrettuale",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilita idraulica per classi AP/MP/BP e conformita al PAI (art. 25 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_PERICOLOSITA_GEOMORFOLOGICA",
+      "articolo": "NTA II Fase PUG Taranto art. 27 (pericolosita geomorfologica); PAI Autorita di Bacino Distrettuale",
+      "descrizione": "Verifica della compatibilita geomorfologica secondo la pericolosita geomorfologica (art. 27) e rispetto delle norme del PAI dell'Autorita di Bacino Distrettuale; relazione geologica/geomorfologica in funzione della classe di pericolosita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_geomorfologica",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 27 (pericolosita geomorfologica); PAI Autorita di Bacino Distrettuale",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilita geomorfologica e conformita al PAI (art. 27 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_RETICOLO_IDROGRAFICO_75M",
+      "articolo": "NTA II Fase PUG Taranto art. 26 (reticolo idrografico; fascia di pertinenza non inferiore a 75 m dall'alveo)",
+      "descrizione": "Rispetto della fascia di pertinenza/buffer del reticolo idrografico (art. 26): la distanza dall'alveo non deve essere inferiore a 75 m. Il parametro di progetto (distanza dall'alveo, in metri) deve risultare maggiore o uguale a 75 m.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "distanza_reticolo_idrografico_m",
+      "operatore": ">=",
+      "limite": 75,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 26 (fascia di pertinenza reticolo idrografico non inferiore a 75 m dall'alveo)",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanza dall'alveo del reticolo idrografico >= 75 m (art. 26 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_RISCHIO_INCIDENTE_RILEVANTE",
+      "articolo": "NTA II Fase PUG Taranto art. 28 (aree a rischio di incidente rilevante)",
+      "descrizione": "Per gli interventi in prossimita di stabilimenti a rischio di incidente rilevante (RIR) — rilevante per l'area industriale di Taranto/ILVA (art. 28): verifica di compatibilita territoriale e rispetto dell'Elaborato Tecnico RIR. Adempimento condizionato alla presenza di stabilimenti RIR nell'area di danno.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "ambito_rischio_incidente_rilevante",
+      "adempimento": "verifica_compatibilita_territoriale_rir",
+      "esito_violazione": "Intervento in area di danno RIR (area industriale/ILVA) privo di verifica di compatibilita territoriale (art. 28)",
+      "gravita": "ALTA",
+      "citazione": "NTA II Fase PUG Taranto art. 28 (aree a rischio di incidente rilevante; area industriale/ILVA); Elaborato Tecnico RIR",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di compatibilita territoriale RIR per l'area industriale/ILVA (art. 28 NTA Taranto)"
+      }
+    },
+    {
+      "codice": "TA_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Puglia",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti energetiche rinnovabili (FER) per nuovi edifici e ristrutturazioni rilevanti, ai sensi del D.Lgs 192/2005 e del D.Lgs 199/2021.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Puglia",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e obbligo FER per nuovi edifici e ristrutturazioni rilevanti (D.Lgs 192/2005 e 199/2021)"
+      }
+    },
+    {
+      "codice": "TA_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita (L. 13/1989 e DM 236/1989); adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (L. 13/1989; DM 236/1989)"
+      }
+    },
+    {
+      "codice": "TA_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli di prevenzione incendi: progetto antincendio e SCIA antincendio ai Vigili del Fuoco (DPR 151/2011).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF priva di pratica antincendio (DPR 151/2011)",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_puglia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette (DPR 151/2011)"
+      }
+    },
+    {
+      "codice": "TA_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Taranto; Regolamento Edilizio Tipo Regione Puglia (DGR); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili maggiore o uguale a 2,70 m; superfici minime e rapporti aeroilluminanti secondo il Regolamento Edilizio e il DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Taranto; Regolamento Edilizio Tipo Regione Puglia (DGR); DM 05/07/1975",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "TA_PARERE_ATS",
+      "articolo": "Regolamento Edilizio del Comune di Taranto; T.U. LL.SS. 1265/1934; ASL Taranto",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL Taranto quando richiesti dall'intervento (Regolamento Edilizio; T.U. Leggi Sanitarie 1265/1934).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Taranto; ASL Taranto; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL Taranto per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "TA_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "NTA II Fase PUG Taranto art. 101 (oneri di urbanizzazione, regime transitorio); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione — regime transitorio ex art. 101 — e costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilita (SCA).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "NTA II Fase PUG Taranto art. 101 (oneri urbanizzazione, regime transitorio); DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Taranto",
+      "riscontro_quadro_puglia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione (art. 101 NTA) e Segnalazione Certificata di Agibilita; istanze telematiche al SUE"
+      }
+    }
+  ]
+}
