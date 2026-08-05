@@ -1,0 +1,328 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_pescara",
+    "comune": "Pescara",
+    "regione": "Abruzzo",
+    "titolo": "Controlli edilizi Pescara — pieno (Norme Tecniche di Attuazione del PRG + quadro regionale Abruzzo)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Regolatore Generale del Comune di Pescara (PRG ex Variante 'Piano delle invarianti per uno sviluppo sostenibile', D.C.C. n. 94 del 08.06.2007, e Variante per la rigenerazione urbana; Variazione ex art. 33 della L.R. Abruzzo 18/1983 — D.C.C. 70/2026), artt. 1-73. Quadro regionale Abruzzo: L.R. 18/1983 (urbanistica e strumenti attuativi), Q.R.R. e Piano Regionale Paesistico (paesaggio), classificazione sismica (Pescara zona 3) + L.R. 28/2011 e NTC 2018, PSDA/PAI dei Bacini di Rilievo Regionale Abruzzesi e del Bacino Interregionale del Fiume Sangro (D.C.R. 94/5 e 94/7 del 29.01.2008), autorizzazione paesaggistica D.Lgs 42/2004 e Soprintendenza.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRG di Pescara: definizioni e indici (artt. 5-8), standard urbanistici (art. 7), altezze/distanze/permeabilità (art. 8), interventi sull'ambiente (art. 9.bis), strumenti attuativi e comparti/PUE (artt. 15-16, 22), destinazioni d'uso (art. 27), zonizzazione ex DM 1444/68 (art. 28), Zona A centro storico A0-A3 (art. 29), Zone B con indici e altezze (artt. 31-40), Zone C espansione (artt. 41-43bis), Zone D produttive (artt. 44-48bis), Zona E agricola (art. 49), Zone F/G/H (artt. 50-61ter), zone vincolate e Soprintendenza (art. 65), prescrizioni geologiche P1/P2/P3 e PAI (art. 69). Molti indici sono sottozona-dipendenti e definiti nelle schede-norma dei comparti: il controllo indica l'articolo e il valore reale, il tecnico verifica sulla sottozona/scheda-norma specifica. M1: solo dati reali dall'estratto, ogni controllo cita un articolo reale. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Abruzzo: L.R. 18/1983 (PRG e strumenti urbanistici attuativi), Q.R.R./Piano Regionale Paesistico (P.P.R.), classificazione sismica (Pescara zona sismica 3) + L.R. 28/2011 e NTC 2018, PSDA/PAI Abruzzo (compatibilità idraulica), autorizzazione paesaggistica D.Lgs 42/2004 + Soprintendenza."
+  },
+  "controlli": [
+    {
+      "codice": "PE_CONFORMITA_PRG",
+      "articolo": "PRG Pescara artt. 1-4 (contenuti e obiettivi, elaborati, applicazione, trasformazioni); L. 1150/1942; L.R. Abruzzo 18/1983",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale del Comune di Pescara. L'art. 1 definisce la disciplina urbanistica ai sensi della L. 1150/42 e della L.R. Abruzzo 18/83, con validità a tempo indeterminato; l'art. 3 stabilisce la prevalenza delle NTA sugli elaborati grafici e, in caso di contrasto NTA/Regolamento Edilizio, il riparto di competenza ex artt. 16 e 17 della L.R. 18/1983 e art. 4 del TU edilizia; l'art. 4 subordina ogni trasformazione al titolo abilitativo e all'esistenza delle opere di urbanizzazione primaria (art. 24).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Pescara artt. 1-4; L.R. Abruzzo 18/1983 (artt. 16-17)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PRG di Pescara presupposto di ogni titolo (artt. 1-4 NTA; L.R. Abruzzo 18/1983)"
+      }
+    },
+    {
+      "codice": "PE_DESTINAZIONE_USO",
+      "articolo": "PRG Pescara art. 27 (destinazioni d'uso); DPR 380/2001 art. 23-ter; L.R. Abruzzo 23/2018 (commercio)",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le categorie funzionali dell'art. 27: a) Residenziale (compresa edilizia residenziale sociale), b) Turistico-ricettiva (L.R. 45/82 e L.R. 75/1995), c) Produttiva-direzionale (c1 impianti artigianali/industriali, c2 botteghe non moleste, c3 uffici e studi professionali), d) Commerciale, e) Rurale, f) Servizi pubblici. Il mutamento tra categorie è urbanisticamente rilevante e assoggettato a permesso di costruire negli immobili delle zone omogenee A (art. 27 c.6). Per il commercio si applica la L.R. Abruzzo 23/2018 (medie e grandi strutture di vendita).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 27 (categorie a-f; mutamento in zona A = PdC); DPR 380/2001 art. 23-ter; L.R. Abruzzo 23/2018",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso per categoria funzionale a-f e mutamenti rilevanti (art. 27 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Pescara artt. 15-16, 22 (strumenti attuativi, intervento diretto, comparti/PUE); L.R. Abruzzo 18/1983; DPR 380/2001 art. 28-bis",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico attuativo (art. 15, L.U.R. 18/83) o intervento edilizio diretto tramite PdC/SCIA (art. 16). Negli ambiti individuati come comparti l'attuazione avviene mediante Progetti Urbanistici Esecutivi (P.U.E.) e/o Permessi di costruire convenzionati ex art. 28-bis DPR 380/2001, nel rispetto dei parametri e delle destinazioni delle schede-norma (art. 22); in attesa dello strumento attuativo sono ammessi solo gli interventi di cui all'art. 3 c.1 lett. a), b), c) e d) DPR 380/2001.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pue_o_permesso_di_costruire_convenzionato",
+      "esito_violazione": "Intervento in ambito soggetto a comparto/PUE senza strumento urbanistico attuativo o permesso convenzionato approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Pescara artt. 15-16, 22 (SUA, intervento diretto, comparti/PUE, schede-norma); DPR 380/2001 art. 28-bis; L.R. Abruzzo 18/1983",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUE / permesso convenzionato secondo l'ambito e la scheda-norma (artt. 15-16, 22 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PRG Pescara art. 65 c.1 (zone vincolate — vincolo paesistico e monumentale); D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "descrizione": "Per aree e manufatti sottoposti a vincolo paesistico o di rispetto monumentale ai sensi del D.Lgs 42/2004 (art. 65 c.1 NTA): ogni intervento è soggetto al rispetto dei piani redatti ai sensi del Codice e alla preventiva autorizzazione degli organi preposti alla tutela. Autorizzazione paesaggistica (ordinaria o semplificata ex DPR 31/2017) preliminare al titolo abilitativo; le zone sottoposte dal Piano Regionale Paesistico alla verifica di compatibilità ambientale sono disciplinate dall'art. 8 delle relative Norme Tecniche Coordinate (art. 65 c.11).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "adempimento": "autorizzazione_paesaggistica_art146",
+      "esito_violazione": "Intervento in area con vincolo paesaggistico/monumentale ex D.Lgs 42/2004 senza autorizzazione preventiva",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Pescara art. 65 c.1 e c.11; D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (art. 65 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_SOPRINTENDENZA_PAESAGGIO",
+      "articolo": "PRG Pescara art. 65 c.2 (vincolo archeologico — Soprintendenza); D.Lgs 42/2004; Commissione Locale per il Paesaggio",
+      "descrizione": "Parere degli organi di tutela per gli interventi con incidenza paesaggistica e archeologica: nelle aree con vincolo archeologico (tav. B4a) ogni intervento con opere di scavo, a qualsiasi profondità, è sottoposto all'esame preventivo della Soprintendenza Archeologica, che può chiedere saggi archeologici preventivi (con oneri a carico del richiedente) e imporre vincoli di inedificabilità ex D.Lgs 42/2004 (art. 65 c.2). Parere della Commissione Locale per il Paesaggio per gli interventi in aree di rilevanza paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 65 c.2 (Soprintendenza Archeologica, saggi preventivi); D.Lgs 42/2004; Commissione Locale per il Paesaggio del Comune di Pescara",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "esame preventivo Soprintendenza e parere Commissione Paesaggio per interventi con incidenza paesaggistica/archeologica (art. 65 c.2 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_SISMICA_ZONA3",
+      "articolo": "PRG Pescara art. 69 c.1 e art. 2 (MZS1); L.R. Abruzzo 28/2011; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica e adempimenti antisismici. Pescara è in zona sismica 3; il PRG richiama la Micro-zonazione Sismica di Livello 1 del territorio comunale (MZS1, art. 2, elab. B10) e disciplina gli interventi minori non soggetti a deposito o autorizzazione sismica ai sensi della L.R. Abruzzo 28/2011 e della Tabella A e B delle Procedure operative (art. 69 c.1 lett. c). Gli adempimenti antisismici e il collaudo statico seguono la L.R. 28/2011 e le NTC 2018.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Pescara art. 69 c.1 lett. c e art. 2 (MZS1); L.R. Abruzzo 28/2011; NTC 2018 (DM 17/01/2018)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "deposito/autorizzazione sismica e collaudo statico — Pescara zona sismica 3 (art. 69 NTA Pescara; L.R. 28/2011; NTC 2018)"
+      }
+    },
+    {
+      "codice": "PE_COMPATIBILITA_IDRAULICA_PAI",
+      "articolo": "PRG Pescara art. 69 c.2 e art. 70 c.4 (PSDA/PAI, aree a rischio idraulico P3/P4)",
+      "descrizione": "Nelle zone vincolate dal Piano Stralcio Difesa Alluvioni (PSDA) e dal Piano Stralcio di Bacino per l'Assetto Idrogeologico dei Bacini di Rilievo Regionale Abruzzesi e del Bacino Interregionale del Fiume Sangro (PAI) si applicano le relative norme tecniche approvate con D.C.R. n. 94/5 e n. 94/7 del 29.01.2008 (art. 69 c.2). Nelle sottozone ricadenti in aree a rischio idraulico elevato e molto elevato (P3 e P4) del vigente PSDA, gli interventi di nuova edificazione e di ristrutturazione con demolizione e ricostruzione restano disciplinati dalle disposizioni del Titolo III delle NTA (art. 70 c.4): richiesta verifica/studio di compatibilità idraulica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "studio_di_compatibilita_idraulica",
+      "esito_violazione": "Intervento in area a rischio idraulico P3/P4 del PSDA/PAI senza verifica di compatibilità idraulica",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 69 c.2 e art. 70 c.4 (PSDA/PAI Bacini Abruzzesi e Fiume Sangro; D.C.R. 94/5 e 94/7 del 29.01.2008)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di compatibilità idraulica in aree PSDA/PAI e rischio P3/P4 (artt. 69 c.2, 70 c.4 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_FATTIBILITA_GEOLOGICA",
+      "articolo": "PRG Pescara art. 69 c.1 (Carta della Pericolosità Geologica — classi P1/P2/P3); artt. 61-bis, 61-ter (G2, H1 in P3)",
+      "descrizione": "Verifica della classe di pericolosità geomorfologica e idraulica secondo la Carta della Pericolosità Geologica Comunale (Tav. D all.4, art. 69 c.1): P1 pericolosità nulla o limitata, P2 pericolosità media, P3 pericolosità alta. La classe P3 comprende le aree non idonee a supportare ulteriori carichi antropici edificatori, per le quali si prevede l'inedificabilità (ammessi solo consolidamento, interventi lett. a), b), c) e d) con conservazione di sagoma, e interventi minori non soggetti a sismica). Le sottozone G2 (art. 61-bis) e H1 (art. 61-ter) corrispondono alle zone P3. Relazione geologica e geotecnica secondo la classe di pericolosità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 69 c.1 (classi P1/P2/P3, P3 inedificabile); artt. 61-bis, 61-ter (G2/H1 = P3)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "classe di pericolosità geologica P1/P2/P3 e relazione geologica (art. 69 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "PRG Pescara art. 8 (extra spessori D.lgs 102/2014) e art. 39 (UNI/PdR 13:2015, L.R. Abruzzo 49/2012); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. Il PRG esclude dal computo della SUL e dei volumi gli extra spessori per l'efficienza energetica di cui all'art. 14 commi 6 e 7 del D.lgs 102/2014 (art. 8 lett. a, e ed extra spessori antisismici L.R. 28/2011); nella sottozona B3 la riduzione della distanza dai confini a 5,00 m è ammessa a condizione del raggiungimento della classe energetica più elevata (art. 33 c.4); nei P.R.P.E. della sottozona B9 gli incrementi volumetrici premiali sono condizionati al superamento del punteggio standard UNI/PdR 13:2015 (Itaca, sostenibilità ambientale) e alla L.R. Abruzzo 49/2012 (art. 39 c.4).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 8 (D.lgs 102/2014), art. 33 c.4 (classe energetica), art. 39 c.4 (UNI/PdR 13:2015; L.R. Abruzzo 49/2012); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici, extra spessori D.lgs 102/2014 e premialità sostenibilità (artt. 8, 33, 39 NTA Pescara) + obbligo FER"
+      }
+    },
+    {
+      "codice": "PE_BARRIERE_ARCHITETTONICHE",
+      "articolo": "PRG Pescara art. 8 lett. g (vani ascensore esterni per superamento barriere); L. 13/1989; DM 236/1989; DPR 380/2001",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico. Il PRG (art. 8 lett. g) prevede che la realizzazione di vani ascensore esterni in materiale trasparente e di dimensioni strettamente necessarie per i diversamente abili, al servizio di fabbricati preesistenti, non sia computata ai fini delle distanze dai confini di proprietà o di zona e dai fabbricati.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 8 lett. g (ascensori esterni per barriere); L. 13/1989; DM 236/1989",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 8 lett. g NTA Pescara; L. 13/1989)"
+      }
+    },
+    {
+      "codice": "PE_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi dei Vigili del Fuoco: progetto antincendio e SCIA VVF preliminari all'esercizio dell'attività.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "PE_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "PRG Pescara art. 9.bis c.6 (altezza interna 2,70 m) e art. 6 (altezza convenzionale 3,20 m); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi dei locali abitabili: altezza interna utile minima. Il PRG, nel consentire la trasformazione della copertura a falde in terrazzo nei sottotetti resi abitabili (settori 1, 2, 3, 6 e 7), impone la realizzazione di un'altezza interna di m 2,70 (art. 9.bis c.6); l'art. 6 assume un'altezza interna convenzionale di m 3,20 per la residenza. Verifica altezza utile abitabile >= 2,70 m e rapporti aeroilluminanti (DM 05/07/1975).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 9.bis c.6 (altezza interna 2,70 m); art. 6 (3,20 m conv.); DM 05/07/1975",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 9.bis c.6 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_STANDARD_DOTAZIONI",
+      "articolo": "PRG Pescara art. 7 (standard urbanistici); art. 6 (80 mc/abitante); DM 1444/1968",
+      "descrizione": "Reperimento/cessione degli standard urbanistici reali (art. 7): per le destinazioni commerciali e direzionali spazi di uso pubblico in ragione di non meno di 0,80 mq/mq di superficie lorda di pavimento, di cui almeno 0,40 mq per parcheggi; per le zone D spazi pubblici (verde, parcheggi) in ragione di non meno del 10% dell'intera superficie; nelle zone A e B la cessione può essere monetizzata fermo restando il 50% della dotazione. Abitante insediabile: 80 mc di costruzione residenziale (25 mq SLP) per abitante (art. 6). Standard dimensionati sui minimi degli artt. 3-6 DM 1444/1968.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 7 (comm./dir. 0,80 mq/mq di cui 0,40 parcheggi; zone D min 10%), art. 6 (80 mc/ab); DM 1444/1968",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici: comm./dir. 0,80 mq/mq (0,40 parcheggi), zone D 10% (art. 7 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_STANDARD_PARCHEGGI",
+      "articolo": "PRG Pescara art. 7 c.3 e artt. 46-48 (parcheggi pertinenziali produttivi 1,00 mq/2,00 mq); L. 122/1989",
+      "descrizione": "Dotazione minima di parcheggi. Per commercio e direzionale almeno 0,40 mq/mq di SLP a parcheggi (art. 7 c.3); nelle sottozone produttive D2, D3, F3, F5 i parcheggi pertinenziali sono pari a 1,00 mq ogni 2,00 mq (artt. 46 lett. e, 47 lett. b, 52 lett. b, 54 lett. b), mentre nella D4 sono pari a 80 mq ogni 100 mq di superficie utile (art. 48 lett. b). Parcheggi pertinenziali privati ex L. 122/1989. Assicurati in sede di intervento diretto per nuove costruzioni e cambi d'uso a fini commerciali (art. 7 c.6).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 7 c.3 (0,40 mq/mq comm./dir.), artt. 46-48 (1,00 mq/2,00 mq; D4 80/100); L. 122/1989",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi min 0,40 mq/mq comm./dir. e pertinenziali produttivi 1,00/2,00 mq (artt. 7, 46-48 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_CONTRIBUTO_AGIBILITA",
+      "articolo": "PRG Pescara art. 4 (contributo di costruzione); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione commisurato all'incidenza degli oneri di urbanizzazione e al costo di costruzione, salvo i casi di gratuità previsti dalla legge (art. 4 c.1); ogni trasformazione è subordinata all'esistenza o all'impegno di realizzazione delle opere di urbanizzazione primaria (art. 4 c.2, art. 24). A fine lavori Segnalazione Certificata di Agibilità; presentazione telematica delle istanze allo Sportello Unico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 4 (contributo + urbanizzazione primaria); DPR 380/2001 artt. 16-19 e 24; SUE Pescara",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità (art. 4 NTA Pescara; DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "PE_PARERE_ASL",
+      "articolo": "PRG Pescara art. 44 c.4 (insediabilità nocivi, ASL) e art. 65 c.3 (rispetto cimiteriale); T.U. LL.SS. 1265/1934 artt. 216 e 338",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL. Gli insediamenti produttivi considerati nocivi (inclusi negli elenchi dell'art. 216 del R.D. 1265/1934) sono ammessi solo con l'osservanza delle disposizioni impartite dal competente servizio della A.S.L., e quelli di prima classe vanno collocati lontano dagli abitati (art. 44 c.4); le aree di rispetto cimiteriale sono soggette all'art. 338 del T.U. Leggi Sanitarie 1265/1934 e all'art. 57 DPR 285/1990 (art. 65 c.3).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 44 c.4 (art. 216 R.D. 1265/1934, ASL) e art. 65 c.3 (art. 338 T.U. LL.SS.)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL per insediamenti nocivi e vincoli sanitari (artt. 44 c.4, 65 c.3 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_CENTRO_STORICO_ZONA_A",
+      "articolo": "PRG Pescara art. 29 (Zona A: complessi ed edifici storici — sottozone A0, A1, A2, A3)",
+      "descrizione": "Per gli immobili in Zona A (centro storico, art. 29): A0 parte antica della città soggetta a piano di recupero di iniziativa pubblica (P.R.P.E.), con divieto di demolizione totale e aumento massimo del 5% della volumetria esistente (art. 29 c.5); A1 solo manutenzione ordinaria/straordinaria, restauro conservativo, risanamento igienico-edilizio e cambio d'uso senza alterazione esterna (art. 29 c.9); A2 ammessa anche la ristrutturazione parziale e il recupero abitativo dei sottotetti (art. 29 c.10); A3 interventi lett. a)-d) senza modifica della sagoma, ristrutturazione urbanistica previa approvazione di strumento attuativo, con eventuale sostituzione edilizia a parità di altezza e distanza preesistenti (art. 29 c.12-13). In Zona A il mutamento d'uso tra categorie è soggetto a permesso di costruire (art. 27 c.6).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 29 (A0 aumento max 5% vol.; A1/A2/A3 restauro-risanamento-ristrutturazione, sostituzione a parità di altezza/distanza)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "regime Zona A centro storico A0-A3 (art. 29 NTA Pescara): A0 +5% vol., tutela tipologica e sagoma"
+      }
+    },
+    {
+      "codice": "PE_ZONE_INDICI",
+      "articolo": "PRG Pescara artt. 32-33 (B2/B3 If 2,00 mc/mq), 35/38/43 (indice 1 mc/mq), 46-48 (D UT/Uf 0,40 mq/mq), 49 (E1 0,02; E2 0,01)",
+      "descrizione": "Verifica degli indici edificatori reali per la sottozona: zone B di conservazione/completamento B2 e B3 indice fondiario If = 2,00 mc/mq nei lotti inedificati (artt. 32 c.2, 33 c.4); B5 indice territoriale 1 mc/mq (art. 35), B8 If = 1 mc/mq (art. 38), B7 UT = superfici esistenti + 0,70 mq/mq (art. 37), B10 Ut = 0,50 mq/mq (art. 40); zona C di espansione C2 If = 1,00 mc/mq (art. 43); zone D produttive D2 UT = 0,40 mq/mq con copertura max 1/3 (art. 46), D3 Uf = 0,40 mq/mq (art. 47), D4 Uf = 0,40 mq/mq (art. 48); zona agricola E1 cubatura max 0,02 mc/mq, E2 If = 0,01 mc/mq (art. 49). Indici dei comparti definiti nelle schede-norma (art. 22).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 32/33 (B2/B3 If 2,00 mc/mq), art. 43 (C2 If 1,00 mc/mq), artt. 46-48 (D 0,40 mq/mq), art. 49 (E1 0,02 mc/mq)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/It/Uf per sottozona: B 2,00 mc/mq, C 1,00 mc/mq, D 0,40 mq/mq, E 0,02/0,01 mc/mq (artt. 32-49 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_ALTEZZE_ZONE",
+      "articolo": "PRG Pescara art. 8 lett. d (H max 25,00 m di default), art. 33 (15,30 m; 9,30 m in D.Lgs 42/2004), artt. 35/38/43 (9,30 m), artt. 46-49 (12/15/10/9 m)",
+      "descrizione": "Verifica dell'altezza massima reale per la sottozona (art. 8 lett. d: ove non fissato limite, H max 25,00 m). Nelle zone B3 l'altezza è 25,00 m nei settori urbani 1, 2, 5, 6, 8, 9; 15,30 m nei settori 3, 4, 7, 10; e 9,30 m negli ambiti soggetti al D.Lgs 42/2004 dei settori 4, 5, 7, 9, 10 (art. 33 c.4). Altezza max 9,30 m nelle sottozone B5 (art. 35), B8 (art. 38) e C2 (art. 43). Nelle zone D: 12,00 m in D2 (art. 46), 15,00 m in D3 (art. 47), 10,00 m in D4 (art. 48). In zona agricola E1 max 9,00 m, E2 max 3,50 m (art. 49).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 8 lett. d (25,00 m default), art. 33 (25/15,30/9,30 m per settore), artt. 35/38/43 (9,30 m), artt. 46-49 (12/15/10/9 m)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per sottozona da 3,50 m a 25,00 m (artt. 8, 33-49 NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_FASCIA_LITORANEA_ALTEZZA",
+      "articolo": "PRG Pescara art. 8 lett. d (fascia litoranea: H max 12,30 m entro 50 m dal ciglio stradale lato monte)",
+      "descrizione": "In tutta la fascia litoranea, per una profondità di 50 m misurati a partire dal ciglio stradale lato monte, l'altezza degli edifici non può superare 12,30 m, fatti salvi limiti inferiori previsti dal PRG (art. 8 lett. d). La disposizione ha carattere essenziale e prevale su ogni altra difforme; per gli edifici esistenti che superano tale limite, in caso di interventi, non può essere superata l'altezza esistente. Limite analogo di 12,30 m per gli edifici della sottozona G1 (art. 61 c.2).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "operatore": "<=",
+      "limite": 12.3,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 8 lett. d (fascia litoranea 50 m: H max 12,30 m); art. 61 c.2 (G1: 12,30 m)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza max 12,30 m nella fascia litoranea (50 m dal ciglio stradale lato monte) — art. 8 lett. d NTA Pescara"
+      }
+    },
+    {
+      "codice": "PE_DISTANZE_MINIME",
+      "articolo": "PRG Pescara art. 8 lett. f e g (distanze tra fabbricati e dai confini); DM 1444/1968 art. 9",
+      "descrizione": "Verifica delle distanze minime reali (art. 8). Distanza tra fabbricati (Df): si applicano le distanze dell'art. 9 del DM 1444/1968; per nuova costruzione e sopraelevazione è prescritta in tutte le zone, escluse le zone A, una distanza minima assoluta di 10,00 m tra pareti finestrate (o parti di esse) e pareti di edifici antistanti; nelle zone di espansione distanza minima pari all'altezza del fabbricato più alto (art. 8 lett. f). Distanza dai confini (Dc): minimo 5,00 m dal limite di zona/sottozona; per nuova costruzione, ampliamento e sopraelevazione pari a metà dell'altezza e comunque non inferiore a 5,00 m; parti interrate minimo 1,50 m dal confine (art. 8 lett. g).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 8 lett. f (Df min 10,00 m tra pareti finestrate; DM 1444/68 art. 9) e lett. g (Dc metà altezza, min 5,00 m; interrati 1,50 m)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: 10,00 m tra pareti finestrate, confini metà altezza min 5,00 m (art. 8 NTA Pescara; DM 1444/68)"
+      }
+    },
+    {
+      "codice": "PE_PERMEABILITA_VERDE",
+      "articolo": "PRG Pescara art. 8 lett. c/h/i/j (copertura, permeabilità, densità arborea), artt. 32-33 (perm. 40% / cop. 50%), artt. 38/43 (perm. 50% / cop. 30%), art. 9.bis (alberi)",
+      "descrizione": "Verifica del rapporto di copertura, della permeabilità e della densità arborea reali. Il rapporto massimo di copertura (Q) e l'indice di permeabilità (Ip) sono definiti dall'art. 8 lett. c, h, i. Nelle sottozone B2 e B3 la nuova edificazione deve rispettare indice minimo di permeabilità 40%, rapporto massimo di copertura 50% e densità arborea di un albero ogni 100 mq di Sf (artt. 32 c.2, 33 c.4); nelle sottozone B8 e C2 permeabilità minima 50%, copertura massima 30% e un albero ogni 100 mq (artt. 38, 43); in E2 indice di permeabilità 95% (art. 49). L'art. 9.bis prescrive la conservazione degli alberi di alto fusto (diametro > 0,20 m) con reimpianto in caso di abbattimento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Pescara art. 8 (Q, Ip, A), artt. 32-33 (perm. 40% / cop. 50%), artt. 38/43 (perm. 50% / cop. 30%), art. 9.bis (alberi alto fusto)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "permeabilità min 40-50%, copertura max 30-50%, densità arborea 1 albero/100 mq Sf (artt. 8, 32-43, 9.bis NTA Pescara)"
+      }
+    },
+    {
+      "codice": "PE_VINCOLI_TUTELE",
+      "articolo": "PRG Pescara art. 28 c.3 (vincoli sovrapposti), art. 65 (zone vincolate), art. 61-ter (Zona H tutela ambientale e paesistica)",
+      "descrizione": "Verifica dei vincoli di rispetto sovrapposti alla zonizzazione (art. 28 c.3: archeologico, paesistico, monumentale, cimiteriale, rispetto stradale, elettrodotto, usi civici, aeronautico, ferroviario, demanio marittimo) e delle relative discipline dell'art. 65: rispetto stradale (art. 28 DPR 495/1992), fascia di 30 m dal demanio marittimo con autorizzazione della Capitaneria di Porto (c.8), fascia di 30 m dalle linee ferroviarie ex DPR 753/1980 (c.9), cono di volo aeroportuale e Piano di Rischio Aeroportuale (c.7, c.12), usi civici (c.6). La Zona H (art. 61-ter, sottozone H1/H2) tutela le aree a rilevanza ambientale, a pericolosità geologica alta e soggette al piano paesistico regionale, con inedificabilità per nuove costruzioni.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRG Pescara art. 28 c.3 (vincoli), art. 65 (rispetto stradale/demaniale 30 m/ferroviario 30 m/aeroportuale/usi civici), art. 61-ter (Zona H)",
+      "riscontro_quadro_abruzzo": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli di rispetto (stradale, demaniale 30 m, ferroviario 30 m, aeroportuale, usi civici) e Zona H di tutela (artt. 28, 65, 61-ter NTA Pescara)"
+      }
+    }
+  ]
+}

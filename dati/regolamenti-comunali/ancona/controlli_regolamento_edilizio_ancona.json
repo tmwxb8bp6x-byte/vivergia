@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_ancona",
+    "comune": "Ancona",
+    "regione": "Marche",
+    "titolo": "Controlli edilizi Ancona — pieno (Norme Tecniche di Attuazione del PRG + quadro regionale Marche)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Regolatore Generale del Comune di Ancona (Delibera di approvazione G.R. Marche n. 5841 del 28.12.1993, pubblicata sul BUR Marche n. 7 del 03.02.1994; aggiornamento maggio 2025), artt. 1-98. In particolare: usi del territorio artt. 5-7; parametri urbanistici/edilizi/agricoli artt. 8-10; modalità di intervento artt. 11-13 Ter; strumenti di attuazione artt. 14-17; parcheggi e verde artt. 20-21; zone, servizi e standard artt. 22-31; ZT residenziali e centro storico artt. 32-60; ZT produttive e frazioni artt. 61-68; Aree Progetto artt. 69-71; tutela paesistico-ambientale (ZTAE, PPAR) e Parco del Conero artt. 72-84; norme geo-sismiche artt. 85-94. Quadro regionale Marche: PRG ex LR Marche 34/1992 (governo del territorio, oggi LR 19/2023 e PUG); PPAR delle Marche; invarianza idraulica LR 22/2011; edilizia ecosostenibile LR 14/2008 e Protocollo ITACA (DGR 760/2009).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRG di Ancona: usi e destinazioni (artt. 5-7); parametri urbanistici, edilizi e agricoli con indici Uf/Ut, distanze e altezze (artt. 8-10); attuazione e strumenti preventivi (artt. 14-17); permeabilità, verde, parcheggi e standard (artt. 20-21, 28); centro storico e ZT (artt. 32-60); tutela paesistico-ambientale e PPAR (artt. 72-84); norme geologiche, invarianza idraulica e sismica (artt. 85-94), integrati con il quadro regionale marchigiano. M1: solo dati reali dal testo estratto; ogni controllo cita l'articolo reale. Alcuni indici e altezze sono zona-dipendenti (schede ZT artt. 39-68 e Aree Progetto artt. 70-71): il controllo indica l'articolo e l'intervallo reale dei valori (Uf 0,45-1,30 mq/mq; Ut 2.260-7.000 mq/ha; H fino a 19,00 ml), e il tecnico verifica sulla ZT specifica. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Marche: PRG ex LR 34/1992 (governo del territorio, oggi LR 19/2023 e PUG); PPAR - Piano Paesistico Ambientale Regionale delle Marche; classificazione sismica (Ancona zona sismica 2) + NTC 2018 (DM 17/01/2018); PAI Marche e invarianza idraulica LR 22/2011; autorizzazione paesaggistica D.Lgs 42/2004 e Soprintendenza Marche; edilizia ecosostenibile LR 14/2008 e Protocollo ITACA (DGR 760/2009)."
+  },
+  "controlli": [
+    {
+      "codice": "AN_CONFORMITA_PRG",
+      "articolo": "PRG Ancona artt. 1-4 (elementi costitutivi, contenuti, validità, lettura delle norme); LR Marche 34/1992; LR Marche 19/2023",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale del Comune di Ancona (approvato con Delibera G.R. Marche n. 5841 del 28.12.1993, aggiornamento maggio 2025). Gli artt. 1-4 delle NTA definiscono gli elementi costitutivi del PRG, i contenuti e il campo di applicazione (intero territorio comunale, ex L. 1150/42 e indicazioni regionali), la validità ed efficacia e la lettura delle norme e simbologie grafiche. Nelle Marche lo strumento urbanistico generale è il PRG (ex LR 34/1992), verso cui il PRG vigente conserva validità nelle more del PUG di cui all'art. 14 della LR 19/2023.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Ancona artt. 1-4 NTA; LR Marche 34/1992; LR Marche 19/2023 (PUG art. 14)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PRG di Ancona presupposto di ogni titolo (artt. 1-4 NTA; LR Marche 34/1992; transizione al PUG LR 19/2023)"
+      }
+    },
+    {
+      "codice": "AN_DESTINAZIONE_USO",
+      "articolo": "PRG Ancona artt. 5-7 (usi del territorio); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le classi degli usi del territorio (art. 6): U1 Residenziale (U1/1 abitazioni), U2 Primario/agricolo (U2/1 abitazioni agricole, U2/3 allevamenti), U3 Secondario/produttivo (U3/1 artigianato e industria, U3/3 porto), U4 Servizi (commercio U4/1 esercizi di vicinato fino a 250 mq, U4/2 medie strutture 251-2500 mq, U4/2bis grandi strutture oltre 2500 mq; direzionale, attrezzature), U5 Alberghiero. Il cambio di destinazione d'uso, anche senza opere e anche entro la stessa classe, è soggetto ad idoneo atto abilitativo (artt. 5-6); usi assimilabili per analogia U6/1 (art. 7).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 6 (classi d'uso U1-U5), art. 5 (criteri e cambio d'uso), art. 7 (usi assimilabili U6/1); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per classe U1-U5 e disciplina del cambio d'uso (artt. 5-7 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Ancona artt. 14-17 (attuazione: PPA, intervento urbanistico preventivo, intervento edilizio diretto)",
+      "descrizione": "Per gli interventi che lo richiedono: intervento urbanistico preventivo obbligatorio nelle zone indicate dalle tavole, dalle norme o dal PPA (art. 16: Piani Particolareggiati di Esecuzione PPE, Piani per l'Edilizia Economica e Popolare PEEP, Piani per gli Insediamenti Produttivi PIP, Piani di Recupero PdR, Piani di Lottizzazione Convenzionata PLC); negli altri casi intervento edilizio diretto (art. 17). L'attuazione del PRG è coordinata dai Programmi Pluriennali di Attuazione (PPA, periodo 3-5 anni, art. 15). Il Registro delle cessioni dei diritti edificatori è istituito ex art. 20 c. 8 LR 19/2023 (art. 17 bis).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_urbanistico_preventivo_o_intervento_diretto",
+      "esito_violazione": "Intervento in zona soggetta a intervento urbanistico preventivo senza piano attuativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Ancona art. 16 (PPE, PEEP, PIP, PdR, PLC), art. 17 (intervento diretto), art. 15 (PPA); LR Marche 19/2023",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano urbanistico preventivo / intervento edilizio diretto secondo la zona (artt. 14-17 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_INDICI_PARAMETRI",
+      "articolo": "PRG Ancona artt. 8-9 (parametri urbanistici ed edilizi); art. 32 e schede ZT artt. 39-68; Aree Progetto artt. 69-71",
+      "descrizione": "Verifica degli indici e parametri reali per la zona: parametri urbanistici (art. 8) Indice di Utilizzazione territoriale Ut (mq/ha), Indice di Utilizzazione fondiaria Uf (mq/mq), superficie permeabile Sp, indice di permeabilità Ip, densità arborea A e arbustiva Ar; parametri edilizi (art. 9) superficie utile Su, volume V, superficie coperta Sc, rapporto massimo di copertura Q. Indici fondiari reali delle ZT residenziali compresi tra Uf = 0,45 e 1,30 mq/mq (schede artt. 45-60); indici territoriali delle Aree Progetto da Ut = 2.260 a 7.000 mq/ha (artt. 70-71); nel centro storico Uf = Ufe (artt. 39-41). L'Uf prescritto per lotto libero vale anche per gli ampliamenti (art. 32).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 8 (Ut, Uf, Ip, densità A/Ar), art. 9 (Su, V, Sc, Q), art. 32 e schede ZT (Uf 0,45-1,30 mq/mq; Ut 2.260-7.000 mq/ha)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "indici Uf/Ut e parametri edilizi per zona (artt. 8-9, 32 e schede ZT NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_ALTEZZE",
+      "articolo": "PRG Ancona art. 9 punto 8 (altezza massima H MAX); art. 32; schede ZT",
+      "descrizione": "Verifica dell'altezza massima degli edifici (H MAX, art. 9 punto 8), misurata come disposto all'art. 13 lett. m) del Regolamento Edilizio Comunale. Per edifici su terreni con pendenza naturale superiore al 15% l'altezza massima può essere superata del 20% nelle parti a valle, con un massimo assoluto di ml 2,00. Le altezze massime sono stabilite al Titolo III per ciascuna ZT (es. H max 19,00 ml nelle zone moderne ad alta densità, artt. 48-50); nelle attrezzature pubbliche extraurbane H max 7,00 ml per nuova costruzione su lotto libero (art. 32); nelle ZSI di interesse generale altezze diverse fino a un massimo di ml 20 previa delibera (art. 32).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 9 p.8 (H MAX; +20% max ml 2,00 su pendenza >15%), art. 32 (max ml 20 in ZSI; 7,00 ml attrezzature extraurbane), schede ZT (fino 19,00 ml)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona con maggiorazione su pendenza >15% (max +ml 2,00) — artt. 9 e 32 NTA Ancona"
+      }
+    },
+    {
+      "codice": "AN_DISTANZE",
+      "articolo": "PRG Ancona art. 9 punto 7 (distanze dai confini, dal ciglio stradale, tra edifici)",
+      "descrizione": "Verifica delle distanze minime reali (art. 9 punto 7): dai confini di proprietà, per nuova costruzione, = 1/2 dell'altezza dell'edificio con un minimo di ml 5,00 (interventi di recupero: min ml 5,00 con pareti finestrate, min ml 3,00 senza); dal ciglio stradale ml 5,00 per strade di larghezza inferiore a ml 7,00, ml 7,50 per strade tra ml 7,00 e 15,00, ml 10,00 per strade superiori a ml 15,00; tra edifici min ml 10,00 e, per fronti uguali o superiori a ml 12,00, distanza pari all'altezza del fabbricato più alto con minimo ml 10,00. Parapetti di balconi e terrazze a min ml 1,50 dai confini.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona art. 9 p.7 (confini 1/2 H min ml 5,00; ciglio stradale ml 5,00/7,50/10,00; tra edifici min ml 10,00)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime dai confini (min ml 5,00), dal ciglio stradale (ml 5,00-10,00) e tra edifici (min ml 10,00) — art. 9 NTA Ancona"
+      }
+    },
+    {
+      "codice": "AN_CENTRO_STORICO",
+      "articolo": "PRG Ancona artt. 39-41 (ZT1 Storica del Guasco, ZT2 Storica di Capodimonte, ZT3 Storica ottocentesca); art. 34 (categorie CPI); zona omogenea A DM 1444/68",
+      "descrizione": "Per gli immobili nelle Zone a Tessuto Omogeneo storiche (di particolare valore storico, ambientale, monumentale ed archeologico): in caso di demolizione e ricostruzione Indice di Utilizzazione fondiaria Uf = Ufe (esistente) e altezza massima H = pari all'esistente (artt. 39-41); usi regolati con residenza U1/1 minimo 75% Su (ZT1 Guasco e ZT2 Capodimonte) o minimo 50% Su (ZT3); prevalenza delle categorie CPI 1 Restauro e CPI 2 Risanamento conservativo (art. 34), che non consentono aumento della Superficie utile esistente. Nella zona omogenea A ex DM 1444/68 (Centro Storico) i nuovi insediamenti commerciali alimentari non possono superare 900 mq di superficie di vendita.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona artt. 39-41 (Uf=Ufe, H=esistente, U1/1 min 75%/50% Su), art. 34 (CPI 1 Restauro / CPI 2 Risanamento); zona A DM 1444/68 (commercio alimentare max 900 mq SV)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "regime centro storico: Uf=Ufe, H=esistente, residenza min 50-75% Su, restauro/risanamento (artt. 39-41 e 34 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_PERMEABILITA_VERDE",
+      "articolo": "PRG Ancona art. 21 (disciplina del verde e permeabilità); art. 13 (tutela del verde urbano); art. 8 (parametri ecologici)",
+      "descrizione": "Verifica della superficie permeabile e della dotazione di verde reali: la superficie permeabile non può essere inferiore al 50% della Superficie fondiaria (Sf) in tutti gli interventi di nuova costruzione, ridotta al 20% per gli usi secondari di tipo U3 (art. 21). Nelle parti di lotto prive di alberature devono essere poste a dimora nuove alberature di alto fusto nella misura minima di 1 pianta ogni 150 mq di superficie di lotto non coperta e 2 gruppi arbustivi ogni 150 mq, con non meno del 70% di latifoglie e 80% di essenze locali (art. 13 AM1). Categorie di verde V1/V2/V3 e parametri ecologici (indice di permeabilità Ip, densità arborea A e arbustiva Ar) di cui all'art. 8.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona art. 21 (permeabile min 50% Sf; 20% usi U3), art. 13 (1 albero + 2 gruppi arbusti ogni 150 mq scoperto, 70% latifoglie), art. 8 (Ip, densità A/Ar)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile min 50% Sf (20% usi U3) e alberature 1/150 mq — artt. 21, 13 e 8 NTA Ancona"
+      }
+    },
+    {
+      "codice": "AN_STANDARD_DOTAZIONI",
+      "articolo": "PRG Ancona art. 28 (zone per i servizi di quartiere); art. 8 (opere di urbanizzazione S1 e S2)",
+      "descrizione": "Reperimento o cessione delle dotazioni di standard urbanistici: le zone per i servizi di quartiere (art. 28) comprendono zone per l'istruzione dell'obbligo (Indice di Utilizzazione fondiaria Uf = 0,50 mq/mq), attrezzature d'interesse comune civili e religiose, verde pubblico di quartiere e parcheggi; i servizi pubblici, anche se gestiti da privati, costituiscono standard urbanistici. Reperimento delle superfici per opere di urbanizzazione primaria S1 (strade, parcheggi, fognature, reti, verde attrezzato) e secondaria S2 (scuole, attrezzature comuni, verde) di cui all'art. 8.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona art. 28 (servizi di quartiere; istruzione Uf 0,50 mq/mq), art. 8 (opere di urbanizzazione S1 e S2)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici e opere di urbanizzazione primaria/secondaria (artt. 28 e 8 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_PARCHEGGI",
+      "articolo": "PRG Ancona art. 20 (disciplina dei parcheggi); art. 6 (dotazioni per uso); L. 122/1989; DI 1444/1968",
+      "descrizione": "Verifica della dotazione di parcheggi (art. 20): P1 di urbanizzazione primaria (pubblici o di uso pubblico, condizione per il rilascio del titolo), P2 pubblici legati alla residenza, P3 e autorimesse ad esclusivo servizio degli edifici nel rispetto dei minimi della L. 122/1989 (legge Tognoli) e delle dotazioni del DI 1444/1968 (quota minima art. 62 REC). L'entità è fissata in rapporto agli usi del territorio: per le medie strutture commerciali P1 = 80 mq ogni 100 mq di superficie di vendita e P3 = 15 mq ogni 100 mq di Su; per l'uso sportivo U4/17 P1 = 8 mq ogni 100 mq di Sf (art. 6, art. 32).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona art. 20 (P1/P2/P3; L. 122/89 Tognoli; DI 1444/68), art. 6 (commercio P1=80 mq/100 mq SV, P3=15 mq/100 mq Su)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione parcheggi P1/P2/P3 secondo l'uso (art. 20 NTA Ancona; L. 122/89; DI 1444/68)"
+      }
+    },
+    {
+      "codice": "AN_AUT_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; PRG Ancona art. 34 (vincoli L. 1089/39 e L. 1497/39); artt. 72 e 84.1-84.13 (Parco del Conero e ZTAE)",
+      "descrizione": "Per immobili e aree soggetti a vincolo paesaggistico: autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 preliminare al titolo. Sono richiamati nel PRG gli edifici vincolati ai sensi delle Leggi 1089/39 e 1497/39 da conservare con i metodi del restauro (art. 34 CPI 1), le Zone a Tessuto Omogeneo extraurbane di tutela integrale (art. 72) e le aree del Parco Naturale del Conero (artt. 84.1-84.13), per le quali gli interventi sono subordinati alla tutela paesistico-ambientale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; PRG Ancona art. 34 (vincoli L. 1089/39 e 1497/39), art. 72 (ZTAE tutela integrale), artt. 84.1-84.13 (Parco del Conero)",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate, Parco del Conero e ZTAE (art. 34, 72, 84 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_COMMISSIONE_PAESAGGIO",
+      "articolo": "PRG Ancona artt. 80 e 83 (tutela storico-culturale; edifici e manufatti storici ZTAE9); D.Lgs 42/2004; Soprintendenza Marche",
+      "descrizione": "Parere della Commissione per il Paesaggio e, per i beni culturali tutelati, della Soprintendenza Archeologia, Belle Arti e Paesaggio delle Marche per gli interventi in aree di rilevanza paesaggistica e sui beni vincolati. Il PRG detta norme generali di tutela del patrimonio storico-culturale (art. 80) e disciplina gli edifici e manufatti storici e i relativi ambiti di tutela come ZTAE9 (art. 83).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 80 (tutela storico-culturale), art. 83 (edifici/manufatti storici ZTAE9); D.Lgs 42/2004; Soprintendenza Marche",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione per il Paesaggio e Soprintendenza per interventi con incidenza paesaggistica/su beni tutelati (artt. 80, 83 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_PPAR_VINCOLI",
+      "articolo": "PRG Ancona art. 72 (criteri e livelli di tutela ZTAE); art. 88 (rinvio alle NTA del PPAR); PPAR Marche",
+      "descrizione": "Verifica dei vincoli paesistico-ambientali nelle Zone a Tessuto Omogeneo extraurbane (ZTAE, art. 72), articolate in zone a tutela integrale (fondovalle ZTAE1, crinali ZTAE2, spiaggia ZTAE4, emergenze geologiche e botaniche ZTAE5-ZTAE6, zone marginali di tutela assoluta ZTAE7, bosco urbano ZTAE8, edifici storici ZTAE9) e zone a tutela orientata (versanti collinari di valore panoramico-ambientale ZTAE3). Gli interventi di rilevante trasformazione applicano le disposizioni delle NTA del Piano Paesistico Ambientale Regionale (PPAR) delle Marche (artt. 45, 60, 63 e 63 bis richiamati dall'art. 88); nelle ZTAE le superfici permeabili non possono essere inferiori al 50% dell'area di pertinenza (art. 72).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 72 (ZTAE tutela integrale/orientata; permeabile min 50% pertinenza), art. 88 (rinvio a NTA del PPAR artt. 45, 60, 63, 63 bis); PPAR Marche",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli PPAR e tutela delle ZTAE (integrale/orientata) — artt. 72 e 88 NTA Ancona; PPAR Marche"
+      }
+    },
+    {
+      "codice": "AN_SISMICA",
+      "articolo": "PRG Ancona artt. 90-94 (norme sismiche); NTC 2018 (DM 17/01/2018); classificazione sismica Regione Marche (Ancona zona sismica 2)",
+      "descrizione": "Per le opere strutturali: Ancona è in zona sismica 2. Ogni intervento di nuova costruzione o di recupero deve rispettare la normativa tecnica per le costruzioni in zona sismica (art. 90), oggi le NTC 2018 di cui al DM 17/01/2018 e alla Circolare n. 7 C.S.LL.PP. del 21/01/2019 (in luogo del D.M. LL.PP. 24/01/1986 richiamato). L'edificio è classificato con un coefficiente di importanza I da 1,0 a 1,4 secondo l'uso (art. 91); il cambio di destinazione d'uso con incremento dei carichi superiore al 20% o aumento del coefficiente I comporta l'obbligo di adeguamento antisismico (artt. 91, 93, 94). Deposito/autorizzazione sismica e collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Ancona artt. 90-94 (protezione sismica; coefficiente I 1,0-1,4; adeguamento per incremento carichi >20%); NTC 2018 (DM 17/01/2018) e Circ. 7/2019; zona sismica 2",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo secondo NTC 2018 in zona sismica 2, con obbligo di adeguamento per cambio d'uso rilevante (artt. 90-94 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_GEOLOGICA_PAI",
+      "articolo": "PRG Ancona artt. 85-89 (norme geologiche); art. 12 (inedificabilità pendenza >30%); PAI Marche",
+      "descrizione": "Verifica della fattibilità geologica: le indagini di pericolosità geologica, vulnerabilità e rischio geologico (art. 86, carta geologica, geomorfologica e idrogeologica a scala non inferiore a 1:5.000) e gli studi geologici per le aree di nuovo insediamento (art. 87, ex DM 11/03/1988 e Circolare Regione Marche n. 10 del 10/11/1987, con verifica di stabilità dei versanti e risposta sismica locale) devono precedere la progettazione ed essere allegati al titolo. Nelle aree ad elevato rischio geologico da frana l'edificabilità è vietata (art. 89); le zone di completamento e nuova edificazione con pendenza superiore al 30% sono inedificabili su tutto il territorio comunale (art. 12). Rispetto del PAI (Piano di Assetto Idrogeologico) delle Marche.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 86 (pericolosità/vulnerabilità/rischio geologico), art. 87 (studi geologici aree nuove; DM 11/03/1988; Circ. Marche 10/1987), art. 89 (divieto edif. rischio frana), art. 12 (pendenza >30% inedificabile); PAI Marche",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "indagini geologiche, divieto in aree a rischio frana e inedificabilità pendenza >30% (artt. 85-89, 12 NTA Ancona); PAI Marche"
+      }
+    },
+    {
+      "codice": "AN_COMPATIBILITA_IDRAULICA",
+      "articolo": "PRG Ancona art. 86 (invarianza idraulica); LR Marche 22/2011 art. 10; DGR Marche 53/2014",
+      "descrizione": "Verifica della compatibilità idraulica e dell'invarianza idraulica delle trasformazioni territoriali ex art. 10 della L.R. Marche 22/2011, espressamente richiamato all'art. 86: ogni trasformazione del suolo che provochi una variazione della permeabilità superficiale deve prevedere misure compensative rivolte al perseguimento del principio dell'invarianza idraulica, dimensionate (volume di accumulo e portata massima defluente) nel rispetto dei criteri tecnici stabiliti con la DGR Marche 53/2014 e relative linee guida.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 86 (invarianza idraulica); LR Marche 22/2011 art. 10; DGR Marche 53/2014 e linee guida",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "compatibilità/invarianza idraulica con misure compensative dimensionate (art. 86 NTA Ancona; LR 22/2011 art. 10; DGR 53/2014)"
+      }
+    },
+    {
+      "codice": "AN_ENERGETICO_FER",
+      "articolo": "PRG Ancona art. 13 Ter (interventi edilizi ecosostenibili); LR Marche 14/2008; DGR Marche 760/2009 (Protocollo ITACA Marche); D.Lgs 199/2021",
+      "descrizione": "Requisiti di sostenibilità energetico-ambientale: gli interventi fanno riferimento alla LR Marche 14/2008 'Norme per l'edilizia ecosostenibile' e, per gli edifici residenziali, alla valutazione energetico-ambientale secondo la DGR Marche 760/2009 'Protocollo ITACA Marche' per nuova costruzione e recupero (art. 13 Ter). Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili (D.Lgs 199/2021). Possibile riduzione degli oneri di urbanizzazione per gli interventi che applicano il Protocollo ITACA Marche.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona art. 13 Ter; LR Marche 14/2008; DGR Marche 760/2009 (Protocollo ITACA Marche); D.Lgs 199/2021",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e valutazione ITACA Marche + obbligo FER (art. 13 Ter NTA Ancona; LR 14/2008; DGR 760/2009)"
+      }
+    },
+    {
+      "codice": "AN_BARRIERE",
+      "articolo": "PRG Ancona art. 13 Bis (eliminazione delle barriere architettoniche); DPR 384/78; L. 13/1989; DM 236/1989",
+      "descrizione": "Eliminazione delle barriere architettoniche (art. 13 Bis): gli interventi di cui agli artt. 11, 12, 13 e 33-37, quando riguardano opere, strutture e spazi esterni di uso e interesse pubblico, devono uniformarsi al DPR n. 384/78, alla L. 13/89 e al relativo decreto di attuazione (DM 236/1989). Relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 13 Bis; DPR 384/78; L. 13/1989; DM 236/1989",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 13 Bis NTA Ancona; L. 13/89)"
+      }
+    },
+    {
+      "codice": "AN_VVF",
+      "articolo": "DPR 151/2011; PRG Ancona (valutazione impianto antincendio nelle schede di zona, es. artt. 9 e 54)",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi dei Vigili del Fuoco: progetto antincendio e SCIA/segnalazione ex DPR 151/2011. Il PRG contempla la sicurezza antincendio (scale di sicurezza antincendio esterne, art. 9) e in specifiche zone prescrive la valutazione della necessità di un impianto antincendio (schede ZT). L'adempimento è preliminare all'agibilità per le attività soggette.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta ai controlli VVF senza pratica di prevenzione incendi",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF); PRG Ancona art. 9 (sicurezza antincendio) e schede di zona",
+      "riscontro_quadro_marche": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica di prevenzione incendi VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "AN_IGIENE_ALTEZZA",
+      "articolo": "Regolamento Edilizio Comunale di Ancona (richiamato agli artt. 9 e 20 NTA); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili non inferiore a 2,70 m, secondo il Regolamento Edilizio Comunale di Ancona (espressamente richiamato dalle NTA, tra cui l'art. 9 per la misura delle altezze e l'art. 20 per le dotazioni) e il DM 05/07/1975. Verifica delle superfici minime e dei rapporti aeroilluminanti dei locali abitabili.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Ancona; DM 05/07/1975 (altezza utile minima 2,70 m locali abitabili)",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (REC Ancona; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "AN_PARERE_ASUR",
+      "articolo": "PRG Ancona art. 28 (prescrizioni igienico-sanitarie ASUR R.M.); D.Lgs 152/2006",
+      "descrizione": "Parere e prescrizioni di carattere igienico-sanitario di competenza dell'ASUR - Azienda Sanitaria Unica Regionale delle Marche (richiamata nelle NTA con le prescrizioni della competente Zona Territoriale, es. art. 28) per gli interventi che lo richiedono: valutazione di eventuali aree insalubri e conformità alle normative igienico-sanitarie e ambientali, con particolare riferimento al D.Lgs 152/2006 (tutela delle acque e trattamento delle acque reflue) e al Regolamento Edilizio Comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PRG Ancona art. 28 (prescrizioni igienico-sanitarie ASUR R.M. - Zona Territoriale); D.Lgs 152/2006; Regolamento Edilizio Comunale",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "parere/prescrizioni igienico-sanitarie ASUR Marche per gli interventi che lo richiedono (art. 28 NTA Ancona)"
+      }
+    },
+    {
+      "codice": "AN_CONTRIBUTO_AGIBILITA",
+      "articolo": "PRG Ancona artt. 5-6 e 15 (contributo, oneri, agibilità); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione oltre al costo di costruzione) ove dovuto, commisurato agli usi insediati (artt. 5-6 NTA; DPR 380/2001 artt. 16-19); a completamento delle opere Segnalazione Certificata di Agibilità, la cui domanda deve essere presentata dopo l'ultimazione dell'intervento (DPR 380/2001 art. 24). Presentazione telematica delle istanze allo Sportello Unico Edilizia del Comune di Ancona.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Ancona artt. 5-6 (contributo di costruzione, oneri) e disciplina dell'agibilità; DPR 380/2001 artt. 16-19 e 24",
+      "riscontro_quadro_marche": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE (artt. 5-6 NTA Ancona; DPR 380/2001)"
+      }
+    }
+  ]
+}

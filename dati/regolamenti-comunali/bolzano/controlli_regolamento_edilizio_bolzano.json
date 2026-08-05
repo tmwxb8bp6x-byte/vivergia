@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_bolzano",
+    "comune": "Bolzano",
+    "regione": "Trentino-Alto Adige",
+    "titolo": "Controlli edilizi Bolzano — pieno (Norme di attuazione al Piano urbanistico comunale / Bauleitplan Bozen + quadro provinciale Alto Adige)",
+    "fonte": "Norme di attuazione al Piano urbanistico comunale di Bolzano / Durchführungsbestimmungen zum Bauleitplan Bozen (Decreto di approvazione n. 23189 del 02.12.2019 - Armonizzazione), artt. 1-58. Articoli reali citati: art. 1 (definizioni: superficie coperta, densità edilizia, distanze, altezza, impermeabilità, costruzioni accessorie); artt. 6-7 (zone residenziali A1/A2 centro storico); art. 8 (zona di riqualificazione urbanistica); artt. 9-17 (zone residenziali B1-B9 di completamento); artt. 18-21 (zone residenziali C1-C4 di espansione); artt. 12/bis e 19/bis (zone miste M7/M4); art. 22 (verde privato); artt. 23-26 (zone produttive D1-D3 e di interesse provinciale); artt. 43-48 (strade e parcheggio pubblico); art. 50 (zone di pericolo, DPP 23/2019); art. 52 (fonti idropotabili, LP 63/1973); art. 53 (aree di interesse ambientale/paesaggistico, Piano Paesaggistico Comunale DGP 377/1998); art. 54 (tutela belle arti/monumentale, L. 1089/1939); art. 57 (infrastrutture a rete). Quadro provinciale Provincia autonoma di Bolzano/Alto Adige: LP 9/2018 (Territorio e paesaggio), LP 13/1997 (previgente legge urbanistica provinciale), Piano paesaggistico provinciale (DGP 910/2021), classificazione sismica + NTC 2018, certificazione energetica CasaClima/KlimaHaus, standard igiene DPGP 22/1977, autorizzazione paesaggistica provinciale.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle Norme di attuazione al Piano urbanistico comunale (PUC/Bauleitplan) di Bolzano: definizioni e parametri (art. 1); centro storico A1/A2 (artt. 6-7); densità edilizia, rapporto di copertura, altezze, distanze e impermeabilità per zona (artt. 9-26); zone di pericolo e compatibilità idrogeologica/idraulica H2/H3 (art. 50 e verifiche richiamate agli artt. 13, 14, 19, 22); tutele paesaggistiche e monumentali (artt. 53-54); infrastrutture a rete (art. 57); integrati con il quadro provinciale altoatesino. Molti indici sono zona-dipendenti (densità 1,5-5 m³/m², altezze 10,5-23 m, copertura 33-75%): il controllo indica l'articolo e i valori reali, il tecnico verifica sulla zona specifica del piano di zonizzazione. L'impermeabilità del suolo è governata dall'indice R.I.E. (Riduzione Impatto Edilizio) fissato dal Comune ai sensi dell'art. 19/bis del Regolamento edilizio (art. 1 lett. i). M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Provincia autonoma di Bolzano/Alto Adige (provincia autonoma bilingue): LP 9/2018 (Territorio e paesaggio) e previgente LP 13/1997 (legge urbanistica provinciale); Piano urbanistico comunale (PUC/Bauleitplan) come strumento generale; Piano paesaggistico provinciale (DGP 910/2021) e Piano Paesaggistico Comunale (DGP 377/1998); zone di pericolo ex DPP 23/2019 (rischio idrogeologico/idraulico H2/H3, Rs2 ex DGP 42/2008 e 23/2019); classificazione sismica + NTC 2018; certificazione energetica CasaClima/KlimaHaus (Agenzia provinciale CasaClima); standard igienico-sanitari DPGP 22/1977; autorizzazione paesaggistica di competenza provinciale."
+  },
+  "controlli": [
+    {
+      "codice": "BZ_CONFORMITA_PUC",
+      "articolo": "PUC Bolzano - Norme di attuazione, Premesse e art. 1 (Definizioni generali); Decreto di approvazione n. 23189 del 02.12.2019; LP Bolzano 9/2018",
+      "descrizione": "Verifica di conformità dell'intervento al Piano urbanistico comunale (PUC / Bauleitplan). Le Premesse stabiliscono che tutto il territorio comunale è regolato dalle disposizioni del PUC (piano di zonizzazione 1:5000, norme di attuazione e programma di attuazione, piano infrastrutture 1:10000). L'art. 1 definisce i parametri urbanistici di base (lotto edificatorio, superficie coperta, rapporto massimo di copertura, densità edilizia, cubatura urbanistica, distanze, altezza, impermeabilità). In Alto Adige lo strumento urbanistico generale è il PUC ex LP 9/2018 (già LP 13/1997).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Bolzano, Premesse e art. 1 (Norme di attuazione, Decreto n. 23189 del 02.12.2019); LP Bolzano 9/2018",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PUC/Bauleitplan di Bolzano presupposto di ogni titolo (Premesse e art. 1 Norme di attuazione; LP 9/2018)"
+      }
+    },
+    {
+      "codice": "BZ_DESTINAZIONE_USO",
+      "articolo": "PUC Bolzano artt. 6-49 (zonizzazione: residenziali A/B/C, miste M4/M7, produttive D1-D3, turistiche, attrezzature collettive); LP Bolzano 9/2018 art. 23-ter DPR 380/2001",
+      "descrizione": "Verifica della destinazione d'uso ammessa in base alla zona del piano di zonizzazione: zone residenziali A1/A2 centro storico (artt. 6-7), B1-B9 completamento (artt. 9-17) e C1-C4 espansione (artt. 18-21); zone miste M7/M4 prevalentemente residenziali e usi compatibili (artt. 12/bis, 19/bis); zone produttive D1-D3 e di interesse provinciale (artt. 23-26, vietati insediamenti con emissioni nocive); zone per impianti turistici (artt. 28-29), attrezzature collettive (artt. 30-34). Il mutamento di destinazione d'uso deve essere coerente con la zona omogenea.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano artt. 6-49 (destinazioni per zona omogenea); LP 9/2018; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione d'uso ammessa secondo la zona del piano di zonizzazione (artt. 6-49 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_PIANO_ATTUAZIONE_RECUPERO",
+      "articolo": "PUC Bolzano art. 1 lett. j (validità piani di attuazione); artt. 6-7 (piano di recupero centro storico); artt. 9-21, 12/bis, 19/bis, 23-26 (piano di attuazione/lottizzazione); art. 8 (PRU); LP Bolzano 9/2018 art. 57",
+      "descrizione": "Per gli interventi che lo richiedono deve essere approvato lo strumento attuativo: piano di recupero per le zone A1/A2 centro storico (artt. 6-7, ex art. 52 LP 13/1997) e B9 (art. 17); piano di attuazione per le zone B1-B7 delimitate (artt. 9-15), C1-C4 di espansione (artt. 18-21), zone miste M7/M4 (artt. 12/bis, 19/bis, art. 57 della Legge) e produttive D1-D3/provinciale (artt. 23-26); piano di lottizzazione per la B8 (art. 16); Piano di Riqualificazione Urbanistica (PRU) per la zona di riqualificazione (art. 8, procedure artt. 55/bis-quinquies). I piani di attuazione approvati conservano validità (art. 1 lett. j).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_di_attuazione_o_recupero_approvato",
+      "esito_violazione": "Intervento in zona soggetta a piano di attuazione/recupero senza strumento attuativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Bolzano artt. 6-7 (piano di recupero), artt. 9-21 e 23-26 (piano di attuazione), art. 8 (PRU), art. 1 lett. j; LP 9/2018 art. 57",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano di attuazione / piano di recupero / lottizzazione secondo la zona (artt. 6-26 Norme di attuazione; LP 9/2018)"
+      }
+    },
+    {
+      "codice": "BZ_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PUC Bolzano art. 53 (aree di interesse ambientale e paesaggistico; Piano Paesaggistico Comunale DGP n. 377 del 30/04/1998); LP Bolzano 9/2018 (Territorio e paesaggio); Piano paesaggistico provinciale DGP 910/2021",
+      "descrizione": "Per le aree e/o gli elementi soggetti a vincolo paesaggistico (biotopi, monumenti naturali, parchi e giardini pubblici e privati, formazioni geomorfologiche e vegetali di rilevanza, zone di tutela paesaggistica ex art. 1 del Piano Paesaggistico Comunale - DGP 377 del 30/04/1998, art. 53): ogni modificazione dello stato di fatto deve essere preventivamente sottoposta all'approvazione delle autorità provinciali competenti. In Alto Adige l'autorizzazione paesaggistica è di competenza provinciale ai sensi della LP 9/2018.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Bolzano art. 53 (Piano Paesaggistico Comunale DGP 377/1998); LP 9/2018; Piano paesaggistico provinciale DGP 910/2021",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica provinciale per aree vincolate; approvazione preventiva autorità provinciali (art. 53 Norme di attuazione; LP 9/2018)"
+      }
+    },
+    {
+      "codice": "BZ_COMMISSIONE_PAESAGGIO",
+      "articolo": "PUC Bolzano art. 53 (aree di rimarchevole interesse ambientale e paesaggistico); LP Bolzano 9/2018 (Territorio e paesaggio); Commissione per la tutela del paesaggio",
+      "descrizione": "Per gli interventi che incidono su aree di rimarchevole interesse ambientale e paesaggistico individuate nel piano di zonizzazione (art. 53) è richiesto il parere della Commissione competente per la tutela del paesaggio, secondo le procedure della LP 9/2018 (Territorio e paesaggio) della Provincia autonoma di Bolzano.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 53; LP 9/2018 (Territorio e paesaggio); Commissione per la tutela del paesaggio",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "parere della Commissione per la tutela del paesaggio per interventi con incidenza paesaggistica (art. 53 Norme di attuazione; LP 9/2018)"
+      }
+    },
+    {
+      "codice": "BZ_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Provincia autonoma di Bolzano; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la classificazione sismica della Provincia autonoma di Bolzano (territorio prevalentemente in zona 4, bassa sismicità) e le NTC 2018; relazione di calcolo e collaudo statico. La disciplina strutturale integra le norme urbanistiche del PUC.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Provincia autonoma di Bolzano; DPR 380/2001 Parte II",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione provinciale e le NTC 2018"
+      }
+    },
+    {
+      "codice": "BZ_COMPATIBILITA_IDRAULICA_PERICOLI",
+      "articolo": "PUC Bolzano art. 50 (Zone di pericolo, piano delle zone di pericolo e DPP 10/10/2019 n. 23); artt. 13, 14, 19, 22 (verifiche di compatibilità idrogeologica/idraulica, gradi H2/H3, rischio Rs2, DGP 42/2008 e DGP 23/2019); art. 51 (rischio aeroportuale)",
+      "descrizione": "Verifica delle zone di pericolo disciplinate dal piano delle zone di pericolo e dal regolamento di esecuzione DPP 10/10/2019 n. 23 (art. 50). Per i lotti in aree a pericolosità idrogeologica elevata (H3) o idraulica media (H2), la segnalazione certificata di agibilità/licenza d'uso è vincolata alla realizzazione e al collaudo delle misure di sicurezza prescritte nella verifica di compatibilità idrogeologica/idraulica, necessarie a garantire un rischio specifico medio (Rs2) o minore ai sensi dell'art. 5 del DGP 23/2019 (artt. 13, 14, 22) e del DGP 42/2008 (art. 19); es. innalzamento quota di 0,5 m e fascia di rispetto argine di 5 m (art. 19). Osservanza del piano di rischio aeroportuale ENAC ove applicabile (art. 51).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "verifica_compatibilita_idrogeologica_idraulica_e_collaudo_misure",
+      "esito_violazione": "Intervento in zona di pericolo H2/H3 senza verifica di compatibilità e misure di sicurezza per il raggiungimento del rischio Rs2 o minore",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Bolzano art. 50 (zone di pericolo, DPP 23/2019); artt. 13, 14, 19, 22 (H2/H3, Rs2; DGP 42/2008 e 23/2019)",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di compatibilità idrogeologica/idraulica e misure di sicurezza per rischio Rs2 o minore nelle zone di pericolo H2/H3 (art. 50 e artt. 13/14/19/22 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_ENERGETICO_CASACLIMA",
+      "articolo": "Certificazione CasaClima/KlimaHaus (Agenzia provinciale CasaClima, Provincia autonoma di Bolzano); D.Lgs 192/2005; D.Lgs 199/2021 (FER)",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa provinciale altoatesina: obbligo di certificazione CasaClima/KlimaHaus e rispetto della classe di efficienza energetica minima prescritta dalla Provincia autonoma di Bolzano per le nuove costruzioni e le ristrutturazioni importanti (di norma classe CasaClima 'B'), con obbligo di quota di energia da fonti rinnovabili (D.Lgs 199/2021).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "Certificazione CasaClima/KlimaHaus (Agenzia provinciale CasaClima); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "certificazione CasaClima/KlimaHaus e obbligo FER per nuovi edifici e ristrutturazioni importanti (normativa provinciale di Bolzano)"
+      }
+    },
+    {
+      "codice": "BZ_BARRIERE_ARCHITETTONICHE",
+      "articolo": "PUC Bolzano art. 1 lett. e (volumi tecnici per eliminazione barriere architettoniche esclusi dal computo della cubatura); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico. Le Norme di attuazione (art. 1 lett. e) escludono dal computo della cubatura urbanistica i volumi tecnici indispensabili per adeguare gli edifici esistenti alle norme di eliminazione delle barriere architettoniche.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 1 lett. e; L. 13/1989; DM 236/1989",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (L. 13/1989; art. 1 lett. e Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_VVF_ANTINCENDIO",
+      "articolo": "PUC Bolzano art. 1 lett. e (volumi tecnici per adeguamento antincendio esclusi dal computo della cubatura); DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. Le Norme di attuazione (art. 1 lett. e) escludono dal computo della cubatura urbanistica i volumi tecnici indispensabili per adeguare gli edifici esistenti alle norme di prevenzione incendi.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "PUC Bolzano art. 1 lett. e; DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_bolzano": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "BZ_IGIENE_ALTEZZA_UTILE",
+      "articolo": "PUC Bolzano art. 7 (rinvio al regolamento standards igiene e sanità - DPGP 23/05/1977 n. 22); art. 1 lett. e ed h (sottotetti fino a 2,00 m non computati)",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m e rapporti aeroilluminanti secondo il regolamento di esecuzione concernente gli standards in materia di igiene e sanità, approvato con Decreto del Presidente della Giunta provinciale 23 maggio 1977 n. 22 (richiamato dall'art. 7 per l'areazione dei vani abitativi). Ai fini del calcolo di cubatura e altezza i sottotetti con altezza fino a 2,00 m all'estradosso del colmo non sono computati (art. 1 lett. e ed h).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 7 (DPGP 22/1977 standards igiene e sanità); art. 1 lett. e/h",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DPGP 22/1977 richiamato dall'art. 7 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_STANDARD_DOTAZIONI",
+      "articolo": "PUC Bolzano artt. 30-34 (zone per attrezzature collettive: amministrazione/servizi pubblici, istruzione, impianti sportivi, attrezzature sovracomunali e nel sottosuolo), artt. 36-38 (verde pubblico, parco giochi, tempo libero); LP Bolzano 9/2018",
+      "descrizione": "Reperimento o cessione delle dotazioni e degli standard urbanistici secondo il piano di zonizzazione e i piani di attuazione: zone per attrezzature collettive (amministrazione e servizi pubblici art. 30, istruzione art. 31, impianti sportivi art. 32, attrezzature sovracomunali art. 33, sottosuolo art. 34), verde pubblico (art. 36), parco giochi per bambini (art. 37) e impianti per il tempo libero (art. 38). Per la zona di espansione C2 'CasaNova' il piano di attuazione deve prevedere percorso pedociclabile e parco giochi (art. 19).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PUC Bolzano artt. 30-34, 36-38 (attrezzature collettive e verde pubblico); LP 9/2018",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni/standard per attrezzature collettive e verde pubblico secondo zonizzazione e piani di attuazione (artt. 30-38 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_STANDARD_PARCHEGGI",
+      "articolo": "PUC Bolzano art. 48 (parcheggio pubblico: altezza max 10 m, distanza confine 5 m, tra edifici 10 m; piano parcheggi); art. 27 (parcheggio autocarri e macchine edili); LP Bolzano 9/2018",
+      "descrizione": "Reperimento dei parcheggi secondo il piano parcheggi comunale e la normativa provinciale. Per parcheggi coperti o autosilo l'art. 48 fissa altezza massima 10 m, distanza minima dal confine 5 m e tra gli edifici 10 m; è ammessa la realizzazione di parcheggi interrati per residenti e ad uso pubblico anche nel sottosuolo pubblico (piano parcheggi). Le zone per parcheggio autocarri e macchine edili (art. 27) sono destinate esclusivamente alla sosta con idonea pavimentazione.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PUC Bolzano art. 48 (parcheggio pubblico; altezza 10 m, distanze 5/10 m; piano parcheggi); art. 27",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione parcheggi secondo il piano parcheggi comunale; autosilo altezza max 10 m, distanze 5/10 m (art. 48 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_CONTRIBUTO_AGIBILITA",
+      "articolo": "PUC Bolzano artt. 13, 14, 22 (segnalazione certificata di agibilità richiamata); art. 19 (licenza d'uso); DPR 380/2001 artt. 16-19 e 24; LP Bolzano 9/2018",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione e costo di costruzione) ove dovuto ai sensi della normativa provinciale e del DPR 380/2001 (artt. 16-19); a fine lavori Segnalazione Certificata di Agibilità, espressamente richiamata dalle Norme di attuazione per gli interventi in zone di pericolo (artt. 13, 14, 22 - agibilità vincolata alle misure di sicurezza; art. 19 - licenza d'uso). Presentazione telematica delle istanze allo Sportello Unico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PUC Bolzano artt. 13, 14, 19, 22 (agibilità/licenza d'uso); DPR 380/2001 artt. 16-19 e 24; LP 9/2018",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE (artt. 13/14/19/22 Norme di attuazione; DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "BZ_PARERE_AZIENDA_SANITARIA",
+      "articolo": "PUC Bolzano art. 7 (rinvio agli standards in materia di igiene e sanità - DPGP 23/05/1977 n. 22); Azienda Sanitaria dell'Alto Adige",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza dell'Azienda Sanitaria dell'Alto Adige, quando richiesti dall'intervento, secondo il regolamento di esecuzione concernente gli standards in materia di igiene e sanità (DPGP 23 maggio 1977 n. 22, richiamato dall'art. 7 delle Norme di attuazione).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 7 (DPGP 22/1977); Azienda Sanitaria dell'Alto Adige",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario dell'Azienda Sanitaria dell'Alto Adige per gli interventi che lo richiedono (DPGP 22/1977; art. 7 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_CENTRO_STORICO_A1_A2",
+      "articolo": "PUC Bolzano artt. 6-7 (zone residenziali A1/A2 - centro storico; piano di recupero ex art. 52 LP 13/1997)",
+      "descrizione": "Per gli immobili nelle zone residenziali A1 e A2 (centro storico, agglomerati di carattere storico, artistico e di particolare pregio ambientale che costituiscono un insieme omogeneo): deve essere redatto un piano di recupero ai sensi dell'art. 52 e seguenti della LP 13/1997; fino alla sua approvazione sono ammessi solo gli interventi previsti dalle norme vigenti e il volume esistente fuori terra non può essere aumentato. Ogni piano di recupero comprende la progettazione del fronte strada, gli allineamenti stradali e 50 m di rilievo oltre il perimetro (art. 7). Nel recupero a fini abitativi di sottotetti legalmente esistenti gli abbaini sono ammessi mantenendo una distanza da altri edifici non inferiore a 3 m (art. 7).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano artt. 6-7 (A1/A2 centro storico: piano di recupero, volume esistente non aumentabile, distanza sottotetti min 3 m)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "regime zone A1/A2 centro storico: piano di recupero obbligatorio e volume esistente non aumentabile (artt. 6-7 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_DENSITA_EDILIZIA_ZONA",
+      "articolo": "PUC Bolzano art. 1 lett. d (densità edilizia m³/m²); artt. 9-21 (zone residenziali B/C), artt. 12/bis e 19/bis (zone miste), art. 22 (verde privato), artt. 23-26 (produttive)",
+      "descrizione": "Verifica della densità edilizia massima reale per la zona (rapporto m³/m² tra volume fuori terra e superficie del lotto, art. 1 lett. d): B1 e B2 = 4 m³/m² (B1 tra via Piani d'Isarco e Piano di Bolzano 4,6); B3 = 3,5; B4 = 3; B5 = 2,5 (Gries 2,0); B6 = 1,5; B7 = 5; C1 = 4; C2 = 3,5; C3 = 3; C4 = 2,5 m³/m²; zona mista M7 indice territoriale 3 m³/m² (ex Caserma Mignone 2,67), M4 3,5 m³/m²; verde privato 0,01 m³/m² (art. 22); zona produttiva di interesse provinciale indice territoriale 10,15 m³/m² (art. 26). Le zone B8/B9 mantengono la cubatura approvata nel piano di lottizzazione/recupero o quella esistente (artt. 16-17).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano artt. 9-21 (densità B1-B7 da 1,5 a 5 m³/m², C1-C4 da 2,5 a 4 m³/m²), art. 22 (verde privato 0,01), art. 26 (produttivo prov. 10,15)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "densità edilizia per zona da 0,01 m³/m² (verde privato) a 5 m³/m² (B7); produttivo prov. 10,15 m³/m² (artt. 9-26 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_ALTEZZA_MASSIMA_ZONA",
+      "articolo": "PUC Bolzano art. 1 lett. h (altezza degli edifici); artt. 9-21 (zone residenziali B/C), artt. 12/bis e 19/bis (zone miste), art. 22 (verde privato), artt. 23-26 e 48 (produttive/parcheggi)",
+      "descrizione": "Verifica dell'altezza massima degli edifici reale per la zona (misurata dal terreno naturale all'estradosso dell'ultimo solaio o al colmo per tetti a falde; volumi tecnici fino a 2,20 m, parapetti fino a 1,50 m e sottotetti fino a 2,00 m non computati, art. 1 lett. h): B1 = 23,00 m; B2 = 17,00 m; B3 e B4 = 14,00 m (B4 su p.ed. 724/2 fino a 19,00 m); B5 e B6 = 10,50 m; B7 = 17,50 m; C1, C2, C3 = 23 m; C4 = 10,50 m; verde privato 10 m (art. 22); zona mista M7 altezza media 14 m, M4 altezza media 22 m e assoluta 23 m (artt. 12/bis, 19/bis); produttive D1/D2 e provinciale 14,50 m (art. 26 centro commerciale via Galilei 24 m); parcheggi/autosilo 10 m (art. 48).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano artt. 9-21 (altezze da 10,50 m a 23 m), art. 22 (10 m), artt. 23-26 (14,50 m; 24 m via Galilei), art. 48 (10 m)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona da 10,50 m (B5/B6/C4) a 23 m (B1/C1/C2/C3); produttivo 14,50 m (artt. 9-26 e 48 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_DISTANZE_MINIME",
+      "articolo": "PUC Bolzano art. 1 lett. f-g (distanza dai confini e tra edifici); artt. 9-26 (distanze per zona); artt. 43-44 (fasce di rispetto stradali); art. 57 (fasce di rispetto metanodotto)",
+      "descrizione": "Verifica delle distanze minime reali: distanza minima dal confine 5 m (salvo allineamenti preesistenti sul fronte stradale) e distanza minima tra gli edifici 10 m per tutte le zone residenziali, miste e produttive (artt. 9-26); per le costruzioni sotterranee nuove distanza minima di 1,50 m dal confine di proprietà (art. 1 lett. f). Fasce di rispetto stradali: 20 m all'esterno dei centri abitati e 5 m all'interno delle zone edificabili lungo strade provinciali e comunali (artt. 43-44). Fascia di salvaguardia del metanodotto 16 m (media pressione) o 37 m (ius non aedificandi) complessivi (art. 57).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PUC Bolzano art. 1 lett. f-g e artt. 9-26 (confine 5 m, edifici 10 m; sotterranee 1,50 m); artt. 43-44 (fasce 5/20 m); art. 57 (metanodotto 16/37 m)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "distanza minima dal confine 5 m e tra edifici 10 m; sotterranee 1,50 m dal confine; fasce stradali 5/20 m (art. 1 e artt. 9-44 Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_COPERTURA_PERMEABILITA_RIE",
+      "articolo": "PUC Bolzano art. 1 lett. c ed i (rapporto massimo di copertura e impermeabilità del suolo, indice R.I.E. ex art. 19/bis Regolamento edilizio); artt. 9-26 (rapporto di copertura per zona); art. 19/bis (M4 impermeabilità e verde); art. 22 (verde privato)",
+      "descrizione": "Verifica del rapporto massimo di copertura e dell'impermeabilità del suolo reali. Rapporto massimo di copertura: 33% (B5, B6, C4), 35% (B1-B4, B7, M7 e M4 in assenza di piano fino al 40%), 40% (C1-C3); zone produttive 60% (D1), 70% (D2 e provinciale) fino a 75% (centro commerciale di rilievo provinciale via Galilei, art. 26). L'impermeabilità del suolo è governata dall'indice R.I.E. (Riduzione Impatto Edilizio) fissato dal Comune ai sensi dell'art. 19/bis del Regolamento edilizio (art. 1 lett. i); per la zona mista M4 sono fissati impermeabilità massima 70% e area verde minima 30% (art. 19/bis), R.I.E. minimo 1,0-1,5 per il produttivo provinciale (art. 26). Nel verde privato le parti interrate devono essere ricoperte con almeno 0,70 m di terra vegetale (art. 22).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PUC Bolzano art. 1 lett. c/i (copertura; R.I.E. art. 19/bis Reg. edilizio); artt. 9-26 (copertura 33-75%); art. 19/bis (M4 impermeabilità 70%, verde 30%); art. 22 (0,70 m terra)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto di copertura 33-75% per zona e impermeabilità secondo indice R.I.E.; M4 verde min 30% (art. 1 lett. i, artt. 9-26 e 19/bis Norme di attuazione)"
+      }
+    },
+    {
+      "codice": "BZ_TUTELA_MONUMENTALE_BELLE_ARTI",
+      "articolo": "PUC Bolzano art. 54 (zona di rispetto per le belle arti, edificio sottoposto a tutela monumentale, monumento nazionale; vincolo diretto/indiretto ex artt. 1 e 21 L. 1089/1939)",
+      "descrizione": "Per le aree e/o i manufatti dichiarati 'zona di rispetto per le belle arti', 'edificio sottoposto a tutela monumentale' o 'monumento nazionale' e per le particelle catastali sottoposte a vincolo di tutela diretta o indiretta ai sensi degli artt. 1 e 21 della legge 1.6.1939 n. 1089 (art. 54): ogni proposta di modificazione dello stato di fatto deve essere preventivamente sottoposta all'approvazione delle autorità statali e provinciali competenti (Soprintendenza/Ufficio Beni culturali della Provincia).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 54 (tutela monumentale; artt. 1 e 21 L. 1089/1939)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "approvazione preventiva statale/provinciale per beni sottoposti a tutela monumentale (art. 54 Norme di attuazione; L. 1089/1939)"
+      }
+    },
+    {
+      "codice": "BZ_INTERESSE_AMBIENTALE_BIOTOPI",
+      "articolo": "PUC Bolzano art. 53 (aree/elementi di rimarchevole interesse ambientale e paesaggistico: biotopi, monumenti naturali, parchi/giardini, tutela paesaggistica art. 1 Piano Paesaggistico Comunale DGP 377/1998); art. 52 (fonti idropotabili, LP 63/1973); art. 22 (verde privato, alberi ad alto fusto)",
+      "descrizione": "Verifica dei vincoli ambientali e delle tutele naturalistiche sul lotto: aree ed elementi di rimarchevole interesse ambientale (biotopi, monumenti naturali, parchi e giardini pubblici e privati, formazioni geomorfologiche e vegetali, zone di tutela paesaggistica ex art. 1 del Piano Paesaggistico Comunale, DGP 377 del 30/04/1998) soggetti ad approvazione preventiva provinciale (art. 53); fonti per l'approvvigionamento idropotabile pubblico e relative zone di rispetto tutelate ai sensi della LP 6 settembre 1973 n. 63 (art. 52); nel verde privato gli alberi ad alto fusto esistenti devono essere mantenuti o sostituiti con nulla osta del Servizio Giardineria comunale (art. 22).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PUC Bolzano art. 53 (biotopi/tutela paesaggistica, DGP 377/1998); art. 52 (fonti idropotabili, LP 63/1973); art. 22 (alberi ad alto fusto)",
+      "riscontro_quadro_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli ambientali (biotopi, monumenti naturali, zone di rispetto idropotabile) e tutela del verde (artt. 52-53 e 22 Norme di attuazione)"
+      }
+    }
+  ]
+}

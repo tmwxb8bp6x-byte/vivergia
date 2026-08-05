@@ -1,0 +1,328 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_perugia",
+    "comune": "Perugia",
+    "regione": "Umbria",
+    "titolo": "Controlli edilizi Perugia — pieno (TUNA del PRG, parte strutturale e operativa + quadro regionale Umbria)",
+    "fonte": "Testo Unico delle Norme di Attuazione (TUNA) del PRG del Comune di Perugia, parte strutturale e parte operativa (gennaio 2026), artt. 1-177 e Allegato 1. Articoli reali richiamati: art. 3 (TUNA), art. 6 (Sistemi ex art. 21 LR 1/2015), art. 13 (destinazioni d'uso), art. 16 (distanza minima m 3,00 dai confini di comparto), art. 21 (densità e altezze massime per sistema insediativo), artt. 23-24 (centro storico e sviluppi storici), artt. 76-78 (vincoli, beni culturali e ambiti archeologici — Soprintendenza), art. 80 (vincoli paesaggistici D.Lgs 42/2004), art. 84 (fasce di rispetto corsi d'acqua e rischio idraulico/PAI), art. 88 (fonti energetiche rinnovabili), artt. 91-92 (zoning geologico-tecnico e microzonazione sismica — zona sismica 2), artt. 118-121 (indici e altezze zone B/BC/C/Cm), artt. 174-175 (dotazioni e standard urbanistici). Quadro regionale Umbria: LR 1/2015 (Testo Unico governo del territorio), RR 2/2015, PTCP Provincia di Perugia, PAI Autorità di Bacino del Tevere.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali del TUNA del PRG di Perugia: conformità e sistemi (artt. 1-3, 6, 11); destinazioni d'uso (artt. 13, 74); strumenti attuativi (artt. 107, 118, 120; art. 75 rinvio RR 2/2015 artt. 101-106); centro storico zona A (artt. 23, 108-112) e sviluppi storici zone BA/ER (artt. 24, 113-114); indici e altezze zone B/BC (art. 118: densità fondiarie da 0,20 a 4,50 mc/mq; H da 6,50 a 22 m) e C/Cm/Cs (artt. 120-122); distanze (art. 16: m 3,00 dai confini di comparto; Allegato 1); permeabilità (Allegato 1 + art. 10 LR 17/2008); standard e parcheggi (artt. 174-175, 21); paesaggio (artt. 80, 84) e beni culturali/archeologici (artt. 76-78); vincolo idrogeologico e zoning geologico (artt. 83, 91) e microzonazione sismica zona 2 (art. 92); FER (artt. 88-89). Molti indici sono zona/comparto-dipendenti (zone B1-B8, C1-C8, UUT 1-64): il controllo indica l'articolo e il valore reale, il tecnico verifica sul comparto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Umbria: PRG (parte strutturale e operativa) ex LR 1/2015 (Testo Unico governo del territorio) e RR 2/2015; PTCP Provincia di Perugia; PPR/PUT regionale; sismica zona 2 (DGR 852/2003) + NTC 2018; PAI Autorità di Bacino del Tevere (Appennino Centrale); autorizzazione paesaggistica D.Lgs 42/2004 + Soprintendenza Archeologia Belle Arti e Paesaggio dell'Umbria."
+  },
+  "controlli": [
+    {
+      "codice": "PG_CONFORMITA_PRG",
+      "articolo": "TUNA Perugia artt. 1-3 (parte strutturale, parte operativa, TUNA), art. 6 (Sistemi), art. 11 (comparto); LR Umbria 1/2015",
+      "descrizione": "Verifica di conformità dell'intervento al PRG del Comune di Perugia. Le trasformazioni urbanistiche ed edilizie sono disciplinate dal TUNA (art. 3), articolato in parte strutturale (art. 1) e parte operativa (art. 2). Il territorio è organizzato in tre Sistemi (art. 6, in coerenza con l'art. 21 c.1 della LR 1/2015): insediativo e dei servizi, infrastrutture e mobilità, paesaggistico e ambientale. Ogni area è un comparto con specifica classificazione normativa e indice edificatorio (art. 11).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia artt. 1-3, 6, 11; LR Umbria 1/2015 (Testo Unico governo del territorio)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PRG di Perugia (TUNA, parte strutturale e operativa) presupposto di ogni titolo (artt. 1-3, 6, 11 TUNA; LR 1/2015)"
+      }
+    },
+    {
+      "codice": "PG_DESTINAZIONE_USO",
+      "articolo": "TUNA Perugia art. 13 (destinazioni d'uso dei suoli e degli edifici), art. 74 (disciplina destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo la classificazione dell'art. 13: residenze (abitazioni, case albergo, residenze collettive, alloggi di servizio), direzionale (p.ti 5-7), esercizi pubblici e commerciali (p.ti 8-14), servizi pubblici e attività di interesse generale (p.ti 15-31), attività connesse alla mobilità e impianti tecnologici (p.ti 32-36), attività produttive (p.ti 37-46), attività agricole (p.ti 47-50). L'art. 74 disciplina le destinazioni ammesse per gli edifici di interesse storico-ambientale.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 13 (classi di destinazione d'uso p.ti 1-50), art. 74; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per classe (residenza, direzionale, commerciale, servizi, produttivo, agricolo) — art. 13 TUNA Perugia"
+      }
+    },
+    {
+      "codice": "PG_STRUMENTO_ATTUATIVO",
+      "articolo": "TUNA Perugia art. 107 (disciplina operativa), art. 118 (zone B7/B8), art. 120 (zone C: piano attuativo/lottizzazione), art. 75 (modalità attuative RR 2/2015 artt. 101-106); LR Umbria 1/2015 art. 54",
+      "descrizione": "Per gli interventi che lo richiedono: previa approvazione di piano attuativo / lottizzazione convenzionata o attuazione diretta condizionata. Le zone per nuovi insediamenti C (art. 120) e le zone B7 e B8 (art. 118) richiedono piano particolareggiato o lottizzazione convenzionata estesa all'intera zona omogenea, con previsioni plano-volumetriche. Le modalità attuative del PRG sono disciplinate dal RR 2/2015 artt. 101-106 (art. 75), con articolazione dell'attuazione ex art. 54 c.2 LR 1/2015.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_lottizzazione_convenzionata",
+      "esito_violazione": "Intervento soggetto a strumento attuativo (es. zone C, B7/B8) senza piano attuativo/lottizzazione approvata",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia artt. 107, 118 (B7/B8), 120 (zone C), 75; RR Umbria 2/2015 artt. 101-106; LR 1/2015 art. 54",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano attuativo/lottizzazione convenzionata secondo la zona (zone C art. 120, B7/B8 art. 118 TUNA Perugia; RR 2/2015)"
+      }
+    },
+    {
+      "codice": "PG_CENTRO_STORICO",
+      "articolo": "TUNA Perugia art. 23 (ambito del centro storico urbano — zona A), artt. 108-109, 112 (interventi ammessi, DGR 420/2007)",
+      "descrizione": "Per gli immobili nell'ambito del Centro Storico di Perugia (zona omogenea A del DI 1444/68, entro le mura urbiche): interventi ammessi ex art. 64 LR 1/2015 e art. 92 RR 2/2015, regolati dalla DGR 420/2007 sulla base della classificazione del singolo manufatto (Tav. A 'Centro storico'). Destinazioni residenziali, di servizio e produttive compatibili senza limitazioni dimensionali (art. 66 c.2 LR 1/2015). In caso di frazionamento non sono ammessi alloggi < 40 mq; vietate terrazze e balconi a sbalzo (art. 109). Nell'area trasformabile At.Cs.4 Canapina densità fondiaria max 3,50 mc/mq e distanza min m 15,00 da via Pellini (art. 23).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 23 (zona A centro storico; At.Cs.4 densità 3,50 mc/mq), artt. 108-109, 112; DGR Umbria 420/2007; art. 92 RR 2/2015",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "regime centro storico zona A: interventi ex DGR 420/2007, no alloggi <40 mq, no balconi a sbalzo (artt. 23, 109 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_SVILUPPI_STORICI_BA_ER",
+      "articolo": "TUNA Perugia art. 24 (insediamenti di interesse storico-ambientale — Sviluppi storici SV), art. 113 (zone BA), art. 114 (zone agricole di rispetto ER)",
+      "descrizione": "Per gli immobili negli 'Sviluppi storici' (SV.n) — nuclei urbani, centri minori, complessi unitari, aggregati rurali: il PRG parte operativa articola l'ambito in zone A, zone BA di completamento e riqualificazione (art. 113) e zone agricole di rispetto ER (art. 114). Nelle zone BA0 demolizione e ricostruzione con ampliamento max 20% del volume; muri di contenimento/sottoscarpa max 60 cm; vietati cemento a vista, balconi e terrazze a sbalzo, coperture piane; coperture in coppi/tegole di laterizio (art. 24). Le prescrizioni per singolo SV (art. 113) fissano incrementi volumetrici e altezze puntuali (es. H max 4,00-6,50 m; indici 0,75 mc/mq). Nelle zone ER è vietata la costruzione di nuovi edifici (art. 114).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 24 (BA0 ampliamento max 20%, muri max 60 cm), art. 113 (prescrizioni per SV), art. 114 (ER: no nuovi edifici)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "regime sviluppi storici: zone BA (ampliamenti max 20%, muri 60 cm) e ER (no nuovi edifici) — artt. 24, 113, 114 TUNA Perugia"
+      }
+    },
+    {
+      "codice": "PG_ZONE_INDICI",
+      "articolo": "TUNA Perugia art. 118 (zone di completamento B — densità fondiarie), art. 119 (zone BC), art. 120 (zone C — densità territoriali), art. 21 (densità per sistema)",
+      "descrizione": "Verifica degli indici edificatori reali per la zona: zone di completamento B (art. 118) densità fondiarie max B1 0,20; B2 0,50; B3 0,75; B3° 1,00; B4 1,50; B5 2,25; B6 3,00; B7 3,75; B8 4,50 mc/mq. Zone BC (art. 119) con indici delle zone B. Zone per nuovi insediamenti C (art. 120) densità territoriali max C1 0,20 fino a C8 4,50 mc/mq (densità fondiarie C1 0,50; C2 1,00; C3 1,50). Densità territoriali massime per sistema (art. 21): sistema urbano metropolitano AT 1-3 4,50 mc/mq, AT 4-8 3,00 mc/mq; centri esterni 1,50 mc/mq; insediamenti minori 0,75 mc/mq. Gli indici volumetrici mc/mq vanno ricondotti a suc mq/mq dividendo per tre (art. 17).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 118 (B1 0,20 - B8 4,50 mc/mq), art. 120 (C1-C8), art. 21 (per sistema 0,75-4,50 mc/mq); art. 17 (conversione suc)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "densità fondiarie/territoriali per zona da 0,20 a 4,50 mc/mq (artt. 118, 120, 21 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_ALTEZZE_MAX",
+      "articolo": "TUNA Perugia art. 118 (altezze zone B), art. 120 (altezze zone C), art. 121 (zone Cm), art. 21 (altezze max per sistema)",
+      "descrizione": "Verifica dell'altezza massima reale per la zona. Zone B (art. 118): B1 6,50 m; B2 8,50 m; B3 e B3° 9,50 m; B4 13 m; B5 16 m; B6, B7, B8 22 m. Zone C (art. 120): C1 6,50 m; C2 8,50 m; C3 9,50 m. Zone Cm di margine (art. 121): H max 6,50 m, elevabile a 9,50 m ove densità > 0,50 mc/mq; muri di contenimento max 1,00 m. Limitazioni per UUT (artt. 118, 120): UUT 1-15 H max 30,00 m; UUT 16-31 22,00 m; UUT 32-49 15,00 m; UUT 50-64 9,50 m. Altezze massime per sistema (art. 21): urbano metropolitano AT 1-3 m 30,00, AT 4-8 m 22,00; centri esterni m 15,00; insediamenti minori m 9,50.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 118 (B1 6,50 m - B8 22 m), art. 120 (C1-C3 6,50-9,50 m), art. 121 (Cm 6,50/9,50 m), art. 21 (UUT: 30/22/15/9,50 m)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona/UUT da 6,50 m a 30,00 m (artt. 118, 120, 121, 21 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_DISTANZE",
+      "articolo": "TUNA Perugia art. 16 (distanze dei fabbricati dai confini di comparto), Allegato 1 (distanze tra fabbricati); RR Umbria 2/2015 art. 24",
+      "descrizione": "Verifica delle distanze minime reali. I nuovi edifici devono osservare una distanza minima dai confini di zone e comparti pari a m 3,00 (art. 16), fatto salvo l'art. 24 del RR 2/2015 e con esclusione delle zone A, A*, A**, B, Spu, Fbs-Fbu, Fc, Fe, Ff; è ammessa la costruzione in aderenza tra lotti a destinazione C, D. Distanze tra fabbricati (Allegato 1): zone A non inferiori a quelle preesistenti; altre zone non inferiori a 2/3 dell'altezza della facciata più alta e comunque min assoluto m 10; zone C distanza tra pareti finestrate non inferiore all'altezza del fabbricato più alto, min m 10.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "TUNA Perugia art. 16 (min m 3,00 dai confini di comparto), Allegato 1 (min assoluto m 10 tra fabbricati); RR 2/2015 art. 24",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "distanza min m 3,00 dai confini di comparto (art. 16); min m 10 tra fabbricati (Allegato 1 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_PERMEABILITA_VERDE",
+      "articolo": "TUNA Perugia art. 22 (parametri ecologici e di verifica), Allegato 1 (indice di permeabilità dei suoli); LR Umbria 17/2008 art. 10",
+      "descrizione": "Verifica della permeabilità dei suoli e della dotazione di verde. La superficie permeabile (Allegato 1, rapporto tra superficie permeabile e superficie fondiaria libera da costruzioni) non può essere inferiore al 30% per destinazioni residenziale, ricettivo e direzionale e al 20% per destinazioni produttivo e commerciale (per lotti già parzialmente edificati; per nuova edificazione si applica l'art. 10 c.1-3 della LR 17/2008). Nei centri storici si applica l'art. 20 dell'all. A della DGR 420/2007. Le previsioni operative sono verificate rispetto ai parametri ecologici dell'art. 22.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "operatore": ">=",
+      "limite": 30,
+      "unita": "% superficie fondiaria libera (residenziale/ricettivo/direzionale)",
+      "gravita": "MEDIA",
+      "citazione": "TUNA Perugia Allegato 1 (permeabilità min 30% residenziale/ricettivo/direzionale, 20% produttivo/commerciale), art. 22; LR 17/2008 art. 10",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile min 30% (residenziale) / 20% (produttivo-commerciale) della SF libera (Allegato 1 + art. 22 TUNA Perugia; art. 10 LR 17/2008)"
+      }
+    },
+    {
+      "codice": "PG_STANDARD_DOTAZIONI",
+      "articolo": "TUNA Perugia art. 174 (dotazioni territoriali e funzionali minime), art. 175 (reperimento standard), art. 21 (standard All. 6); RR Umbria 2/2015 artt. 84-85",
+      "descrizione": "Reperimento/cessione degli standard urbanistici reali. Le dotazioni territoriali e funzionali minime sono normate al Titolo II, Capo I, sez. III del RR 2/2015 (art. 174). Per le zone C (art. 120) devono essere reperiti almeno 5 mq per abitante insediato/insediabile per spazi pubblici di quartiere a verde; per le zone Cm e Cs di margine (artt. 121-122) 20,5 mq per abitante per spazi pubblici attrezzati a parco/gioco/sport e servizi. Il reperimento degli standard (art. 175, ex art. 85 RR 2/2015) può essere assolto con cessione di aree Spu/Ppu nella medesima UUT o monetizzato nei casi ammessi. Le quantità minime sono indicate nell'All. 6 alla relazione strutturale (art. 21).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "TUNA Perugia art. 174 (dotazioni RR 2/2015), art. 175 (standard art. 85 RR 2/2015), art. 120 (5 mq/ab verde), artt. 121-122 (20,5 mq/ab)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici: 5 mq/ab verde (zone C), 20,5 mq/ab (zone Cm/Cs) — artt. 174-175, 120-122 TUNA Perugia; RR 2/2015 artt. 84-85"
+      }
+    },
+    {
+      "codice": "PG_STANDARD_PARCHEGGI",
+      "articolo": "TUNA Perugia art. 174 (posti auto — dotazioni funzionali minime); L. 122/1989",
+      "descrizione": "Verifica della dotazione di parcheggi. Per le zone con previsioni di tipo residenziale devono essere reperiti almeno 1 posto auto (comprensivo di spazio di manovra) ogni 100 mq di SUC e comunque 1 posto auto per ogni unità immobiliare a destinazione residenziale (art. 174 c.1). I mutamenti di destinazione d'uso richiedono adeguamento del numero di posti auto (art. 174 c.2), salvo monetizzazione ammessa dal Regolamento edilizio e dall'art. 175. Per i locali multisala 1 posto macchina ogni 3 spettatori (art. 174 c.3). Parcheggi pertinenziali privati ex L. 122/1989.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "TUNA Perugia art. 174 (1 posto auto/100 mq SUC e 1/unità immobiliare residenziale; multisala 1/3 spettatori); L. 122/1989",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "1 posto auto ogni 100 mq SUC e 1 per unità immobiliare residenziale (art. 174 TUNA Perugia); L. 122/1989"
+      }
+    },
+    {
+      "codice": "PG_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "TUNA Perugia art. 80 (vincoli paesaggistici D.Lgs 42/2004 art. 136), art. 84 (acque pubbliche — fascia 150 m art. 142); D.Lgs 42/2004 artt. 146 e 167",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica preventiva. L'art. 80 individua le aree vincolate ex art. 136 D.Lgs 42/2004 (lett. a bellezze naturali/singolarità geologiche, lett. c complessi caratteristici, lett. d bellezze panoramiche) e gli ambiti fluviali/archeologici ex art. 142; in tali aree ogni modifica dello stato dei luoghi è subordinata alla preventiva autorizzazione ambientale del Codice. L'art. 84 assoggetta ad autorizzazione ex art. 146 qualsiasi modifica entro 150 m dalle sponde delle acque pubbliche. Autorizzazione ordinaria o semplificata (DPR 31/2017).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia art. 80 (art. 136 D.Lgs 42/2004), art. 84 (fascia 150 m acque pubbliche, art. 142); D.Lgs 42/2004 artt. 146, 167; DPR 31/2017",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (artt. 80, 84 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_PARERE_COMMISSIONE_PAESAGGIO",
+      "articolo": "TUNA Perugia art. 80 (disposizioni progettuali paesaggistiche); LR Umbria 1/2015; D.Lgs 42/2004",
+      "descrizione": "Parere della Commissione Comunale per la Qualità Architettonica e il Paesaggio per gli interventi con incidenza paesaggistica. Gli interventi di nuova costruzione in ambito vincolato (art. 80) devono essere progettati rappresentando il contesto dalle visuali più significative, con particolare cura all'inserimento paesaggistico ai margini urbani e in ambito agricolo, secondo l'allegato A del PTCP; le essenze vegetali sono scelte dall'allegato C del PTCP. Il parere della Commissione per il Paesaggio è propedeutico all'autorizzazione paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 80 (disposizioni progettuali, PTCP all. A e C); LR Umbria 1/2015; Commissione per la Qualità Architettonica e il Paesaggio del Comune di Perugia",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione per la Qualità Architettonica e il Paesaggio per interventi con incidenza paesaggistica (art. 80 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_TUTELA_BENI_SOPRINTENDENZA",
+      "articolo": "TUNA Perugia art. 76 (vincoli vari), art. 77 (ambiti di interesse archeologico), art. 78 (beni culturali); D.Lgs 42/2004 artt. 10, 21, 45",
+      "descrizione": "Verifica dei vincoli culturali/archeologici e acquisizione dei pareri/autorizzazioni della Soprintendenza. L'art. 78 subordina l'esecuzione di opere su beni tutelati ex art. 10 D.Lgs 42/2004 alla preventiva autorizzazione della competente Soprintendenza (art. 21 e ss. del Codice). L'art. 77 (ambiti di interesse archeologico ex art. 142 c.1 lett. m, DGR 5847/96): nelle aree con strutture/materiali antichi il parere della Soprintendenza per i Beni Archeologici dell'Umbria è essenziale al provvedimento comunale (silenzio-assenso in 20 giorni); nelle aree a indizi, in caso di scavi/movimenti di terra va data preventiva comunicazione alla Soprintendenza. L'art. 76 elenca i vincoli (beni culturali, paesaggistici, idrogeologico, aeroportuale, indiretto ex art. 45, SIC).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "autorizzazione_o_parere_soprintendenza",
+      "esito_violazione": "Intervento su bene vincolato o in ambito archeologico senza autorizzazione/parere della Soprintendenza",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia art. 78 (beni culturali art. 10 e 21 D.Lgs 42/2004), art. 77 (archeologia, parere Soprintendenza Beni Archeologici Umbria), art. 76 (vincoli)",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione/parere della Soprintendenza per beni culturali (art. 78) e ambiti archeologici (art. 77 TUNA Perugia); D.Lgs 42/2004 artt. 10, 21"
+      }
+    },
+    {
+      "codice": "PG_COMPATIBILITA_IDRAULICA_PAI",
+      "articolo": "TUNA Perugia art. 84 (fasce di rispetto corsi d'acqua e aree a rischio idraulico), art. 22 (verifica PAI); RD 523/1904; PAI Autorità di Bacino del Tevere",
+      "descrizione": "Verifica della compatibilità idraulica e del rispetto delle fasce di rispetto dei corsi d'acqua (art. 84). Vigono i divieti del RD 523/1904; all'esterno dei centri abitati è vietata ogni edificazione a distanza inferiore a m 30,00 dalle rive dei laghi e dalle sponde dei corsi d'acqua; all'interno dei centri abitati, nella fascia 10-30 m, interventi ammessi previa valutazione del rischio idraulico; divieto assoluto di edificabilità nella fascia di 10 m. Nelle aree a potenziale pericolosità idraulica sono richiesti studi idraulici redatti secondo le direttive del PAI per tempi di ritorno di 200 anni ed è vietata ogni impermeabilizzazione con pavimentazione non filtrante. Si applicano le NTA del PAI (artt. 4, 11, 14, 15, 28-35) e le prescrizioni delle fasce fluviali/zone di rischio (art. 22).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "studio_idraulico_e_rispetto_fasce_pai",
+      "esito_violazione": "Intervento in fascia di rispetto/area a pericolosità idraulica senza studio idraulico PAI (Tr 200 anni) o in violazione dei divieti di edificazione",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia art. 84 (divieto edif. <30 m e <10 m sponde; studi idraulici PAI Tr 200 anni), art. 22; RD 523/1904; NTA PAI Autorità di Bacino del Tevere",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "rispetto fasce corsi d'acqua (30 m/10 m) e studio idraulico PAI Tr 200 anni (art. 84 TUNA Perugia; PAI Tevere)"
+      }
+    },
+    {
+      "codice": "PG_FATTIBILITA_GEOLOGICA",
+      "articolo": "TUNA Perugia art. 91 (zoning geologico-tecnico), art. 83 (vincolo idrogeologico), art. 92 (interventi in aree instabili)",
+      "descrizione": "Verifica della fattibilità geologica secondo lo Zoning geologico-tecnico (art. 91, DGR Umbria 3806/1985): zone edificabili (rischio geologico nullo/trascurabile), zone con edificabilità condizionata (medio rischio), zone con edificabilità sconsigliata (alto rischio). Nelle aree in dissesto ammesse a consolidamento (L.R. 65/78) è necessaria l'autorizzazione preventiva ex art. 2 L. 64/1974 alla Provincia di Perugia. Nelle aree instabili in frana R2/R3/R4 del PAI (art. 92) non sono consentite opere che incrementino il rischio; sono richiesti studi di compatibilità geologica, geotecnica e idrogeologica. Le aree soggette a vincolo idrogeologico (RD 3267/1923) richiedono comunicazione/autorizzazione ex art. 6 LR 28/2001 e RR 7/2002 (art. 83).",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 91 (zone edificabili/condizionate/sconsigliate; autorizzazione art. 2 L. 64/74 Provincia), art. 92 (frane R2/R3/R4 PAI), art. 83 (vincolo idrogeologico RD 3267/23)",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica classe zoning geologico-tecnico e compatibilità frane PAI (artt. 91-92 TUNA Perugia); vincolo idrogeologico art. 83"
+      }
+    },
+    {
+      "codice": "PG_SISMICA_ZONA2",
+      "articolo": "TUNA Perugia art. 92 (microzonazione sismica); DGR Umbria 852/2003; NTC 2018",
+      "descrizione": "Adempimenti sismici: il territorio comunale di Perugia ricade in zona sismica 2 (art. 92, DGR Umbria n. 852 del 18/6/2003). Sulla base della microzonazione sismica di livello 1 (DGR 377/2010) la parte operativa e gli strumenti attuativi devono essere corredati da indagini di livello 2 nelle aree suscettibili di amplificazione/instabilità e di livello 3 per edifici e opere strategici o rilevanti in caso di collasso (DGR 1700/2003) e nelle aree geologicamente critiche. Deposito/denuncia e adempimenti strutturali secondo le NTC 2018 e la Parte II del DPR 380/2001; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "TUNA Perugia art. 92 (zona sismica 2, DGR 852/2003; microzonazione DGR 377/2010, livelli 2-3); NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "zona sismica 2: adempimenti sismici, microzonazione (livelli 2-3) e collaudo statico (art. 92 TUNA Perugia; DGR 852/2003; NTC 2018)"
+      }
+    },
+    {
+      "codice": "PG_ENERGETICO_FER",
+      "articolo": "TUNA Perugia art. 88 (fonti energetiche rinnovabili — PEAC), art. 89 (impianti di cogenerazione); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica e obbligo di quota da fonti rinnovabili. Il PRG recepisce gli indirizzi del PEAC (Piano Energetico Ambientale Comunale) che promuove l'impiego di fonti energetiche rinnovabili ex D.Lgs 387/2003 (eolica, solare, geotermica, idraulica, biomasse, biogas), con modalità disciplinate dal RR 7/2011 (art. 88). Gli impianti di cogenerazione sono ammessi nelle zone indicate all'art. 89. APE quando dovuto e obbligo FER per nuovi edifici e ristrutturazioni rilevanti (D.Lgs 192/2005, D.Lgs 199/2021).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "TUNA Perugia art. 88 (PEAC, FER D.Lgs 387/2003, RR 7/2011), art. 89; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER (PEAC, RR 7/2011) per nuovi edifici e ristrutturazioni rilevanti (art. 88 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_BARRIERE_ARCHITETTONICHE",
+      "articolo": "TUNA Perugia art. 10 (accessibilità); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità. Nell'ambito dei piani attuativi e dei PdC per nuove edificazioni deve essere verificata e garantita la piena accessibilità agli spazi pubblici (strade, marciapiedi, aree verdi, servizi) ed agli edifici privati, con elaborato grafico specifico esteso a un'area esterna al comparto di almeno 100 metri (art. 10). Adeguamento obbligatorio per edifici pubblici e aperti al pubblico (L. 13/1989, DM 236/1989).",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 10 (accessibilità, elaborato esteso a 100 m dal comparto); L. 13/1989; DM 236/1989",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione/verifica di accessibilità e superamento barriere architettoniche (art. 10 TUNA Perugia; L. 13/1989)"
+      }
+    },
+    {
+      "codice": "PG_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; TUNA Perugia art. 27 (aree a rischio di incidente rilevante)",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF (DPR 151/2011). Nelle aree per impianti a rischio di incidente rilevante 'Dir' (art. 27, D.Lgs 334/1999) è vietata entro m 200 dal confine del comparto la realizzazione di nuovi edifici residenziali; i nuovi impianti non possono essere localizzati a distanza inferiore a m 800 dalle zone residenziali.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF); TUNA Perugia art. 27 (aree Dir, fascia 200 m/800 m)",
+      "riscontro_quadro_umbria": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011; rispetto fasce aree Dir (art. 27 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_IGIENE_ALTEZZA",
+      "articolo": "TUNA Perugia art. 75 (prevalenza norme regionali in materia di igiene); RR Umbria 2/2015; Regolamento edilizio comunale; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. In materia di igiene le disposizioni del TUNA non sono applicabili qualora contrarie o incompatibili con la LR 1/2015 e con le relative norme regolamentari (art. 75); si applicano quindi i requisiti del RR 2/2015, del Regolamento comunale per l'attività edilizia e del DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 75; RR Umbria 2/2015; Regolamento edilizio comunale di Perugia; DM 05/07/1975",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 75 TUNA Perugia; RR 2/2015; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "PG_PARERE_USL",
+      "articolo": "TUNA Perugia art. 22 (compatibilità igienico-sanitaria), art. 75; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza della USL Umbria 1 quando richiesti dall'intervento. Le previsioni operative e attuative devono essere verificate anche in riferimento alla compatibilità igienico-sanitaria (art. 22). In materia di igiene si applicano le norme regionali prevalenti (art. 75). Parere ASL/USL per gli interventi che lo richiedono (T.U. Leggi Sanitarie 1265/1934).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "TUNA Perugia art. 22 (compatibilità igienico-sanitaria), art. 75; USL Umbria 1; T.U. LL.SS. 1265/1934",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario USL Umbria 1 per gli interventi che lo richiedono (art. 22 TUNA Perugia)"
+      }
+    },
+    {
+      "codice": "PG_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; TUNA Perugia art. 175 (monetizzazione standard); Sportello Unico Edilizia di Perugia",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; eventuale monetizzazione degli standard urbanistici nei casi ammessi (art. 175) e contributo straordinario ex DCC 15/2011 per gli incrementi di valore. Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità (DPR 380/2001 art. 24).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; TUNA Perugia art. 175 (monetizzazione); DCC 15/2011; Sportello Unico Edilizia del Comune di Perugia",
+      "riscontro_quadro_umbria": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE di Perugia (DPR 380/2001; art. 175 TUNA)"
+      }
+    }
+  ]
+}

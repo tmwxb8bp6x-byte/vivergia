@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_potenza",
+    "comune": "Potenza",
+    "regione": "Basilicata",
+    "titolo": "Controlli edilizi Potenza — pieno (Piano Operativo PO-1b, Norme Tecniche di Attuazione + quadro regionale Basilicata)",
+    "fonte": "Piano Operativo del Comune di Potenza — PO-1b Norme Tecniche di Attuazione (redatto ex artt. 15 e 45 comma a) della LUR Basilicata n. 23 dell'11-08-1999; D.C.C. n. 24/2007): Art. 1 (Oggetto), Art. 2 (Elaborati), Art. 3 (Modalità di attuazione) e Appendice (stralcio Variante al P.R.G. limitata agli interventi PRUSST, Delib. C.C. n. 159 del 20.12.2002) — Art. 10 Zona C con indici, altezze e destinazioni reali. Quadro regionale Basilicata: LUR 23/1999 e Regolamento di Attuazione (quadro di governo del territorio oggi LR Basilicata 4/2019); PPR/Piano Paesaggistico; classificazione sismica (Potenza zona sismica 1) + NTC 2018; PAI Autorità di Bacino della Basilicata; autorizzazione paesaggistica D.Lgs 42/2004 + Soprintendenza ABAP.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli elementi REALI del PO-1b di Potenza. Il corpo normativo del PO (Artt. 1-3) è prevalentemente procedurale (oggetto, elaborati, modalità di attuazione dei Piani Attuativi/Consorzi); i parametri urbanistici numerici reali sono contenuti nell'Appendice, Art. 10 Zona C (indici I.T. 1 e 0,50 mc/mq; altezze 16,00 e 10,50 m; residenziale ≥ 70% della volumetria; U.T. 1/3; verde predefinito F14). Il PO-1b disciplina le aree ESTERNE al perimetro dei Suoli Urbani individuato dal Regolamento Urbanistico (Art. 1.1): il centro storico e i tessuti consolidati restano disciplinati dal RU (nessun indice di centro storico è presente nel PO, non inventato). Distanze, parcheggi e requisiti igienici non hanno valori puntuali nel PO, che rinvia al Regolamento Edilizio vigente (Art. 1.11) e al D.M. 1444/1968: i relativi controlli citano tali rinvii reali senza introdurre numeri non presenti (unica eccezione l'altezza utile 2,70 m, standard igienico nazionale DM 05/07/1975). I controlli-quadro Basilicata (sismica zona 1, PAI/Autorità di Bacino, paesaggistico + Soprintendenza, energetico/FER, barriere, VVF, ASP, contributo/agibilità) sono arricchiti con gli elaborati e le disposizioni reali del PO ove disponibili (Microzonazione Sismica ex OPCM 3274/2003, Stralcio Cartografia Autorità di Bacino di Basilicata, Studio Geologico, PO-4 Beni Tutelati, Art. 3.6-3.11). M1: solo dati reali dal file; M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Basilicata: il PO di Potenza è redatto ex artt. 15 e 45 comma a) della LUR Basilicata 23/1999 e relativo Regolamento di Attuazione (governo del territorio oggi ordinato dalla LR Basilicata 4/2019); PPR/Piano Paesaggistico Regionale; sismica — Potenza in zona sismica 1 (alta) + NTC 2018 (DM 17/01/2018); PAI dell'Autorità di Bacino della Basilicata (oggi Autorità di Bacino Distrettuale dell'Appennino Meridionale); autorizzazione paesaggistica D.Lgs 42/2004 + Soprintendenza ABAP della Basilicata."
+  },
+  "controlli": [
+    {
+      "codice": "PZ_CONFORMITA_PO_RU",
+      "articolo": "PO Potenza — Art. 1 (Oggetto del Piano Operativo); artt. 15 e 45 comma a) LUR Basilicata n. 23/1999; Regolamento Urbanistico (RU)",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Operativo (PO) e al Regolamento Urbanistico (RU) del Comune di Potenza. Il PO-1b (NTA) attua le previsioni del P.R.G. previgente quale Piano Strutturale Comunale e riguarda le aree esterne al perimetro dei Suoli Urbani individuato dal RU (Art. 1.1), ai sensi degli artt. 15 e 45 comma a) della LUR Basilicata 23/1999 (D.C.C. n. 24/2007). Il PO ha validità di cinque anni dall'adozione (Art. 1.7) e ammette rettifiche perimetrali entro il 10% (Art. 1.8; art. 2 LR 37/1996). Per gli immobili interni ai Suoli Urbani si applica il RU.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PO Potenza Art. 1 (artt. 15 e 45 LUR Basilicata 23/1999); validità 5 anni Art. 1.7; RU per i Suoli Urbani",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PO/RU di Potenza presupposto di ogni titolo (Art. 1 NTA PO; LUR Basilicata 23/1999)"
+      }
+    },
+    {
+      "codice": "PZ_DESTINAZIONE_USO",
+      "articolo": "PO Potenza — Appendice Art. 10 (Zona C: destinazioni ammesse); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa. Nelle zone C (prevalentemente di nuovo insediamento residenziale e servizi annessi, Art. 10) la destinazione residenziale deve essere prevalente, con un minimo del 70% della volumetria edificabile (escluse dal computo le attrezzature collettive di cui al D.M. 1444/1968); sono inoltre ammesse attrezzature per l'istruzione, per la salute pubblica, direzionali e commerciali, sportive e ricreazionali, impianti di collegamento pedonale e i servizi residenziali annessi (autorimesse, cantine, centrali termiche). I mutamenti d'uso seguono l'art. 23-ter del DPR 380/2001.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Appendice Art. 10 (residenziale ≥ 70% della volumetria edificabile; destinazioni ammesse Zona C); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione residenziale prevalente ≥ 70% della volumetria e usi ammessi in Zona C (Art. 10 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_STRUMENTO_ATTUATIVO",
+      "articolo": "PO Potenza — Art. 1.3, Art. 1.5, Art. 3 (Modalità di attuazione); Appendice Art. 10; art. 17 LUR Basilicata 23/1999",
+      "descrizione": "Per le zone C il PO si attua mediante Piano Urbanistico Esecutivo (P.U.E.) / Piano Attuativo di iniziativa pubblica o privata (Appendice Art. 10; art. 17 LUR 23/1999). Il PO produce gli effetti di dieci Piani Attuativi conformi al P.R.G. (Art. 1.3), organizzati nei quattro Ambiti perequativi Malvaccaro–Macchia Giocoli, Nord Contrada Botte, Est Costa della Gaveta e Rossellino (Art. 1.5). L'attuazione richiede Convenzione Urbanistica e Atto di Cessione delle aree per standard/urbanizzazioni, con progetto esecutivo delle opere di urbanizzazione a scomputo e polizza fideiussoria (Art. 3.4-3.8). Nelle zone C3-C3A/C4-C4A/C5-C5A i lotti sono ripartiti al 60% pubblici e 40% privati della volumetria realizzabile (Art. 10).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pue_o_piano_attuativo_convenzionato",
+      "esito_violazione": "Intervento in zona C soggetta a P.U.E./Piano Attuativo privo di strumento urbanistico esecutivo approvato e convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PO Potenza Art. 3 e Appendice Art. 10 (P.U.E. iniziativa pubblica/privata; Convenzione + cessione aree); art. 17 LUR Basilicata 23/1999",
+      "riscontro_quadro_basilicata": {
+        "esito": "OBBLIGATORIO",
+        "valore": "P.U.E./Piano Attuativo convenzionato per le zone C (Art. 3 e Art. 10 PO; art. 17 LUR 23/1999)"
+      }
+    },
+    {
+      "codice": "PZ_INDICI_ZONE_C",
+      "articolo": "PO Potenza — Appendice Art. 10 (indici di fabbricabilità Zona C); Art. 1.11 (rinvio al Regolamento Edilizio)",
+      "descrizione": "Verifica degli indici edificatori reali per zona (Appendice Art. 10): zone C3-C3A / C4-C4A / C5-C5A Indice di fabbricabilità territoriale I.T. = 1 mc/mq (limitatamente alle superfici interne di uso pubblico, in luogo dell'I.T., indice di utilizzazione territoriale U.T. = 1 mq/3 mq); zone C2/C2A/C2AB/C2B, C7A-C7D e C8A/C8B I.T. = 0,50 mc/mq. Per la zona C2AB, all'area di verde già 'V7' è riconosciuto un indice di edificabilità territoriale non superiore a 0,3 mc/mq da concentrare in apposito lotto. In assenza di specifiche indicazioni del PO si applicano le grandezze e gli indici del Regolamento Edilizio vigente al momento dell'adozione (Art. 1.11).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Appendice Art. 10 (I.T. 1 mc/mq zone C3-C5; I.T. 0,50 mc/mq zone C2/C7/C8; U.T. 1 mq/3 mq; C2AB ≤ 0,3 mc/mq)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "I.T. 1,0 mc/mq (C3-C5) e 0,50 mc/mq (C2/C7/C8); U.T. 1/3; C2AB verde V7 ≤ 0,3 mc/mq — Art. 10 PO Potenza"
+      }
+    },
+    {
+      "codice": "PZ_ALTEZZE_ZONE_C",
+      "articolo": "PO Potenza — Appendice Art. 10 (altezza massima Zona C)",
+      "descrizione": "Verifica dell'altezza massima reale per zona (Appendice Art. 10): zone C3-C3A / C4-C4A / C5-C5A altezza degli edifici H.M. non superiore a m 16,00; zone C2/C2A/C2AB/C2B, C7A-C7D e C8A/C8B altezza massima m 10,50. Il valore applicabile dipende dalla zona omogenea del comparto.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Appendice Art. 10 (H max 16,00 m zone C3-C5; 10,50 m zone C2/C7/C8)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima 16,00 m (C3-C5) e 10,50 m (C2/C7/C8) — Art. 10 PO Potenza"
+      }
+    },
+    {
+      "codice": "PZ_AMBITO_CENTRO_STORICO",
+      "articolo": "PO Potenza — Art. 1.1 (ambito del PO: aree esterne ai Suoli Urbani individuati dal RU)",
+      "descrizione": "Individuazione dell'ambito. Il PO-1b disciplina esclusivamente le aree esterne al perimetro dei Suoli Urbani individuato dal Regolamento Urbanistico (Art. 1.1) e riguarda le zone C di nuovo insediamento residenziale; il centro storico e i tessuti consolidati (interni ai Suoli Urbani) sono disciplinati dal RU e dalle relative norme, non dal presente PO. Per gli immobili in centro storico occorre pertanto verificare la disciplina del RU e gli eventuali vincoli di tutela: il PO-1b non introduce indici né altezze per il centro storico.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Art. 1.1 (PO per aree esterne ai Suoli Urbani; centro storico disciplinato dal Regolamento Urbanistico)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "centro storico/Suoli Urbani disciplinati dal RU, non dal PO-1b (Art. 1.1)"
+      }
+    },
+    {
+      "codice": "PZ_DISTANZE_MINIME",
+      "articolo": "PO Potenza — Art. 1.11 (rinvio al Regolamento Edilizio per grandezze e indici); D.M. 1444/1968",
+      "descrizione": "Verifica delle distanze minime (tra edifici, dai confini e dai cigli stradali). Il PO, per le Grandezze Urbanistiche ed Edilizie e gli Indici non specificati, rinvia alle prescrizioni del Regolamento Edilizio vigente al momento dell'adozione (Art. 1.11); si applicano inoltre gli standard e i distacchi del D.M. 1444/1968, espressamente richiamato dal PO per le destinazioni pubbliche e gli standard. Il valore puntuale va verificato sul Regolamento Edilizio di Potenza e sulla scheda urbanistica di dettaglio del comparto.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PO Potenza Art. 1.11 (rinvio al Regolamento Edilizio); D.M. 1444/1968",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze da Regolamento Edilizio di Potenza e D.M. 1444/1968 (Art. 1.11 PO)"
+      }
+    },
+    {
+      "codice": "PZ_STANDARD_DOTAZIONI",
+      "articolo": "PO Potenza — Appendice Art. 10 e Art. 3.10-3.12; D.M. 1444/1968; art. 12 LR Basilicata 28/1978",
+      "descrizione": "Reperimento/cessione degli standard urbanistici e delle attrezzature pubbliche. Gli standard minimi sono quelli del D.M. 1444/1968 richiamato dal PO (Art. 10); le aree per Servizi, Attrezzature, Standard e Opere di Urbanizzazione primaria e secondaria (nonché ERS) sono cedute con Atto di Cessione bonaria e senza indennizzo in sede di Convenzione Urbanistica (Art. 3.12). Ove il PO consenta la monetizzazione della mancata cessione, la somma è commisurata all'utilità economica conseguita e comunque non inferiore al costo di acquisizione di altre aree per urbanizzazione (Art. 3.10-3.11; art. 12 LR Basilicata 28/1978).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PO Potenza Art. 10 (standard D.M. 1444/1968) e Art. 3.10-3.12 (cessione/monetizzazione, art. 12 LR Basilicata 28/1978)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "standard D.M. 1444/1968 con cessione aree o monetizzazione (Art. 10 e Art. 3.10-3.12 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_VERDE_PERMEABILITA",
+      "articolo": "PO Potenza — Appendice Art. 10 (Verde predefinito F14; Norme Generali zone C); D.M. 1444/1968",
+      "descrizione": "Dotazione di verde e permeabilità. Nelle zone C l'indice di fabbricabilità territoriale è attribuito anche alla zona di 'Verde predefinito' F14 compresa nelle stesse zone C; in sede di P.U.E. la superficie F14 può variare al contorno ma non nella quantità complessiva (Appendice Art. 10, Norme Generali). Le eccedenze di verde F14 (zona C2AB) possono essere compensate in sede di Piano Attuativo con altri standard pubblici dovuti, esclusi i parcheggi. Verde pubblico e permeabilità secondo il D.M. 1444/1968 e il progetto del verde del Piano Attuativo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PO Potenza Appendice Art. 10 (Verde predefinito F14); D.M. 1444/1968",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "verde predefinito F14 e verde pubblico D.M. 1444/1968 (Art. 10 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_PARCHEGGI",
+      "articolo": "PO Potenza — Art. 1.11 (rinvio al Regolamento Edilizio); D.M. 1444/1968; L. 122/1989",
+      "descrizione": "Dotazione minima di parcheggi. Gli spazi per parcheggio pubblico rientrano negli standard del D.M. 1444/1968 richiamato dal PO; i parcheggi pertinenziali privati seguono la L. 122/1989 (Tognoli) e il Regolamento Edilizio di Potenza cui il PO rinvia per le grandezze non specificate (Art. 1.11). Il valore puntuale va verificato sul Regolamento Edilizio e sulla scheda urbanistica del comparto; il PO non introduce una dotazione numerica specifica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PO Potenza Art. 1.11; D.M. 1444/1968; L. 122/1989",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi da D.M. 1444/1968, L. 122/1989 e Regolamento Edilizio di Potenza (Art. 1.11 PO)"
+      }
+    },
+    {
+      "codice": "PZ_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017; PPR Basilicata; PO Potenza Art. 2 (elaborato PO-4 Beni Tutelati per legge e Vincoli; Art. 2.8 Relazione Tecnico-Paesaggistica Comparto H3)",
+      "descrizione": "Per gli immobili/aree sottoposti a vincolo paesaggistico è necessaria l'autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. Il PO mappa i beni tutelati e i vincoli nell'elaborato PO-4 'Beni Tutelati per legge e Vincoli' (Art. 2) e richiede, per i comparti interessati, la Relazione Tecnico-Paesaggistica (es. Comparto H3, Art. 2.8). Si applicano la disciplina e i vincoli del Piano Paesaggistico Regionale (PPR) della Basilicata.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "adempimento": "autorizzazione_paesaggistica_ex_art146",
+      "esito_violazione": "Intervento su immobile/area con vincolo paesaggistico privo di autorizzazione paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PO Potenza PO-4 (Beni Tutelati e Vincoli), Art. 2.8 (Relazione Paesaggistica H3); PPR Basilicata",
+      "riscontro_quadro_basilicata": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (D.Lgs 42/2004; PPR Basilicata; PO-4)"
+      }
+    },
+    {
+      "codice": "PZ_PARERE_PAESAGGIO_SOPRINTENDENZA",
+      "articolo": "D.Lgs 42/2004 art. 146 c. 5; Soprintendenza ABAP della Basilicata; Commissione Locale per il Paesaggio",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio e parere vincolante della Soprintendenza Archeologia, Belle Arti e Paesaggio (ABAP) della Basilicata nel procedimento di autorizzazione paesaggistica per gli interventi in aree tutelate, in coordinamento con l'elaborato PO-4 'Beni Tutelati per legge e Vincoli' del PO.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 42/2004 art. 146 c. 5; Soprintendenza ABAP Basilicata; Commissione Locale per il Paesaggio di Potenza",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale Paesaggio + Soprintendenza ABAP Basilicata per interventi in area vincolata"
+      }
+    },
+    {
+      "codice": "PZ_SISMICA_ZONA1",
+      "articolo": "PO Potenza — Art. 2 (Carta di Microzonazione Sismica ai sensi dell'OPCM 3274/2003); NTC 2018 (DM 17/01/2018); classificazione sismica Regione Basilicata (Potenza zona sismica 1); DPR 380/2001 Parte II",
+      "descrizione": "Potenza ricade in zona sismica 1 (alta pericolosità). Per le opere strutturali sono obbligatori il deposito/autorizzazione sismica e i relativi adempimenti secondo le NTC 2018 e la normativa sismica regionale, con collaudo statico. Il PO include per i comparti la Carta di Microzonazione Sismica redatta ai sensi dell'OPCM 3274/2003 (Art. 2, Studio Geologico), cui la progettazione strutturale deve conformarsi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "OPCM 3274/2003 (Microzonazione Sismica, PO Art. 2); NTC 2018 (DM 17/01/2018); zona sismica 1 Potenza; DPR 380/2001 Parte II",
+      "riscontro_quadro_basilicata": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione/deposito sismico zona 1 + microzonazione OPCM 3274/2003 e NTC 2018 (PO Art. 2)"
+      }
+    },
+    {
+      "codice": "PZ_COMPATIBILITA_IDRAULICA_PAI",
+      "articolo": "PO Potenza — Art. 2 (Stralcio Cartografia Autorità di Bacino di Basilicata; PG9 Presa d'atto del Piano Stralcio dell'Autorità di Bacino); PAI",
+      "descrizione": "Verifica di compatibilità idraulica e idrogeologica con il PAI dell'Autorità di Bacino della Basilicata (oggi Autorità di Bacino Distrettuale dell'Appennino Meridionale). Il PO richiede per i comparti lo Stralcio della Cartografia dell'Autorità di Bacino di Basilicata e la presa d'atto del Piano Stralcio (Art. 2; es. zona C2 elab. PG9); gli interventi in aree perimetrate a pericolosità/rischio idrogeologico devono rispettare le norme del PAI.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Art. 2 (Cartografia e Piano Stralcio Autorità di Bacino di Basilicata); PAI",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilità con il PAI dell'Autorità di Bacino di Basilicata (Art. 2 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_FATTIBILITA_GEOLOGICA",
+      "articolo": "PO Potenza — Art. 2 (Studio Geologico: Relazione Geologica, Carta di Sintesi della Pericolosità e Criticità Geologica e Geomorfologica, Verifiche di Stabilità dei versanti); DM 17/01/2018",
+      "descrizione": "Verifica della fattibilità geologica e geotecnica. Il PO impone per ciascun comparto lo Studio Geologico completo di Relazione Geologica, Carta Geolitologica/Geomorfologica, Carta della Microzonazione Sismica, Carta di Sintesi della Pericolosità e Criticità Geologica e Geomorfologica e Verifiche analitiche di Stabilità dei pendii/versanti (Art. 2). L'intervento deve essere compatibile con la classe di pericolosità geologica e con le verifiche di stabilità, corredato di relazione geologica e geotecnica ex NTC 2018.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Art. 2 (Studio Geologico, Carta di Sintesi Pericolosità e Criticità, Verifiche di Stabilità); DM 17/01/2018",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "studio geologico e verifiche di stabilità per classe di pericolosità (Art. 2 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_ENERGETICO_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Basilicata",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di copertura di una quota dei consumi mediante fonti energetiche rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti, secondo il D.Lgs 192/2005, il D.Lgs 199/2021 e la disciplina energetica regionale della Basilicata.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica Regione Basilicata",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuove costruzioni e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "PZ_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento ed eliminazione delle barriere architettoniche: relazione e verifica di conformità ai requisiti di accessibilità, visitabilità e adattabilità; adeguamento obbligatorio per edifici pubblici e privati aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_basilicata": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "PZ_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi (allegato I al DPR 151/2011): valutazione del progetto e SCIA antincendio ai Vigili del Fuoco preliminari/contestuali al titolo e all'agibilità.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta ai controlli VVF priva di pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_basilicata": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "PZ_IGIENE_ALTEZZA_UTILE",
+      "articolo": "PO Potenza — Art. 1.11 (rinvio al Regolamento Edilizio); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi dei locali abitabili: altezza interna utile minima 2,70 m per i locali di abitazione, oltre alle superfici minime e ai rapporti aeroilluminanti. Il PO rinvia al Regolamento Edilizio vigente per le grandezze edilizie non specificate (Art. 1.11); si applica lo standard igienico nazionale del DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975 (altezza utile 2,70 m); Regolamento Edilizio di Potenza (PO Art. 1.11)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "PZ_PARERE_ASP",
+      "articolo": "ASP Basilicata (Azienda Sanitaria di Potenza); DPR 380/2001 art. 20; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza dell'ASP (Azienda Sanitaria di Potenza) quando l'intervento lo richiede (deroghe igienico-sanitarie, insediamenti produttivi, strutture sanitarie/collettive), nell'ambito del procedimento ex art. 20 del DPR 380/2001.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "ASP di Potenza; DPR 380/2001 art. 20; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASP di Potenza per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "PZ_CONTRIBUTO_AGIBILITA",
+      "articolo": "PO Potenza — Art. 3.6-3.9 (opere di urbanizzazione a scomputo; agibilità subordinata alle urbanizzazioni); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione primaria/secondaria + costo di costruzione) ove dovuto: le opere di urbanizzazione primaria sono realizzate a cura e spese dei proprietari a scomputo degli oneri, con conguaglio secondo le tabelle parametriche comunali (Art. 3.6-3.7); l'esecuzione delle opere di urbanizzazione deve concludersi prima dell'ultimazione dei fabbricati, pena l'impossibilità di rilascio del certificato di agibilità (Art. 3.9). A fine lavori Segnalazione Certificata di Agibilità (DPR 380/2001 art. 24).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PO Potenza Art. 3.6-3.9 (oneri a scomputo; agibilità subordinata alle OO.UU.); DPR 380/2001 artt. 16-19 e 24",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione + agibilità subordinata al completamento delle urbanizzazioni (Art. 3.9 PO Potenza)"
+      }
+    },
+    {
+      "codice": "PZ_VINCOLI_TUTELE",
+      "articolo": "PO Potenza — Art. 2 (elaborato PO-4 'Beni Tutelati per legge e Vincoli')",
+      "descrizione": "Ricognizione dei vincoli e delle tutele gravanti sul lotto: beni paesaggistici e culturali, vincolo idrogeologico, fasce di rispetto e aree perimetrate dal PAI, come mappati nell'elaborato PO-4 'Beni Tutelati per legge e Vincoli' del PO (Art. 2). La presenza di vincoli attiva i relativi procedimenti autorizzativi (paesaggistico, idrogeologico, sismico) preliminari o contestuali al titolo.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PO Potenza Art. 2 (elaborato PO-4 Beni Tutelati per legge e Vincoli)",
+      "riscontro_quadro_basilicata": {
+        "esito": "PRESCRITTO",
+        "valore": "ricognizione vincoli/tutele da elaborato PO-4 del PO Potenza (Art. 2)"
+      }
+    }
+  ]
+}

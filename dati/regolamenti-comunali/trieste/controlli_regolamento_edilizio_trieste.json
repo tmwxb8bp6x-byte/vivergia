@@ -1,0 +1,336 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_trieste",
+    "comune": "Trieste",
+    "regione": "Friuli-Venezia Giulia",
+    "titolo": "Controlli edilizi Trieste — pieno (Norme Tecniche di Attuazione del P.R.G.C. + quadro regionale Friuli-Venezia Giulia)",
+    "fonte": "Norme Tecniche di Attuazione (elaborato N1) della Variante Generale al Piano Regolatore Generale Comunale di Trieste, redatta a seguito della decadenza dei vincoli preordinati all'esproprio ex art. 36 L.R. FVG 52/1991 e in osservanza del P.U.R.G., artt. 1-35 (Parametri urbanistici art. 9; attuazione e strumenti art. 3; destinazioni d'uso artt. 4 e 19; vincoli e fasce di rispetto art. 6; compatibilità idrogeologica art. 7; reperimento aree per servizi art. 5; ZTO art. 18; zone A centro storico artt. 20-20.2; zone B artt. 21-21.9 con indici e altezze reali; zone C art. 22; zone D artt. 23-23.3; zone E agricole artt. 24-24.7; zone F art. 25; zone G-H-I-L-N-O-P art. 26-32; zone S standard artt. 33-33.6). Quadro regionale Friuli-Venezia Giulia: LR 5/2007 e LR 11/2015 (governo del territorio/PRGC), PPR-FVG, classificazione sismica regionale FVG + NTC 2018, PAI, autorizzazione paesaggistica D.Lgs 42/2004 + Soprintendenza.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del P.R.G.C. di Trieste (parametri urbanistici e rapporto di copertura art. 9; distanze artt. 12, 15, 21.x; indici e altezze per sottozona B art. 21.1-21.9; centro storico A0/A2 art. 20; standard e verde art. 5; vincoli e fasce di rispetto art. 6; compatibilità idrogeologica zone ZG1-ZG4 art. 7; zone produttive D art. 23; zone agricole E art. 24) integrati con il quadro regionale del Friuli-Venezia Giulia. Molti indici sono ambito-dipendenti (Quaderni Q1-Q3 per zone O1, C, L): il controllo indica l'articolo e il valore reale, il tecnico verifica sulla sottozona/ambito specifico. M1: solo dati reali dal testo del piano; nessun valore inventato. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Friuli-Venezia Giulia: PRGC disciplinato da LR 5/2007 e LR 11/2015 (il piano vigente deriva dalla L.R. 52/1991 e dal P.U.R.G.); PPR-FVG (Piano Paesaggistico Regionale); classificazione sismica regionale FVG + NTC 2018; PAI e compatibilità idraulica; autorizzazione paesaggistica D.Lgs 42/2004 con parere della Soprintendenza ai BAAPPAD del Friuli Venezia Giulia; standard urbanistici D.P.G.R. 0126/Pres. dd. 20.4.1995."
+  },
+  "controlli": [
+    {
+      "codice": "TS_CONFORMITA_PRGC",
+      "articolo": "PRGC Trieste artt. 1, 3 (oggetto della Variante Generale e modalità di attuazione); P.U.R.G.; LR FVG 5/2007 e 11/2015",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale Comunale (P.R.G.C.). L'art. 1 definisce la Variante Generale al P.R.G.C. (redatta ex art. 36 L.R. 52/1991, in osservanza del P.U.R.G.) che suddivide il territorio in Zone Territoriali Omogenee (art. 18). L'art. 3 stabilisce che il P.R.G.C. si attua conformemente alla normativa specifica di zona. In FVG lo strumento urbanistico generale è il PRGC (LR 5/2007, LR 11/2015).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Trieste artt. 1 e 3; P.U.R.G.; LR FVG 5/2007 e 11/2015",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al P.R.G.C. di Trieste e alla normativa di zona presupposto di ogni titolo (artt. 1, 3, 18 NTA; LR FVG 5/2007 e 11/2015)"
+      }
+    },
+    {
+      "codice": "TS_DESTINAZIONE_USO",
+      "articolo": "PRGC Trieste artt. 4, 19 (destinazioni d'uso; ZTO residenziali A/B/C); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 4 stabilisce che i cambiamenti di destinazione sono consentiti solo se compatibili con le norme della zona in cui l'edificio ricade, e che il cambio d'uso senza opere va comunicato al Comune ed è soggetto a contributo di costruzione. L'art. 19 elenca le destinazioni ammissibili nelle zone residenziali A/B/C: residenziale, artigianale di servizio, alberghiera, direzionale, commerciale al minuto.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 4 (destinazioni d'uso e mutamenti) e art. 19 (usi ammessi zone A/B/C: residenziale, artigianale di servizio, alberghiera, direzionale, commerciale al minuto); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione d'uso compatibile con la zona (art. 4) e usi ammessi zone residenziali A/B/C (art. 19 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_STRUMENTO_ATTUATIVO",
+      "articolo": "PRGC Trieste artt. 3, 22 (strumenti di intervento; zone C soggette a Piano Attuativo); LR FVG 5/2007 e 11/2015",
+      "descrizione": "Per gli interventi che lo richiedono: Piano Attuativo di iniziativa pubblica o privata (o Piano Attuativo con valore di Piano di Recupero) e successivo permesso di costruire (art. 3). Le zone C residenziali di espansione (art. 22) si attuano attraverso Piani Attuativi di iniziativa privata estesi agli ambiti della tavola 'P4 - Ambiti assoggettati e da assoggettare a pianificazione attuativa'; anche le zone A0/A2 (art. 20) sono soggette a Piano Attuativo di iniziativa pubblica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_permesso_diretto",
+      "esito_violazione": "Intervento in ambito assoggettato a pianificazione attuativa (tav. P4) privo di Piano Attuativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Trieste art. 3 (Piano Attuativo iniziativa pubblica/privata o Piano di Recupero), art. 22 (zone C Piani Attuativi iniziativa privata, tav. P4); LR FVG 5/2007 e 11/2015",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Piano Attuativo o permesso diretto secondo l'ambito e la tavola P4 (artt. 3, 20, 22 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PRGC Trieste art. 6 (vincoli paesaggistico-ambientali); D.Lgs 42/2004 art. 146; DPR 31/2017; PPR-FVG",
+      "descrizione": "Per immobili e aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. L'art. 6 riporta i vincoli nella tavola 'A4 - Vincoli e Siti Natura 2000', fa obbligo di osservarne le prescrizioni e di ottenere l'autorizzazione dell'Ente preposto alla tutela prima di ogni intervento; nelle aree paesaggistiche gli interventi su fondi in pendio con pastinature devono seguire l'andamento planialtimetrico dei terrazzamenti. Coordinamento con il PPR-FVG.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Trieste art. 6 (vincoli paesaggistico-ambientali, tav. A4); D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PPR-FVG",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (art. 6 NTA Trieste; PPR-FVG)"
+      }
+    },
+    {
+      "codice": "TS_SOPRINTENDENZA_COMMISSIONE_PAESAGGIO",
+      "articolo": "PRGC Trieste artt. 20.1, 21.1 (parere Soprintendenza BAAPPAD FVG e Commissione Comunale del Paesaggio); D.Lgs 42/2004 parte seconda",
+      "descrizione": "Per gli interventi su immobili di cui al D.Lgs. 42/2004 - parte seconda è prescritto il parere preventivo della Soprintendenza ai BAAPPAD del Friuli Venezia Giulia (artt. 20.1 e 21.1); tutti gli interventi in centro storico e sugli edifici di pregio sono comunque sottoposti al parere della Commissione Comunale del Paesaggio, che nella zona B0 esprime parere vincolante sugli edifici costruiti prima del 1918.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "adempimento": "parere_soprintendenza_e_commissione_paesaggio",
+      "esito_violazione": "Intervento su immobile tutelato (D.Lgs 42/2004 parte seconda) o in centro storico senza parere della Soprintendenza / Commissione Comunale del Paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste artt. 20.1 e 21.1 (parere preventivo Soprintendenza BAAPPAD FVG; parere Commissione Comunale del Paesaggio, vincolante per edifici ante 1918 in B0); D.Lgs 42/2004 parte seconda",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Soprintendenza BAAPPAD FVG per beni D.Lgs 42/2004 e parere Commissione Comunale del Paesaggio (artt. 20.1, 21.1 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018; classificazione sismica Regione Friuli-Venezia Giulia; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la classificazione sismica regionale del Friuli-Venezia Giulia e le NTC 2018; collaudo statico. Adempimento del quadro regionale, complementare alle prescrizioni geologico-tecniche di piano (art. 7).",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Friuli-Venezia Giulia; DPR 380/2001 Parte II",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale FVG e NTC 2018"
+      }
+    },
+    {
+      "codice": "TS_COMPATIBILITA_IDROGEOLOGICA_PAI",
+      "articolo": "PRGC Trieste art. 7 (compatibilità con le condizioni idrogeologiche); PAI",
+      "descrizione": "Verifica della compatibilità idraulica dell'intervento. L'art. 7 impone che qualsiasi scelta urbanistica sia attuata in osservanza delle prescrizioni geologico-tecniche della 'Relazione Geologica' (elaborato GR) e delle 'Norme Geologico Tecniche' (elaborato GN), con conformità alla 'Carta della Zonizzazione Geologico Tecnica e Vincoli' (elaborato G4); rispetto del PAI e della disciplina di compatibilità idraulica regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 7 (Norme Geologico Tecniche GN, Carta G4); PAI",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilità idraulica e rispetto delle Norme Geologico Tecniche (art. 7 NTA Trieste; PAI)"
+      }
+    },
+    {
+      "codice": "TS_FATTIBILITA_GEOLOGICA",
+      "articolo": "PRGC Trieste art. 7 (zone ZG1, ZG2, ZG3, ZG4; Studio Geologico elaborato G)",
+      "descrizione": "Verifica della classe geologico-tecnica di utilizzazione. L'art. 7 individua le zone ZG1, ZG2, ZG3, ZG4 riportate nella cartografia della 'Carta della Zonizzazione Geologico Tecnica e Vincoli' (elaborato G4); per ogni intervento edificatorio è prescritta la conformità alle 'Norme Geologico Tecniche' (GN) della 'Relazione Geologica' (GR), con relazione geologica e geotecnica secondo la zona.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 7 (zone geologico-tecniche ZG1-ZG4; elaborati GR, GN, G4; Studio Geologico G)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica della zona geologico-tecnica ZG1-ZG4 e relazione geologica (art. 7 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_REQUISITI_ENERGETICI_FER",
+      "articolo": "PRGC Trieste art. 24 (impianti FER ex art. 36 LR FVG 16/2008); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. Le NTA (art. 24, zone E) ammettono espressamente la realizzazione di impianti di produzione di energia da fonti rinnovabili di cui all'art. 36 della L.R. FVG 16/2008, con relazione di compatibilità paesaggistica; requisiti energetici nazionali D.Lgs 192/2005 e obbligo FER D.Lgs 199/2021.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 24 (impianti FER ex art. 36 LR FVG 16/2008); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER (art. 24 NTA Trieste richiama art. 36 LR FVG 16/2008; D.Lgs 199/2021)"
+      }
+    },
+    {
+      "codice": "TS_BARRIERE_ARCHITETTONICHE",
+      "articolo": "PRGC Trieste art. 35.3 (accessibilità disabili zone Z1); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico. L'art. 35.3 (zone Z1 viabilità) ammette la realizzazione di rampe sui marciapiedi per l'accesso dei disabili al pianterreno dei fabbricati garantendo il mantenimento del percorso pedonale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 35.3 (rampe accesso disabili); L. 13/1989; DM 236/1989",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (L. 13/1989; DM 236/1989)"
+      }
+    },
+    {
+      "codice": "TS_VVF_ANTINCENDIO",
+      "articolo": "PRGC Trieste art. 23.1.1 (stabilimenti a rischio di incidente rilevante, D.Lgs 334/1999); DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. L'art. 23.1.1 disciplina inoltre gli stabilimenti a rischio di incidente rilevante (D.Lgs 334/1999, D.M. 9 maggio 2001), ammessi solo nelle zone D1, con verifica di compatibilità territoriale rispetto alle aree di danno e alle zone ad elevata vulnerabilità (A, B, C, F, G, H, O, P, S).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio, o stabilimento a rischio di incidente rilevante fuori dalle zone D1",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Trieste art. 23.1.1 (rischio incidente rilevante D.Lgs 334/1999, solo zone D1); DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_fvg": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF (DPR 151/2011) e compatibilità territoriale RIR (art. 23.1.1 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_REQUISITI_IGIENE_ALTEZZA",
+      "articolo": "Regolamento Edilizio del Comune di Trieste; PRGC Trieste art. 15 (altezze utili); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. Le NTA fissano altezze utili per i locali non abitabili (art. 15: costruzioni accessorie altezza utile massima 2,40 m); per i vani abitabili si applica il minimo di legge di 2,70 m del Regolamento Edilizio e del DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Trieste; PRGC Trieste art. 15 (altezza utile costruzioni accessorie max 2,40 m); DM 05/07/1975",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (Regolamento Edilizio; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "TS_STANDARD_DOTAZIONI_SERVIZI",
+      "articolo": "PRGC Trieste art. 5 (reperimento aree per servizi); D.P.G.R. 0126/Pres. dd. 20.4.1995",
+      "descrizione": "Reperimento o cessione delle dotazioni minime di spazi pubblici. L'art. 5 rinvia agli standard del D.P.G.R. 0126/Pres. dd. 20.4.1995 e, per gli interventi soggetti a strumento attuativo, prescrive le opere di urbanizzazione primaria: viabilità, servizi a rete, aree di parcheggio (in aggiunta alla L. 122/1989, almeno un posto macchina per unità immobiliare abitativa o direzionale) e nucleo elementare di verde nella misura di 0,09 mq/mc (con dimensione minima 500 mq).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 5 (nucleo elementare di verde 0,09 mq/mc, min 500 mq; parcheggi L. 122/1989); D.P.G.R. FVG 0126/Pres. dd. 20.4.1995",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni di spazi pubblici e verde 0,09 mq/mc (art. 5 NTA Trieste; D.P.G.R. 0126/Pres. 1995)"
+      }
+    },
+    {
+      "codice": "TS_STANDARD_PARCHEGGI",
+      "articolo": "PRGC Trieste artt. 33.1.1, 5 (parcheggi stanziali e di relazione); art. 41 sexies L. 1150/1942; art. 2 L. 122/1989",
+      "descrizione": "Dotazione di parcheggi. L'art. 33.1.1 (zone S1a) richiama i parcheggi stanziali di pertinenza ex art. 41 sexies della L. 1150/1942 come modificato dall'art. 2 della L. 122/1989; l'art. 5 aggiunge almeno un posto macchina per ogni unità immobiliare abitativa o direzionale. Per usi specifici le NTA fissano dotazioni reali: es. zona I direzionale 25 mq di parcheggio ogni 100 mc (art. 28); zone D 1 posto ogni 2 addetti (artt. 23.1-23.2).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 33.1.1 (parcheggi stanziali art. 41 sexies L. 1150/1942 e art. 2 L. 122/1989), art. 5, art. 28 (I: 25 mq/100 mc)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi stanziali di pertinenza (art. 41 sexies L. 1150/1942, L. 122/1989) e dotazioni per uso (artt. 33.1.1, 5, 28 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_CONTRIBUTO_AGIBILITA",
+      "articolo": "PRGC Trieste art. 4 (contributo per cambio d'uso); DPR 380/2001 artt. 16-19, 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; a fine lavori Segnalazione Certificata di Agibilità. L'art. 4 delle NTA prevede che il cambio di destinazione d'uso (anche senza opere) sia soggetto alla corresponsione del contributo di costruzione sulla base della legislazione vigente; presentazione telematica delle istanze allo Sportello Unico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 4 (contributo di costruzione per cambio d'uso); DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Trieste",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE (art. 4 NTA Trieste; DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "TS_PARERE_ASS_SANITARIO",
+      "articolo": "PRGC Trieste art. 6 (parere vincolante A.S.S.); T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari dell'Azienda Sanitaria (A.S.S.) del Friuli-Venezia Giulia quando richiesti dall'intervento. L'art. 6 prescrive per le fasce di rispetto cimiteriale il parere vincolante dell'A.S.S. ai fini dell'ampliamento una tantum (fino a 50 mc) degli edifici esistenti per migliorie igienico-sanitarie; parere sanitario esteso agli interventi che lo richiedono.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 6 (parere vincolante A.S.S. fascia cimiteriale, ampliamento max 50 mc); Azienda Sanitaria FVG; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario A.S.S. per gli interventi che lo richiedono (art. 6 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_CENTRO_STORICO_A0_A2",
+      "articolo": "PRGC Trieste artt. 20, 20.1, 20.2, 21.1 (zone A e B0 di interesse storico-ambientale)",
+      "descrizione": "Per gli immobili in centro storico: la zona A0 (Centro Storico Primario, perimetro in tav. P4) è soggetta a Piano Attuativo di iniziativa pubblica; nelle more sono ammessi con strumento diretto interventi fino alla ristrutturazione edilizia senza demolizione e ricostruzione, con esclusione dello spostamento dei fori delle facciate fronte strada. Abbaini, lucernari e terrazze a vasca sono ammessi entro il 25% della superficie della falda (15% per gli edifici di cui al D.Lgs 42/04). La zona A2 (nuclei originari di S. Croce, Prosecco e Contovello) è soggetta a Piano Attuativo di iniziativa pubblica; la zona B0 (centro urbano di pregio) tutela gli edifici ante 1918 con parere vincolante della Commissione Comunale del Paesaggio.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 20.1 (A0 Centro Storico Primario, Piano Attuativo iniziativa pubblica; abbaini/lucernari/terrazze max 25% falda, 15% edifici D.Lgs 42/04), art. 20.2 (A2 nuclei S. Croce/Prosecco/Contovello), art. 21.1 (B0 tutela edifici ante 1918)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "regime centro storico A0/A2 (Piano Attuativo pubblico; interventi max ristrutturazione senza demo-ricostruzione) e B0 pregio (artt. 20-20.2, 21.1 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_ZONE_B_INDICI",
+      "articolo": "PRGC Trieste artt. 21.2-21.8 (indici di fabbricabilità sottozone B); art. 9 (definizioni parametri)",
+      "descrizione": "Verifica dell'indice di fabbricabilità fondiaria reale per la sottozona residenziale B: B1 centro urbano ad alta edificabilità 6 mc/mq (art. 21.3); B2 condomini pluripiano 5 mc/mq (art. 21.4); B3 prima fascia periferica 2,5 mc/mq (art. 21.5); B4 media densità 1,60 mc/mq (art. 21.6); B5 bassa densità 0,80 mc/mq (art. 21.7); B6 Carso bassa densità 0,60 mc/mq (art. 21.8); B0b borghi originari 1,25 mc/mq con lotto minimo 350 mq (art. 21.2). L'indice di fabbricabilità fondiaria (art. 9) è il massimo volume in mc costruibile per mq di superficie fondiaria.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 21.3 (B1 6 mc/mq), 21.4 (B2 5 mc/mq), 21.5 (B3 2,5 mc/mq), 21.6 (B4 1,60 mc/mq), 21.7 (B5 0,80 mc/mq), 21.8 (B6 0,60 mc/mq), 21.2 (B0b 1,25 mc/mq, lotto min 350 mq); art. 9",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "indici di fabbricabilità fondiaria per sottozona B da 0,60 a 6 mc/mq (artt. 21.2-21.8 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_ZONE_ALTEZZE",
+      "articolo": "PRGC Trieste artt. 21.1-21.9 (altezze massime sottozone B); artt. 12, 28 (altezze e deroghe)",
+      "descrizione": "Verifica dell'altezza massima reale per la sottozona: B0 su strade fino a 9 m 16,00 m, tra 9 e 12 m 20,00 m, oltre 12 m 24,00 m (art. 21.1); B1 18,50 m (art. 21.3); B2 16,50 m (art. 21.4); B3 14,50 m (art. 21.5); B4 10,00 m (art. 21.6); B5 6,50 m (art. 21.7); B6 6,50 m (art. 21.8); B7 Costiera 6,00 m (art. 21.9); B0b borghi 7,00 m con max 2 piani fuori terra (art. 21.2). Per altre zone: I direzionale 24,00 m (art. 28), H1 16,00 m (art. 27.1). L'art. 12 consente il superamento delle altezze massime di zona per un massimo di 2,50 m negli ampliamenti in sopraelevazione.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 21.1 (B0 16/20/24 m per larghezza strada), 21.3 (B1 18,50 m), 21.4 (B2 16,50 m), 21.5 (B3 14,50 m), 21.6 (B4 10,00 m), 21.7 (B5 6,50 m), 21.8 (B6 6,50 m), 21.9 (B7 6,00 m), 21.2 (B0b 7,00 m); art. 12 (deroga max 2,50 m)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per sottozona da 6,00 m a 24,00 m (artt. 21.1-21.9, 28 NTA Trieste; deroga 2,50 m art. 12)"
+      }
+    },
+    {
+      "codice": "TS_DISTANZE_MINIME",
+      "articolo": "PRGC Trieste artt. 12, 21.3-21.9, 15 (distanze tra pareti, dai confini e dalle strade)",
+      "descrizione": "Verifica delle distanze minime reali. L'art. 12 fissa la distanza minima assoluta di 10,00 m tra pareti finestrate e pareti di edifici antistanti nelle zone B e C. Nelle sottozone B (artt. 21.3-21.9): distanza tra pareti antistanti non inferiore alla media delle altezze fronteggianti, con minimo assoluto 10,00 m tra pareti finestrate; distanza minima dai confini 5,00 m; distanza minima 10,00 m dal ciglio opposto della strada. Le costruzioni accessorie (art. 15) distano almeno 3,00 m dai confini laterali.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 12 (10,00 m tra pareti finestrate zone B/C), artt. 21.3-21.9 (confini 5,00 m; pareti 10,00 m; ciglio opposto strada 10,00 m), art. 15 (accessorie 3,00 m dai confini)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: pareti finestrate 10,00 m, confini 5,00 m, ciglio strada 10,00 m (artt. 12, 21.3-21.9, 15 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_COPERTURA_PERMEABILITA_VERDE",
+      "articolo": "PRGC Trieste art. 9 (rapporto di copertura); artt. 21.3-21.9, 23, 5 (occupazione, copertura e verde)",
+      "descrizione": "Verifica del rapporto di copertura e della dotazione di verde. L'art. 9 definisce il rapporto di copertura come rapporto percentuale tra superficie coperta e superficie fondiaria. Le occupazioni/coperture massime reali per zona: B1/B2/B3 60% del lotto (100% se lotto < 400 mq), B4 40%, B5/B6 45%, B7 30% (artt. 21.3-21.9); D1 indice di copertura 60% (+20% tettoie), D3 50% (+10%) (artt. 23.1-23.2); I direzionale 60% (art. 28). Il verde di urbanizzazione è fissato dall'art. 5 (nucleo elementare 0,09 mq/mc).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 9 (rapporto di copertura), art. 21.3-21.4 (occupazione 60%, 100% se <400 mq), 21.6 (40%), 21.7-21.8 (45%), 21.9 (30%), 23.1 (D1 60%+20%), 23.2 (D3 50%+10%); art. 5 (verde 0,09 mq/mc)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto di copertura per zona (30%-60%) e verde 0,09 mq/mc (artt. 9, 21.3-21.9, 23, 5 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_TUTELA_VINCOLI_FASCE",
+      "articolo": "PRGC Trieste artt. 6, 14, 16 (vincoli, fasce di rispetto, verde, archeologia)",
+      "descrizione": "Verifica dei vincoli e delle fasce di rispetto sul lotto (art. 6, tav. A4): fascia di rispetto ferroviario ampiezza 30,00 m dal lato esterno di ciascuna rotaia (assenso art. 60 DPR 753/1980); fasce di rispetto stradale (artt. 16-18 Codice della Strada); fasce cimiteriale, elettrodotti (edifici con permanenza >= 4 ore), oleodotti/metanodotti; fasce di salvaguardia zone TV. Verifica altresì della tutela del patrimonio vegetazionale (art. 14: Regolamento Comunale sul Verde, abbattimento alberi di alto fusto in aree D.Lgs 42/2004 previa autorizzazione) e della disciplina dei rinvenimenti archeologici (art. 16: recupero cubatura entro il 10% degli indici).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRGC Trieste art. 6 (fasce di rispetto: ferroviario 30 m, stradale artt. 16-18 CdS, cimiteriale, elettrodotti), art. 14 (patrimonio vegetazionale, D.Lgs 42/2004), art. 16 (rinvenimenti archeologici, max 10% indici)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica vincoli e fasce di rispetto (ferroviario 30 m, stradale, cimiteriale, elettrodotti), verde e archeologia (artt. 6, 14, 16 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_ZONE_D_PRODUTTIVE",
+      "articolo": "PRGC Trieste artt. 23, 23.1, 23.2 (zone D per attività produttive)",
+      "descrizione": "Per gli interventi nelle zone produttive D: destinazioni ammesse industriali, artigianali e commerciali (solo D3), art. 23. Zona D1 di interesse regionale (E.Z.I.T.): indice massimo di copertura 60% (+20% per tettoie aperte su due lati), altezza massima 15,00 m, distanza minima 5,00 m dai confini e dal filo strada, parcheggi stanziali 1 posto ogni 2 addetti e parcheggi di relazione pari al 30% della superficie utile (art. 23.1). Zona D3: indice di copertura 50% (+10% tettoie), altezza massima 12,00 m, distanza 5,00 m, parcheggi 1 posto ogni 2 addetti (art. 23.2).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 23.1 (D1 copertura 60%+20%, altezza 15,00 m, distanza 5,00 m, parcheggi 1/2 addetti + 30% sup. utile), art. 23.2 (D3 copertura 50%+10%, altezza 12,00 m, distanza 5,00 m)",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone produttive D: copertura 60%/50%, altezza 15/12 m, distanze 5 m (artt. 23.1-23.2 NTA Trieste)"
+      }
+    },
+    {
+      "codice": "TS_ZONE_E_AGRICOLE",
+      "articolo": "PRGC Trieste artt. 24.1-24.6, 25 (zone E agricole/forestali e zone F di tutela)",
+      "descrizione": "Per gli interventi in zona agricola/forestale E: realizzazione subordinata alla qualifica di imprenditore agricolo a titolo principale (art. 2 L.R. FVG 6/1996) e, per ampliamenti e nuove costruzioni, a Piano Attuativo. Indici reali: E3 silvo-zootecnica indice di fabbricabilità fondiaria 0,02 mc/mq residenziali, superficie minima per l'indice 30.000 mq, fondo edificabile minimo 5.000 mq, altezza 6,50 m (residenziali/agriturismi/serre) o 8,00 m (altri), distanza confini 10,00 m, allevamenti industriali a non meno di 300 m dalle zone A-S (art. 24.2); E4a/E4c 0,03 mc/mq, superficie minima 15.000 mq, fondo minimo 3.000/2.000 mq (artt. 24.3, 24.5); agriturismo indice 0,05 mc/mq, max 2.500 mc (art. 24.6). Nelle zone E2 boschive (art. 24.1) e F di tutela ambientale (art. 25) è precluso ogni nuovo intervento edilizio.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Trieste art. 24.2 (E3 IF 0,02 mc/mq, sup. min 30.000 mq, fondo min 5.000 mq, altezza 6,50/8,00 m, allevamenti 300 m), art. 24.3/24.5 (E4a/E4c IF 0,03 mc/mq), art. 24.6 (agriturismo 0,05 mc/mq max 2.500 mc), artt. 24.1 e 25 (E2/F: no nuova edificazione); qualifica art. 2 LR FVG 6/1996",
+      "riscontro_quadro_fvg": {
+        "esito": "PRESCRITTO",
+        "valore": "regime zone agricole E (IF 0,02-0,05 mc/mq, superfici minime, qualifica imprenditore agricolo) e divieto edificatorio E2/F (artt. 24-25 NTA Trieste)"
+      }
+    }
+  ]
+}

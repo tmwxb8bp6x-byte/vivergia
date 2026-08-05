@@ -1,0 +1,327 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_aosta",
+    "comune": "Aosta",
+    "regione": "Valle d'Aosta",
+    "titolo": "Controlli edilizi Aosta — pieno (Norme Tecniche di Attuazione del PRG adeguato al PTP + quadro regionale Valle d'Aosta)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Regolatore Generale del Comune di Aosta — Variante di adeguamento al PTP ai sensi della l.r. Valle d'Aosta 11/1998 (testo vigente, aprile 2026; approvato con deliberazione C.C. n. 76 del 25/11/2009, B.U.R. n. 50 del 15/12/2009, e successive varianti), artt. 1-29. Quadro regionale Valle d'Aosta: LR 11/1998 (urbanistica e pianificazione territoriale, PRG), PTP — Piano Territoriale Paesistico regionale, classificazione sismica + NTC 2018, PAI, autorizzazione paesaggistica D.Lgs 42/2004 e Soprintendenza/struttura regionale.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRG di Aosta: definizioni e parametri (art. 8), destinazioni d'uso art. 9 (categorie art. 73 l.r. 11/98), distanze e fasce di rispetto art. 10, ambiti inedificabili e difesa del suolo art. 12 (artt. 33-37 l.r. 11/98), tutele paesaggistiche e storico-culturali art. 13, standard artt. 4-5, dotazioni e parcheggi art. 6, centro storico Aa art. 17, nuclei storici frazionali Villes/Hameaux art. 18, zone B artt. 19-23 (indici e altezze), zone C art. 24, zone D art. 25, zone E agricole di montagna art. 26, zone F art. 27, energetico e FER art. 29, integrati con il quadro regionale valdostano (l.r. 11/98, PTP, PAI, D.Lgs 42/2004, NTC 2018). Molti indici sono sottozona-dipendenti (tabelle artt. 19, 21): il controllo indica l'articolo e i valori reali, il tecnico verifica sulla sottozona specifica. M1: solo dati reali dalla fonte primaria; nessun valore inventato. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Valle d'Aosta: LR 11/1998 (PRG, urbanistica e pianificazione territoriale; ambiti inedificabili artt. 33-37; PUD art. 50; altezze abitabili art. 95); PTP — Piano Territoriale Paesistico regionale (NA PTP art. 23 standard, art. 40 prescrizioni cogenti e prevalenti); classificazione sismica regionale + NTC 2018; PAI; autorizzazione paesaggistica D.Lgs 42/2004 art. 146 e parere Soprintendenza/struttura regionale per il paesaggio; LR 26/2012 (contenimento energetico)."
+  },
+  "controlli": [
+    {
+      "codice": "AO_CONFORMITA_PRG",
+      "articolo": "PRG Aosta NTA artt. 1-3 (Piano Regolatore Generale, contenuti ed elaborati, prevalenza delle disposizioni); LR Valle d'Aosta 11/1998",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale del Comune di Aosta (Variante di adeguamento al PTP ai sensi della l.r. 11/98). L'art. 1 stabilisce che il PRG disciplina l'organizzazione del territorio comunale, il suo uso e le trasformazioni urbanistiche ed edilizie in coerenza con la normativa regionale urbanistica; l'art. 3 sancisce la prevalenza delle disposizioni di piano. In Valle d'Aosta lo strumento urbanistico generale è il PRG ai sensi della l.r. 11/1998.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Aosta NTA artt. 1-3; LR Valle d'Aosta 11/1998",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PRG di Aosta (adeguato al PTP ex l.r. 11/98) presupposto di ogni titolo (artt. 1-3 NTA)"
+      }
+    },
+    {
+      "codice": "AO_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Aosta NTA art. 6 (attuazione del PRG), art. 21 (aree della trasformazione urbana AT1-AT4), art. 27 (zone F); PUD ex art. 50 LR 11/1998",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico esecutivo / Piano Urbanistico di Dettaglio (PUD ex art. 50 l.r. 11/98), programma, intesa o concertazione attuativa. L'art. 6 individua le parti del territorio in cui il titolo è subordinato alla previa approvazione di strumento attuativo; nelle aree della trasformazione urbana (art. 21: AT1 Dora-Borgnalle, AT2 Puchoz, AT3 Chamolé, AT4 Centrale) l'attuazione avviene mediante SUE/programma esteso ad almeno una sottozona di trasformazione, con cessione gratuita di aree in misura di 0,42 mq per ogni mq di SUR per residenza-ricettiva e 0,96 mq/mq per commerciale-artigianale-terziario. Le zone F di rilevanza regionale (art. 27) sono attuate con PUD di iniziativa pubblica ex art. 50 l.r. 11/98.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "sue_pud_o_intervento_diretto_convenzionato",
+      "esito_violazione": "Intervento in ambito soggetto a PUD/SUE senza strumento urbanistico esecutivo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Aosta NTA artt. 6, 21, 27; PUD art. 50 LR Valle d'Aosta 11/1998",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "SUE/PUD o intervento diretto convenzionato secondo l'ambito; cessioni 0,42 e 0,96 mq/mq SUR nelle aree AT (artt. 6, 21, 27 NTA; art. 50 l.r. 11/98)"
+      }
+    },
+    {
+      "codice": "AO_DESTINAZIONE_USO",
+      "articolo": "PRG Aosta NTA art. 9 (destinazioni d'uso); art. 73 LR 11/1998; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 9 riconduce le destinazioni alle categorie dell'art. 73 comma 2 della l.r. 11/1998 e le specifica (residenza, ricettività, turismo, artigianato di servizio e produttivo, produzione, magazzini e depositi, commercio al dettaglio e all'ingrosso, grande distribuzione, distribuzione carburanti, agenzie e studi professionali, uffici, attività espositive/fieristiche/congressuali, autorimesse, attività agricole). Il mutamento è consentito solo se la destinazione finale è ammessa dal PRG per quell'area (comma 6) e comporta il contributo di onerosità (comma 7). Per le strutture ricettive realizzate con finanziamenti pubblici o premi di volumetria è vietato il riuso diverso da quello ricettivo nei 20 anni successivi alla dichiarazione di abitabilità (comma 11).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 9; art. 73 c.2 LR 11/1998; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per categoria art. 73 l.r. 11/98 (art. 9 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_CENTRO_STORICO_AA",
+      "articolo": "PRG Aosta NTA art. 17 (Centro storico di Aosta — zona Aa)",
+      "descrizione": "Per gli immobili nel centro storico di Aosta (zona Aa), che costituisce zona di recupero ai sensi dell'art. 27 comma 1 della legge 457/78: le trasformazioni devono conseguire la conservazione, il recupero integrato e la valorizzazione, favorendo in primo luogo il recupero abitativo, senza contraffazioni tipologiche e stilistiche né introduzione di materiali estranei alla tradizione. Gli edifici sono classificati in categorie A (monumento), B (documento), C (di pregio storico-architettonico-ambientale), D (diroccati), E1-E4 (non di interesse o in contrasto); i tipi di intervento ammessi (dal restauro conservativo alla ristrutturazione o demolizione secondo la categoria) sono estesi almeno all'intera unità minima di intervento, con impiego esclusivo di materiali e tecniche costruttive della tradizione locale, previa indagine storico-documentaria e stratigrafica.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 17 (centro storico Aa, zona di recupero art. 27 L. 457/78; categorie edifici A-E, intervento per categoria esteso all'unità minima)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "regime del centro storico Aa: tipo d'intervento per categoria edilizia esteso all'unità minima, materiali tradizionali (art. 17 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_NUCLEI_STORICI_FRAZIONALI",
+      "articolo": "PRG Aosta NTA art. 18 (Nuclei storici frazionali — Villes e Hameaux, sottozone Ac, Ae, Af)",
+      "descrizione": "Per gli immobili nei nuclei storici frazionali — sottozone Ac (villes), Ae (hameaux) e Af (altre strutture insediative), zone di recupero ex art. 27 L. 457/78: interventi di conservazione, recupero e valorizzazione con classificazione degli edifici (A monumento, B documento, C di pregio, D diroccati, E1-E5). Prescrizioni costruttive reali: obbligo di copertura in lose di pietra; muri di sostegno/contenimento di nuova realizzazione di altezza non superiore a m 2,00 in conci di pietra locale a spacco (comma 5 lett. d); l'altezza massima degli edifici ricostruiti o sopraelevati non può superare quella media degli edifici di categoria A, B e C dell'immediato contesto (comma 9); spazi pedonali di larghezza minima m 1,80. Ammessa l'installazione di impianti FER integrati in falda e non visibili dai punti di visuale privilegiati (comma 4bis lett. m).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 18 (nuclei Ac/Ae/Af; copertura in lose; muri max 2,00 m; H edifici ricostruiti <= media contesto)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "regime nuclei storici frazionali Villes/Hameaux: conservazione, copertura in lose, muri max 2,00 m (art. 18 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_INDICI_ZONE_B_C",
+      "articolo": "PRG Aosta NTA art. 19 (zone B urbane), art. 20 (zone B collinari/frazionali), art. 21 (zone B trasformazione), art. 24 (zone C)",
+      "descrizione": "Verifica degli indici edificatori reali (densità fondiaria I e rapporto di copertura RC) per la sottozona. Zone B in area urbana (art. 19, tabella comma 6): valori per sottozona, es. Ba84 I=1,00 mq/mq RC=0,20; Ba66 I=0,75 mq/mq RC=0,20; Ba16 e Ba22 I=0,83 mq/mq RC=0,25; Ba6 I=0,21 mq/mq RC=0,25; sostituzione edilizia con incremento del 10% della SUR esistente al 21/05/1998. Zone B collinari e frazionali (art. 20): gruppo a) I=0,17 mq/mq, RC=0,20, superficie coperta massima 250 mq/edificio; gruppo b) I=0,13 mq/mq, RC=0,15, SC max 200 mq; Bb2 I=0,17 RC=0,25. Zone B di grande trasformazione (art. 21, tabella comma 8): capacità edificatoria I da 0,71 a 1,08 mq/mq (AT1 0,71; AT2 Ba76 0,83 e Ba78 1,08; AT3 0,83; AT4 Bc1 0,91). Zone C nuovi insediamenti (art. 24): Ca01 I=0,17 RC=0,20; Ca04 e Ca07 I=0,13 RC=0,15; Ca02 I=0,04 RC=0,05. Il superamento dei limiti per opere pubbliche è ammesso entro il 20% dei parametri di zona.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 19 (Ba84 I=1,00; Ba66 I=0,75; RC 0,20-0,25), art. 20 (I 0,13-0,17; RC 0,15-0,20), art. 21 (I 0,71-1,08), art. 24 (Ca01 I=0,17; Ca02 I=0,04)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "indici di densità fondiaria e rapporto di copertura per sottozona (artt. 19, 20, 21, 24 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_ALTEZZE_MAX",
+      "articolo": "PRG Aosta NTA artt. 19, 20, 21, 24 (altezze massime per sottozona), art. 25 (zone D); art. 8 (definizione Hmax)",
+      "descrizione": "Verifica dell'altezza massima reale per la sottozona. Zone B urbane (art. 19): H max 17,00 m con numero massimo di 5 piani fuori terra, salvo sottozone a 6 piani e H 20,00 m (Ba66, Ba84). Zone B collinari/frazionali (art. 20): H max 11,00 m (3 piani, gruppo a) o 8,00 m (2 piani, gruppo b); Bb2 H max 8,50 m. Zone B di trasformazione (art. 21): H max 20,00 m e 6 piani (11,00 m e 3 piani per Ba44). Zone C (art. 24): H max 11,00 m (Ca01) o 8,00 m (Ca04, Ca07, Ca02). Zone D produttive (art. 25): H max 15,00 m fuori terra (sottozona Db1). L'altezza massima (art. 8) è misurata dalla quota di pavimento del primo piano non completamente interrato fino alla quota più elevata della copertura.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 19 (H 17,00 m / 20,00 m; 5-6 piani), art. 20 (H 8,00-11,00 m), art. 21 (H 20,00 m), art. 24 (H 8,00-11,00 m), art. 25 (H 15,00 m)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per sottozona da 8,00 m a 20,00 m (artt. 19-25 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_DISTANZE",
+      "articolo": "PRG Aosta NTA art. 10 (distanze e fasce di rispetto)",
+      "descrizione": "Verifica delle distanze minime reali (art. 10). Distanza dai confini (comma 5): sottozone B di cui agli artt. 19, 21, 22, 23 mt 5; sottozone B art. 20 e sottozone C ed E mt 6; sottozone D mt 10; sottozone F mt 5; in ogni caso non inferiore alla metà dell'altezza massima dell'edificio. Distanza tra pareti finestrate non inferiore a m 10, anche se una sola parete è finestrata (comma 6). Distanze dalle strade per nuova edificazione (comma 1): zone A, B e C 8 m dall'asse per strade pubbliche, 6 m per vicinali e pedonali, 4 m per private di urbanizzazione; zone E 14 m dall'asse per strade pubbliche. Fascia di rispetto cimiteriale 100 m per il cimitero di Aosta e 50 m per i cimiteri frazionali (comma 20); distanza minima 50 m tra edifici con presenza duratura di persone e stalle/concimaie (commi 22-23).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA art. 10 (confini 5/6/10 m per zona; pareti finestrate min 10 m; strade 8/6/4 m zone A-C e 14 m zone E; cimiteri 100/50 m)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime dai confini (5-10 m), tra pareti finestrate (10 m) e dalle strade (art. 10 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_ZONE_E_AGRICOLE_MONTAGNA",
+      "articolo": "PRG Aosta NTA art. 26 (Zone E — aree agricole di montagna); art. 33 LR 11/1998; art. 40 NA PTP",
+      "descrizione": "Per gli interventi nelle zone agricole di montagna (sottozone Eb, Ec di sistema boschivo, Ee di specifico interesse paesaggistico, Ef di interesse naturalistico, Eg, Ei). La realizzazione di fabbricati al servizio dell'agricoltura (fienili, ricoveri per animali, depositi, concimaie, abitazioni rurali per addetti alla conduzione dei fondi) è ammessa con altezza non superiore a m 7,50 all'imposta della copertura, superficie sviluppata abitativa (Su) per addetti non superiore a mq 110, Hmax dei corpi di fabbrica abitativi m 8,00 e numero di piani non superiore a 2 (m 4,50 all'imposta e Hmax abitativa m 6,50 nelle sottozone Eg11/Eg23/Eg30, comma 7); l'intervento è subordinato a vincolo venticinquennale di destinazione d'uso trascritto, al favorevole parere di razionalità dell'Assessorato regionale Agricoltura e Risorse Naturali e al non superamento di 800 UBA (Unità Bovine Adulte) per l'intero territorio comunale. Nelle sottozone Ee ed Ef non è ammessa nuova edificazione. Cambio d'uso ammesso per edifici non più razionali all'attività agricola, esistenti prima del 16/07/1984 e con volumetria inferiore a 600 mc (comma 16).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "requisiti_zona_agricola_e_vincolo_venticinquennale",
+      "esito_violazione": "Fabbricato rurale o uso agricolo non conforme ai parametri dell'art. 26 (H all'imposta 7,50 m, Su 110 mq, 800 UBA) o privo di vincolo venticinquennale e parere di razionalità regionale",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 26 (fabbricati rurali H 7,50 m all'imposta, abitazione Su max 110 mq, Hmax 8,00 m; 800 UBA comunali; vincolo 25ennale; Ee/Ef non edificabili); art. 33 LR 11/1998",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "regime zone agricole di montagna, parametri fabbricati rurali e vincolo destinazione d'uso (art. 26 NTA Aosta; art. 33 l.r. 11/98)"
+      }
+    },
+    {
+      "codice": "AO_PERMEABILITA_VERDE",
+      "articolo": "PRG Aosta NTA art. 29 comma 3 (permeabilità e recupero acque meteoriche); art. 6 comma 12 (dotazioni di verde); art. 12 (difesa del suolo)",
+      "descrizione": "Verifica della permeabilità e della dotazione di verde. Per i nuovi edifici (art. 29 comma 3 lett. c) il rapporto tra l'area delle superfici esterne permeabili e l'area complessiva delle superfici esterne di pertinenza deve avere un valore maggiore di 0,5 (classificazione ARPA, Allegato 1 al REC); è inoltre obbligatorio (lett. e) il sistema di captazione, filtro e accumulo delle acque meteoriche con serbatoio dimensionato ad almeno il 10% dell'apporto convogliabile dalla superficie impermeabile. Le nuove costruzioni (art. 6 comma 12 lett. a) devono realizzare aree verdi attrezzate con almeno un albero d'alto fusto ogni 50 mq e superficie pari a 0,18 mq per ogni mq di SUR nelle zone artt. 19, 21, 22, 23 o 0,90 mq/mq nelle zone artt. 20 e 24. L'art. 12 vieta l'impermeabilizzazione senza opere di raccolta e smaltimento delle acque piovane e prescrive muri di contenimento di altezza massima m 2,00.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA art. 29 c.3 (permeabile/totale > 0,5; recupero acque 10%), art. 6 c.12 (verde 0,18-0,90 mq/mq SUR, 1 albero/50 mq), art. 12",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile > 0,5 e dotazione di verde 0,18-0,90 mq/mq SUR (artt. 29 c.3 e 6 c.12 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_STANDARD_DOTAZIONI",
+      "articolo": "PRG Aosta NTA art. 4 e art. 5 (spazi pubblici o riservati ad attività collettive); DM 1444/1968; art. 23 NA PTP",
+      "descrizione": "Reperimento o cessione degli standard urbanistici (spazi pubblici o riservati ad attività collettive). L'art. 4 assume come riferimento la disciplina dell'art. 23 delle NA del PTP, le disposizioni della l.r. 11/1998 e i parametri del DM 2.4.1968 n. 1444; l'art. 5 distingue i servizi di rilevanza regionale (art. 23 comma 2 NA PTP) e i servizi locali (Tab. A, par. A, Cap. III della DCR 517/XI del 24/03/1999) e fissa dotazioni reali: nelle aree per lo sport verde minimo 0,4 mq/mq della SF; nelle aree per l'istruzione superiore all'obbligo parcheggi non inferiori a mq 2 (posti auto) e mq 1 (posti moto) per allievo; nelle attrezzature sanitarie e ospedaliere parcheggi non inferiori a mq 8 per posto letto. Le cessioni, dismissioni o asservimenti di aree per l'urbanizzazione sono gratuite (art. 5 commi 6-9).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA artt. 4-5 (verde sport 0,4 mq/mq SF; sanità 8 mq/posto letto; istruzione 2+1 mq/allievo); DM 1444/1968; art. 23 NA PTP",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici e cessioni gratuite di aree per servizi (artt. 4-5 NTA Aosta; DM 1444/68; art. 23 NA PTP)"
+      }
+    },
+    {
+      "codice": "AO_PARCHEGGI",
+      "articolo": "PRG Aosta NTA art. 6 comma 12 lett. c) e commi 13-13quater (spazi a parcheggio)",
+      "descrizione": "Verifica della dotazione di spazi a parcheggio per la nuova costruzione (art. 6 comma 12 lett. c): sommatoria della quota ex art. 41 L. 1150/42 (1 mq ogni 10 mc) e delle misure per destinazione d'uso: mq 0,5 di SUR per ogni mq di residenza (almeno 1 autorimessa e 1 posto auto per unità immobiliare) e per ogni mq di ricettività; mq 0,4 per produzione e artigianato; mq 1,4 per commercio al dettaglio, ristorazione, pubblici esercizi e commercio all'ingrosso; mq 4,8 per grande distribuzione e attività annonarie/mercatali; mq 1 per agenzie, studi professionali e uffici (minimo mq 50); mq 1,2 per tempo libero, spettacolo e servizi alle persone; mq 3,6 per attività espositive, fieristiche e congressuali. Le ristrutturazioni con frazionamento, gli ampliamenti e i cambi d'uso a maggior carico urbanistico sono soggetti alle medesime dotazioni (comma 13); il frazionamento deve dare origine a unità immobiliari non inferiori a 45 mq di SUR (comma 13quater).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA art. 6 c.12 lett. c (1 mq/10 mc; 0,5 mq/mq SUR residenza-ricettiva; 1,4 commercio; 4,8 grande distribuzione)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di parcheggi per destinazione d'uso (art. 6 c.12 NTA Aosta; art. 41 L. 1150/42)"
+      }
+    },
+    {
+      "codice": "AO_SOPRINTENDENZA_BENI_CULTURALI",
+      "articolo": "PRG Aosta NTA art. 13 commi 3-4 (edifici monumento e documento); LR Valle d'Aosta 56/1983 artt. 5, 8; D.Lgs 42/2004 artt. 11-12",
+      "descrizione": "Per gli edifici 'monumento' e 'documento' non compresi nelle zone Aa, Ac, Ae, Af (art. 13 commi 3-4) e per gli interventi che incidono su beni tutelati: parere/autorizzazione degli organi di tutela — Soprintendenza per i beni e le attività culturali e struttura regionale competente — ai sensi del combinato disposto della l.r. 56/1983 (artt. 5, 8) e del D.Lgs 42/2004. Su tali edifici sono ammessi solo interventi di manutenzione ordinaria, straordinaria e restauro, previa indagine storica e stratigrafica; le aree di pertinenza sono inedificabili. Nelle sottozone di trasformazione e speciali (es. torre piezometrica dell'area Cogne, art. 25 par. 2.9) gli interventi fuori terra ricadenti in area di tutela classificata F1 sono soggetti a parere vincolante della Soprintendenza per i beni e le attività culturali.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 13 c.3-4; LR Valle d'Aosta 56/1983 artt. 5, 8; D.Lgs 42/2004 artt. 11-12",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "parere/autorizzazione Soprintendenza e struttura regionale di tutela per edifici monumento/documento (art. 13 NTA Aosta; l.r. 56/1983)"
+      }
+    },
+    {
+      "codice": "AO_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PRG Aosta NTA art. 13 commi 1 e 5 (vincoli di tutela paesaggistica); D.Lgs 42/2004 art. 146; DPR 31/2017; art. 40 NA PTP Valle d'Aosta",
+      "descrizione": "Per gli immobili e le aree soggetti a vincolo paesaggistico, monumentale, storico-culturale documentario o archeologico (art. 13 comma 1) gli atti abilitativi devono essere accompagnati dallo specifico provvedimento autorizzativo previsto dalla legislazione sui vincoli. Nelle aree di specifico interesse paesaggistico individuate dal PTP, in qualunque zona del PRG ricadano, si applicano le prescrizioni direttamente cogenti e prevalenti dell'art. 40 delle NA del PTP (comma 5). Autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 (ordinaria o semplificata ex DPR 31/2017) preliminare al titolo, con parere della struttura regionale competente per il paesaggio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "adempimento": "autorizzazione_paesaggistica_preventiva",
+      "esito_violazione": "Intervento in area con vincolo paesaggistico privo di autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Aosta NTA art. 13 c.1 e 5; D.Lgs 42/2004 art. 146; DPR 31/2017; art. 40 NA PTP",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate; prescrizioni cogenti art. 40 NA PTP (art. 13 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_AMBITI_INEDIFICABILI_PAI",
+      "articolo": "PRG Aosta NTA art. 12 (ambiti inedificabili e difesa del suolo); artt. 33-37 LR 11/1998; PAI",
+      "descrizione": "Verifica della compatibilità con gli ambiti inedificabili definiti dagli artt. 33 (aree boscate), 34 (zone umide e laghi), 35 (frane), 36 (inondazioni) e 37 (valanghe e slavine) della l.r. 11/98 e dai relativi provvedimenti attuativi di Giunta Regionale, nonché con il PAI. Le aree in classe F1 e F2 (frane, art. 35) e nelle fasce A e B (inondazioni, art. 36) sono prive di capacità edificatoria anche se comprese in sottozone territoriali che la posseggono (comma 6); le sottozone edificabili interessate sono contrassegnate in cartografia dal simbolo '*'. Le disposizioni dell'art. 12 prevalgono sulle normative di attuazione delle singole sottozone. L'edificazione in fregio ai corpi idrici superficiali rispetta le distanze del Piano di Tutela delle Acque (art. 10 comma 19).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "verifica_compatibilita_ambiti_inedificabili",
+      "esito_violazione": "Intervento con capacità edificatoria in classe F1/F2 (frane) o in fascia A/B (inondazioni) priva di capacità edificatoria",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Aosta NTA art. 12 (classi F1/F2 e fasce A/B prive di capacità edificatoria); artt. 33-37 LR 11/1998; PAI",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "compatibilità con ambiti inedificabili l.r. 11/98 (frane, inondazioni, valanghe) e PAI (art. 12 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_FATTIBILITA_GEOLOGICA",
+      "articolo": "PRG Aosta NTA art. 12 commi 9-10 (relazione geologica e geotecnica, difesa del suolo); NTC 2018",
+      "descrizione": "Ogni intervento di nuova costruzione è subordinato alla presentazione al Comune di relazione geologica e geotecnica (art. 12 comma 10), finalizzata all'accertamento della fattibilità delle opere, con individuazione dei caratteri geotecnici del terreno, valutazione della stabilità d'insieme dell'area prima e a seguito della costruzione e verifica delle opere di fondazione e di sostegno. Su tutto il territorio comunale si applicano le norme generali di difesa del suolo (comma 9): divieto di intagli artificiali non protetti e di muri senza drenaggio efficiente, obbligo di rispettare l'andamento del terreno con minimi sbancamenti sui terreni in pendenza, muri di contenimento e contro terra di altezza massima m 2,00 (a gradoni oltre tale quota), riduzione al minimo dell'impermeabilizzazione del suolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 12 c.9-10 (relazione geologica e geotecnica obbligatoria; muri di contenimento max 2,00 m); NTC 2018",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "relazione geologica e geotecnica e norme di difesa del suolo per la nuova costruzione (art. 12 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Valle d'Aosta; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la classificazione sismica della Regione Valle d'Aosta e le NTC 2018; collaudo statico. La relazione geotecnica costituisce parte integrante della relazione di calcolo delle opere di progetto (art. 12 comma 10 NTA).",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Valle d'Aosta; DPR 380/2001 Parte II",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale della Valle d'Aosta e le NTC 2018"
+      }
+    },
+    {
+      "codice": "AO_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "PRG Aosta NTA art. 29 (contenimento consumi energetici e sviluppo delle energie rinnovabili); D.Lgs 192/2005; LR Valle d'Aosta 26/2012; D.Lgs 199/2021",
+      "descrizione": "Requisiti energetici e obbligo di fonti rinnovabili (art. 29). Su tutti gli edifici di nuova costruzione (esclusi quelli delle zone di cui agli artt. 17 e 18) è obbligatoria: la produzione di acqua calda sanitaria da FER a copertura dell'intero fabbisogno nel periodo in cui l'impianto di riscaldamento è disattivo (comma 3 lett. a); la produzione di energia elettrica da FER nella dimensione minima di almeno 0,5 kW di picco ogni 100 mq di superficie utile e per un minimo di 1 kW di picco, con esposizione a sud e integrazione in falda (comma 3 lett. b). Gli spessori extra per l'isolamento termico che assicurano una riduzione minima del 10% dell'indice di prestazione energetica (D.Lgs 192/2005 e l.r. 26/2012) non sono computati in superfici, volumi e rapporti di copertura entro 25 cm per gli elementi verticali/copertura e 15 cm per quelli orizzontali (comma 2).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA art. 29 (FV min 0,5 kWp/100 mq sup. utile e min 1 kWp; ACS da FER; riduzione min 10% indice); D.Lgs 192/2005; LR 26/2012; D.Lgs 199/2021",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e obbligo FER (ACS integrale, FV min 0,5 kWp/100 mq) per i nuovi edifici (art. 29 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e privati aperti al pubblico, e requisiti di accessibilità, visitabilità e adattabilità per l'edilizia residenziale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "AO_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; PRG Aosta NTA art. 10 commi 26-27 (fasce di rischio di incidente rilevante zona Da1)",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. Nella zona industriale Da1/Db1, in riferimento all'industria classificata a 'rischio di incidente rilevante', l'art. 10 commi 26-27 prescrive fasce di inedificabilità assoluta (33 m dal deposito dell'ossigeno, 80 m dal reparto di decapaggio e dai serbatoi del deposito carburante) e misure di cautela antincendio (ventilazione e rilevazione gas nei locali interrati, idranti UNI70 a distanza non superiore a 60 m, doppio accesso per l'evacuazione).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta a controllo VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF); PRG Aosta NTA art. 10 c.26-27",
+      "riscontro_quadro_vda": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011; fasce di rispetto rischio incidente rilevante zona Da1 (art. 10 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "PRG Aosta NTA art. 10 comma 15 lett. b (rinvio all'altezza interna minima netta); art. 95 LR Valle d'Aosta 11/1998; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: l'altezza interna minima netta dei piani abitabili è quella stabilita dall'art. 95 della legge regionale 06/04/1998 n. 11, espressamente richiamato dall'art. 10 comma 15 lett. b delle NTA; per la generalità dei locali abitabili tale minimo è pari a 2,70 m. Sono inoltre verificati i rapporti aeroilluminanti minimi (fattore di aerazione pari a 1/8 della superficie del locale, DM 05/07/1975 richiamato dall'art. 6 comma 19 delle NTA). Il controllo verifica il rispetto dell'altezza utile abitabile minima di 2,70 m.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 10 c.15 lett. b; art. 95 LR Valle d'Aosta 11/1998; DM 05/07/1975 (altezza utile abitabile >= 2,70 m)",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile abitabile minima 2,70 m per i locali abitabili (art. 95 l.r. 11/98; art. 10 c.15 NTA Aosta)"
+      }
+    },
+    {
+      "codice": "AO_CONTRIBUTO_AGIBILITA",
+      "articolo": "PRG Aosta NTA art. 9 comma 7 (contributo di onerosità); DPR 380/2001 artt. 16-19 e 24; LR 11/1998",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione primaria e secondaria + costo di costruzione) ove dovuto. Il mutamento della destinazione d'uso comporta in ogni caso la corresponsione al Comune del contributo di onerosità pari alla differenza fra il contributo proprio della destinazione finale e quello della destinazione iniziale, ove il primo sia più elevato (art. 9 comma 7); nelle zone speciali il rilascio dei permessi è subordinato al pagamento degli oneri di urbanizzazione primaria e secondaria e del contributo commisurato al costo di costruzione (art. 22 par. 4.8). A fine lavori Segnalazione Certificata di Agibilità; presentazione telematica delle istanze allo Sportello Unico Edilizia.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Aosta NTA art. 9 c.7 (contributo di onerosità); DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Aosta",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE (art. 9 c.7 NTA Aosta; DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "AO_PARERE_USL",
+      "articolo": "PRG Aosta NTA art. 6 comma 19 (condizioni igienico-sanitarie — parere ASL); DM 05/07/1975; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza della struttura sanitaria territoriale (USL della Valle d'Aosta). L'art. 6 comma 19 subordina interventi quali le verande a chiusura di terrazzi alla salvaguardia delle condizioni igienico-sanitarie degli ambienti interni 'secondo le specificazioni definite con i competenti servizi dell'ASL', con verifica del fattore di aerazione stabilito dall'art. 5 del DM 05/07/1975. Parere igienico-sanitario richiesto per gli interventi che incidono su aerazione, illuminazione e salubrità dei locali.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PRG Aosta NTA art. 6 c.19; DM 05/07/1975; USL Valle d'Aosta; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_vda": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario USL Valle d'Aosta per gli interventi che lo richiedono (art. 6 c.19 NTA Aosta)"
+      }
+    }
+  ]
+}

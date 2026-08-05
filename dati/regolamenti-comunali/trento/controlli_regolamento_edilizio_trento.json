@@ -1,0 +1,310 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_trento",
+    "comune": "Trento",
+    "regione": "Trentino-Alto Adige",
+    "titolo": "Controlli edilizi Trento — pieno (Norme Tecniche di Attuazione del PRG + quadro provinciale Trentino)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Regolatore Generale del Comune di Trento, testo coordinato vigente dal 10 febbraio 2023 (Variante 2019 approvata con DGP n. 182 del 12.02.2021; Variante opere pubbliche 2022 approvata con DGP n. 144 del 3.02.2023), artt. 1-107. Quadro provinciale (Provincia autonoma di Trento): LP 4 agosto 2015 n. 15 (governo del territorio), PUP (Piano Urbanistico Provinciale), Carta di sintesi della pericolosità provinciale e PGUAP, autorizzazione paesaggistica con la Commissione per la pianificazione territoriale e il paesaggio (CPC), sismica + NTC 2018.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRG di Trento: definizioni/indici/distanze/permeabilita (art. 3); attuazione e piani attuativi (artt. 17, 39, 41, 46); insediamenti storici Ais e citta consolidata Acc (artt. 31, 32, 33); beni culturali Aie/Aim (artt. 34, 35, 73, 103); zone residenziali B con Uf e altezze (artt. 37, 38, 38 bis); zone produttive D (artt. 45, 46); zone F1 servizi (art. 65); fasce di rispetto (art. 83); tutela idrogeologica/PGUAP (artt. 84, 84 bis, 84 ter). Integrato con il quadro provinciale trentino (LP 15/2015, PUP, CPC, NTC 2018). Molti indici sono zona/scheda-dipendenti (Allegati 4.1 e 4.2): il controllo indica l'articolo e il valore reale, il tecnico verifica sulla zona/scheda specifica. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Trentino-Alto Adige / Provincia autonoma di Trento: PRG comunale ex LP 4 agosto 2015 n. 15 in coerenza con il PUP; autorizzazione paesaggistica con parere della Commissione per la pianificazione territoriale e il paesaggio (CPC); sismica secondo classificazione PAT + NTC 2018; compatibilita idrogeologica secondo Carta di sintesi della pericolosita provinciale e PGUAP; tutela beni culturali D.Lgs 42/2004 (Soprintendenza)."
+  },
+  "controlli": [
+    {
+      "codice": "TN_CONFORMITA_PRG_PUP",
+      "articolo": "PRG Trento art. 1 (finalita ed elaborati del PRG), art. 17 (attuazione del PRG); LP 15/2015; PUP",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Regolatore Generale del Comune di Trento e agli strumenti sovraordinati. L'art. 1 definisce finalita ed elaborati del PRG; l'art. 17 stabilisce che il PRG si attua attraverso i piani attuativi previsti dalle vigenti norme provinciali in materia di urbanistica e attraverso interventi edilizi diretti. In Provincia autonoma di Trento lo strumento urbanistico generale e il PRG comunale (LP 4 agosto 2015 n. 15) in coerenza con il Piano Urbanistico Provinciale (PUP).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Trento artt. 1 e 17; LP 15/2015; PUP",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PRG di Trento e al PUP presupposto di ogni titolo (artt. 1, 17 NTA; LP 15/2015)"
+      }
+    },
+    {
+      "codice": "TN_DESTINAZIONE_USO",
+      "articolo": "PRG Trento art. 30 (elenco delle zone), art. 36 (aree per la residenza e i relativi servizi), artt. 44 e 49 (aree produttive e commerciali)",
+      "descrizione": "Verifica della destinazione d'uso ammessa nella zona. L'art. 30 elenca le zone omogenee del territorio comunale; l'art. 36 individua le destinazioni ammesse nelle aree per la residenza e i relativi servizi (zone B1, B2-B4, B5-B6), comprendenti residenza, servizi sociali e ricreativi, istituzioni pubbliche, uffici, studi professionali, attrezzature ricettive, laboratori artigianali e attivita commerciali disciplinate dal Titolo V; le aree produttive del settore secondario (art. 44) e le zone commerciali (art. 49) hanno usi propri. La variazione della destinazione d'uso e disciplinata dalle norme urbanistiche provinciali (art. 14 NTA abrogato).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento artt. 30, 36 (destinazioni zone residenziali), 44 e 49 (aree produttive/commerciali)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per zona (artt. 30, 36, 44, 49 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Trento art. 17 (attuazione), art. 39 (zone C subordinate a piano attuativo), art. 41 (C2a/C3/C3a), art. 46 (D2 di nuovo impianto)",
+      "descrizione": "Per gli interventi che lo richiedono, verifica dell'esistenza del piano attuativo approvato. L'art. 39 subordina l'utilizzo delle zone C (nuovi complessi insediativi e riqualificazione urbana) all'esistenza di un piano attuativo; nelle zone C2a, C3, C3a (art. 41) e nelle zone produttive del settore secondario di nuovo impianto D2 (art. 46) l'edificazione e subordinata all'esistenza di un piano attuativo esteso all'intera zona risultante dalla cartografia del PRG. L'art. 17 prevede l'attuazione tramite piani attuativi e interventi edilizi diretti.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_approvato",
+      "esito_violazione": "Intervento in zona C o D2 di nuovo impianto soggetta a piano attuativo senza piano attuativo approvato esteso all'intera zona",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Trento artt. 17, 39, 41, 46 (obbligo di piano attuativo esteso all'intera zona per zone C e D2)",
+      "riscontro_quadro_trento": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano attuativo esteso all'intera zona per zone C e D2 di nuovo impianto (artt. 39, 41, 46 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_AUTORIZZAZIONE_PAESAGGISTICA_CPC",
+      "articolo": "PRG Trento art. 79 (aree di tutela ambientale e beni ambientali), art. 79 bis (norme di tutela paesaggistico-ambientale); LP 15/2015 (CPC); D.Lgs 42/2004",
+      "descrizione": "Per gli immobili/aree in ambiti di tutela paesaggistico-ambientale: l'art. 79 individua le aree di tutela ambientale (ai sensi dell'art. 6 LP 26/1987) la cui tutela si attua nelle forme previste dalle disposizioni in materia di paesaggio del PUP; l'art. 79 bis richiama l'Allegato 5 (criteri di tutela paesaggistico-ambientale). In Provincia autonoma di Trento l'autorizzazione paesaggistica e rilasciata previo parere della Commissione per la pianificazione territoriale e il paesaggio (CPC) ai sensi della LP 15/2015, in coordinamento con il D.Lgs 42/2004.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Trento artt. 79 e 79 bis; LP 15/2015 (autorizzazione paesaggistica CPC); D.Lgs 42/2004",
+      "riscontro_quadro_trento": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica con parere CPC per aree tutelate (artt. 79, 79 bis NTA; LP 15/2015)"
+      }
+    },
+    {
+      "codice": "TN_PARERE_CPC_PAESAGGIO",
+      "articolo": "PRG Trento art. 3 co. 2.3 (parere favorevole della commissione edilizia o della CPC), art. 79 bis; LP 15/2015",
+      "descrizione": "Parere della Commissione per la pianificazione territoriale e il paesaggio (CPC) o della Commissione edilizia comunale per gli interventi con incidenza paesaggistica o che modificano la linea di spiccato del terreno. L'art. 3 co. 2.3 subordina la modifica della linea di spiccato (realizzazione di terrapieni) all'esplicito parere favorevole della commissione edilizia o della CPC.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento art. 3 co. 2.3 (parere commissione edilizia/CPC); LP 15/2015",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "parere CPC / commissione edilizia per interventi con incidenza paesaggistica (art. 3 co. 2.3 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II; classificazione sismica Provincia autonoma di Trento",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione e adempimenti sismici secondo la classificazione sismica della Provincia autonoma di Trento e le NTC 2018; collaudo statico ove previsto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II; classificazione sismica PAT",
+      "riscontro_quadro_trento": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo classificazione PAT e NTC 2018"
+      }
+    },
+    {
+      "codice": "TN_COMPATIBILITA_IDRAULICA_PGUAP",
+      "articolo": "PRG Trento art. 84 (tutela idrogeologica del territorio), art. 84 bis (controllo ambientale sulla qualita dei siti), art. 84 ter (aree con inquinamento); PGUAP; Carta di sintesi della pericolosita PAT",
+      "descrizione": "Verifica della compatibilita idrogeologica/idraulica dell'intervento. L'art. 84 rinvia, per la tutela idrogeologica, alla Carta di sintesi della pericolosita provinciale e, per gli ambiti fluviali, al Piano Generale per l'Utilizzazione delle Acque Pubbliche (PGUAP); la tutela delle risorse idriche e disciplinata dalla Carta delle risorse idriche della Provincia. L'art. 84 bis prescrive relazioni geologiche, idrogeologiche e geotecniche con descrizione della storia d'uso del sito; l'art. 84 ter subordina a indagine analitica/bonifica gli interventi nelle aree con problemi di inquinamento (area di controllo Trento Nord).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento artt. 84, 84 bis, 84 ter (Carta di sintesi della pericolosita, PGUAP, relazioni geologiche-idrogeologiche)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilita con Carta di sintesi della pericolosita e PGUAP; relazioni geologiche-idrogeologiche (artt. 84, 84 bis NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_REQUISITI_ENERGETICI_FER",
+      "articolo": "Normativa provinciale in materia energetica (PAT); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa della Provincia autonoma di Trento, APE quando dovuto e obbligo di quota di energia da fonti rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "Normativa energetica PAT; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "TN_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 380/2001 Parte II Capo III",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 380/2001 Parte II Capo III",
+      "riscontro_quadro_trento": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "TN_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta a controllo VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_trento": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "TN_REQUISITI_IGIENE_ALTEZZA",
+      "articolo": "PRG Trento art. 3 co. 5 (rinvio al Regolamento Edilizio Comunale); Regolamento Edilizio Comunale di Trento; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. L'art. 3 co. 5 delle NTA rinvia al Regolamento Edilizio Comunale per la disciplina di dettaglio dei requisiti (schemi grafici e specificazioni).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento art. 3 co. 5 (rinvio al REC); Regolamento Edilizio Comunale di Trento; DM 05/07/1975",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "TN_STANDARD_DOTAZIONI_SS",
+      "articolo": "PRG Trento art. 3 co. 1.2 (Ss - superficie destinata a servizi pubblici), art. 33 (Acc5: cessione aree per servizi 0,333 mq/mq Sun), art. 46 (D2: aree pubbliche Ss 10% St)",
+      "descrizione": "Reperimento/cessione delle dotazioni territoriali e degli standard urbanistici. L'art. 3 co. 1.2 definisce la Ss (superficie destinata a servizi pubblici: viabilita, verde e servizi pubblici, di norma cedute in proprieta al Comune) prevista nelle zone di nuovo impianto e ristrutturazione urbanistica; nella sottozona Acc5 (art. 33) e prescritta la cessione gratuita di aree per servizi in misura pari a 0,333 mq per ogni mq di superficie utile netta da edificare; nelle zone produttive di nuovo impianto D2 (art. 46) le aree pubbliche Ss escluse le strade interne sono pari al 10% della St.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Trento art. 3 co. 1.2 (Ss), art. 33 (Acc5: cessione 0,333 mq/mq Sun), art. 46 (D2: Ss 10% St)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione Ss e cessione aree servizi (0,333 mq/mq in Acc5; 10% St in D2) — artt. 3, 33, 46 NTA Trento"
+      }
+    },
+    {
+      "codice": "TN_STANDARD_PARCHEGGI",
+      "articolo": "PRG Trento art. 3 co. 2.13 (dotazione parcheggi di pertinenza), art. 24 (abrogato, rinvio a norme provinciali); Regolamento urbanistico-edilizio provinciale",
+      "descrizione": "Verifica della dotazione di parcheggi di pertinenza secondo le norme provinciali. L'art. 3 co. 2.13 disciplina l'esenzione dall'obbligo del rispetto dello standard di parcheggio: per gli interventi negli insediamenti storici (zone Ais e Aie), per gli edifici/aree ricadenti in aree urbane consolidate (zone Acc) e per gli edifici ricadenti nelle aree sature (lotti edificati zone B e D7). Lo standard quantitativo dei parcheggi di pertinenza e fissato dal Regolamento urbanistico-edilizio provinciale (art. 24 NTA abrogato).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Trento art. 3 co. 2.13 (esenzioni parcheggi in Ais/Aie/Acc/aree sature); Regolamento urbanistico-edilizio provinciale",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione parcheggi di pertinenza secondo norme provinciali; esenzioni in insediamenti storici e aree consolidate/sature (art. 3 co. 2.13 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_CONTRIBUTO_AGIBILITA",
+      "articolo": "PRG Trento art. 23 (oneri di urbanizzazione, abrogato, rinvio a LP 15/2015); LP 15/2015; DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di concessione (oneri di urbanizzazione e costo di costruzione) ove dovuto, secondo la LP 15/2015 (art. 23 NTA abrogato); presentazione telematica delle istanze allo Sportello Unico; a fine lavori segnalazione/certificazione di agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Trento art. 23 (abrogato, rinvio a LP 15/2015); LP 15/2015; DPR 380/2001 artt. 16-19 e 24",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di concessione e agibilita secondo LP 15/2015; istanze telematiche allo Sportello Unico"
+      }
+    },
+    {
+      "codice": "TN_PARERE_APSS",
+      "articolo": "Regolamento Edilizio Comunale di Trento; APSS - Azienda Provinciale per i Servizi Sanitari; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza dell'Azienda Provinciale per i Servizi Sanitari (APSS) quando richiesti dall'intervento, secondo il Regolamento Edilizio Comunale e le norme igienico-sanitarie.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Trento; APSS; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario APSS per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "TN_VERIFICA_VINCOLI_BENI_CULTURALI",
+      "articolo": "PRG Trento art. 34 (Aie), art. 35 (Aim), art. 73 (beni architettonici artt. 10-12-13 Codice), art. 103 (salvaguardia beni culturali e ambientali); D.Lgs 42/2004",
+      "descrizione": "Verifica dei vincoli sui beni culturali. Gli artt. 34 (Aie - aree, edifici e complessi isolati di interesse culturale, storico, artistico e documentario) e 35 (Aim - beni sottoposti agli artt. 10, 12 e 13 del Codice dei beni culturali e del paesaggio a carattere puntuale e manufatti di interesse storico) e l'art. 73 (individuazione dei beni architettonici sottoposti agli artt. 10, 12 e 13 del Codice) prescrivono, per i beni vincolati, i soli interventi di manutenzione e restauro autorizzati dalla competente Soprintendenza, con divieto di demolizione. L'art. 103 subordina l'insediamento commerciale in Ais/Acc/Aie alla verifica di compatibilita morfologica e tipologica.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento artt. 34, 35, 73, 103 (beni artt. 10-12-13 Codice, autorizzazione Soprintendenza, divieto demolizione); D.Lgs 42/2004",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "vincolo beni culturali: manutenzione/restauro autorizzati dalla Soprintendenza, divieto di demolizione (artt. 34, 35, 73 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_INSEDIAMENTI_STORICI_CENTRO",
+      "articolo": "PRG Trento art. 31 (definizione aree di antico insediamento), art. 32 (Ais - insediamenti storici), art. 33 (Acc - citta consolidata)",
+      "descrizione": "Per gli immobili negli insediamenti storici (Ais) e nella citta consolidata (Acc): l'art. 32 sottopone le zone Ais essenzialmente a vincolo di conservazione e risanamento, con attuazione per intervento diretto secondo l'Allegato 3 (elementi e materiali costruttivi ammessi, consigliati e vietati) e divieto di occupazione con costruzioni in elevazione degli spazi liberi esistenti; l'art. 31 co. 3 ammette la ristrutturazione edilizia con demolizione e ricostruzione solo su parti secondarie/incongrue, previa relazione di analisi critica, storica, morfologica e materica (art. 3 co. 1.12) e parere favorevole della Commissione Edilizia Comunale. La citta consolidata (art. 33) e articolata in nove sottozone (da Acc1a ad Acc5) con interventi differenziati per pregio.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento artt. 31, 32 (Ais: vincolo conservazione/risanamento, intervento diretto, Allegato 3), art. 33 (Acc: 9 sottozone)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "regime insediamenti storici Ais (conservazione e risanamento) e citta consolidata Acc (artt. 31-33 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_ZONE_RESIDENZIALI_B_INDICI",
+      "articolo": "PRG Trento art. 38 (B2, B3, B4), art. 38 bis (B5, B6), art. 41 (C2a), art. 33 (Acc5 - Ut)",
+      "descrizione": "Verifica degli indici edificatori reali per la zona residenziale. Zone B (art. 38): B2 indice di utilizzazione fondiaria Uf 0,56 mq/mq (lotto minimo 500 mq); B3 Uf 0,71 (lotto minimo 500 mq); B4 Uf 0,85. Zone residenziali estensive (art. 38 bis): B5 Uf 0,31 (lotto minimo 500 mq); B6 Uf 0,15 (lotto minimo 1.000 mq). Zona C2a (art. 41): Uf 0,56 con percentuale minima destinata a residenza 50%. Sottozona Acc5 della citta consolidata (art. 33): indice di utilizzazione territoriale Ut 1,35 mq/mq.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento art. 38 (B2 Uf 0,56; B3 0,71; B4 0,85), art. 38 bis (B5 0,31; B6 0,15), art. 41 (C2a 0,56), art. 33 (Acc5 Ut 1,35)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "indici Uf/Ut per zona: B2 0,56 - B3 0,71 - B4 0,85 - B5 0,31 - B6 0,15 mq/mq; C2a 0,56; Acc5 Ut 1,35 (artt. 38, 38 bis, 41, 33 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_ALTEZZE_ZONE",
+      "articolo": "PRG Trento art. 37 (B1), art. 38 (B2-B4), art. 41 (C2a), art. 45 (D1a), art. 46 (D2a), art. 33 (Acc5)",
+      "descrizione": "Verifica dell'altezza massima reale per la zona. Zone B1 (art. 37, per gli edifici ricadenti nei comuni catastali di Trento, Gardolo e Mattarello): altezza del fronte 16,50 m e altezza dell'edificio 5 piani fuori terra. Zone B di integrazione/completamento (art. 38): B2 altezza fronte 9,50 m/3 piani; B3 12,50 m/4 piani; B4 14,00 m/4 piani. Zona C2a (art. 41): altezza fronte 10,00 m/3 piani. Zone produttive: D1a (art. 45) altezza Hf 12,50 m; D2a (art. 46) Hf 14,00 m. Sottozona Acc5 (art. 33): altezza massima del fronte 16,50 m e 5 piani fuori terra.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento art. 37 (B1 16,50 m/5 piani), art. 38 (B2 9,50; B3 12,50; B4 14,00 m), art. 41 (C2a 10,00 m), art. 45 (D1a 12,50 m), art. 46 (D2a 14,00 m), art. 33 (Acc5 16,50 m/5 piani)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona: B1/Acc5 16,50 m e 5 piani; B2 9,50; B3 12,50; B4 14,00; C2a 10,00; D1a 12,50; D2a 14,00 m (artt. 37, 38, 41, 45, 46, 33 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_DISTANZE_MINIME",
+      "articolo": "PRG Trento art. 3 co. 4 (distanze), art. 3 co. 6 (equiparazione alle zone del DM 1444/1968)",
+      "descrizione": "Verifica delle distanze minime. L'art. 3 co. 4 rinvia alle disposizioni provinciali vigenti e stabilisce, all'interno delle aree produttive, una distanza minima di 8 metri misurata in ogni punto tra due edifici o corpi di fabbrica e una distanza minima di 4 metri dai confini interni; per i tunnel permanenti la distanza dai confini e pari a meta dell'altezza con un minimo di 5 metri, 10 metri dagli edifici residenziali esterni al lotto e 6 metri dagli altri edifici. Il co. 6 equipara le zone del PRG di Trento alle zone A, B e D del DM 1444/1968 ai fini dell'applicazione delle norme sulle distanze.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Trento art. 3 co. 4 (produttive: 8 m tra edifici, 4 m dai confini; tunnel 5 m dai confini), co. 6 (equiparazione DM 1444/1968)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: 8 m tra edifici e 4 m dai confini nelle aree produttive; equiparazione DM 1444/1968 (art. 3 co. 4 e 6 NTA Trento)"
+      }
+    },
+    {
+      "codice": "TN_PERMEABILITA_VERDE",
+      "articolo": "PRG Trento art. 3 co. 1.5 (superficie permeabile), art. 38 (B2-B4), art. 38 bis (B5-B6), art. 41 (C2a), art. 42 (C4)",
+      "descrizione": "Verifica della dotazione di superficie permeabile. L'art. 3 co. 1.5 stabilisce che l'aliquota di superficie permeabile prescritta dal PRG si applica alla superficie fondiaria (salvo i casi di pianificazione attuativa) e deve essere sistemata a verde con alberatura anche d'alto fusto. Valori reali: zone B2, B3, B4 (art. 38) superficie permeabile 10% Sf; zone B5, B6 (art. 38 bis) 20% Sf; zona C2a (art. 41) 10% Sf; zona C4 (art. 42) il piano attuativo deve destinare a superficie permeabile almeno l'8% dell'area.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Trento art. 3 co. 1.5, art. 38 (B2-B4 10% Sf), art. 38 bis (B5-B6 20% Sf), art. 41 (C2a 10% Sf), art. 42 (C4 8%)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile minima: 10% Sf (B2-B4, C2a), 20% Sf (B5-B6), 8% (C4) — artt. 3 co. 1.5, 38, 38 bis, 41, 42 NTA Trento"
+      }
+    },
+    {
+      "codice": "TN_FASCE_RISPETTO",
+      "articolo": "PRG Trento art. 83 (fasce di rispetto), art. 83 ter (zone di tutela aeroportuale)",
+      "descrizione": "Verifica del rispetto delle fasce di rispetto e delle relative inedificabilita (art. 83). Le fasce di rispetto (stradali, ferroviarie, cimiteriali, dei depuratori, corridoi ambientali) sono di norma inedificabili, salvo recinzioni, opere di infrastrutturazione del territorio e interventi espressamente previsti. Fasce di rispetto stradali, ove non indicate in cartografia: 5 metri per le strade esistenti all'interno delle aree specificatamente destinate all'insediamento (zone B, C, D, F, G, H1, H2) e 7 metri per quelle all'esterno. Fasce di rispetto cimiteriali: una prima fascia fino a 25 metri e una seconda oltre i 25 metri. Nelle aree di isodanno (stabilimenti a rischio di incidenti rilevanti) gli interventi sono soggetti al parere tecnico del Comitato Tecnico Amministrativo della Provincia; per gli elettrodotti va verificato il rispetto delle distanze di prima approssimazione (DPA).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "verifica_fasce_di_rispetto",
+      "esito_violazione": "Edificazione entro una fascia di rispetto inedificabile (stradale, cimiteriale, depuratori) non ammessa dall'art. 83",
+      "gravita": "ALTA",
+      "citazione": "PRG Trento art. 83 (fasce stradali 5 m interne / 7 m esterne; cimiteriali fino a 25 m; aree di isodanno parere CTA provinciale)",
+      "riscontro_quadro_trento": {
+        "esito": "PRESCRITTO",
+        "valore": "inedificabilita fasce di rispetto: stradali 5 m (interne)/7 m (esterne), cimiteriali fino a 25 m (art. 83 NTA Trento)"
+      }
+    }
+  ]
+}
