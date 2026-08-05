@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vivergia · Portale</title>
+  <link rel="stylesheet" href="/portal-static/portal.css">
+</head>
+<body>
+  <div class="watermark">{{ watermark }}</div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/portal"><span class="brand-mark">V</span><span>VIVERGIA<small>AI OPERATING PORTAL</small></span></a>
+      {% if user %}<div class="role-pill">{{ user.ruolo|upper }}</div>{% endif %}
+      <nav>
+        <a href="/portal" class="nav-item">⌂ <span>Panoramica</span></a>
+        <a href="/portal/dogane" class="nav-item active">▣ <span>Dogane</span></a>
+        <a href="/portal" class="nav-item">◇ <span>Pratiche e dossier</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="m7"><b>M7</b> Motori server-side<br><span>Nessuna logica nel client</span></div>
+        {% if user %}<a class="logout" href="/portal/logout">Esci</a>{% endif %}
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">VIVERGIA / {{ user.ruolo if user else 'ACCESSO' }}</span><h1>{% block title %}Portale unico{% endblock %}</h1></div><div class="top-status"><span class="dot"></span> Ambiente controllato</div></header>
+      {% block content %}{% endblock %}
+    </main>
+    {% if user %}<aside class="copilot-panel"><div class="panel-label">AI COPILOT <span class="live-dot"></span></div><h3>Prepara, controlla,<br>segnala divergenze.</h3><p id="copilot-answer">Chiedimi cosa manca nella pratica o come leggere un risultato.</p><div class="copilot-form"><input id="copilot-input" placeholder="Chiedi al copilot..." autocomplete="off"><button onclick="askCopilot()">↗</button></div><div class="ai-note">AI lato server · M3 professionista autore e firmatario</div></aside>{% endif %}
+  </div>
+  <script src="/portal-static/portal.js"></script>
+</body>
+</html>
