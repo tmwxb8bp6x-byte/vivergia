@@ -1,0 +1,297 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_prato",
+    "comune": "Prato",
+    "regione": "Toscana",
+    "titolo": "Controlli edilizi Prato — pieno (Norme Tecniche di Attuazione del Piano Operativo + quadro regionale Toscana)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Operativo del Comune di Prato (approvazione 2019, Elaborato 04), artt. 1-163. Quadro regionale Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 21,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del Piano Operativo di Prato (fattibilità geologica/idraulica/sismica art. 11-16; invarianza idraulica art. 13-19; tutela acque e permeabilità art. 18-23; categorie di intervento art. 64; tessuti storici TCS/TSL/TSR/TSM/TSP art. 66-71; tessuti contemporanei TL/TR/TM/TP art. 72-79; aree di trasformazione e perequazione art. 80-83; edifici storico-testimoniali E1/E2/E3 art. 140-150; funzioni art. 152-156) integrati con il quadro regionale toscano. Valori tessuto-dipendenti: il controllo indica l'articolo e il valore reale, il tecnico verifica sul tessuto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale + NTC 2018."
+  },
+  "controlli": [
+    {
+      "codice": "PR_CONFORMITA_PO",
+      "articolo": "NTA Piano Operativo Prato artt. 1-4 (obiettivi, elaborati, rapporto con PS, strumenti di attuazione); LR 65/2014",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Operativo (PO) e al Piano Strutturale (PS). Gli artt. 1-4 definiscono obiettivi, elaborati, il rapporto con il Piano Strutturale e gli strumenti di attuazione. In Toscana lo strumento urbanistico è la coppia Piano Strutturale + Piano Operativo (LR 65/2014).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Prato artt. 1-4; LR Toscana 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al Piano Operativo e Piano Strutturale di Prato (artt. 1-4 NTA; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "PR_PO_CENTRO_STORICO",
+      "articolo": "NTA Piano Operativo Prato artt. 66-71 (tessuti storici TCS/TSL/TSR/TSM/TSP)",
+      "descrizione": "Per gli immobili nei tessuti storici si applica la disciplina speciale: TCS Centri storici (art. 66), tessuti residenziali storici TSL.1/TSL.2/TSL.3 (artt. 67-68), TSR.1/TSR.2/TSR.3 (art. 69), tessuti a funzione mista TSM.1/TSM.2/TSM.3 (art. 70), tessuti industriali-artigianali storici TSP.1 (art. 71). Interventi orientati alla conservazione dei caratteri tipologici.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato art. 66 (TCS centri storici), artt. 67-71 (TSL/TSR/TSM/TSP)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "regime dei tessuti storici TCS/TSL/TSR/TSM/TSP (artt. 66-71 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_TESSUTI_INDICI",
+      "articolo": "NTA Piano Operativo Prato artt. 72-79 (tessuti contemporanei TL/TR/TM/TP)",
+      "descrizione": "Verifica della disciplina e degli indici reali per il tessuto contemporaneo: tessuti residenziali TL.1-TL.4 (artt. 72-73), TR.1-TR.4 (artt. 74-75), tessuti a funzione mista TM.1-TM.3 (art. 76), tessuti monofunzionali TP.1-TP.5 (artt. 77-79, incluso commerciale/direzionale/turistico-ricettivo TP.5). I parametri dimensionali sono definiti per singolo tessuto.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato artt. 72-79 (TL, TR, TM, TP)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "indici e disciplina dei tessuti contemporanei TL/TR/TM/TP (artt. 72-79 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_CATEGORIE_INTERVENTO",
+      "articolo": "NTA Piano Operativo Prato Art. 64 (categorie di intervento edilizio)",
+      "descrizione": "Verifica del tipo di intervento ammesso secondo la classificazione dell'art. 64: MO (manutenzione ordinaria), MS (manutenzione straordinaria), RRC (restauro e risanamento conservativo), RIC (ristrutturazione conservativa), RF/RFN (ristrutturazione ricostruttiva), SE (sostituzione edilizia), RU (ristrutturazione urbanistica), NE (nuova edificazione), RCD (ricostruzione). Il tipo ammesso dipende dal tessuto e dalla classificazione dell'edificio.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Prato art. 64 (MO/MS/RRC/RIC/RF/SE/RU/NE/RCD)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria di intervento edilizio ammessa per tessuto/edificio (art. 64 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_EDIFICI_STORICI",
+      "articolo": "NTA Piano Operativo Prato artt. 140-150 (patrimonio storico-testimoniale e archeologia industriale)",
+      "descrizione": "Per gli edifici di valore storico-testimoniale si applica la disciplina per grado di tutela: E1 primo grado (art. 142), E2 secondo grado (art. 143), E3 terzo grado (art. 144), con tutela degli elementi costitutivi (art. 141), degli alberi di valore (art. 150) e delle aree di interesse archeologico (art. 150bis). Disciplina specifica per i complessi di Archeologia Industriale AI (artt. 116-139, es. Il Fabbricone, ex Lanifici).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Prato artt. 142-144 (E1/E2/E3), art. 141 (elementi costitutivi), artt. 116-139 (Archeologia Industriale)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "gradi di tutela E1/E2/E3 e archeologia industriale (artt. 140-150 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_DESTINAZIONE_USO",
+      "articolo": "NTA Piano Operativo Prato artt. 152-156 (categorie funzionali e mutamenti d'uso)",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le categorie funzionali dell'art. 152 (residenziale, turistico-ricettiva, commerciale, direzionale, sanitaria, religiosa, amministrativa, servizi pubblici, agricola, industriale-artigianale, sportiva, ricreativa), con le limitazioni per UTOE (art. 154) e per tessuto urbanizzato (art. 155).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato art. 152 (categorie funzionali), artt. 153-156 (mutamenti d'uso e limitazioni)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categorie funzionali e mutamenti d'uso per UTOE/tessuto (artt. 152-156 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_TRASFORMAZIONE_PEREQUAZIONE",
+      "articolo": "NTA Piano Operativo Prato artt. 80-83 (aree di trasformazione e perequazione)",
+      "descrizione": "Per gli interventi nelle aree di trasformazione e nei comparti (art. 80) è richiesto lo strumento attuativo (piano attuativo/progetto unitario convenzionato). La perequazione e compensazione (art. 81) si attua mediante indice territoriale di edificabilità (art. 82) o facoltà edificatorie a quantità fissa (art. 83).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_progetto_unitario",
+      "esito_violazione": "Intervento in area di trasformazione/comparto senza piano attuativo o progetto unitario convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Prato artt. 80-83 (aree di trasformazione, perequazione con indice territoriale)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo e perequazione per le aree di trasformazione (artt. 80-83 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_FATTIBILITA",
+      "articolo": "NTA Piano Operativo Prato artt. 11-16 (fattibilità geologica, idraulica, sismica)",
+      "descrizione": "Verifica delle condizioni di fattibilità (art. 11): fattibilità geologica Fg (art. 12), idraulica Fi (art. 13), sismica Fs (art. 14), ciascuna con classi 1 (senza limitazioni), 2 (normali vincoli), 3 (condizionata), 4 (limitata, con interventi preventivi). Rispetto del PAI (art. 15) e del PGRA (art. 16). Relazioni geologica/idraulica/sismica secondo la classe.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato artt. 11-16 (classi di fattibilità Fg/Fi/Fs 1-4; PAI; PGRA)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle classi di fattibilità geologica/idraulica/sismica (artt. 11-16 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_INVARIANZA_IDRAULICA",
+      "articolo": "NTA Piano Operativo Prato artt. 13, 19 (invarianza idraulica e laminazione)",
+      "descrizione": "Per le trasformazioni: rispetto dei franchi di sicurezza idraulica (art. 13, comma 4: 30 cm per battenti ≤50 cm, 40 cm per 50-100 cm, 50 cm oltre 100 cm; franco 50 cm per volumi interrati) e delle misure di laminazione delle acque meteoriche (art. 19: obbligatoria per nuovi edifici/ampliamenti con superficie coperta ≥ 500 mq; altezza di pioggia di calcolo 90 mm/mq).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato art. 13.4 (franchi 30/40/50 cm), art. 19 (laminazione ≥500 mq, 90 mm/mq); LR Toscana 41/2018",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "franchi di sicurezza e laminazione delle acque meteoriche (artt. 13, 19 NTA Prato; LR 41/2018)"
+      }
+    },
+    {
+      "codice": "PR_PO_TUTELA_ACQUE_PERMEABILITA",
+      "articolo": "NTA Piano Operativo Prato artt. 18, 20, 23 (tutela acque e permeabilità)",
+      "descrizione": "Verifica delle tutele delle risorse idriche e della permeabilità (art. 23): fascia di rispetto minima di 10 m dal piede esterno dell'argine o dal ciglio di sponda dei corsi d'acqua (art. 18); aree di salvaguardia delle captazioni potabili con raggio di inedificabilità di 10 m e zona di rispetto di 200 m (art. 20); requisiti di superficie permeabile e di miglioramento delle risorse ambientali per i nuovi interventi (art. 23). Il valore puntuale di permeabilità è verificato dal tecnico secondo l'art. 23.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Prato art. 18 (fascia rispetto 10 m), art. 20 (captazioni 10 m/200 m), art. 23 (permeabilità e qualità ambientale)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "fasce di rispetto acque (10 m), salvaguardia captazioni (200 m) e permeabilità (artt. 18-23 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_STANDARD_DOTAZIONI",
+      "articolo": "NTA Piano Operativo Prato artt. 25-26, 35-36, 47 (standard e parcheggi)",
+      "descrizione": "Reperimento o monetizzazione (art. 26) delle dotazioni minime di standard urbanistici (art. 25) e dei parcheggi pubblici (artt. 35-36) e privati nel territorio urbanizzato (art. 47), secondo le funzioni insediate.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Prato art. 25 (dotazioni minime), art. 26 (monetizzazioni), artt. 35-36 e 47 (parcheggi)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici e parcheggi (artt. 25-26, 35-36, 47 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_PO_RISCHIO_INCIDENTE_RILEVANTE",
+      "articolo": "NTA Piano Operativo Prato Art. 162 (prescrizioni rischio incidente rilevante)",
+      "descrizione": "Per gli interventi in prossimità di stabilimenti a rischio di incidente rilevante (RIR): rispetto delle prescrizioni dell'art. 162 e dell'elaborato tecnico RIR (compatibilità territoriale). Adempimento condizionato alla presenza di stabilimenti RIR.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "ambito_rischio_incidente_rilevante",
+      "adempimento": "verifica_compatibilita_rir",
+      "esito_violazione": "Intervento in area di danno RIR senza verifica di compatibilità territoriale",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Prato art. 162 (prescrizioni Rischio Incidente Rilevante)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di compatibilità territoriale per aree a rischio di incidente rilevante (art. 162 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo, in coerenza con il PIT-PPR della Toscana.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 (coerenza PIT-PPR) per aree vincolate"
+      }
+    },
+    {
+      "codice": "PR_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio",
+      "descrizione": "Parere della Commissione Comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica, ove previsto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio del Comune di Prato",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Comunale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "PR_SISMICA_DEPOSITO",
+      "articolo": "NTA Piano Operativo Prato art. 14 (fattibilità sismica); NTC 2018; classificazione sismica Toscana",
+      "descrizione": "Per le opere strutturali: verifica della fattibilità sismica (art. 14 Fs) e adempimenti sismici (deposito/autorizzazione al Genio Civile regionale) secondo la classificazione sismica della Toscana e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Prato art. 14; NTC 2018 (DM 17/01/2018); classificazione sismica Regione Toscana; DPR 380/2001 Parte II",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e fattibilità Fs (art. 14 NTA; NTC 2018; Genio Civile Toscana)"
+      }
+    },
+    {
+      "codice": "PR_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Toscana (energetico); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa regionale toscana, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Toscana in materia energetica; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "PR_BARRIERE_ARCHITETTONICHE",
+      "articolo": "NTA Piano Operativo Prato art. 163; L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche (art. 163 NTA): relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Prato art. 163; L. 13/1989; DM 236/1989",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 163 NTA Prato)"
+      }
+    },
+    {
+      "codice": "PR_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "PR_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Prato; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Prato; DM 05/07/1975",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "PR_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Prato; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Prato; ASL Toscana Centro; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "PR_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; LR 65/2014; SUE Prato",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Prato",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
+    }
+  ]
+}

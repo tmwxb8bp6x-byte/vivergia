@@ -1,0 +1,338 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_catania",
+    "comune": "Catania",
+    "regione": "Sicilia",
+    "titolo": "Controlli edilizi Catania — pieno (Norme di Attuazione del PRG di Catania, base Piccinato + quadro regionale Sicilia)",
+    "fonte": "Norme di Attuazione del Piano Regolatore Generale del Comune di Catania (PRG vigente su base del Piano Piccinato): artt. 1-2 disposizioni generali e modalita di esecuzione; art. 3 lottizzazioni con convenzione (termini max 10 anni); artt. 4-5 licenze subordinate alle opere di urbanizzazione; art. 8 vincolo storico-ambientale e Soprintendenza; art. 8bis distanze dai margini stradali; zone A/A1, B, C, D/D2 (Rotolo), E, G, H, I, L, F, Industriale, Artigianale, Verde Rurale e zone a vincolo assoluto; art. 29 vincolo aeronautico (Cod. Navigazione artt. 715-717, aeroporto Fontanarossa); art. 30 Parco Territoriale Urbano; art. 31 norme generali sui requisiti dei locali. Quadro regionale siciliano: PRG ex legislazione urbanistica siciliana, Soprintendenza regionale ai BB.CC.AA., Genio Civile regionale (sismica), PAI Sicilia.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli e sulle zone reali delle Norme di Attuazione del PRG di Catania (base Piccinato) integrati con il quadro regionale della Sicilia (statuto speciale: Soprintendenza regionale BB.CC.AA. e Genio Civile regionale per la sismica; PAI Sicilia). Alcuni controlli-zona raggruppano piu zone omogenee citando i rispettivi indici/altezze/distanze reali: il controllo indica la zona e il valore, il tecnico verifica sulla zona specifica del lotto. La Sicilia utilizza la Soprintendenza regionale e non una Commissione comunale del Paesaggio. M1: usati solo i dati reali del PRG e le leggi citate. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Sicilia: PRG ex legislazione urbanistica siciliana; Soprintendenza regionale ai Beni Culturali e Ambientali (autorizzazione paesaggistica e parere zone A/vincolate); Catania in ZONA SISMICA 2 (alta sismicita) con deposito/autorizzazione al Genio Civile regionale e NTC 2018; PAI Sicilia (rischio frane e idraulico); energetico D.Lgs 192/2005 e 199/2021; barriere L. 13/1989; antincendio DPR 151/2011."
+  },
+  "controlli": [
+    {
+      "codice": "CT_CONFORMITA_PRG",
+      "articolo": "PRG Catania artt. 1-2 (disposizioni generali; modalita di esecuzione)",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Regolatore Generale del Comune di Catania (base Piano Piccinato). Gli artt. 1-2 definiscono le disposizioni generali e le modalita di esecuzione del piano (piani particolareggiati, prescrizioni di zona, lottizzazioni). La conformita al PRG e alla zona omogenea di appartenenza e presupposto di ogni titolo edilizio.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Catania artt. 1-2 (disposizioni generali e modalita di esecuzione); legislazione urbanistica regionale siciliana",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al PRG di Catania (artt. 1-2 NdA) presupposto di ogni titolo edilizio"
+      }
+    },
+    {
+      "codice": "CT_ZONA_A_CENTRO_STORICO",
+      "articolo": "PRG Catania — ZONA A Centro Storico; art. 8 (vincolo storico-ambientale)",
+      "descrizione": "Per gli immobili in ZONA A (Centro Storico): piano particolareggiato obbligatorio; sono ammessi interventi di restauro, ripristino e risanamento conservativo estesi a isolati interi; approvazione preventiva della Soprintendenza; sono vietate le destinazioni per uffici statali, banche, grandi magazzini e alberghi con oltre 50 posti. Vale il vincolo storico-ambientale dell'art. 8.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA A (piano particolareggiato obbligatorio; restauro/risanamento per isolati interi; approvazione Soprintendenza); art. 8 (vincolo storico-ambientale)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA A: piano particolareggiato obbligatorio, restauro conservativo per isolati interi, parere preventivo Soprintendenza, destinazioni vietate (uffici statali, banche, grandi magazzini, alberghi >50 posti)"
+      }
+    },
+    {
+      "codice": "CT_ZONA_A1_RESIDENZE",
+      "articolo": "PRG Catania — ZONA A1 (residenze in centro storico)",
+      "descrizione": "Per la ZONA A1 (residenze, piccoli negozi, artigianato non rumoroso): ricostruzioni fino a un massimo di 2 elevazioni; lotto libero minimo 600 mq; rapporto di copertura massimo 30%; altezza massima 7,50 m (2 piani) oppure secondo la regola '1 + 1/4 della larghezza stradale'; distacchi minimi 6,00 m tra edifici e 3,00 m dai confini; 1 posto auto per alloggio.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA A1 (max 2 elevazioni; lotto min 600 mq; RC max 30%; H max 7,50 m; distacchi 6,00 m tra edifici e 3,00 m dai confini; 1 posto auto/alloggio)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA A1: lotto min 600 mq, RC max 30%, H max 7,50 m (2 piani), distacchi 6,00 m/confini 3,00 m, 1 posto auto per alloggio"
+      }
+    },
+    {
+      "codice": "CT_ZONE_B_C",
+      "articolo": "PRG Catania — ZONA B Consolidamento e ZONA C Espansione",
+      "descrizione": "ZONA B (Consolidamento): demolizione-ricostruzione nei limiti del volume preesistente; altezza secondo '1 + 1/4 della larghezza' oppure max 17,50 m; distanza interna minima 10,00 m; distanza dai confini pari a 1/2 dell'altezza. ZONA C (Espansione): indice di fabbricabilita If 6,5 mc/mq; altezza massima 24,10 m (7 piani); aderenza vietata; distacchi tra fronti lunghi minimo 12,00 m; distanze dai confini 1/2 altezza con minimo 6,00 m; lunghezza massima del corpo di fabbrica 60,00 m; piano volumetrico consorziale minimo 5.000 mq (con max 31,00 m/9 piani e 20% a uso pubblico).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA B (H max 17,50 m; distanza interna 10,00 m; confini 1/2 H) e ZONA C (If 6,5 mc/mq; H max 24,10 m/7 piani; distacchi 12,00 m; confini 1/2 H min 6,00 m; corpo max 60 m; piano volumetrico min 5.000 mq)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA B: H max 17,50 m, distanza interna 10,00 m, confini 1/2 H; ZONA C: If 6,5 mc/mq, H max 24,10 m (7 piani), distacchi 12,00 m, confini 1/2 H min 6,00 m, corpo max 60 m, piano volumetrico min 5.000 mq"
+      }
+    },
+    {
+      "codice": "CT_ZONE_D_D2_NUOVO_IMPIANTO",
+      "articolo": "PRG Catania — ZONA D Nuovo Impianto e ZONA D2 (Rotolo)",
+      "descrizione": "ZONA D (Nuovo Impianto): licenze rilasciabili solo per comparti interi; indice If 6,5 mc/mq; altezza massima 17,50 m (5 piani); ritiro stradale minimo 5,00 m; corpo di fabbrica massimo 60 m; piano consorziale minimo 10.000 mq. ZONA D2 (Rotolo): piano planivolumetrico obbligatorio; indice If 4,5 mc/mq; altezza massima 17,50 m; ripartizione delle destinazioni 30% alberghiero e 70% residenziale.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA D (comparti interi; If 6,5 mc/mq; H max 17,50 m/5 piani; ritiro stradale 5,00 m; corpo max 60 m; piano consorziale min 10.000 mq) e ZONA D2 Rotolo (planivolumetrico obbligatorio; If 4,5 mc/mq; H max 17,50 m; 30% alberghiero/70% residenziale)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA D: If 6,5 mc/mq, H max 17,50 m (5 piani), ritiro stradale 5,00 m, piano consorziale min 10.000 mq; ZONA D2 Rotolo: If 4,5 mc/mq, H max 17,50 m, 30% alberghiero/70% residenziale"
+      }
+    },
+    {
+      "codice": "CT_ZONE_E_G_H",
+      "articolo": "PRG Catania — ZONA E (bassa densita), ZONA G (media densita), ZONA H (bassa densita speciale)",
+      "descrizione": "ZONA E (Residenziale Bassa Densita): If 3,0 mc/mq; massimo 3 piani; altezza max 12,00 m; rapporto di copertura max 30%; distacchi tra edifici min 10,00 m; distanze dai confini 5/8 dell'altezza con minimo 5,00 m; verde pari al 60% dell'area scoperta; case a schiera min 5 unita con lotto >= 300 mq per unita. ZONA G (Residenziale Media Densita): If 1,7 mc/mq; max 2 piani; altezza max 8,50 m; rapporto di copertura max 20%; lotto minimo 800 mq; distacchi min 12,00 m; confini min 6,00 m. ZONA H (Bassa Densita Speciale): altezza max 8,50 m; distacchi min 20,00 m; distanze dai confini min 10,00 m; rapporto di copertura 1/40 (area coperta minima 100 mq).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "MEDIA",
+      "citazione": "PRG Catania ZONA E (If 3,0 mc/mq; max 3 piani; H max 12,00 m; RC max 30%; distacchi 10,00 m; confini 5/8 H min 5,00 m; verde 60%), ZONA G (If 1,7 mc/mq; max 2 piani; H max 8,50 m; RC max 20%; lotto min 800 mq; distacchi 12,00 m; confini 6,00 m), ZONA H (H max 8,50 m; distacchi 20,00 m; confini 10,00 m; RC 1/40 area coperta min 100 mq)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA E: If 3,0 mc/mq, H max 12,00 m, verde 60%; ZONA G: If 1,7 mc/mq, H max 8,50 m, lotto min 800 mq; ZONA H: H max 8,50 m, distacchi 20,00 m, confini 10,00 m, RC 1/40 (area coperta min 100 mq)"
+      }
+    },
+    {
+      "codice": "CT_ZONA_I_DIREZIONALE",
+      "articolo": "PRG Catania — ZONA I Centro Direzionale",
+      "descrizione": "Per la ZONA I (Centro Direzionale): indice If 8,0 mc/mq per gli uffici e 6,0 mc/mq per le abitazioni; altezza massima 35,00 m (10 piani); parcheggi minimo 1 posto ogni 150 mc; quota residenziale (abitazioni) massima 40%; piano particolareggiato vincolante.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA I (If 8,0 mc/mq uffici / 6,0 mc/mq abitazioni; H max 35,00 m/10 piani; parcheggi 1 posto/150 mc; abitazioni max 40%; piano particolareggiato vincolante)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA I: If 8,0 mc/mq (uffici) e 6,0 mc/mq (abitazioni), H max 35,00 m (10 piani), parcheggi 1 posto/150 mc, abitazioni max 40%"
+      }
+    },
+    {
+      "codice": "CT_ZONE_L_F_PRODUTTIVE_RURALE",
+      "articolo": "PRG Catania — ZONA L (Servizi Generali), ZONA F (Edilizia Convenzionata), Zona Industriale, Zona Artigianale, Zona Verde Rurale",
+      "descrizione": "ZONA L (Servizi Generali): indice If massimo 2,0 mc/mq. ZONA F (Edilizia Convenzionata, residenziale economico/popolare): densita 140-200 abitanti per ettaro (es. Librino 200 ab/ettaro). Zona Industriale: distanza stradale min 25,00 m; distanza dai confini min 10,00 m; fascia verde min 5 m; abitazioni vietate salvo alloggi per custodi. Zona Artigianale: distanza stradale min 12,00 m; distanza dai confini min 5,00 m; altezza max 12,50 m. Zona Verde Rurale: area coperta <= 1/300 del fondo; max 2 piani; altezza max 7,50 m; distanze min 10 m dai confini.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "MEDIA",
+      "citazione": "PRG Catania ZONA L (If max 2,0 mc/mq), ZONA F (densita 140-200 ab/ettaro; Librino 200), Zona Industriale (distanza stradale 25,00 m; confini 10,00 m; fascia verde 5 m; abitazioni vietate salvo custodi), Zona Artigianale (distanza stradale 12,00 m; confini 5,00 m; H max 12,50 m), Zona Verde Rurale (area coperta <= 1/300 del fondo; max 2 piani; H max 7,50 m; confini 10 m)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ZONA L If max 2,0 mc/mq; ZONA F densita 140-200 ab/ettaro; Industriale distanza stradale 25,00 m e confini 10,00 m (abitazioni vietate salvo custodi); Artigianale distanza 12,00 m, confini 5,00 m, H max 12,50 m; Verde Rurale area coperta 1/300, H max 7,50 m"
+      }
+    },
+    {
+      "codice": "CT_ALTEZZE_PER_ZONA",
+      "articolo": "PRG Catania — altezze massime per zona (A1, B, C, D, D2, E, G, H, I, Artigianale, Verde Rurale)",
+      "descrizione": "Verifica dell'altezza massima ammessa in funzione della zona del lotto, secondo i valori reali del PRG: ZONA A1 7,50 m (2 piani); ZONA B 17,50 m; ZONA C 24,10 m (7 piani), 31,00 m (9 piani) nel piano volumetrico consorziale; ZONA D 17,50 m (5 piani); ZONA D2 Rotolo 17,50 m; ZONA E 12,00 m (3 piani); ZONA G 8,50 m (2 piani); ZONA H 8,50 m; ZONA I 35,00 m (10 piani); Zona Artigianale 12,50 m; Zona Verde Rurale 7,50 m. Ove previsto vale in alternativa la regola '1 + 1/4 della larghezza stradale' (zone A1 e B).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania — altezze per zona: A1 7,50 m; B 17,50 m; C 24,10 m (31,00 m consorziale); D e D2 17,50 m; E 12,00 m; G e H 8,50 m; I 35,00 m; Artigianale 12,50 m; Verde Rurale 7,50 m",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona da 7,50 m (A1/Verde Rurale) a 35,00 m (I Centro Direzionale), con 24,10 m in ZONA C e 17,50 m in ZONE B/D/D2"
+      }
+    },
+    {
+      "codice": "CT_DISTANZE_STRADALI_8BIS",
+      "articolo": "PRG Catania art. 8bis (distanze dai margini stradali)",
+      "descrizione": "Verifica delle distanze minime dai margini stradali secondo l'art. 8bis: strade autostradali 60,00 m; strade di grande comunicazione 40,00 m; altre strade con larghezza superiore a 10,50 m: 30,00 m; altre strade con larghezza inferiore a 10,50 m: 20,00 m. Il valore applicabile dipende dalla classe/larghezza della strada su cui prospetta il lotto.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Catania art. 8bis (autostradale 60,00 m; grande comunicazione 40,00 m; altre strade >10,50 m: 30,00 m; altre strade <10,50 m: 20,00 m)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "art. 8bis: distanze dai margini stradali 60 m (autostrade), 40 m (grande comunicazione), 30 m (strade >10,50 m), 20 m (strade <10,50 m)"
+      }
+    },
+    {
+      "codice": "CT_DESTINAZIONE_USO",
+      "articolo": "PRG Catania — destinazioni d'uso per zona (ZONA A destinazioni vietate); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo la zona: in ZONA A (Centro Storico) sono vietate le destinazioni per uffici statali, banche, grandi magazzini e alberghi con oltre 50 posti; in ZONA A1 sono ammesse residenze, piccoli negozi e artigianato non rumoroso; in ZONA I (Centro Direzionale) le abitazioni non possono superare il 40%; in ZONA D2 (Rotolo) e prescritta la ripartizione 30% alberghiero e 70% residenziale; nelle zone Industriali le abitazioni sono vietate salvo alloggi per custodi.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania ZONA A (destinazioni vietate: uffici statali, banche, grandi magazzini, alberghi >50 posti), ZONA I (abitazioni max 40%), ZONA D2 (30% alberghiero/70% residenziale), Zona Industriale (abitazioni vietate salvo custodi); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso per zona: ZONA A vieta uffici statali/banche/grandi magazzini/alberghi >50 posti; ZONA I abitazioni max 40%; ZONA D2 30% alberghiero/70% residenziale"
+      }
+    },
+    {
+      "codice": "CT_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Catania artt. 1-3 (piani particolareggiati, prescrizioni di zona, lottizzazioni), art. 30 (Parco Territoriale Urbano)",
+      "descrizione": "Per gli interventi che lo richiedono: strumento urbanistico attuativo obbligatorio. Il piano particolareggiato e obbligatorio per la ZONA A (Centro Storico) e per la ZONA I (Centro Direzionale, vincolante); il piano planivolumetrico e obbligatorio per la ZONA D2 (Rotolo); le ZONE C e D richiedono il piano volumetrico/consorziale (min 5.000 mq in ZONA C, min 10.000 mq in ZONA D) con licenze solo per comparti interi in ZONA D; le lottizzazioni con convenzione (art. 3) prevedono le opere di urbanizzazione primaria e secondaria con termini massimi di 10 anni; il Parco Territoriale Urbano (art. 30) richiede piano particolareggiato obbligatorio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_particolareggiato_planivolumetrico_o_lottizzazione_convenzionata",
+      "esito_violazione": "Intervento in zona che richiede strumento attuativo (piano particolareggiato/planivolumetrico/consorziale o lottizzazione convenzionata) senza strumento approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Catania artt. 1-3 (piani particolareggiati, lottizzazioni con convenzione, termini max 10 anni), ZONA A e ZONA I (piano particolareggiato obbligatorio/vincolante), ZONA D2 (planivolumetrico), ZONE C/D (piano consorziale min 5.000/10.000 mq), art. 30 (Parco Territoriale Urbano)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo obbligatorio: piano particolareggiato (zone A, I, art. 30), planivolumetrico (D2), piano consorziale (C min 5.000 mq, D min 10.000 mq), lottizzazione convenzionata art. 3 (max 10 anni)"
+      }
+    },
+    {
+      "codice": "CT_URBANIZZAZIONE_STANDARD_PARCHEGGI",
+      "articolo": "PRG Catania artt. 3-5 (opere di urbanizzazione; licenze subordinate) e dotazioni di parcheggio per zona",
+      "descrizione": "Verifica del reperimento delle opere di urbanizzazione e delle dotazioni di parcheggio. Gli artt. 4-5 subordinano il rilascio delle licenze/concessioni all'esistenza o all'impegno delle opere di urbanizzazione (primaria e secondaria, art. 3). Dotazioni minime di parcheggio reali per zona: ZONA A1 1 posto auto per alloggio; ZONA I 1 posto ogni 150 mc; ZONA C quota del 20% a uso pubblico nel piano volumetrico consorziale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Catania artt. 3-5 (opere di urbanizzazione primaria/secondaria; licenze subordinate), ZONA A1 (1 posto auto/alloggio), ZONA I (1 posto/150 mc), ZONA C (20% a uso pubblico)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "opere di urbanizzazione (artt. 3-5) e parcheggi: A1 1 posto/alloggio, I 1 posto/150 mc, C 20% a uso pubblico"
+      }
+    },
+    {
+      "codice": "CT_SOPRINTENDENZA_PAESAGGISTICA",
+      "articolo": "PRG Catania art. 8 (vincolo storico-ambientale); D.Lgs 42/2004 artt. 146 e 167; Soprintendenza regionale BB.CC.AA.",
+      "descrizione": "Per gli immobili/aree soggetti a vincolo storico-ambientale o paesaggistico (art. 8 del PRG per le zone A e vincolate, e beni tutelati ex D.Lgs 42/2004): autorizzazione paesaggistica e/o approvazione preventiva della Soprintendenza regionale ai Beni Culturali e Ambientali (competenza propria della Regione Siciliana), preliminare al titolo edilizio. In Sicilia non opera una Commissione comunale del Paesaggio: la competenza e della Soprintendenza regionale.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "adempimento": "autorizzazione_o_parere_soprintendenza_regionale_bbccaa",
+      "esito_violazione": "Intervento su immobile/area vincolata (art. 8 PRG o D.Lgs 42/2004) senza autorizzazione/parere della Soprintendenza regionale BB.CC.AA.",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Catania art. 8 (vincolo storico-ambientale, approvazione Soprintendenza per zone A e vincolate); D.Lgs 42/2004 artt. 146 e 167; Soprintendenza regionale siciliana BB.CC.AA.",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione/parere della Soprintendenza regionale BB.CC.AA. per aree vincolate (art. 8 PRG; D.Lgs 42/2004 art. 146) — in Sicilia non la Commissione comunale del Paesaggio"
+      }
+    },
+    {
+      "codice": "CT_SISMICA_GENIO_CIVILE",
+      "articolo": "Genio Civile regionale Sicilia; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "descrizione": "Catania si trova in ZONA SISMICA 2 (alta sismicita). Per le opere strutturali sono obbligatori il deposito/autorizzazione sismica al Genio Civile regionale della Regione Siciliana e gli adempimenti secondo le NTC 2018; collaudo statico a fine opere.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "Genio Civile regionale Sicilia; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II; classificazione sismica zona 2",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "zona sismica 2: deposito/autorizzazione al Genio Civile regionale e collaudo statico secondo NTC 2018"
+      }
+    },
+    {
+      "codice": "CT_PAI_VINCOLI_ASSOLUTI",
+      "articolo": "PRG Catania — zone a vincolo assoluto; PAI Sicilia",
+      "descrizione": "Verifica di compatibilita con le zone a vincolo assoluto del PRG (aree archeologiche, fascia di rispetto cimiteriale, aree di protezione delle falde idriche), nelle quali le costruzioni sono vietate, e con la pericolosita da frana e idraulica del PAI Sicilia (Autorita di Bacino del Distretto Idrografico della Sicilia). Relazione geologica/idraulica secondo la classe di pericolosita dell'area.",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Catania — zone a vincolo assoluto (aree archeologiche, rispetto cimiteriale, protezione falde idriche: costruzioni vietate); PAI Sicilia (rischio frane e idraulico)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "zone a vincolo assoluto (aree archeologiche, rispetto cimiteriale, protezione falde) con divieto di costruzione; compatibilita con il PAI Sicilia"
+      }
+    },
+    {
+      "codice": "CT_VINCOLO_AERONAUTICO_ART29",
+      "articolo": "PRG Catania art. 29 (vincolo aeronautico); Codice della Navigazione artt. 715-717",
+      "descrizione": "Per le aree interessate dal vincolo aeronautico dell'aeroporto di Catania-Fontanarossa (art. 29 del PRG, Codice della Navigazione artt. 715-717): verifica dei limiti alle altezze degli ostacoli e agli usi del suolo nelle superfici di rispetto aeroportuale; nulla osta/parere ENAC ove richiesto.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "vincolo_aeronautico_fontanarossa",
+      "adempimento": "verifica_ostacoli_e_nulla_osta_aeroportuale",
+      "esito_violazione": "Intervento nelle superfici di rispetto dell'aeroporto di Fontanarossa senza verifica dei limiti di altezza/uso (art. 29 PRG; Cod. Navigazione artt. 715-717)",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania art. 29 (vincolo aeronautico, aeroporto Fontanarossa); Codice della Navigazione artt. 715-717",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "vincolo aeronautico Fontanarossa (art. 29 PRG; Cod. Navigazione artt. 715-717): limiti di altezza/uso nelle superfici di rispetto aeroportuale"
+      }
+    },
+    {
+      "codice": "CT_ENERGETICO_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Sicilia",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota di copertura da fonti energetiche rinnovabili (FER) per i nuovi edifici e le ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale della Regione Siciliana",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici minimi e obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "CT_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "CT_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_sicilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "CT_REQUISITI_LOCALI_ART31",
+      "articolo": "PRG Catania art. 31 (norme generali: requisiti dei locali)",
+      "descrizione": "Verifica dei requisiti dei locali secondo l'art. 31 (norme generali): altezza netta minima dei locali abitabili 3,00 m; volume minimo delle stanze 22 mc; volume minimo delle cucine 18 mc; altezza minima dei piani terra a destinazione commerciale 4,00 m; superficie finestrata minima pari a 1/6 della superficie del locale; servizi igienici dotati di disimpegno obbligatorio.",
+      "tipo": "verifica",
+      "parametro_progetto": "requisiti_locali_abitabili",
+      "gravita": "ALTA",
+      "citazione": "PRG Catania art. 31 (H netta abitabili 3,00 m; stanze min 22 mc; cucine min 18 mc; piani terra commerciali min 4,00 m; finestre min 1/6 superficie; servizi igienici con disimpegno)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "art. 31: altezza abitabili 3,00 m, stanze min 22 mc, cucine min 18 mc, piani terra commerciali min 4,00 m, finestre min 1/6 superficie, servizi igienici con disimpegno"
+      }
+    },
+    {
+      "codice": "CT_ALTEZZA_UTILE_IGIENE",
+      "articolo": "DM 05/07/1975; PRG Catania art. 31",
+      "descrizione": "Requisito igienico-edilizio sull'altezza interna utile dei locali abitabili. Il DM 05/07/1975 fissa la soglia nazionale a 2,70 m (soglia usata dal motore). Nota: l'art. 31 delle Norme di Attuazione del PRG di Catania richiede un'altezza netta piu elevata, pari a 3,00 m per i locali abitabili; il tecnico verifica il valore piu restrittivo applicabile.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975 (2,70 m); PRG Catania art. 31 (3,00 m per i locali abitabili)",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m (DM 1975, soglia motore); l'art. 31 del PRG di Catania prescrive 3,00 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "CT_PARERE_ASP",
+      "articolo": "Regolamento Edilizio del Comune di Catania; T.U. LL.SS. 1265/1934; ASP Catania",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza dell'ASP di Catania quando richiesti dall'intervento (in coerenza con i requisiti dei locali dell'art. 31 del PRG).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Catania; ASP Catania; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASP Catania per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "CT_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; SUE Catania",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia del Comune di Catania; a fine lavori Segnalazione Certificata di Agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Catania",
+      "riscontro_quadro_sicilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita; istanze telematiche al SUE di Catania"
+      }
+    }
+  ]
+}
