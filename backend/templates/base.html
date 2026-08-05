@@ -13,7 +13,11 @@
       {% if user %}<div class="role-pill">{{ user.ruolo|upper }}</div>{% endif %}
       <nav>
         <a href="/portal" class="nav-item">⌂ <span>Panoramica</span></a>
-        <a href="/portal/dogane" class="nav-item active">▣ <span>Dogane</span></a>
+        <a href="/portal/dogane" class="nav-item {% if vertical_key == 'dogane' %}active{% endif %}">▣ <span>Dogane</span></a>
+        <a href="/portal/ape" class="nav-item {% if vertical_key == 'ape' %}active{% endif %}">◌ <span>APE</span></a>
+        <a href="/portal/edilizia" class="nav-item {% if vertical_key == 'edilizia' %}active{% endif %}">⌂ <span>Edilizia</span></a>
+        <a href="/portal/fv" class="nav-item {% if vertical_key == 'fv' %}active{% endif %}">☼ <span>FV / Producibilità</span></a>
+        <a href="/portal/pnrr" class="nav-item {% if vertical_key == 'pnrr' %}active{% endif %}">▤ <span>PNRR / MUR</span></a>
         <a href="/portal" class="nav-item">◇ <span>Pratiche e dossier</span></a>
       </nav>
       <div class="sidebar-bottom">

@@ -27,6 +27,7 @@ from .webauthn_auth import (
     verify_authentication,
     verify_registration,
 )
+from .portal_verticals import VERTICALS, build_vertical_result
 
 
 router = APIRouter(prefix="/portal")
@@ -35,7 +36,8 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "backend" / "templates"))
 
 def _session_user(request: Request, session: Session) -> models.Utente:
     raw = request.cookies.get("vivergia_session")
-    user = user_from_bearer(session, f"Bearer {raw}" if raw else None)
+    authorization = request.headers.get("Authorization")
+    user = user_from_bearer(session, f"Bearer {raw}" if raw else authorization)
     if not user:
         raise HTTPException(status_code=401, detail="Sessione portale richiesta.")
     return user
@@ -161,7 +163,7 @@ def portal_home(request: Request, session: Session = Depends(get_session)):
         declarations = session.query(models.Dichiarazione).filter(models.Dichiarazione.titolare_id == user.titolare_id).order_by(models.Dichiarazione.id.desc()).limit(12).all()
     elif user.ruolo == "operatore":
         declarations = session.query(models.Dichiarazione).order_by(models.Dichiarazione.id.desc()).limit(12).all()
-    return templates.TemplateResponse(request, "dashboard.html", _page_context(request, user, subscription=subscription_payload(subscription), declarations=declarations))
+    return templates.TemplateResponse(request, "dashboard.html", _page_context(request, user, subscription=subscription_payload(subscription), declarations=declarations, verticals=VERTICALS))
 
 
 @router.get("/dogane", response_class=HTMLResponse, include_in_schema=False)
@@ -243,6 +245,44 @@ def dogane_detail(declaration_id: int, request: Request, session: Session = Depe
     snapshot = __import__("json").loads(record.risultato_snapshot) if record.risultato_snapshot else {}
     status_link = f"/portal/status/{record.id}.{_signature(record.id)}"
     return templates.TemplateResponse(request, "dogane.html", _page_context(request, user, mode="result", record=record, snapshot=snapshot, status_link=status_link))
+
+
+@router.get("/motori", include_in_schema=False)
+def portal_motori_gate(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    require_active_subscription(session, user)
+    return {"ok": True, "motori": list(VERTICALS), "stato": "ACCESSO_AUTORIZZATO"}
+
+
+@router.get("/dossier", include_in_schema=False)
+def portal_dossier_gate(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    require_active_subscription(session, user)
+    return {"ok": True, "stato": "BOZZA_DA_VALIDARE", "motori": list(VERTICALS), "cartiglio": "BOZZA DA VALIDARE"}
+
+
+@router.get("/{vertical}", response_class=HTMLResponse, include_in_schema=False)
+def vertical_form(vertical: str, request: Request, session: Session = Depends(get_session)):
+    if vertical not in VERTICALS:
+        raise HTTPException(status_code=404, detail="Motore non trovato.")
+    user = _session_user(request, session)
+    if user.ruolo == "operatore":
+        require_active_subscription(session, user)
+    return templates.TemplateResponse(request, "vertical.html", _page_context(request, user, vertical=VERTICALS[vertical], vertical_key=vertical, mode="form", result=None))
+
+
+@router.post("/{vertical}", response_class=HTMLResponse, include_in_schema=False)
+async def vertical_run(vertical: str, request: Request, session: Session = Depends(get_session)):
+    if vertical not in VERTICALS:
+        raise HTTPException(status_code=404, detail="Motore non trovato.")
+    user = _session_user(request, session)
+    if user.ruolo != "operatore":
+        raise HTTPException(status_code=403, detail="Solo lo Studio può avviare un motore.")
+    require_active_subscription(session, user)
+    form = await request.form()
+    payload = {key: value for key, value in form.items()}
+    result = build_vertical_result(vertical, payload)
+    return templates.TemplateResponse(request, "vertical.html", _page_context(request, user, vertical=VERTICALS[vertical], vertical_key=vertical, mode="result", result=result))
 
 
 @router.get("/status/{signed_id}", response_class=HTMLResponse, include_in_schema=False)
