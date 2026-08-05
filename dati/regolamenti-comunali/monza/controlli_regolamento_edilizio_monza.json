@@ -3,58 +3,123 @@
     "id": "controlli_regolamento_edilizio_monza",
     "comune": "Monza",
     "regione": "Lombardia",
-    "titolo": "Controlli edilizi Monza — v1 (quadro regionale lombardo + PGT/RE comunale)",
-    "fonte": "Regolamento Edilizio del Comune di Monza (artt. reperiti: 5 Commissione Edilizia, 7 Commissione Paesaggio, 43 altezze) + PGT Monza vigente (da arricchire); quadro regionale Lombardia.",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 17,
-    "nota_copertura": "v1 sul quadro regionale lombardo + alcuni articoli reali del Regolamento Edilizio di Monza. Piano delle Regole PGT da arricchire dal PDF ufficiale. Il tecnico valida.",
+    "titolo": "Controlli edilizi Monza — pieno (Norme Tecniche del Piano delle Regole del PGT + quadro regionale lombardo)",
+    "fonte": "Norme Tecniche di Attuazione del Piano delle Regole del PGT del Comune di Monza (documento collazionato 18/12/2007, Variante 29/09/2014), artt. 1-25 (Titolo I Normativa Generale + zone A/B/C/CD/D/E; Titolo II commercio). Quadro regionale Lombardia: LR 12/2005, LR 33/2015, RR 7/2017, CENED.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali del Piano delle Regole di Monza (indici Uf/Ut/H1, distanze Ds1/Ds2/Ds3, zone A1 centro storico, B/C/CD/D/E) integrati con il quadro regionale lombardo (LR 12/2005 Commissione Paesaggio, sismica LR 33/2015, invarianza RR 7/2017, energetico CENED). I valori numerici sono zona-dipendenti: il controllo indica l'articolo e il range reale, il tecnico verifica il valore della zona specifica. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
     "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione Paesaggio art. 81, esame impatto paesistico art. 30, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
   },
   "controlli": [
     {
       "codice": "MB_CONFORMITA_PGT_PIANO_REGOLE",
-      "articolo": "PGT Monza - Piano delle Regole; LR 12/2005",
-      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "articolo": "PdR Monza Art. 1 (Il Piano delle Regole); LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). L'art. 1 del PdR di Monza attribuisce al Piano delle Regole carattere vincolante con effetti diretti sul regime giuridico dei suoli. In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pgt",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Monza (Piano delle Regole); LR Lombardia 12/2005",
+      "citazione": "PdR Monza art. 1 (carattere vincolante, effetti diretti sul regime dei suoli); LR Lombardia 12/2005",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "conformità al PGT di Monza presupposto di ogni titolo (LR 12/2005)"
+        "valore": "conformità al PGT di Monza presupposto di ogni titolo (art. 1 PdR; LR 12/2005)"
+      }
+    },
+    {
+      "codice": "MB_PR_INDICI_EDIFICATORI",
+      "articolo": "PdR Monza Art. 2 (definizioni parametri e indici) + artt. 8-11 (indici di zona)",
+      "descrizione": "Verifica degli indici e parametri edificatori reali del PdR di Monza per la zona dell'immobile. Parametri (art. 2): St, Sf, Sc, Slp, H1, Qf/Qt (rapporti di copertura), Ut/Uf (utilizzazione territoriale/fondiaria), Utm (indice minimo in aree attuative), Ds1/Ds2/Ds3, Af (area filtrante), Np. Indici reali per zona: B1 Uf 0,35 mq/mq (Ut 0,40 con piano attuativo); B2 Uf da 0,50 fino a 1,20 mq/mq per classe; C classe VI Ut 0,25 (Utm 0,35), VII 0,40 (Utm 0,55), VIII 0,50 (Utm 0,80); CD Ut 0,50 (0,65 per Slp non residenziale/affitto concordato); D1/D2 Uf 1,00 con Qf 70%; D3 Uf 0,60-0,70; E Uf 0,01 (residenza imprenditore) / 0,03 / 0,20 (serre).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Monza art. 2 (parametri e indici); artt. 8 (Area B), 9 (Aree C), 10 (Zone CD), 11 (Area D), 12 (Area E)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici Uf/Ut/Utm e rapporti di copertura per zona (art. 2 + artt. 8-12 PdR Monza)"
+      }
+    },
+    {
+      "codice": "MB_PR_ALTEZZA_MAX_ZONE",
+      "articolo": "PdR Monza artt. 7-11 (altezza massima H1 per zona)",
+      "descrizione": "Verifica del rispetto dell'altezza massima H1 reale del PdR per la zona: A1 centro storico = altezza degli edifici storici limitrofi (in aderenza non superiore ai preesistenti); B0 7,50 m; B1 7,50 m (10,50 m con piano attuativo); B2 10,50 m (classi I-II), 15 m (classe III), 18 m (classi IV-V); C classe VI 7,50 m, VII 12,50 m, VIII 21,50 m; CD 10,50 m (fino 12,50 m con piano attuativo per qualità aree libere); D1/D2 12,50 m (D1 fino 16 m per terziario/direzionale); D3 16 m; E 7,50 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PdR Monza art. 7 (A1), art. 8 (B0/B1/B2), art. 9 (C VI-VIII), art. 10 (CD), art. 11 (D1/D2/D3), art. 12 (E)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima H1 per zona da 7,50 m a 21,50 m (artt. 7-12 PdR Monza)"
+      }
+    },
+    {
+      "codice": "MB_PR_A1_CENTRO_STORICO",
+      "articolo": "PdR Monza Art. 7 (Aree A — Parti Storiche; A1 Centro Storico e Borghi Storici)",
+      "descrizione": "Per gli immobili nel Centro Storico e Borghi Storici (Area A1) si applicano le prescrizioni speciali reali dell'art. 7 PdR: terziario privato ammesso al solo piano terra senza piano attuativo; ampliamenti max 25% della Slp in uso (una tantum); medie strutture di vendita max 800 mq s.v. senza piano attuativo; Ds2 6 m e Ds3 10 m per demolizioni/nuove costruzioni; Np 1/150 mq; unità di facciata non alterabili; spazi scoperti di pertinenza inedificabili; alberature alto fusto conservate; parcheggi privati prevalentemente interrati; muri e recinzioni storiche conservati (no calcestruzzo). Edifici antichi classi A-E: solo manutenzione, restauro, risanamento conservativo. Esclusi gli immobili vincolati ex D.Lgs 42/2004.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PdR Monza art. 7 (A1 Centro Storico e Borghi Storici; edifici di valore testimoniale classi A-E; cortine edilizie fascia 15 m)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Area A1 centro storico: destinazioni limitate, tutela facciate/alberature, parcheggi interrati (art. 7 PdR Monza)"
       }
     },
     {
       "codice": "MB_DESTINAZIONE_USO",
-      "articolo": "PGT Monza; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso, con eventuale dotazione aggiuntiva di servizi.",
+      "articolo": "PdR Monza artt. 5-6 (destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa (art. 5 PdR: principali e complementari per residenziale, terziario/direzionale/commerciale, produttivo, agricolo, servizi pubblici) e dei mutamenti d'uso, con eventuale dotazione aggiuntiva di servizi. Nelle zone a prevalente destinazione residenziale (art. 6) sono escluse le attività insalubri di I classe.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano delle Regole PGT Monza; DPR 380/2001 art. 23-ter",
+      "citazione": "PdR Monza artt. 5-6; DPR 380/2001 art. 23-ter",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità e dotazioni"
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità e dotazioni (artt. 5-6 PdR Monza)"
+      }
+    },
+    {
+      "codice": "MB_PR_DISTANZE",
+      "articolo": "PdR Monza Art. 3 (modalità di calcolo delle distanze)",
+      "descrizione": "Verifica delle distanze minime reali del PdR: Ds1 (dalla strada) nel rapporto 1:1 tra larghezza strada e altezza fabbricato, con distanze minori (min 3 m) ammesse per sopralzi ≤25% della Sc esistente, strade <7 m o cessioni pubbliche; Ds2 (dai confini) di norma 6 m, riducibile con scrittura privata tra proprietari (autorimesse con h ≤2,70 m ammesse a confine); Ds3 (tra edifici) 10 m per demolizioni/nuove costruzioni. Nessuna distanza per organismi completamente interrati. Non conteggiati: scale aperte, balconi e gronde <1,60 m, cappotti termici.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PdR Monza art. 3 (Ds1 rapporto 1:1; Ds2 6 m; Ds3 10 m; autorimesse h≤2,70 m a confine; esclusi cappotti termici)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime da strada/confini/edifici secondo art. 3 PdR Monza"
       }
     },
     {
       "codice": "MB_PIANO_ATTUATIVO_CONVENZIONATO",
-      "articolo": "PGT Monza; LR 12/2005",
-      "descrizione": "Per gli interventi rilevanti o in ambiti di trasformazione: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica.",
+      "articolo": "PdR Monza Art. 10 (Zone CD); LR 12/2005",
+      "descrizione": "Per gli interventi rilevanti o nelle Zone CD di trasformazione/ristrutturazione urbanistica: Piano Attuativo o Permesso di Costruire convenzionato (per interventi parziali <5.000 mq di St). Per la Slp eccedente 0,35 mq/mq è previsto l'incremento del 100% della dotazione di attrezzature pubbliche.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
       "adempimento": "piano_attuativo_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "esito_violazione": "Intervento in Zona CD o rilevante senza Piano Attuativo/PdC convenzionato",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Monza; LR Lombardia 12/2005 (piani attuativi)",
+      "citazione": "PdR Monza art. 10 (Zone CD: piano attuativo o permesso convenzionato, parziale <5.000 mq St); LR Lombardia 12/2005",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "piano attuativo / permesso convenzionato per gli interventi rilevanti"
+        "valore": "piano attuativo / permesso convenzionato per Zone CD e interventi rilevanti (art. 10 PdR Monza)"
+      }
+    },
+    {
+      "codice": "MB_PR_PERMEABILITA_VERDE",
+      "articolo": "PdR Monza artt. 7-9 (Af area filtrante; Np indice di piantumazione)",
+      "descrizione": "Reperimento della dotazione di verde e permeabilità reale del PdR: Af (superfici permeabili per l'assorbimento delle acque piovane) e Np (indice di piantumazione) pari a 1 pianta di alto fusto ogni 150 mq di area scoperta nelle zone A1, B e C. Le alberature di alto fusto esistenti vanno conservate (taglio solo per grave malattia).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PdR Monza artt. 7-9 (Af area filtrante; Np 1/150 mq; conservazione alberature alto fusto)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "area filtrante Af e piantumazione Np 1/150 mq di area scoperta (artt. 7-9 PdR Monza)"
       }
     },
     {
       "codice": "MB_COMMISSIONE_PAESAGGIO",
-      "articolo": "LR 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Monza",
+      "articolo": "LR 12/2005 art. 81; PGT/RE del Comune di Monza",
       "descrizione": "Parere obbligatorio (non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
@@ -190,14 +255,14 @@
     {
       "codice": "MB_STANDARD_DOTAZIONI",
       "articolo": "Piano dei Servizi PGT Monza; LR 12/2005 art. 9",
-      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi.",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi, e dei parcheggi pertinenziali di legge (localizzabili anche esternamente alla recinzione, art. 2 PdR).",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "Piano dei Servizi PGT Monza; LR Lombardia 12/2005 art. 9",
+      "citazione": "Piano dei Servizi PGT Monza; LR Lombardia 12/2005 art. 9; PdR Monza art. 2 (parcheggi privati)",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione)"
+        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione) + parcheggi pertinenziali"
       }
     },
     {
