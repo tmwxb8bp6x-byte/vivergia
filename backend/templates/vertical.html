@@ -5,6 +5,8 @@
 <section class="wizard-head"><div><div class="eyebrow green">{{ vertical.eyebrow }}</div><h2>Prepara una bozza.</h2><p class="muted">Intake → motore server-side → gate divergenze → validazione del professionista.</p></div><div class="stepper"><span class="on">1 Intake</span><i>→</i><span>2 Motore</span><i>→</i><span>3 Gate</span><i>→</i><span>4 Validazione</span></div></section>
 <form class="form-grid" method="post" action="/portal/{{ vertical_key }}">
   <div class="form-card wide"><div class="card-title">{{ vertical.label }} <span>INPUT</span></div>
+    <div class="natural-intake"><input id="unified-intake" placeholder="Descrivi la pratica: es. connessione 90 kW a Pontecorvo con accumulo"><button type="button" onclick="parseUnifiedIntake()">Precompila AI</button></div>
+    <div class="upload-row"><label>Carica documento <input id="document-upload" type="file" accept=".pdf,.txt,.csv,.json" onchange="extractDocument()"></label><small id="document-result">Estrazione server-side · dati non trovati = VER</small></div>
     {% if vertical_key == 'ape' %}<p class="muted">Caso preimpostato: Via Bidone / Torino. Il motore usa gli input disponibili e mantiene VER dove mancano dati DOCET.</p>
     {% elif vertical_key == 'edilizia' %}<label>Comune<input name="comune" value="Torino" required></label><p class="muted">Il demo usa Via Bidone; in produzione il comune guida ruleset, geodati e allegati.</p>
     {% elif vertical_key == 'fv' %}<label>Potenza impianto (kWp)<input type="number" step="0.01" name="kwp" value="3390" required></label><p class="muted">Benchmark reale: Pontecorvo VIA-064-2024. La stima preliminare non è bancabile.</p>

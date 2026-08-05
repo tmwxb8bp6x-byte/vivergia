@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import re
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,7 @@ from .webauthn_auth import (
     verify_registration,
 )
 from .portal_verticals import VERTICALS, build_vertical_result
+from .copilot import AI_LABEL, StubCopilotProvider, extract_document_bytes, parse_unified_intake
 
 
 router = APIRouter(prefix="/portal")
@@ -271,20 +273,6 @@ def vertical_form(vertical: str, request: Request, session: Session = Depends(ge
     return templates.TemplateResponse(request, "vertical.html", _page_context(request, user, vertical=VERTICALS[vertical], vertical_key=vertical, mode="form", result=None))
 
 
-@router.post("/{vertical}", response_class=HTMLResponse, include_in_schema=False)
-async def vertical_run(vertical: str, request: Request, session: Session = Depends(get_session)):
-    if vertical not in VERTICALS:
-        raise HTTPException(status_code=404, detail="Motore non trovato.")
-    user = _session_user(request, session)
-    if user.ruolo != "operatore":
-        raise HTTPException(status_code=403, detail="Solo lo Studio può avviare un motore.")
-    require_active_subscription(session, user)
-    form = await request.form()
-    payload = {key: value for key, value in form.items()}
-    result = build_vertical_result(vertical, payload)
-    return templates.TemplateResponse(request, "vertical.html", _page_context(request, user, vertical=VERTICALS[vertical], vertical_key=vertical, mode="result", result=result))
-
-
 @router.get("/status/{signed_id}", response_class=HTMLResponse, include_in_schema=False)
 def public_status(signed_id: str, request: Request, session: Session = Depends(get_session)):
     declaration_id = _signed_id(signed_id)
@@ -304,16 +292,37 @@ def parse_natural_intake(text: str = Form(...), session: Session = Depends(get_s
 
 
 @router.post("/copilot")
-def copilot(request: Request, message: str = Form(...), session: Session = Depends(get_session)):
+def copilot(request: Request, message: str = Form(...), vertical: str = Form("dashboard"), context_json: str | None = Form(None), session: Session = Depends(get_session)):
     user = _session_user(request, session)
-    lower = message.lower()
-    if "manc" in lower:
-        answer = "Il cancello richiede dati titolare, POD, potenza, periodo e letture coerenti. La conferma resta umana."
-    elif "xml" in lower:
-        answer = "Per l'annuale >20 kW il sistema genera XML ADM 2021 e lo valida; il semestrale 2026 resta provvisorio."
-    else:
-        answer = "Sono il copilot Dogane: preparo e controllo, ma non firmo e non invio senza conferma del cliente."
-    return {"answer": answer, "stato": "BOZZA_DA_VALIDARE"}
+    try:
+        context = json.loads(context_json) if context_json else {}
+    except json.JSONDecodeError:
+        context = {}
+    result = StubCopilotProvider().answer(message, vertical=vertical, context=context)
+    audit_event(session, "CopilotInteraction", user.id, "COPILOT_RICHIESTA", user.id, {"vertical": vertical, "message": message[:500], "stato": result["stato"], "citazioni": result["citations"]})
+    session.commit()
+    return result
+
+
+@router.post("/intake/parse-unified")
+def parse_unified_intake_route(request: Request, text: str = Form(...), session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    result = parse_unified_intake(text)
+    audit_event(session, "CopilotInteraction", user.id, "INTAKE_NATURALE", user.id, {"input": text[:500], "output": result})
+    session.commit()
+    return {**result, "ai_label": AI_LABEL}
+
+
+@router.post("/documents/extract")
+async def extract_document(request: Request, file: UploadFile = File(...), session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    content = await file.read()
+    if len(content) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="File oltre il limite di 15 MB.")
+    result = extract_document_bytes(file.filename or "upload.bin", content)
+    audit_event(session, "CopilotInteraction", user.id, "UPLOAD_E_LEGGI", user.id, {"filename": result["filename"], "bytes": result["bytes"], "stato": result["stato"], "campi": result["campi"]})
+    session.commit()
+    return result
 
 
 @router.post("/uploads")
@@ -329,3 +338,17 @@ def portal_upload(request: Request, file: UploadFile = File(...), declaration_id
     audit_event(session, "Dichiarazione", record.id, "UPLOAD_PORTALE", user.id, {"ref": ref, "filename": safe_name})
     session.commit()
     return {"ok": True, "ref": ref, "stato": "RICEVUTO_DA_VALIDARE"}
+
+
+@router.post("/{vertical}", response_class=HTMLResponse, include_in_schema=False)
+async def vertical_run(vertical: str, request: Request, session: Session = Depends(get_session)):
+    if vertical not in VERTICALS:
+        raise HTTPException(status_code=404, detail="Motore non trovato.")
+    user = _session_user(request, session)
+    if user.ruolo != "operatore":
+        raise HTTPException(status_code=403, detail="Solo lo Studio può avviare un motore.")
+    require_active_subscription(session, user)
+    form = await request.form()
+    payload = {key: value for key, value in form.items()}
+    result = build_vertical_result(vertical, payload)
+    return templates.TemplateResponse(request, "vertical.html", _page_context(request, user, vertical=VERTICALS[vertical], vertical_key=vertical, mode="result", result=result))
