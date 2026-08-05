@@ -15,6 +15,7 @@ from typing import Any
 from .modello import Immobile, Intervento, PraticaEdilizia, Soggetto
 from .regole import genera_quadro_riepilogativo
 from .modulo import compila_modulo
+from .modulistica import componi_bozza_modulo
 
 
 def costruisci_pratica(indirizzo: str, comune: str, *, provincia: str | None = None,
@@ -73,6 +74,7 @@ def istruttoria(indirizzo: str, comune: str, **kwargs: Any) -> dict[str, Any]:
         "connettore_geodati": {"stato": cg.get("stato_copertura"), "regione": cg.get("regione")},
         "riferimenti_normativi": quadro.get("riferimenti_normativi", []),
         "modulo": modulo,
+        "modulo_completo": componi_bozza_modulo(pratica),
         "checklist": checklist,
         "cartiglio": pratica.cartiglio,
     }

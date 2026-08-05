@@ -1,0 +1,105 @@
+{
+  "manifest": {
+    "id": "modulistica_edilizia_unificata",
+    "titolo": "Modulistica edilizia unificata nazionale (CILA/SCIA/SuperSCIA/PdC/Edilizia libera)",
+    "fonte": "Moduli unificati e standardizzati - Accordo Conferenza Unificata 4/5/2017 e aggiornamenti (Salva Casa); DPR 380/2001 (Testo Unico Edilizia). Recepiti dalle Regioni (per il Lazio: modulistica regionale recepita da Roma Capitale).",
+    "stato": "OK_MODULISTICA_UNIFICATA",
+    "nota": "Guscio del modulo (quadri + allegati base nazionali). Gli allegati SPECIFICI del comune (autorizzazioni, pareri, vincoli) si derivano dal ruleset comunale dei controlli. BOZZA: il software non firma e non asservera (M1/M3).",
+    "titolo_di_legittimazione": "il titolo edilizio proposto va confermato dal tecnico abilitato in base all'intervento reale"
+  },
+  "quadri_comuni": [
+    {"codice": "Q1_TITOLARE", "titolo": "Dati del titolare / committente", "campi": ["nome", "codice_fiscale", "residenza", "in_qualita_di", "email_pec"]},
+    {"codice": "Q2_TECNICO", "titolo": "Tecnico incaricato / progettista asseveratore", "campi": ["nome", "codice_fiscale", "ordine_e_numero_iscrizione", "pec", "ruolo"]},
+    {"codice": "Q3_IMMOBILE", "titolo": "Ubicazione e identificazione catastale dell'immobile", "campi": ["comune", "provincia", "indirizzo", "foglio", "particella", "subalterno", "zona_urbanistica"]},
+    {"codice": "Q4_LEGITTIMAZIONE", "titolo": "Titolo di legittimazione (proprietà o altro diritto)", "campi": ["diritto", "estremi_titolo_proprieta", "eventuale_delega_altri_aventi_titolo"]},
+    {"codice": "Q5_LEGITTIMITA", "titolo": "Legittimità dello stato attuale (titoli edilizi precedenti / stato legittimo)", "campi": ["titolo_originario", "titoli_successivi", "conformita_stato_legittimo"]},
+    {"codice": "Q6_INTERVENTO", "titolo": "Descrizione e qualificazione dell'intervento", "campi": ["categoria_dpr380", "descrizione", "destinazione_uso_attuale", "destinazione_uso_progetto"]},
+    {"codice": "Q7_STRUTTURE_SISMICA", "titolo": "Opere su parti strutturali e adempimenti sismici", "campi": ["opere_strutturali_si_no", "deposito_autorizzazione_sismica", "zona_sismica"]},
+    {"codice": "Q8_TUTELA_VINCOLI", "titolo": "Tutela beni culturali/paesaggio e altri vincoli", "campi": ["bene_culturale", "vincolo_paesaggistico", "altri_vincoli", "autorizzazioni_acquisite"]},
+    {"codice": "Q9_ENERGIA", "titolo": "Prestazione energetica e fonti rinnovabili", "campi": ["obbligo_relazione_ex_l10", "obbligo_fer", "ape_se_dovuto"]},
+    {"codice": "Q10_IMPRESA_SICUREZZA", "titolo": "Impresa esecutrice e sicurezza in cantiere", "campi": ["impresa", "durc", "notifica_preliminare", "psc_se_dovuto"]},
+    {"codice": "Q11_DICHIARAZIONI", "titolo": "Dichiarazioni del tecnico asseveratore", "campi": ["conformita_urbanistica", "conformita_edilizia", "conformita_igienico_sanitaria", "rispetto_norme_sismiche_energetiche"]},
+    {"codice": "Q12_TERZI", "titolo": "Rispetto dei diritti dei terzi", "campi": ["dichiarazione_diritti_terzi"]},
+    {"codice": "Q13_SOGGETTI", "titolo": "Altri soggetti coinvolti (DL, CSP/CSE, strutturista, geologo...)", "campi": ["direttore_lavori", "coordinatore_sicurezza", "altri_tecnici"]},
+    {"codice": "Q14_ALLEGATI", "titolo": "Elenco elaborati e allegati", "campi": ["allegati_base", "allegati_specifici_comunali"]}
+  ],
+  "titoli": {
+    "EDILIZIA_LIBERA": {
+      "codice": "EDILIZIA_LIBERA",
+      "descrizione": "Attività edilizia libera (eventuale CIL/comunicazione)",
+      "riferimento": "DPR 380/2001 art. 6; DM 2/03/2018 Glossario edilizia libera",
+      "criteri": "manutenzione ordinaria; opere non incidenti su strutture, prospetti, superfici, destinazioni; pavimentazioni/arredo esterni; opere stagionali. Nessun titolo abilitativo.",
+      "quadri_specifici": ["Q1_TITOLARE", "Q3_IMMOBILE", "Q6_INTERVENTO"],
+      "allegati_base": [
+        {"codice": "ALL_DESCRIZIONE", "titolo": "Descrizione sintetica delle opere", "obbligo": "CONSIGLIATO"}
+      ]
+    },
+    "CILA": {
+      "codice": "CILA",
+      "descrizione": "Comunicazione Inizio Lavori Asseverata",
+      "riferimento": "DPR 380/2001 art. 6-bis",
+      "criteri": "interventi non riconducibili a edilizia libera, SCIA o PdC (categoria residuale): manutenzione straordinaria SENZA opere su parti strutturali, modifiche interne non strutturali, ecc.",
+      "quadri_specifici": ["Q4_LEGITTIMAZIONE", "Q5_LEGITTIMITA", "Q11_DICHIARAZIONI"],
+      "allegati_base": [
+        {"codice": "ALL_REL_ASSEVERATA", "titolo": "Relazione tecnica di asseverazione", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_ELAB_GRAFICI", "titolo": "Elaborati grafici stato di fatto e di progetto", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_FOTO", "titolo": "Documentazione fotografica", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_INQUADRAMENTO", "titolo": "Inquadramento urbanistico e catastale (visura + estratto mappa)", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_PROCURA", "titolo": "Procura/delega alla presentazione telematica", "obbligo": "SE_DELEGA"},
+        {"codice": "ALL_IMPIANTI_37", "titolo": "Dichiarazione di conformità impianti (DM 37/2008)", "obbligo": "SE_IMPIANTI"}
+      ]
+    },
+    "SCIA_ART_22": {
+      "codice": "SCIA_ART_22",
+      "descrizione": "Segnalazione Certificata di Inizio Attività",
+      "riferimento": "DPR 380/2001 art. 22",
+      "criteri": "manutenzione straordinaria su parti strutturali; restauro e risanamento conservativo su parti strutturali; ristrutturazione edilizia 'leggera' (senza i presupposti dell'art. 10).",
+      "quadri_specifici": ["Q4_LEGITTIMAZIONE", "Q5_LEGITTIMITA", "Q7_STRUTTURE_SISMICA", "Q9_ENERGIA", "Q10_IMPRESA_SICUREZZA", "Q11_DICHIARAZIONI", "Q13_SOGGETTI"],
+      "allegati_base": [
+        {"codice": "ALL_REL_ASSEVERATA", "titolo": "Relazione tecnica di asseverazione", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_ELAB_GRAFICI", "titolo": "Elaborati grafici stato di fatto/progetto/raffronto", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_FOTO", "titolo": "Documentazione fotografica", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_INQUADRAMENTO", "titolo": "Inquadramento urbanistico e catastale (visura + estratto mappa)", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_STRUTTURALE", "titolo": "Relazione e progetto strutturale + deposito/autorizzazione sismica", "obbligo": "SE_STRUTTURALE"},
+        {"codice": "ALL_ENERGETICA_L10", "titolo": "Relazione tecnica energetica (ex L. 10/91) / APE se dovuto", "obbligo": "SE_ENERGIA"},
+        {"codice": "ALL_ACUSTICA", "titolo": "Valutazione/relazione acustica se dovuta", "obbligo": "SE_ACUSTICA"},
+        {"codice": "ALL_SICUREZZA", "titolo": "Notifica preliminare e PSC (D.Lgs 81/2008) se cantiere lo richiede", "obbligo": "SE_CANTIERE"},
+        {"codice": "ALL_PROCURA", "titolo": "Procura/delega alla presentazione telematica", "obbligo": "SE_DELEGA"}
+      ]
+    },
+    "SCIA_ART_23": {
+      "codice": "SCIA_ART_23",
+      "descrizione": "SCIA alternativa al Permesso di Costruire (SuperSCIA)",
+      "riferimento": "DPR 380/2001 art. 23",
+      "criteri": "ristrutturazione edilizia 'pesante' (art. 10 c.1 lett. c) e nuove costruzioni/ristrutturazioni urbanistiche in diretta attuazione di strumenti urbanistici recanti precise disposizioni plano-volumetriche.",
+      "quadri_specifici": ["Q4_LEGITTIMAZIONE", "Q5_LEGITTIMITA", "Q7_STRUTTURE_SISMICA", "Q8_TUTELA_VINCOLI", "Q9_ENERGIA", "Q10_IMPRESA_SICUREZZA", "Q11_DICHIARAZIONI", "Q13_SOGGETTI"],
+      "allegati_base": [
+        {"codice": "ALL_REL_ASSEVERATA", "titolo": "Relazione tecnica di asseverazione", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_ELAB_GRAFICI", "titolo": "Elaborati grafici completi con raffronto", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_INQUADRAMENTO", "titolo": "Inquadramento urbanistico e catastale", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_CONFORMITA_STRUM_URB", "titolo": "Attestazione di conformità allo strumento urbanistico attuativo", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_STRUTTURALE", "titolo": "Progetto strutturale + deposito/autorizzazione sismica", "obbligo": "SE_STRUTTURALE"},
+        {"codice": "ALL_ENERGETICA_L10", "titolo": "Relazione tecnica energetica / APE", "obbligo": "SE_ENERGIA"},
+        {"codice": "ALL_CONTRIBUTO", "titolo": "Calcolo del contributo di costruzione (oneri + costo di costruzione)", "obbligo": "SE_ONEROSO"},
+        {"codice": "ALL_SICUREZZA", "titolo": "Notifica preliminare e PSC (D.Lgs 81/2008)", "obbligo": "SE_CANTIERE"}
+      ]
+    },
+    "PDC": {
+      "codice": "PDC",
+      "descrizione": "Permesso di Costruire",
+      "riferimento": "DPR 380/2001 artt. 10 e 20",
+      "criteri": "nuova costruzione; ristrutturazione urbanistica; ristrutturazione edilizia con aumento di unità/volumi/superfici o modifica sagoma in zone vincolate; interventi in deroga (art. 14).",
+      "quadri_specifici": ["Q4_LEGITTIMAZIONE", "Q5_LEGITTIMITA", "Q7_STRUTTURE_SISMICA", "Q8_TUTELA_VINCOLI", "Q9_ENERGIA", "Q10_IMPRESA_SICUREZZA", "Q11_DICHIARAZIONI", "Q12_TERZI", "Q13_SOGGETTI"],
+      "allegati_base": [
+        {"codice": "ALL_DOMANDA_PDC", "titolo": "Domanda di Permesso di Costruire", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_REL_TECNICA", "titolo": "Relazione tecnica illustrativa", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_ELAB_GRAFICI", "titolo": "Elaborati grafici completi (planivolumetrico, piante, prospetti, sezioni)", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_INQUADRAMENTO", "titolo": "Inquadramento urbanistico e catastale", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_CONTRIBUTO", "titolo": "Calcolo del contributo di costruzione (oneri + costo di costruzione)", "obbligo": "OBBLIGATORIO"},
+        {"codice": "ALL_STRUTTURALE", "titolo": "Progetto strutturale + deposito/autorizzazione sismica", "obbligo": "SE_STRUTTURALE"},
+        {"codice": "ALL_ENERGETICA_L10", "titolo": "Relazione tecnica energetica / APE", "obbligo": "SE_ENERGIA"},
+        {"codice": "ALL_SICUREZZA", "titolo": "Notifica preliminare e PSC (D.Lgs 81/2008)", "obbligo": "SE_CANTIERE"}
+      ]
+    }
+  }
+}
