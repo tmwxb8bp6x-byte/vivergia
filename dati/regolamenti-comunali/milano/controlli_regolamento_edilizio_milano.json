@@ -1,0 +1,226 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_milano",
+    "comune": "Milano",
+    "regione": "Lombardia",
+    "titolo": "Controlli edilizi Milano — v1 (Commissione Paesaggio Milano + quadro regionale lombardo + Piano delle Regole PGT)",
+    "fonte": "Regolamento della Commissione per il Paesaggio del Comune di Milano (art. 81 LR 12/2005; DGR XI/4348/2021) - estratto reale dei casi soggetti; Piano delle Regole del PGT di Milano vigente (Norme di Attuazione - struttura NAF/Tessuti/ADR, articoli da arricchire dal PDF ufficiale); quadro regionale Lombardia (LR 12/2005, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED).",
+    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
+    "numero_controlli": 20,
+    "nota_copertura": "v1: la Commissione Paesaggio è da fonte diretta Milano; il quadro regionale lombardo è legge vigente; i controlli urbanistici del Piano delle Regole (destinazioni, indici, NAF/ADR) sono citati in modo generale perché i server di Milano bloccano il download automatico delle Norme di Attuazione (403/404). Da arricchire con il PDF ufficiale del Piano delle Regole (link forniti a Loris). Il tecnico valida; il software non attesta conformità né firma.",
+    "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione del Paesaggio art. 81, esame impatto paesistico art. 30, recupero sottotetti art. 64, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
+  },
+  "controlli": [
+    {
+      "codice": "MI_CONFORMITA_PGT_PIANO_REGOLE",
+      "articolo": "Piano delle Regole PGT Milano (Norme di Attuazione); LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al Piano delle Regole del PGT di Milano (Nuclei di Antica Formazione, Tessuti urbani, Ambiti di Rinnovamento) e al Piano dei Servizi.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "Piano delle Regole PGT Milano vigente (Norme di Attuazione); LR Lombardia 12/2005",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "conformità al Piano delle Regole (NAF/Tessuti/ADR) presupposto di ogni titolo; articoli specifici da PDF ufficiale"}
+    },
+    {
+      "codice": "MI_DESTINAZIONE_FUNZIONI",
+      "articolo": "Piano delle Regole PGT Milano; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica delle funzioni urbane ammesse e dei mutamenti di destinazione d'uso; a Milano ampia flessibilità funzionale ma con verifica di compatibilità e dotazioni.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "Piano delle Regole PGT Milano (funzioni urbane); DPR 380/2001 art. 23-ter",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "funzioni urbane principali/complementari e mutamenti d'uso soggetti a verifica di compatibilità e dotazioni"}
+    },
+    {
+      "codice": "MI_NAF_CITTA_STORICA",
+      "articolo": "Piano delle Regole PGT Milano - Nuclei di Antica Formazione (NAF)",
+      "descrizione": "Per gli interventi nei Nuclei di Antica Formazione (città storica di Milano): prescrizioni morfologiche e di tutela specifiche del Piano delle Regole.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_naf",
+      "gravita": "ALTA",
+      "citazione": "Piano delle Regole PGT Milano - disciplina dei Nuclei di Antica Formazione (NAF)",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "interventi nei NAF soggetti a prescrizioni morfologiche e di tutela del Piano delle Regole"}
+    },
+    {
+      "codice": "MI_PIANO_ATTUATIVO_CONVENZIONATO",
+      "articolo": "Piano delle Regole/Servizi PGT Milano; LR 12/2005",
+      "descrizione": "Per gli interventi rilevanti (es. Ambiti di Rinnovamento Urbano) o che richiedono programmazione negoziata: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica (dotazioni, opere).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_pdc_convenzionato",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PGT Milano (Ambiti di Rinnovamento/piani attuativi); LR Lombardia 12/2005",
+      "riscontro_pgt_milano": {"esito": "OBBLIGATORIO", "valore": "piani attuativi / permesso convenzionato con convenzione per gli interventi rilevanti (es. ADR)"}
+    },
+    {
+      "codice": "MI_DOTAZIONI_SERVIZI",
+      "articolo": "Piano dei Servizi PGT Milano; LR 12/2005 art. 9",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta in relazione all'intervento, secondo il Piano dei Servizi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "Piano dei Servizi PGT Milano; LR Lombardia 12/2005 art. 9",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "dotazione territoriale di servizi (reperimento o monetizzazione) secondo il Piano dei Servizi"}
+    },
+    {
+      "codice": "MI_PARCHEGGI_PERTINENZIALI",
+      "articolo": "L. 122/1989; Piano delle Regole PGT Milano",
+      "descrizione": "Dotazione minima di parcheggi pertinenziali in relazione alla Slp e alla destinazione d'uso.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parcheggi_pertinenziali",
+      "gravita": "MEDIA",
+      "citazione": "L. 122/1989 (Tognoli); Piano delle Regole PGT Milano",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "quota minima di parcheggi pertinenziali secondo Slp e destinazione"}
+    },
+    {
+      "codice": "MI_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR 12/2005 art. 81; DGR XI/4348/2021; Regolamento Commissione Paesaggio Milano",
+      "descrizione": "Parere obbligatorio (non vincolante) della Commissione per il Paesaggio del Comune di Milano per: autorizzazioni paesaggistiche (art. 146 D.Lgs 42/2004, DPR 31/2017), accertamenti di compatibilità (artt. 167 e 181), impatto paesistico dei recuperi di sottotetti (art. 64 c. 8 LR 12/2005), progetti secondo il PPR, provvedimenti a sanatoria.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Lombardia 12/2005 art. 81 c. 3; DGR XI/4348 del 22/02/2021; Regolamento Commissione per il Paesaggio del Comune di Milano",
+      "riscontro_commissione_paesaggio_milano": {"esito": "OBBLIGATORIO", "valore": "parere obbligatorio non vincolante per autorizzazioni paesaggistiche (146), accertamenti compatibilità (167/181), impatto paesistico sottotetti (art. 64 c.8), progetti PPR, sanatorie"}
+    },
+    {
+      "codice": "MI_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (Navigli, parchi, ambiti tutelati di Milano): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017 (procedura semplificata)",
+      "riscontro_commissione_paesaggio_milano": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 con parere della Commissione per il Paesaggio"}
+    },
+    {
+      "codice": "MI_ESAME_IMPATTO_PAESISTICO",
+      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali, quando l'intervento supera le soglie di rilevanza.",
+      "tipo": "adempimento",
+      "parametro_progetto": "esame_impatto_paesistico",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
+      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "esame dell'impatto paesistico dei progetti per aree non vincolate"}
+    },
+    {
+      "codice": "MI_RECUPERO_SOTTOTETTI",
+      "articolo": "LR 12/2005 artt. 63-65",
+      "descrizione": "Per il recupero abitativo dei sottotetti: disciplina regionale (requisiti di altezza media, rapporti aeroilluminanti) ed eventuale esame di impatto paesistico (art. 64 c. 8).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "recupero_sottotetto",
+      "adempimento": "conformita_recupero_sottotetti",
+      "esito_violazione": "Recupero sottotetto senza verifica dei requisiti LR 12/2005",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 artt. 63, 64 (c. 8 impatto paesistico) e 65",
+      "riscontro_commissione_paesaggio_milano": {"esito": "CONDIZIONATO", "valore": "impatto paesistico dei recuperi di sottotetti soggetto a parere Commissione Paesaggio (art. 64 c. 8 LR 12/2005)"}
+    },
+    {
+      "codice": "MI_PARERE_ATS",
+      "articolo": "Regolamento d'igiene Milano; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS Città Metropolitana di Milano (abitabilità, requisiti igienici) quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento locale d'igiene del Comune di Milano; ATS Città Metropolitana di Milano; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono"}
+    },
+    {
+      "codice": "MI_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento d'igiene Milano; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.70,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento locale d'igiene del Comune di Milano; DM 05/07/1975",
+      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili"}
+    },
+    {
+      "codice": "MI_SISMICA_DEPOSITO",
+      "articolo": "LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la LR 33/2015 e la classificazione sismica regionale (Milano zona 3); collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018 per le opere strutturali"}
+    },
+    {
+      "codice": "MI_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED lombarda), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021 (FER)",
+      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "requisiti energetici CENED + obbligo fonti rinnovabili per nuovi edifici e ristrutturazioni rilevanti"}
+    },
+    {
+      "codice": "MI_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità al superamento delle barriere architettoniche"}
+    },
+    {
+      "codice": "MI_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"}
+    },
+    {
+      "codice": "MI_INVARIANZA_IDRAULICA",
+      "articolo": "RR Lombardia 7/2017",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo il regolamento regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "invarianza_idraulica",
+      "gravita": "ALTA",
+      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "invarianza idraulica e idrologica ex RR 7/2017 per le nuove impermeabilizzazioni"}
+    },
+    {
+      "codice": "MI_BONIFICA_AREE",
+      "articolo": "D.Lgs 152/2006 Parte IV",
+      "descrizione": "Per le numerose aree ex-industriali di Milano oggetto di rigenerazione: verifica ambientale e, se necessario, bonifica preventiva del suolo prima dell'intervento.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "area_ex_industriale",
+      "adempimento": "verifica_o_bonifica_ambientale",
+      "esito_violazione": "Intervento su area potenzialmente contaminata senza verifica/bonifica",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 152/2006 Parte IV (bonifiche); rigenerazione aree dismesse Milano",
+      "riscontro_quadro_lombardia": {"esito": "CONDIZIONATO", "valore": "verifica/bonifica ambientale per aree ex-industriali/dismesse (frequenti a Milano)"}
+    },
+    {
+      "codice": "MI_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle del Comune di Milano.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Milano",
+      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"}
+    },
+    {
+      "codice": "MI_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; SUE Comune di Milano",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità con la documentazione prescritta.",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24 (agibilità); Sportello Unico Edilizia del Comune di Milano (SUE telematico)",
+      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"}
+    }
+  ]
+}

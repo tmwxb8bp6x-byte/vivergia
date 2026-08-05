@@ -1,0 +1,230 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_brescia",
+    "comune": "Brescia",
+    "regione": "Lombardia",
+    "titolo": "Controlli edilizi Brescia — v1 (quadro regionale lombardo + PGT/RE comunale)",
+    "fonte": "PGT del Comune di Brescia (Piano delle Regole / Norme Tecniche di Attuazione - da arricchire); quadro regionale Lombardia (LR 12/2005, LR 33/2015, RR 7/2017, CENED, D.Lgs 42/2004).",
+    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
+    "numero_controlli": 16,
+    "nota_copertura": "v1 sul quadro regionale lombardo. Gli articoli specifici del PGT/Regolamento Edilizio di Brescia sono da arricchire dal PDF ufficiale (il server comunale ha restituito 410 sull'URL indicizzato). Il tecnico valida.",
+    "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione Paesaggio art. 81, esame impatto paesistico art. 30, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
+  },
+  "controlli": [
+    {
+      "codice": "BS_CONFORMITA_PGT_PIANO_REGOLE",
+      "articolo": "PGT Brescia - Piano delle Regole; LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PGT Brescia (Piano delle Regole); LR Lombardia 12/2005",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PGT di Brescia presupposto di ogni titolo (LR 12/2005)"
+      }
+    },
+    {
+      "codice": "BS_DESTINAZIONE_USO",
+      "articolo": "PGT Brescia; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso, con eventuale dotazione aggiuntiva di servizi.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "Piano delle Regole PGT Brescia; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità e dotazioni"
+      }
+    },
+    {
+      "codice": "BS_PIANO_ATTUATIVO_CONVENZIONATO",
+      "articolo": "PGT Brescia; LR 12/2005",
+      "descrizione": "Per gli interventi rilevanti o in ambiti di trasformazione: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_pdc_convenzionato",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PGT Brescia; LR Lombardia 12/2005 (piani attuativi)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano attuativo / permesso convenzionato per gli interventi rilevanti"
+      }
+    },
+    {
+      "codice": "BS_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Brescia",
+      "descrizione": "Parere obbligatorio (non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Lombardia 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Brescia",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Commissione del Paesaggio ex art. 81 LR 12/2005 per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "BS_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate"
+      }
+    },
+    {
+      "codice": "BS_ESAME_IMPATTO_PAESISTICO",
+      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali sopra le soglie di rilevanza.",
+      "tipo": "adempimento",
+      "parametro_progetto": "esame_impatto_paesistico",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "esame impatto paesistico dei progetti per aree non vincolate"
+      }
+    },
+    {
+      "codice": "BS_PARERE_ATS",
+      "articolo": "Regolamento Edilizio/PGT del Comune di Brescia; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS quando richiesti dall'intervento (abitabilità, requisiti igienici).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio/PGT del Comune di Brescia; ATS territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "BS_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio/PGT del Comune di Brescia; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio/PGT del Comune di Brescia; DM 05/07/1975",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "BS_SISMICA_DEPOSITO",
+      "articolo": "LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018"
+      }
+    },
+    {
+      "codice": "BS_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici CENED + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "BS_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "BS_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "BS_INVARIANZA_IDRAULICA",
+      "articolo": "RR Lombardia 7/2017",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione ex regolamento regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "invarianza_idraulica",
+      "gravita": "ALTA",
+      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "invarianza idraulica ex RR 7/2017 per le nuove impermeabilizzazioni"
+      }
+    },
+    {
+      "codice": "BS_STANDARD_DOTAZIONI",
+      "articolo": "Piano dei Servizi PGT Brescia; LR 12/2005 art. 9",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "Piano dei Servizi PGT Brescia; LR Lombardia 12/2005 art. 9",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione)"
+      }
+    },
+    {
+      "codice": "BS_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Brescia",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
+      }
+    },
+    {
+      "codice": "BS_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; SUE Brescia",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Brescia",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+      }
+    }
+  ]
+}
