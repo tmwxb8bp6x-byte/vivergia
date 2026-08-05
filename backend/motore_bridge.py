@@ -99,6 +99,7 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
         snapshot["classificazione_dogane"] = "rinnovabili_uso_esente"
     snapshot["canale_invio"] = record.canale_invio
     snapshot["regime_fiscale"] = result.regime_fiscale
+    snapshot["ai_label"] = "Preparato da AI · DA VALIDARE · supervisione umana"
 
     pdf_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}.pdf")
     genera_pdf(declaration, result, str(storage.path(pdf_ref)))

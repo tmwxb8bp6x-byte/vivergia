@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from . import models, schemas
@@ -23,14 +24,14 @@ from .abbonamenti import (
 from .commesse import commessa_payload, create_commessa, parse_import
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
-from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, SEED_MODE
+from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, PORTAL_ORIGINS, SEED_MODE
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
 from .pratiche import persist_pratiche, pratiche_payload
 from .preventivi import payload as preventivo_payload, persist_preventivo
 from .relazioni_tecniche import payload as relazione_payload, persist_relazione
 from .calcoli_esecutivi import payload as calcolo_payload, persist_calcoli
-from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
+from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, user_from_bearer, verify_password
 from .seed import seed_initial_data
 from .state_machine import (
     BLOCCATA,
@@ -48,6 +49,7 @@ from .state_machine import (
 )
 from .storage import storage
 from .portal_app import via_bidone_case as build_unified_portal_case
+from .portal_routes import router as portal_router
 
 import sys
 
@@ -153,11 +155,13 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Vivergia Dogane API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=list(PORTAL_ORIGINS),
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.mount("/portal-static", StaticFiles(directory=str(BASE_DIR / "backend" / "static")), name="portal-static")
+app.include_router(portal_router)
 
 
 def current_user(
@@ -384,7 +388,7 @@ def state_change(
 
 @app.get("/")
 def root():
-    return RedirectResponse("/portale.html")
+    return RedirectResponse("/portal/login")
 
 
 @app.get("/portale.html")
@@ -393,7 +397,17 @@ def unified_portal():
 
 
 @app.get("/api/portal/cases/via-bidone")
-def unified_portal_case():
+def unified_portal_case(
+    request: Request,
+    session: Session = Depends(get_session),
+    authorization: Optional[str] = Header(default=None, alias="Authorization"),
+):
+    raw_cookie = request.cookies.get("vivergia_session")
+    user = user_from_bearer(session, authorization or (f"Bearer {raw_cookie}" if raw_cookie else None))
+    if not user:
+        raise HTTPException(status_code=401, detail="Autenticazione richiesta.")
+    if user.ruolo == "operatore":
+        require_active_subscription(session, user)
     return build_unified_portal_case()
 
 

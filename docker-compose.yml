@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vivergia
+      POSTGRES_USER: vivergia
+      POSTGRES_PASSWORD: vivergia
+    ports:
+      - "5433:5432"
+    volumes:
+      - vivergia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vivergia -d vivergia"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      VIVERGIA_DATABASE_URL: postgresql+psycopg://vivergia:vivergia@db:5432/vivergia
+      VIVERGIA_SEED_MODE: demo
+      CANALE_INVIO: manuale
+      VIVERGIA_STORAGE_DIR: /app/storage
+      VIVERGIA_PORTAL_ORIGINS: http://localhost:8765,http://127.0.0.1:8765
+      VIVERGIA_PORTAL_LINK_SECRET: replace-in-local-env
+    ports:
+      - "8765:8765"
+    volumes:
+      - vivergia_storage:/app/storage
+
+volumes:
+  vivergia_pgdata:
+  vivergia_storage:
