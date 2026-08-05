@@ -1,0 +1,190 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_roma",
+    "comune": "Roma",
+    "titolo": "Controlli edilizi Roma Capitale — da 2 casi reali pubblici (città storica + verde pubblico in deroga)",
+    "fonte": "Due casi reali pubblici: (1) PFTE Demolizione/Ricostruzione Asilo Nido San Gregorio al Celio (Municipio Roma I Centro, Foglio 507 part. 28/31 — città storica, edificio vincolato); (2) Delibera Commissario Straordinario Comune di Roma n.1 del 07/02/2001, Accordo di Programma 'Villaggio della Solidarietà' CEIS, Via Appia Nuova 1251/Capannelle (Zona N Verde Pubblico, deroga art.15 NTA via Accordo di Programma). + NTA PRG Roma + D.Lgs 42/2004.",
+    "stato": "OK_DA_CASO_REALE",
+    "nota_copertura": "Copertura PARZIALE ma su DUE regimi diversi (città storica vincolata + verde pubblico in deroga). NON è l'intero regolamento. A Roma le regole stanno nelle NTA del PRG + vincoli (Soprintendenza/archeologico/PAI) + procedure (Conferenza di Servizi, Accordo di Programma per le deroghe). Il tecnico verifica il resto; il software non attesta conformità.",
+    "citta_storica": "dipende dalla zona (vedi controllo RM_ZONA_DEROGA_NTA)"
+  },
+  "controlli": [
+    {
+      "codice": "RM_ZONA_DEROGA_NTA",
+      "articolo": "NTA PRG Roma (conformità di zona); art. 34 D.Lgs 267/2000 (Accordo di Programma)",
+      "descrizione": "Verifica conformità dell'intervento alla zona/NTA del PRG. Se non conforme (es. Zona N - Verde Pubblico, o altra zona incompatibile con la destinazione), serve variante o Accordo di Programma (art. 34 D.Lgs 267/2000) per la deroga.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_zona_nta",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PRG Roma art. 15 (zone); art. 34 D.Lgs 267/2000 (ex art. 27 L. 142/90)",
+      "riscontro_villaggio_solidarieta": {"esito": "DEROGA_NECESSARIA", "valore": "intervento in Zona N Verde Pubblico: deroga art.15 NTA approvata via Accordo di Programma"}
+    },
+    {
+      "codice": "RM_SOPRINTENDENZA_BENE_CULTURALE",
+      "articolo": "D.Lgs 42/2004 artt. 21-22 (autorizzazione beni culturali)",
+      "descrizione": "Edificio/contesto soggetto a vincolo culturale/paesaggistico: autorizzazione della Soprintendenza. Per i beni culturali tutelati (Parte II) il parere resta VINCOLANTE anche dopo Salva Casa (DL 178/2025).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_soprintendenza",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 Parte II (beni culturali) e Parte III (paesaggio); NTA Roma Città Storica",
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "edificio soggetto a vincolo di interesse culturale; progettazione condivisa con Soprintendenza"}
+    },
+    {
+      "codice": "RM_VINCOLO_ARCHEOLOGICO",
+      "articolo": "D.Lgs 42/2004; Soprintendenza Speciale Archeologia Roma",
+      "descrizione": "Sito di interesse archeologico: nulla osta della Soprintendenza Archeologica + indagini archeologiche preventive (archeologo in cantiere) per i movimenti di terra. Ricorrente a Roma.",
+      "tipo": "adempimento",
+      "parametro_progetto": "nulla_osta_archeologico",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004; Soprintendenza Speciale Archeologia Belle Arti e Paesaggio di Roma",
+      "riscontro_san_gregorio": {"esito": "PRESCRIZIONE", "valore": "interesse archeologico: evitare fondazioni profonde (pali)"},
+      "riscontro_villaggio_solidarieta": {"esito": "PRESCRIZIONE", "valore": "nulla osta Soprintendenza Archeologica + indagini preventive per movimenti di terra; Conferenza sospesa per sua assenza"}
+    },
+    {
+      "codice": "RM_CITTA_STORICA_NO_INCREMENTO_VOLUME",
+      "articolo": "NTA PRG Roma, Titolo II - Città Storica",
+      "descrizione": "In Città Storica vige il divieto di incremento volumetrico: sagoma e impronta a terra invariate; l'incentivo demo-ricostruzione +20% SUL NON si applica.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "incremento_volume_percento",
+      "operatore": "<=",
+      "limite": 0,
+      "unita": "%",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PRG Roma Titolo II (Città Storica: divieto incremento volumetrico)",
+      "riscontro_san_gregorio": {"esito": "RISPETTATO", "valore": "il nuovo fabbricato ricalca esattamente l'impronta a terra dell'esistente"}
+    },
+    {
+      "codice": "RM_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Attività soggetta ai controlli VVF (asilo/scuola/strutture collettive): progetto antincendio + SCIA VVF, uscite di sicurezza/REI.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette); norme prevenzione incendi scuole",
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "autorizzazione VVF (asilo nido); impianto e uscite antincendio previsti"}
+    },
+    {
+      "codice": "RM_ASL_IGIENICO_SANITARIO",
+      "articolo": "art. 220 T.U. LL.SS. n. 1265/1934; regolamento d'igiene",
+      "descrizione": "Nulla osta/parere igienico-sanitario ASL (parere preventivo ex art. 220 T.U. LL.SS.), per strutture collettive/residenziali. Richiede il progetto edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_asl",
+      "gravita": "ALTA",
+      "citazione": "art. 220 T.U. Leggi Sanitarie n. 1265/1934; regolamento d'igiene di Roma Capitale; ASL RM",
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "progettazione condivisa con ASL"},
+      "riscontro_villaggio_solidarieta": {"esito": "CONDIZIONATO", "valore": "parere ASL RM C favorevole a condizioni (allaccio acquedotto, smaltimento acque); nulla osta sul progetto edilizio ex art.220"}
+    },
+    {
+      "codice": "RM_VIA_VALUTAZIONE_IMPATTO",
+      "articolo": "D.Lgs 152/2006 Parte II (VIA/verifica di assoggettabilità)",
+      "descrizione": "Verifica di assoggettabilità a Valutazione di Impatto Ambientale presso l'Ufficio regionale VIA (esclusione o procedura).",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_via",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 152/2006 Parte II; (all'epoca DPR 12/04/1996)",
+      "riscontro_villaggio_solidarieta": {"esito": "ESCLUSA", "valore": "pronuncia di esclusione da VIA dell'Ufficio regionale (nota 7706/1999)"}
+    },
+    {
+      "codice": "RM_USO_CIVICO",
+      "articolo": "L. 1766/1927; normativa usi civici Regione Lazio",
+      "descrizione": "Verifica dell'eventuale gravame di uso civico sull'area (parere/certificazione regionale).",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_usi_civici",
+      "gravita": "MEDIA",
+      "citazione": "L. 1766/1927; LR Lazio usi civici",
+      "riscontro_villaggio_solidarieta": {"esito": "VERIFICATO", "valore": "aree non soggette a usi civici (Determinazione dirigenziale n.1/2000)"}
+    },
+    {
+      "codice": "RM_AREA_DEMANIALE",
+      "articolo": "beni demaniali/patrimonio dello Stato",
+      "descrizione": "Se l'area è demaniale o patrimonio dello Stato: titolo/concessione + autorizzazione dell'Agenzia del Demanio/Ministero (trasmissione autorizzazioni prima dei lavori).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_demanio",
+      "gravita": "ALTA",
+      "citazione": "Codice civile beni demaniali; Agenzia del Demanio / MEF",
+      "riscontro_villaggio_solidarieta": {"esito": "OBBLIGATORIO", "valore": "compendio demaniale concesso al CEIS; copia autorizzazioni al Ministero Finanze prima dell'inizio lavori"}
+    },
+    {
+      "codice": "RM_SCARICHI_APPROVVIGIONAMENTO",
+      "articolo": "L. 319/76 (tutela acque); allaccio acquedotto",
+      "descrizione": "Approvvigionamento idrico via allaccio all'acquedotto; progetto di smaltimento/allontanamento acque reflue preventivamente approvato (Ufficio Speciale ex L. 319/76).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_scarichi_idrico",
+      "gravita": "MEDIA",
+      "citazione": "L. 319/76; D.Lgs 152/2006 (scarichi); regolamento allacci acquedotto",
+      "riscontro_villaggio_solidarieta": {"esito": "CONDIZIONE", "valore": "allaccio acquedotto cittadino; smaltimento acque approvato preventivamente ex L.319/76"}
+    },
+    {
+      "codice": "RM_CONFERENZA_SERVIZI",
+      "articolo": "L. 241/1990 (Conferenza di Servizi)",
+      "descrizione": "Per interventi complessi o in deroga: Conferenza di Servizi con acquisizione dei pareri di tutti gli enti competenti (Comune, Regione, Soprintendenza, ASL, VIA, Demanio).",
+      "tipo": "adempimento",
+      "parametro_progetto": "conferenza_servizi",
+      "gravita": "ALTA",
+      "citazione": "L. 241/1990 artt. 14 e ss.; art. 34 D.Lgs 267/2000 per gli Accordi di Programma",
+      "riscontro_villaggio_solidarieta": {"esito": "ESPLETATA", "valore": "Conferenza di Servizi 1999-2000: pareri di Comune, Regione, Soprintendenza, ASL, VIA, Demanio acquisiti"}
+    },
+    {
+      "codice": "RM_SISMICA_NTC2018",
+      "articolo": "NTC 2018; DGR Lazio 387/2009 (zona sismica)",
+      "descrizione": "Zona sismica 3A, opere di Classe d'uso rilevante (affollamento): progetto/verifica sismica e deposito/autorizzazione sismica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "progetto_sismico_depositato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); DGR Lazio 387/2009 zona 3A; DPR 380/2001 parte II sismica",
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "zona sismica 3A, Classe d'uso 3; verifica sismica stato attuale NON soddisfatta"}
+    },
+    {
+      "codice": "RM_VINCOLO_PAI_IDROGEOLOGICO",
+      "articolo": "P.A.I. Autorità di Bacino Distrettuale Appennino Centrale (Fiume Tevere)",
+      "descrizione": "Verifica di compatibilità con il Piano di Assetto Idrogeologico (pericolosità/rischio) dell'area.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_pai_verificata",
+      "gravita": "ALTA",
+      "citazione": "P.A.I. Autorità di Bacino del Fiume Tevere",
+      "riscontro_san_gregorio": {"esito": "DA_VERIFICARE", "valore": "P.A.I. tra la cartografia di riferimento"}
+    },
+    {
+      "codice": "RM_ACCESSIBILITA_L13",
+      "articolo": "L. 13/1989 + DM 236/1989",
+      "descrizione": "Requisiti di accessibilità per diversamente abili (rampe di raccordo, percorsi): relazione e verifica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_san_gregorio": {"esito": "PREVISTO", "valore": "marciapiede di protezione + rampe di raccordo"}
+    },
+    {
+      "codice": "RM_CAM_PGRC_AMIANTO",
+      "articolo": "DM CAM edilizia; PGRC; normativa amianto",
+      "descrizione": "Demolizione selettiva con recupero >= 70% dei rifiuti da Costruzione/Demolizione (PGRC), smaltimento amianto, materiali con Criteri Ambientali Minimi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "piano_demolizione_cam_pgrc",
+      "gravita": "MEDIA",
+      "citazione": "DM Criteri Ambientali Minimi edilizia; Piano Gestione Rifiuti da Costruzione; D.Lgs 152/2006",
+      "riscontro_san_gregorio": {"esito": "PREVISTO", "valore": "demolizione selettiva, 70% recupero C&D, smaltimento amianto, materiali riciclati"}
+    },
+    {
+      "codice": "RM_ENERGETICO_FER",
+      "articolo": "D.Lgs 199/2021 (obbligo FER); norme rendimento energetico",
+      "descrizione": "Rispetto delle norme di rendimento energetico e obbligo di quota da fonti rinnovabili (impianto fotovoltaico).",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_energetica_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 199/2021; D.Lgs 192/2005; DM requisiti minimi",
+      "riscontro_san_gregorio": {"esito": "PREVISTO", "valore": "rendimento energetico + impianto fotovoltaico"}
+    },
+    {
+      "codice": "RM_DESTINAZIONE_USO_COERENTE",
+      "articolo": "NTA PRG Roma art. 6 (destinazioni d'uso, DPR 380 art. 23-ter)",
+      "descrizione": "Coerenza della destinazione d'uso con la zona/tessuto delle NTA; per il cambio d'uso verificare carico urbanistico e standard.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Roma art. 6; DPR 380/2001 art. 23-ter",
+      "riscontro_san_gregorio": {"esito": "COERENTE", "valore": "edilizia scolastica/servizi; funzioni invariate"}
+    }
+  ]
+}
