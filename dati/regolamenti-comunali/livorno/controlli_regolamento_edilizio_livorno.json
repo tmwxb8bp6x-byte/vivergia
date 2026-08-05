@@ -1,0 +1,312 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_livorno",
+    "comune": "Livorno",
+    "regione": "Toscana",
+    "titolo": "Controlli edilizi Livorno — pieno (Norme Tecniche di Attuazione del Piano Operativo + quadro regionale Toscana)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Operativo del Comune di Livorno (adozione maggio 2023), artt. 1-173. Quadro regionale Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del Piano Operativo di Livorno (categorie di intervento art. 23; parametri e dotazioni art. 24-31; tutela patrimonio storico e paesaggistico art. 33-41; fattibilità geologica/idraulica/sismica art. 48-51; invarianza e permeabilità art. 52-54; standard art. 56-57; abitare sociale ERP/ERS art. 72-75; infrastrutture portuali art. 83-89; tessuti storici TS1-TS5 art. 99-103; tessuti contemporanei T1-T6/TM/TP art. 105-118; aree di trasformazione ATS/AT/ATR art. 119-121) integrati con il quadro regionale toscano. Valori tessuto-dipendenti: il controllo indica l'articolo e il valore reale, il tecnico verifica sul tessuto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale + NTC 2018."
+  },
+  "controlli": [
+    {
+      "codice": "LI_CONFORMITA_PO",
+      "articolo": "NTA Piano Operativo Livorno artt. 1-5 (efficacia, elaborati, attuazione, perequazione); LR 65/2014",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Operativo (PO) e al Piano Strutturale (PS). Gli artt. 1-4 definiscono efficacia, elaborati, gerarchia e strumenti di attuazione; l'art. 5 la perequazione e compensazione urbanistica. In Toscana lo strumento è la coppia Piano Strutturale + Piano Operativo (LR 65/2014).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Livorno artt. 1-5; LR Toscana 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al Piano Operativo e Piano Strutturale di Livorno (artt. 1-5 NTA; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "LI_PO_CENTRO_STORICO",
+      "articolo": "NTA Piano Operativo Livorno artt. 99-103 (tessuti storici TS1-TS5) e art. 36 (cinta muraria)",
+      "descrizione": "Per gli immobili nei tessuti storici si applica la disciplina speciale: TS1 tessuti compatti preottocenteschi (art. 99), TS2 tessuti compatti sostituiti (art. 100), TS3 tessuti lineari storici (art. 101), TS4 tessuti storici a bassa densità (art. 102), TS5 tessuti residenziali pianificati (art. 103); tutela della cinta muraria e delle fortificazioni (art. 36), del sistema dei fossi (art. 35) e degli edifici di valore storico-architettonico (art. 34).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 99-103 (TS1-TS5); artt. 34-36 (edifici storici, cinta muraria, fossi)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "regime dei tessuti storici TS1-TS5 e tutela cinta muraria/fossi (artt. 99-103, 34-36 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_TESSUTI_INDICI",
+      "articolo": "NTA Piano Operativo Livorno artt. 105-118 (tessuti contemporanei T/TM/TP)",
+      "descrizione": "Verifica della disciplina e dei parametri reali per il tessuto contemporaneo: isolati aperti T1-T3 (artt. 105-107), tessuti puntiformi T4 (art. 108), sfrangiati T5 (art. 109), lineari T6 (art. 110), tipologie miste TM1-TM2 (art. 111), tessuti produttivi TP1-TP3 (artt. 112-114), monofunzionali commerciali-direzionali TP4 (art. 115), campeggi/villaggi TP5 (art. 116), servizi balneazione TP6 (art. 117), impianti sportivi privati TP7 (art. 118). I parametri sono definiti per singolo tessuto.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 105-118 (T1-T6, TM1-TM2, TP1-TP7)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri e disciplina dei tessuti contemporanei T/TM/TP (artt. 105-118 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_CATEGORIE_INTERVENTO",
+      "articolo": "NTA Piano Operativo Livorno Art. 23 (categorie di intervento edilizio)",
+      "descrizione": "Verifica del tipo di intervento ammesso secondo la classificazione dell'art. 23: MO (manutenzione ordinaria), MS (manutenzione straordinaria), RRC (restauro e risanamento conservativo), REC (ristrutturazione edilizia conservativa), RF/RNF (ristrutturazione ricostruttiva), S (sostituzione edilizia), AV (addizioni volumetriche), IP (interventi pertinenziali), RU (ristrutturazione urbanistica), NE (nuova edificazione).",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno art. 23 (MO/MS/RRC/REC/RF/RNF/S/AV/IP/RU/NE)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria di intervento edilizio ammessa per tessuto/edificio (art. 23 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_ALLOGGIO_PARCHEGGI",
+      "articolo": "NTA Piano Operativo Livorno artt. 24, 26-29 (parametri, alloggio minimo, parcheggi)",
+      "descrizione": "Verifica dei parametri edilizi (art. 24) e delle dotazioni: dimensione minima dell'alloggio pari a 45 mq di superficie utile (Su) nei frazionamenti (art. 26); parcheggi privati con dotazione non inferiore a 1 posto auto ogni 15 mq di parcheggio (art. 27) e dotazioni di sosta stanziale e di relazione (artt. 28-29).",
+      "tipo": "verifica",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno art. 26 (alloggio minimo 45 mq Su), art. 27 (parcheggi 1 posto/15 mq), artt. 28-29 (sosta stanziale/relazione)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "alloggio minimo 45 mq Su e dotazione parcheggi (artt. 24-29 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_DESTINAZIONE_USO",
+      "articolo": "NTA Piano Operativo Livorno artt. 16-19 (categorie funzionali e mutamenti d'uso)",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le categorie funzionali dell'art. 17 (R residenziale, I industriale-artigianale, CD commerciale-direzionale, TR turistico-ricettivo, D direzionale, CI commerciale ingrosso, A agricolo), con la disciplina dei mutamenti (art. 18) e le limitazioni all'insediamento di nuove funzioni (art. 19).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 16-19 (categorie funzionali R/I/CD/TR/D/CI/A, mutamenti d'uso)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categorie funzionali e mutamenti d'uso (artt. 16-19 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_TRASFORMAZIONE_PEREQUAZIONE",
+      "articolo": "NTA Piano Operativo Livorno artt. 5, 119-121 (perequazione e aree di trasformazione)",
+      "descrizione": "Per gli interventi nelle aree di trasformazione (ATS, AT, ATR - art. 119), di completamento (AC - art. 120) e nei lotti di completamento (LC - art. 121) è richiesto lo strumento attuativo o il progetto convenzionato, con applicazione della perequazione e compensazione urbanistica (art. 5).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_progetto_convenzionato",
+      "esito_violazione": "Intervento in area di trasformazione (ATS/AT/ATR) senza piano attuativo o progetto convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Livorno art. 5 (perequazione), artt. 119-121 (aree di trasformazione ATS/AT/ATR, completamento AC/LC)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo e perequazione per le aree di trasformazione (artt. 5, 119-121 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_FATTIBILITA",
+      "articolo": "NTA Piano Operativo Livorno artt. 48-51 (fattibilità geologica, idraulica, sismica)",
+      "descrizione": "Verifica delle condizioni di fattibilità (art. 48) e delle relative classi: fattibilità geologica (art. 49), idraulica (art. 50), sismica (art. 51). Relazioni geologica/idraulica/sismica secondo la classe di fattibilità attribuita all'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 48-51 (criteri di fattibilità geologica/idraulica/sismica)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle classi di fattibilità geologica/idraulica/sismica (artt. 48-51 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_INVARIANZA_IDRAULICA",
+      "articolo": "NTA Piano Operativo Livorno artt. 52-54 (risorsa idrica, mitigazione, invarianza)",
+      "descrizione": "Per le trasformazioni: tutela della risorsa idrica sotterranea (art. 52), rispetto delle aree di mitigazione del rischio idraulico (art. 53) e delle condizioni per l'uso sostenibile delle risorse ambientali con invarianza idraulica e superficie permeabile minima (art. 54), secondo la LR Toscana 41/2018.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 52-54 (tutela risorsa idrica, mitigazione rischio idraulico, invarianza e permeabilità); LR Toscana 41/2018",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianza idraulica e permeabilità per le trasformazioni (artt. 52-54 NTA Livorno; LR 41/2018)"
+      }
+    },
+    {
+      "codice": "LI_PO_TUTELE_PAESAGGIO",
+      "articolo": "NTA Piano Operativo Livorno artt. 33-41 (patrimonio storico e paesaggistico-ambientale)",
+      "descrizione": "Verifica delle tutele del patrimonio: edifici di valore storico-architettonico (art. 34), sistema dei fossi (art. 35), cinta muraria e fortificazioni (art. 36), parchi storici (art. 37); componenti paesaggistico-ambientali quali le falesie di Antignano (art. 38), la costa alta di Calafuria e Romito (art. 39), i corridoi fluviali e le aree umide (art. 40), i paesaggi rurali storici (art. 41).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno artt. 34-37 (patrimonio storico), artt. 38-41 (componenti paesaggistico-ambientali)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "tutela del patrimonio storico e paesaggistico-ambientale (artt. 33-41 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_STANDARD_DOTAZIONI",
+      "articolo": "NTA Piano Operativo Livorno artt. 56-57, 90 (standard e parcheggi pubblici)",
+      "descrizione": "Reperimento o monetizzazione (art. 57) delle dotazioni minime di standard urbanistici (art. 56) e dei parcheggi pubblici e di sosta (art. 90), secondo le funzioni insediate.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno art. 56 (dotazioni minime standard), art. 57 (monetizzazioni), art. 90 (parcheggi pubblici)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici e parcheggi pubblici (artt. 56-57, 90 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_ABITARE_SOCIALE",
+      "articolo": "NTA Piano Operativo Livorno artt. 72-75 (abitare sociale ERP/ERS)",
+      "descrizione": "Per gli interventi che lo prevedono: quota di Edilizia Residenziale Pubblica (ERP, art. 73), Edilizia Residenziale Sociale (ERS, art. 74) e alloggi per l'emergenza abitativa (art. 75), secondo le definizioni dell'art. 72.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_edilizia_residenziale_sociale",
+      "adempimento": "quota_erp_ers",
+      "esito_violazione": "Intervento soggetto a quota ERP/ERS senza il relativo reperimento",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno artt. 72-75 (ERP, ERS, alloggi emergenza abitativa)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "quota ERP/ERS per gli interventi che la prevedono (artt. 72-75 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_INFRASTRUTTURE_PORTUALI",
+      "articolo": "NTA Piano Operativo Livorno artt. 83-89 (infrastrutture portuali)",
+      "descrizione": "Per gli interventi nelle aree portuali e retroportuali (art. 84), nelle aree di interazione porto-città (art. 85) e nei porti/approdi/ormeggi turistici (artt. 86-88): rispetto della disciplina portuale e del coordinamento con il Piano Regolatore Portuale.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_portuale",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno artt. 83-89 (aree portuali/retroportuali, interazione porto-città, porti turistici)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "disciplina delle aree portuali e di interazione porto-città (artt. 83-89 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_PO_RISCHIO_INCIDENTE_RILEVANTE",
+      "articolo": "NTA Piano Operativo Livorno Art. 172 (aree a rischio di incidente rilevante)",
+      "descrizione": "Per gli interventi in prossimità di stabilimenti a rischio di incidente rilevante (RIR): rispetto delle prescrizioni dell'art. 172 e dell'elaborato tecnico RIR (compatibilità territoriale). Adempimento condizionato alla presenza di stabilimenti RIR (rilevante a Livorno per l'area industriale-portuale).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "ambito_rischio_incidente_rilevante",
+      "adempimento": "verifica_compatibilita_rir",
+      "esito_violazione": "Intervento in area di danno RIR senza verifica di compatibilità territoriale",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno art. 172 (aree a Rischio di Incidente Rilevante)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di compatibilità territoriale per aree a rischio di incidente rilevante (art. 172 NTA Livorno)"
+      }
+    },
+    {
+      "codice": "LI_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (inclusi costa alta, falesie e aree tutelate): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo, in coerenza con il PIT-PPR della Toscana.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 (coerenza PIT-PPR) per aree vincolate"
+      }
+    },
+    {
+      "codice": "LI_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio",
+      "descrizione": "Parere della Commissione Comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica, ove previsto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio del Comune di Livorno",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Comunale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "LI_SISMICA_DEPOSITO",
+      "articolo": "NTA Piano Operativo Livorno art. 51 (fattibilità sismica); NTC 2018; classificazione sismica Toscana",
+      "descrizione": "Per le opere strutturali: verifica della fattibilità sismica (art. 51) e adempimenti sismici (deposito/autorizzazione al Genio Civile regionale) secondo la classificazione sismica della Toscana e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Livorno art. 51; NTC 2018 (DM 17/01/2018); classificazione sismica Regione Toscana; DPR 380/2001 Parte II",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e fattibilità Fs (art. 51 NTA; NTC 2018; Genio Civile Toscana)"
+      }
+    },
+    {
+      "codice": "LI_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NTA Piano Operativo Livorno art. 13 (PAESC-ADAPT); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica in coerenza con il PAESC-ADAPT comunale (art. 13), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Livorno art. 13 (PAESC-ADAPT); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici (PAESC) + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "LI_BARRIERE_ARCHITETTONICHE",
+      "articolo": "NTA Piano Operativo Livorno art. 10 (PEBA); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche in coerenza con il PEBA comunale (art. 10): relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Livorno art. 10 (PEBA); L. 13/1989; DM 236/1989",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 10 PEBA)"
+      }
+    },
+    {
+      "codice": "LI_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "LI_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Livorno; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Livorno (art. 14 NTA PO); DM 05/07/1975",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "LI_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; LR 65/2014; SUE Livorno",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Livorno",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
+    }
+  ]
+}
