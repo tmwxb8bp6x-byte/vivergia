@@ -22,10 +22,10 @@
       </div>
     </aside>
     <main class="main-content">
-      <header class="topbar"><div><span class="eyebrow">VIVERGIA / {{ user.ruolo if user else 'ACCESSO' }}</span><h1>{% block title %}Portale unico{% endblock %}</h1></div><div class="top-status"><span class="dot"></span> Ambiente controllato</div></header>
+      <header class="topbar"><div><span class="eyebrow">VIVERGIA / {{ user.ruolo if user else 'ACCESSO' }}</span><h1>{% block title %}Portale unico{% endblock %}</h1></div><div class="top-status"><span class="dot"></span> Ambiente controllato<br><small>{{ ai_label }}</small></div></header>
       {% block content %}{% endblock %}
     </main>
-    {% if user %}<aside class="copilot-panel"><div class="panel-label">AI COPILOT <span class="live-dot"></span></div><h3>Prepara, controlla,<br>segnala divergenze.</h3><p id="copilot-answer">Chiedimi cosa manca nella pratica o come leggere un risultato.</p><div class="copilot-form"><input id="copilot-input" placeholder="Chiedi al copilot..." autocomplete="off"><button onclick="askCopilot()">↗</button></div><div class="ai-note">AI lato server · M3 professionista autore e firmatario</div></aside>{% endif %}
+    {% if user %}<aside class="copilot-panel"><div class="panel-label">AI COPILOT <span class="live-dot"></span></div><h3>Prepara, controlla,<br>segnala divergenze.</h3><p id="copilot-answer">Chiedimi cosa manca nella pratica o come leggere un risultato.</p><div class="copilot-form"><input id="copilot-input" placeholder="Chiedi al copilot..." autocomplete="off"><button onclick="askCopilot()">↗</button></div><div class="ai-note">{{ ai_label }}<br>AI lato server · M3 professionista autore e firmatario</div></aside>{% endif %}
   </div>
   <script src="/portal-static/portal.js"></script>
 </body>

@@ -16,9 +16,17 @@ def upgrade() -> None:
     # The existing application used create_all. This first revision captures that
     # baseline; subsequent schema changes must be explicit Alembic revisions.
     bind = op.get_bind()
-    Base.metadata.create_all(bind=bind)
+    baseline_tables = [
+        table for name, table in Base.metadata.tables.items()
+        if name not in {"webauthn_credentials", "webauthn_challenges"}
+    ]
+    Base.metadata.create_all(bind=bind, tables=baseline_tables)
 
 
 def downgrade() -> None:
     bind = op.get_bind()
-    Base.metadata.drop_all(bind=bind)
+    baseline_tables = [
+        table for name, table in Base.metadata.tables.items()
+        if name not in {"webauthn_credentials", "webauthn_challenges"}
+    ]
+    Base.metadata.drop_all(bind=bind, tables=baseline_tables)

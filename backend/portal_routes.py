@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
@@ -20,6 +20,13 @@ from .config import BASE_DIR, PORTAL_LINK_SECRET
 from .db import get_session
 from .security import create_session_token, token_digest, user_from_bearer, verify_password
 from .storage import storage
+from .auth_providers import available_identity_providers
+from .webauthn_auth import (
+    authentication_options,
+    registration_options,
+    verify_authentication,
+    verify_registration,
+)
 
 
 router = APIRouter(prefix="/portal")
@@ -40,6 +47,7 @@ def _page_context(request: Request, user: models.Utente, **extra: Any) -> dict[s
         "user": user,
         "subscription": None,
         "watermark": "BOZZA DA VALIDARE",
+        "ai_label": "Preparato da AI · DA VALIDARE · supervisione umana",
         **extra,
     }
 
@@ -72,6 +80,58 @@ def portal_login_submit(request: Request, email: str = Form(...), password: str 
     raw, _ = create_session_token(session, user)
     session.commit()
     response = RedirectResponse("/portal", status_code=303)
+    response.set_cookie("vivergia_session", raw, httponly=True, secure=False, samesite="lax", max_age=43200)
+    return response
+
+
+@router.get("/auth/providers")
+def identity_providers():
+    return {"providers": available_identity_providers(), "ai_label": "Preparato da AI · DA VALIDARE · supervisione umana"}
+
+
+@router.post("/auth/passkey/register/options")
+def passkey_register_options(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    challenge_id, options = registration_options(session, user)
+    session.commit()
+    return {"challenge_id": challenge_id, "options": options, "ai_label": "Preparato da AI · DA VALIDARE · supervisione umana"}
+
+
+@router.post("/auth/passkey/register/verify")
+def passkey_register_verify(
+    request: Request,
+    payload: dict[str, Any] = Body(...),
+    session: Session = Depends(get_session),
+):
+    user = _session_user(request, session)
+    try:
+        credential = verify_registration(session, user, str(payload["challenge_id"]), payload["credential"])
+    except Exception as exc:
+        session.rollback()
+        raise HTTPException(status_code=400, detail=f"Registrazione passkey non valida: {exc}") from exc
+    audit_event(session, "Utente", user.id, "REGISTRA_PASSKEY", user.id, {"credential_id": credential.credential_id})
+    session.commit()
+    return {"ok": True, "provider": "webauthn_fido2", "ai_label": "Preparato da AI · DA VALIDARE · supervisione umana"}
+
+
+@router.post("/auth/passkey/login/options")
+def passkey_login_options(email: str | None = Form(None), session: Session = Depends(get_session)):
+    challenge_id, options = authentication_options(session, email)
+    session.commit()
+    return {"challenge_id": challenge_id, "options": options}
+
+
+@router.post("/auth/passkey/login/verify")
+def passkey_login_verify(payload: dict[str, Any] = Body(...), session: Session = Depends(get_session)):
+    try:
+        user = verify_authentication(session, str(payload["challenge_id"]), payload["credential"])
+    except Exception as exc:
+        session.rollback()
+        raise HTTPException(status_code=401, detail=f"Autenticazione passkey non valida: {exc}") from exc
+    raw, token = create_session_token(session, user)
+    audit_event(session, "Utente", user.id, "LOGIN_PASSKEY", user.id, {"provider": "webauthn_fido2"})
+    session.commit()
+    response = JSONResponse({"ok": True, "user": {"id": user.id, "email": user.email, "ruolo": user.ruolo}, "ai_label": "Preparato da AI · DA VALIDARE · supervisione umana"})
     response.set_cookie("vivergia_session", raw, httponly=True, secure=False, samesite="lax", max_age=43200)
     return response
 

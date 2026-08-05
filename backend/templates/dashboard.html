@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}Panoramica{% endblock %}
 {% block content %}
-<section class="hero-row"><div><div class="eyebrow green">CONTROL ROOM</div><h2>Buongiorno, {{ user.email.split('@')[0] }}.</h2><p class="muted">Un punto unico per preparare pratiche, controllare dati e consegnare dossier.</p></div><a class="primary" href="/portal/dogane">+ Nuova pratica Dogane</a></section>
+<section class="hero-row"><div><div class="eyebrow green">CONTROL ROOM</div><h2>Buongiorno, {{ user.email.split('@')[0] }}.</h2><p class="muted">Un punto unico per preparare pratiche, controllare dati e consegnare dossier.</p></div><div class="hero-actions"><button class="secondary" type="button" onclick="registerPasskey()">＋ Registra passkey</button><a class="primary" href="/portal/dogane">+ Nuova pratica Dogane</a></div></section><div id="passkey-status" class="login-foot"></div>
 {% if subscription and subscription.stato != 'attivo' %}<div class="alert warning">Abbonamento {{ subscription.stato }}. L'accesso ai motori è bloccato finché il canone fisso non è attivo.</div>{% endif %}
 <div class="metrics"><div><span>PRATICHE ATTIVE</span><b>{{ declarations|length }}</b><small>nell'area visibile</small></div><div><span>AI CONTROL</span><b class="green-text">360°</b><small>prepara · controlla · segnala</small></div><div><span>STATO PORTALE</span><b>Pronto</b><small>output sempre da validare</small></div></div>
 <div class="section-head"><div><div class="eyebrow">FLUSSO OPERATIVO</div><h3>Le tue pratiche</h3></div><span class="muted">Aggiornato ora</span></div>
