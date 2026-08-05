@@ -189,6 +189,8 @@ def dogane_create(
     prodotta_kwh_mese: float = Form(1000.0),
     immessa_kwh_mese: float = Form(500.0),
     regime_fiscale: str = Form("assoggettato"),
+    licenza_adm: str = Form(""),
+    diritto_licenza_eur: str = Form(""),
     session: Session = Depends(get_session),
 ):
     user = _session_user(request, session)
@@ -224,7 +226,11 @@ def dogane_create(
         session.commit()
         return templates.TemplateResponse(request, "dogane.html", _page_context(request, user, mode="form", error="Dati incompleti o incoerenti: " + " ".join(errors), result=record))
     try:
-        snapshot, pdf_ref, xml_ref = api.run_calculation(record)
+        snapshot, pdf_ref, xml_ref = api.run_calculation(
+            record,
+            licenza_adm=licenza_adm.strip() or None,
+            diritto_licenza_eur=diritto_licenza_eur.strip() or None,
+        )
         record.risultato_snapshot = __import__("json").dumps(snapshot, ensure_ascii=False, default=str)
         record.pdf_ref, record.xml_ref = pdf_ref, xml_ref
         api.state_change(session, record, "CALCOLATA", user, "CALCOLO_PORTALE_DOGANE", {"xml": snapshot.get("xml_status")})

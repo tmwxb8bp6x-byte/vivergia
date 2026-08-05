@@ -39,6 +39,8 @@ def test_portal_dogane_e2e_generates_validated_xml_and_shared_status_link():
                 "prodotta_kwh_mese": "1000",
                 "immessa_kwh_mese": "500",
                 "regime_fiscale": "assoggettato",
+                "licenza_adm": "IT00VIE03002G",
+                "diritto_licenza_eur": "23.24",
             },
             follow_redirects=False,
         )
@@ -46,6 +48,10 @@ def test_portal_dogane_e2e_generates_validated_xml_and_shared_status_link():
         detail = client.get(response.headers["location"])
         assert detail.status_code == 200
         assert "XML annuale validato contro ADM 2021" in detail.text
+        assert "Licenza ADM: FORMATO_OK" in detail.text
+        assert "Diritto licenza: OK_BENCHMARK" in detail.text
+        assert "AD-1 integrale: VUOTO_DA_CLIENTE" in detail.text
+        assert "PUDM" in detail.text
         assert "IN REVISIONE CLIENTE" in detail.text
         link = re.search(r"/portal/status/[0-9]+\.[a-f0-9]+", detail.text)
         assert link is not None
