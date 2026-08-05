@@ -1,0 +1,331 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_lucca",
+    "comune": "Lucca",
+    "regione": "Toscana",
+    "titolo": "Controlli edilizi Lucca — pieno (Norme Tecniche di Gestione e Attuazione del Piano Operativo + quadro regionale Toscana)",
+    "fonte": "Norme Tecniche di Gestione e Attuazione del Piano Operativo del Comune di Lucca (elaborato QP.IV, approvazione con D.C.C. n. 109 del 15 ottobre 2024), artt. 1-109 (8 Titoli). Testo consultato sulla Piattaforma ufficiale del Piano Operativo di Lucca (maps3.ldpgis.it/lucca, elaborato QP.IVa Norme e QP.IVb Schede-norma). Quadro regionale Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione/fattibilità sismica regionale (DPGR 5R/2020).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del Piano Operativo di Lucca: conformità a PS/PIT-PPR/PTC (art. 1); strumenti attuativi e verifica AIT (art. 5); standard urbanistici 25 mq/ab con riduzione 50% in zone A/B (artt. 8-9); monetizzazione (art. 14); categorie funzionali e mutamento d'uso (artt. 16-18); dimensione minima UI residenziali 50 mq Su (art. 20); Città antica entro le mura A1 e Atlante QP.II (art. 23); tessuti B1-B4/D1-D5 (artt. 31-39); reticolo idrografico e paesaggi (artt. 63-64); Parco urbano delle Mura Qm (art. 73); aree di trasformazione Uv/Ur/Uf/Uq/Rp/Rf/Rr e schede-norma QP.IVb con co-pianificazione (artt. 84-88); VAS (art. 100); VINCA Natura 2000 (art. 101); fattibilità geologica/idraulica/sismica DPGR 5R/2020 (art. 102); beni paesaggistici PIT-PPR allegato QP.IV.d (art. 103); edilizia sostenibile e FER (art. 106); barriere architettoniche (art. 107). Integrati con il quadro regionale toscano e le competenze statali (VVF, contributo/agibilità, ASL, igiene). Valori tessuto-dipendenti: il controllo indica l'articolo e il valore reale, il tecnico verifica sulla Zona/scheda-norma specifica. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, fattibilità/classificazione sismica regionale DPGR 5R/2020 + NTC 2018."
+  },
+  "controlli": [
+    {
+      "codice": "LU_CONFORMITA_PO_PS",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 1 (Riferimenti generali, obiettivi e conformità agli strumenti di pianificazione territoriale); LR 65/2014",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Operativo (PO) e al Piano Strutturale (PS). L'art. 1 prescrive che il PO è redatto in conformità al Piano Strutturale (PS), alla disciplina del PIT avente valenza di Piano Paesaggistico Regionale (PPR) e in coerenza con il Piano Territoriale di Coordinamento (PTC) provinciale; la conformità al PIT/PPR è esplicitata nell'elaborato QP.VI. In Toscana lo strumento urbanistico è la coppia Piano Strutturale + Piano Operativo (LR 65/2014).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Lucca art. 1 (conformità a PS, PIT-PPR, coerenza PTC; elaborato QP.VI); LR Toscana 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al Piano Operativo, al Piano Strutturale e al PIT-PPR (art. 1 NTA Lucca; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "LU_DESTINAZIONE_USO",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) artt. 16-18 (categorie funzionali e mutamento di destinazione d'uso); LR 65/2014 art. 99; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le categorie funzionali degli artt. 16-17 (a residenziale, b industriale/artigianale, c commerciale al dettaglio, d turistico-ricettiva, e direzionale/di servizio, f commerciale all'ingrosso e depositi, g agricola). Il mutamento è urbanisticamente rilevante (art. 18) quando non rientra tra le destinazioni strumentali/accessorie contenute entro il 50% della Superficie utile ed è soggetto a titolo (PdC/SCIA/CILA); per i mutamenti senza opere gli oneri sono calcolati come per la ristrutturazione edilizia, fermo il rispetto dell'agibilità richiesta per la nuova destinazione (art. 18 comma 3).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca artt. 16-17 (7 categorie funzionali), art. 18 (mutamento rilevante oltre il 50% Su); LR 65/2014 art. 99; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categorie funzionali e mutamenti d'uso rilevanti (artt. 16-18 NTA Lucca; LR 65/2014 art. 99)"
+      }
+    },
+    {
+      "codice": "LU_STRUMENTO_ATTUATIVO",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 5 (Strumenti attuativi); Art. 9 (standard e cessioni); LR 65/2014",
+      "descrizione": "Per le previsioni subordinate alla preventiva formazione di strumento attuativo è richiesto Piano Attuativo (PA), Progetto Unitario Convenzionato (PUC) o Permesso di Costruire convenzionato (art. 5); in territorio rurale il PAPMAA assume valore di PA quando comporta perdita dell'uso agricolo verso altre destinazioni. Gli strumenti che incrementano il carico urbanistico devono essere sottoposti all'Autorità Idrica Toscana (AIT) per la verifica di approvvigionamento idrico e smaltimento reflui (art. 5 comma 2). Le trasformazioni comportano realizzazione e cessione gratuita di urbanizzazioni primarie, standard e spazi pubblici (art. 9).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_progetto_unitario_convenzionato",
+      "esito_violazione": "Intervento in Zona subordinata a strumento attuativo senza PA/PUC/PdC convenzionato (art. 5), o senza verifica AIT per l'incremento del carico urbanistico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Lucca art. 5 (PA/PUC/PdC convenzionato, PAPMAA, verifica AIT), art. 9 (cessione urbanizzazioni e standard); LR 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo convenzionato e verifica AIT per gli interventi che lo richiedono (artt. 5, 9 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 103 (Ricognizione disciplina dei Beni paesaggistici e compatibilità paesaggistica); D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (ex D.Lgs 42/2004 artt. 136 e 142): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. L'art. 103 prescrive che le previsioni del PO si applicano nel rispetto delle prescrizioni e prescrizioni d'uso contenute nella 'Disciplina dei beni paesaggistici' del PIT/PPR, parte integrante e sostanziale del PO nell'allegato QP.IV.d (ricognizione QP.7B).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Lucca art. 103 (disciplina beni paesaggistici PIT-PPR, allegato QP.IV.d); D.Lgs 42/2004 artt. 146 e 167; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 in coerenza col PIT-PPR e con l'art. 103 NTA Lucca per aree vincolate"
+      }
+    },
+    {
+      "codice": "LU_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio del Comune di Lucca",
+      "descrizione": "Parere della Commissione Comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica soggetti ad autorizzazione paesaggistica, ove previsto, in coerenza con la disciplina paesaggistica del PIT-PPR recepita dal PO (art. 103 NTA Lucca).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Toscana 65/2014; D.Lgs 42/2004; Commissione Comunale per il Paesaggio del Comune di Lucca; art. 103 NTA Lucca",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Comunale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "LU_FATTIBILITA_GEOL_IDRA_SISM",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 102 (Fattibilità idrogeologica e sismica); DPGR 5R/2020; LR 65/2014 art. 104",
+      "descrizione": "Verifica delle condizioni di fattibilità geologica (geomorfologica), idraulica e sismica secondo il regolamento regionale DPGR 5R/2020, sulla base delle Indagini idrogeologiche e sismiche di supporto al PO (elaborato QG.I 'Relazione generale di fattibilità geologico tecnica' e Appendice 1 'Schede di fattibilità geologica', ex art. 104 LR 65/2014). Gli interventi sono subordinati al rispetto delle prescrizioni e limitazioni riferite alle diverse condizioni di fattibilità e degli strumenti sovraordinati PAI (frane e bacino del Serchio) e PGRA.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 102 (fattibilità geomorfologica/idraulica/sismica DPGR 5R/2020; QG.I; PAI Serchio; PGRA); LR 65/2014 art. 104",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle classi di fattibilità geologica/idraulica/sismica (art. 102 NTA Lucca; DPGR 5R/2020)"
+      }
+    },
+    {
+      "codice": "LU_INVARIANZA_IDRAULICA",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 102 (fattibilità idraulica); LR Toscana 41/2018; PGRA",
+      "descrizione": "Per le trasformazioni con incremento di superfici impermeabili: rispetto del principio di invarianza idraulica e delle misure di messa in sicurezza e non aggravio del rischio, secondo la LR 41/2018 (Disposizioni in materia di difesa dal rischio idraulico) richiamata dall'art. 102, il PAI e il PGRA, con le prescrizioni delle schede di fattibilità idraulica (elaborato QG.I).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 102; LR Toscana 41/2018; PAI; PGRA",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianza idraulica e messa in sicurezza secondo LR 41/2018 (art. 102 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 106 (Edilizia sostenibile e promozione delle fonti energetiche rinnovabili); LR 65/2014 Titolo VIII Capo I; D.Lgs 192/2005",
+      "descrizione": "Requisiti di edilizia sostenibile e promozione delle fonti energetiche rinnovabili (fotovoltaico, solare termico, ecc.) secondo le 'Linee guida per la valutazione della qualità energetica ed ambientale degli edifici in Toscana' (DGR 322/2005 e s.m.i. DGR 218/2006) e la disciplina regionale; il Regolamento Edilizio definisce le soluzioni tecnologiche bioclimatiche. Sono previsti incentivi mediante riduzione degli oneri di urbanizzazione secondaria, crescenti in funzione del livello di risparmio energetico e della qualità eco-compatibile di materiali e tecnologie (art. 106).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 106 (DGR 322/2005 e DGR 218/2006; DPGR 2R/2007 e 32R/2017; incentivi oneri); LR 65/2014 Titolo VIII Capo I; D.Lgs 192/2005",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti di edilizia sostenibile e promozione FER (art. 106 NTA Lucca; DGR 322/2005)"
+      }
+    },
+    {
+      "codice": "LU_BARRIERE_ARCHITETTONICHE",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 107 (Abbattimento delle barriere architettoniche in ambito urbano); LR Toscana 47/1991; LR 65/2014",
+      "descrizione": "Superamento delle barriere architettoniche: gli interventi su funzioni pubbliche o di uso pubblico devono garantire l'accessibilità (rampe, ascensori, piattaforme, itinerari con superfici complanari e orizzontali). L'art. 107 istituisce il Programma comunale per l'abbattimento delle barriere architettoniche esteso a tutto il territorio urbanizzato, con priorità per i quartieri periferici e le frazioni. Riferimenti: LR 47/1991 e LR 65/2014.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 107; LR Toscana 47/1991; LR 65/2014; DM 236/1989",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "conformità al superamento delle barriere architettoniche (art. 107 NTA Lucca; LR 47/1991)"
+      }
+    },
+    {
+      "codice": "LU_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF preliminare all'esercizio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "LU_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Lucca; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Lucca; DM 05/07/1975",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
+    },
+    {
+      "codice": "LU_STANDARD_DOTAZIONI",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 8 (standard insediamenti esistenti) e Art. 9 (standard trasformazioni); DM 1444/1968",
+      "descrizione": "Reperimento delle dotazioni minime di standard urbanistici: per la funzione residenziale l'art. 8 assume 25 mq di superficie edificabile per abitante insediabile (circa 80 mc lordi), con gli standard di spazi pubblici del DM 1444/1968; nelle zone A e B i parametri e i relativi standard minimi di spazi pubblici sono ridotti del 50%. Le trasformazioni (art. 9) prevedono urbanizzazioni primarie, standard/spazi pubblici e misure di mitigazione, dettagliati nelle schede-norma (QP.IVb). La disciplina degli standard nel patrimonio esistente si applica agli interventi di ristrutturazione urbanistica e sostituzione edilizia su superfici eccedenti 800 mq con contestuale mutamento d'uso e frazionamento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 8 (25 mq/ab; riduzione 50% in zone A e B; soglia 800 mq), art. 9 (standard e mitigazioni; schede-norma QP.IVb); DM 1444/1968",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici (25 mq/ab, DM 1444/1968; riduzione 50% in zone A/B) (artt. 8-9 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; LR 65/2014; Sportello Unico Edilizia del Comune di Lucca",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Lucca",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
+    },
+    {
+      "codice": "LU_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Lucca; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL (Azienda USL Toscana Nord Ovest) quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Lucca; Azienda USL Toscana Nord Ovest; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "LU_CITTA_ANTICA_MURA",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 23 (Città antica entro il perimetro delle mura A1). Atlante e disposizioni di dettaglio",
+      "descrizione": "Per gli immobili della Città antica delimitata dal perimetro delle mura urbane cinquecentesche (Zona A1), qualificata dal Piano Strutturale come 'Ambiti della Città antica e pianificata' e 'Ambiti dei settori strategici', si applica la disciplina di dettaglio dell'Atlante QP.II (sub-articolazione morfotipologica e indicazioni per il controllo degli interventi edilizi, elaborati QP.II.1.a-QP.II.1.d) e le norme di gestione QP.IVa; per gli Ambiti dei Settori strategici è previsto Piano Attuativo con adeguate informazioni planivolumetriche.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 23 (Città antica entro le mura A1; Atlante QP.II; classificazione morfotipologica; PA per i settori strategici)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "regime della Città antica entro le mura A1 e Atlante QP.II (art. 23 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_PARCO_MURA",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 73 (Parco urbano delle Mura della città antica Qm)",
+      "descrizione": "Per gli interventi nel Parco urbano delle Mura della città antica (Zona Qm), area di valenza storica e interesse ambientale destinata a parco monumentale: sono ammessi manutenzione e recupero architettonico degli edifici esistenti (edilizia libera), strutture temporanee removibili senza occupazione permanente di suolo e percorsi di fruizione lenta ciclo-pedonale; è vietato alterare la morfologia del terreno e la struttura della fortificazione, rimuovere o danneggiare arredi storici e vegetazione, installare cartellonistica pubblicitaria permanente e creare barriere visive; gli interventi non devono in nessun caso interferire con le visuali aperte del monumento e della città antica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "verifica_compatibilita_parco_mura",
+      "esito_violazione": "Intervento nel Parco delle Mura (Qm) che altera morfologia/struttura della fortificazione o interferisce con le visuali aperte del monumento",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 73 (Parco urbano delle Mura Qm; divieti su morfologia, visuali aperte, cartellonistica)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "tutela del Parco urbano delle Mura e delle visuali del monumento (art. 73 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_TESSUTI_INDICI_UI",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 20 (dimensione minima UI residenziali) e artt. 31-39 (tessuti B1-B4 e D1-D5)",
+      "descrizione": "Verifica della disciplina e dei parametri reali per i tessuti degli insediamenti esistenti: tessuti prevalentemente residenziali B1 isolati chiusi/città compatta (art. 31), B2 insediamenti sfrangiati e contesti marginali (art. 32), B3 commistioni storico-contemporaneo (art. 33), B4 lottizzazioni rade ad alto gradiente verde (art. 34); tessuti produttivi/specialistici D1-D5 (artt. 35-39). La dimensione delle Unità immobiliari residenziali non può comunque essere inferiore a 50 mq di Superficie utile (Su) come regola generale (art. 20), con soglie specifiche per tessuto/zona (es. 70 mq in B3, B4, opifici storici Ao e ville Av; 40 mq in taluni nuclei di matrice storica).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 20 (UI residenziale minima 50 mq Su; 70 mq per B3/B4/Ao/Av), artt. 31-39 (tessuti B1-B4, D1-D5)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri dei tessuti e dimensione minima UI 50 mq Su (artt. 20, 31-39 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_AREE_TRASFORMAZIONE_SCHEDE",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) artt. 84-88 (nuove previsioni urbanistiche, schede-norma, conferenza di co-pianificazione)",
+      "descrizione": "Per gli interventi nelle Zone di trasformazione/nuove previsioni urbanistiche - aree Uv riqualificazione e valorizzazione urbana (art. 87), Ur recupero e rigenerazione urbana (art. 88), Uf e Uq in territorio urbanizzato e Rp/Rf/Rr in territorio rurale - è obbligatoria l'attuazione mediante Piano Attuativo, PUC o Permesso di Costruire convenzionato esteso all'intera Zona indicata in cartografia, nel rispetto delle schede-norma dell'elaborato QP.IVb, parte integrante delle norme (art. 84 comma 4). Le previsioni che comportano impegno di suolo non urbanizzato sono soggette a Conferenza di co-pianificazione (art. 85).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_conforme_scheda_norma_qpivb",
+      "esito_violazione": "Intervento in area di trasformazione (Uv/Ur/Uf/Uq/Rp/Rf/Rr) senza attuazione conforme alla scheda-norma QP.IVb e allo strumento attuativo esteso all'intera Zona",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Lucca artt. 84-88 (Zone di trasformazione Uv/Ur/Uf/Uq/Rp/Rf/Rr; schede-norma QP.IVb; conferenza di co-pianificazione art. 85)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo e scheda-norma QP.IVb per le aree di trasformazione (artt. 84-88 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_NATURA2000_VINCA",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 101 (Siti della Rete Natura 2000 ZSC e Valutazione di incidenza ambientale VINCA); LR Toscana 30/2015 art. 88",
+      "descrizione": "Per gli interventi edilizi e infrastrutturali ricadenti o limitrofi ai siti della Rete Natura 2000 (es. Parco fluviale dell'Ozzeri e dell'Ozzeretto P2.b/P2.c, Parco agricolo e monumentale dell'acquedotto P3.d) è obbligatoria la Valutazione di incidenza ambientale (VINCA) ai sensi dell'art. 88 della LR 30/2015, con studio di incidenza sugli effetti in fase di realizzazione ed esercizio e misure di mitigazione conformi alle Misure di conservazione (DGR 1223/2015); la disciplina del verde segue il Master Plan del Verde Urbano (DGC 122/2021).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "valutazione_incidenza_vinca",
+      "esito_violazione": "Intervento in o in prossimità di sito Natura 2000 senza Valutazione di incidenza (art. 88 LR 30/2015)",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Lucca art. 101; LR Toscana 30/2015 art. 88; DPR 357/1997; DGR 1223/2015",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Valutazione di incidenza per i siti Natura 2000 (art. 101 NTA Lucca; LR 30/2015 art. 88)"
+      }
+    },
+    {
+      "codice": "LU_CATEGORIE_INTERVENTO",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 13 (Attuazione del PO, definizioni ed interventi urbanistici ed edilizi); LR 65/2014; Regolamento regionale 39R/2018",
+      "descrizione": "Verifica del tipo di intervento ammesso secondo le definizioni dell'art. 13: attività edilizia libera (LR 65/2014 art. 136), superamento barriere architettoniche, manutenzione straordinaria, restauro e risanamento conservativo, ristrutturazione e sostituzione edilizia a parità di volume/volumetria complessiva legittima, demolizioni non contestuali a ricostruzione; per gli edifici industriali/commerciali con cambio di destinazione il calcolo avviene a parità di volume virtuale (Regolamento 39R/2018). L'articolo definisce inoltre il lotto urbanistico di riferimento, il resede di pertinenza e le aree agricole di pertinenza.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 13 (definizioni interventi; parità di volume; volume virtuale Reg. 39R/2018); LR 65/2014 art. 136",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria di intervento edilizio ammessa e parametri di calcolo (art. 13 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_MONETIZZAZIONE_STANDARD",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 14 (Monetizzazione degli standard urbanistici, degli interventi e delle misure)",
+      "descrizione": "Quando l'Amministrazione Comunale accerta l'impossibilità di reperire le aree necessarie agli standard (per localizzazione, dimensioni insufficienti o costi di gestione eccessivi), è ammessa - quale facoltà riservata al Comune - la monetizzazione degli standard: il valore è calcolato come somma dei costi di realizzazione (computo metrico con prezzario BURT Toscana) e del valore delle aree di cessione (parametri Osservatorio OMI); gli importi riscossi sono obbligatoriamente destinati all'acquisizione di aree o alla realizzazione di opere pubbliche (art. 14).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "dotazione_servizi",
+      "adempimento": "monetizzazione_standard_atto_comunale",
+      "esito_violazione": "Monetizzazione degli standard applicata senza accertata impossibilità di reperimento delle aree o senza atto/facoltà del Comune (art. 14)",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 14 (monetizzazione standard; prezzario BURT Toscana e OMI; vincolo di destinazione a opere pubbliche)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "monetizzazione degli standard come facoltà comunale con destinazione vincolata (art. 14 NTA Lucca)"
+      }
+    },
+    {
+      "codice": "LU_VAS_FATTIBILITA_AMBIENTALE",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) Art. 100 (Valutazione ambientale e strategica VAS); LR Toscana 10/2010",
+      "descrizione": "Il PO è sottoposto a Valutazione Ambientale Strategica (VAS) ai sensi della LR 10/2010 e s.m.i.; il Rapporto Ambientale (RA) è parte integrante del piano. Gli interventi che comportano incremento del carico urbanistico devono rispettare le 'Condizioni generali di fattibilità ambientale' contenute nell'Appendice 2 del Rapporto Ambientale, e gli strumenti attuativi (PA, PUC) e i titoli abilitativi devono garantire le misure di mitigazione, compensazione e perequazione previste dal RA (art. 100).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "rispetto_condizioni_fattibilita_ambientale_ra",
+      "esito_violazione": "Intervento con incremento di carico urbanistico non conforme alle Condizioni generali di fattibilità ambientale dell'Appendice 2 del Rapporto Ambientale (art. 100)",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 100 (VAS; Rapporto Ambientale, Appendice 2 condizioni di fattibilità ambientale); LR Toscana 10/2010",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "rispetto delle condizioni di fattibilità ambientale del Rapporto Ambientale (art. 100 NTA Lucca; LR 10/2010)"
+      }
+    },
+    {
+      "codice": "LU_TUTELE_RETICOLO_PAESAGGI",
+      "articolo": "NTA Piano Operativo Lucca (QP.IV) artt. 63-64 (reticolo idrografico e specchi d'acqua; paesaggi, discontinuità e altri elementi di tutela)",
+      "descrizione": "Verifica del rispetto delle tutele puntuali del territorio: reticolo idrografico e specchi d'acqua superficiali (art. 63), con le relative fasce di rispetto, e paesaggi, discontinuità e altri elementi di tutela o attenzione (art. 64). Il tecnico verifica sull'elaborato cartografico del PO l'eventuale interferenza dell'intervento con tali elementi di tutela e le prescrizioni conseguenti.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Lucca art. 63 (reticolo idrografico e specchi d'acqua), art. 64 (paesaggi ed elementi di tutela)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "tutela del reticolo idrografico e degli elementi paesaggistici (artt. 63-64 NTA Lucca)"
+      }
+    }
+  ]
+}

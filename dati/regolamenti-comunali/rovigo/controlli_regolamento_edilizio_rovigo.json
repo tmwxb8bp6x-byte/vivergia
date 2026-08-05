@@ -1,0 +1,323 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_rovigo",
+    "comune": "Rovigo",
+    "regione": "Veneto",
+    "titolo": "Controlli edilizi Rovigo — pieno (Norme Tecniche Operative del Piano degli Interventi + Norme Centro Storico + Regolamento Edilizio + quadro regionale Veneto)",
+    "fonte": "Norme Tecniche Operative (elaborato P.06) del Piano degli Interventi del Comune di Rovigo — estratti della X Variante Parziale al PI (artt. 3, 16bis, 32bis, 79bis, valori zona C1D); Norme Tecniche di Attuazione del Centro Storico del Comune di Rovigo (artt. 2, 11, 13 categorie di intervento D1-D4, 15, 20, 21); Regolamento Edilizio Comunale di Rovigo approvato con Delibera C.C. n. 48 del 29/07/2021, in vigore dal 01/09/2021 (artt. 35, 40, 82). Quadro regionale Veneto: LR 11/2004 (PAT/PI, perequazione e credito edilizio), DGR 2948/2009 (Valutazione di Compatibilità Idraulica), deposito sismico Genio Civile Veneto (sede di Rovigo), LR 50/2012 (standard), LR 61/1985 (Piano di Recupero).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali degli strumenti di Rovigo: NTO del PI (zona C1D residenziale estensiva di espansione art. 32bis con If territoriale 1,50 mc/mq, altezza 10,50 m, RC 30%/40% schiera, distanze; schede urbanistiche prevalenti art. 16bis; fasce di tutela art. 79bis), Norme del Centro Storico (ZTO A art. 2, categorie di intervento art. 13 restauro/risanamento/ristrutturazione D1-D4 con altezze utili e h max 12,50 m, nuova costruzione 5 mc/mq art. 15, materiali e coperture art. 20, zone attrezzature collettive art. 11 h 14,50 m residenza max 40%), Regolamento Edilizio (igiene art. 35/40, barriere art. 82), integrati con il quadro regionale veneto (LR 11/2004, VCI DGR 2948/2009, Genio Civile sismica, LR 50/2012). I valori sono zona-dipendenti: il controllo indica l'articolo e il valore reale, il tecnico verifica il valore della zona/tessuto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI, perequazione/credito edilizio), Valutazione di Compatibilità Idraulica DGR 2948/2009, deposito/autorizzazione sismica Genio Civile (sede di Rovigo), standard LR 50/2012, Piano di Recupero LR 61/1985."
+  },
+  "controlli": [
+    {
+      "codice": "RO_CONFORMITA_PI_PAT",
+      "articolo": "NTO PI Rovigo (elaborato P.06); art. 16bis NTO (Schede Urbanistiche); LR Veneto 11/2004 (PAT/PI)",
+      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). Lo strumento vigente di Rovigo è il PI, articolato in varianti (X Variante Parziale, Variante 9 Centro Storico adottata con DCC 95 del 22/12/2023, Variante generale/dodicesima in corso), con Norme Tecniche Operative (elaborato P.06) e Prontuario per la qualità architettonica (P.07). L'art. 16bis NTO stabilisce che le indicazioni contenute nelle Schede Urbanistiche prevalgono sulla normativa generale. In Veneto lo strumento è PAT+PI, non il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pi_pat",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Rovigo elaborato P.06; art. 16bis (Schede Urbanistiche prevalgono); LR Veneto 11/2004; PAT e PI del Comune di Rovigo",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità a PAT+PI di Rovigo presupposto di ogni titolo; le Schede Urbanistiche (art. 16bis NTO) prevalgono sulla normativa generale"
+      }
+    },
+    {
+      "codice": "RO_NTO_INDICI_ZONE",
+      "articolo": "NTO PI Rovigo art. 32bis (ZONA C1D); Norme Centro Storico Rovigo art. 15 (nuova costruzione)",
+      "descrizione": "Verifica degli indici edificatori reali per la zona dell'immobile. ZONA C1D — zona residenziale estensiva di espansione ad intervento diretto (art. 32bis NTO): indice di fabbricabilità territoriale 1,50 mc/mq; superficie coperta max 30% della superficie fondiaria (40% per le case a schiera); numero piani abitabili non superiore a due oltre il piano terra (tre abitabili fuori terra). Nel Centro Storico la nuova costruzione o la demolizione-ricostruzione categoria D4 è ammessa solo su lotti liberi resi edificabili, con indice fondiario 5 mc/mq (art. 15). Il tecnico verifica l'indice della zona/tessuto specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Rovigo art. 32bis (C1D If territoriale 1,50 mc/mq, RC 30%/40% schiera); Norme Centro Storico art. 15 (nuova costruzione/D4 indice 5 mc/mq)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "indici edificatori per zona: C1D 1,50 mc/mq territoriale con RC 30%/40% (art. 32bis NTO); Centro Storico 5 mc/mq fondiario (art. 15)"
+      }
+    },
+    {
+      "codice": "RO_NTO_ALTEZZE",
+      "articolo": "NTO PI Rovigo art. 32bis (C1D); Norme Centro Storico Rovigo artt. 11 e 13 (D4)",
+      "descrizione": "Verifica del rispetto dell'altezza massima reale per la zona: zona residenziale C1D di espansione (art. 32bis NTO) altezza dei fabbricati non superiore a 10,50 m; nel Centro Storico la ristrutturazione con demolizione-ricostruzione categoria D4 (art. 13) ammette altezza massima su strada 12,50 m corrispondente a 4 piani fuori terra, con eventuale piano aggiuntivo arretrato di almeno 3,00 m; zone per attrezzature collettive di tipo B (art. 11) altezza massima 14,50 m salvo esigenze speciali. Innalzamento del cornicione max 1,00 m per il recupero del sottotetto (categorie D2-D4).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Rovigo art. 32bis (C1D 10,50 m); Norme Centro Storico art. 13 D4 (12,50 m, 4 piani), art. 11 (attrezzature collettive 14,50 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona: C1D 10,50 m (art. 32bis); Centro Storico D4 12,50 m su strada (art. 13); attrezzature collettive 14,50 m (art. 11)"
+      }
+    },
+    {
+      "codice": "RO_NTO_DISTANZE",
+      "articolo": "NTO PI Rovigo art. 32bis (C1D); Norme Centro Storico Rovigo artt. 11 e 13 (D4)",
+      "descrizione": "Verifica delle distanze minime reali. Zona C1D di espansione (art. 32bis NTO): distanza dai confini di proprietà non inferiore a 5,00 m; distanza dal ciglio della strada non inferiore a 5,00 m; distacco tra i fabbricati non inferiore a 10,00 m. Nel Centro Storico, zone attrezzature collettive di tipo B (art. 11): distanza dai confini pari ad almeno metà dell'altezza dell'edificio con minimo assoluto 5,00 m, distacco tra i corpi di fabbrica minimo 10,00 m (ampliamenti minimo assoluto 5,00 m); ristrutturazione D4 (art. 13) piano arretrato con distacco minimo 3,00 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Rovigo art. 32bis (confini 5,00 m, strada 5,00 m, distacco fabbricati 10,00 m); Norme Centro Storico art. 11 (½ H min 5,00 m; distacco 10,00 m), art. 13 D4 (arretramento 3,00 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: confini 5,00 m, strada 5,00 m, tra fabbricati 10,00 m (art. 32bis NTO); Centro Storico ½ H min 5,00 m e distacco 10,00 m (art. 11)"
+      }
+    },
+    {
+      "codice": "RO_DESTINAZIONE_USO",
+      "articolo": "Norme Centro Storico Rovigo art. 11 (destinazioni attrezzature collettive); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo gli strumenti del PI. Nelle zone per attrezzature collettive del Centro Storico (art. 11 Norme CS) la residenza è ammessa entro il 40% del volume complessivo (10% negli interventi diretti in assenza di strumento attuativo prescritto); le zone residenziali di espansione (art. 32bis NTO) sono destinate a residenza con standard connessi. Il mutamento di destinazione d'uso urbanisticamente rilevante segue l'art. 23-ter del DPR 380/2001.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "Norme Centro Storico Rovigo art. 11 (residenza max 40% nelle attrezzature collettive), art. 32bis NTO (zone residenziali); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso per zona; nelle attrezzature collettive del Centro Storico residenza max 40% (art. 11 Norme CS Rovigo)"
+      }
+    },
+    {
+      "codice": "RO_CENTRO_STORICO",
+      "articolo": "Norme Centro Storico Rovigo artt. 2, 13, 15 (Variante 9 al PI - Centro Storico, DCC 95 del 22/12/2023)",
+      "descrizione": "Per gli interventi nel Centro Storico si applica la disciplina speciale delle Norme di Attuazione del Centro Storico: perimetrazione come ZTO di tipo A ai sensi del DM 1444/1968 (art. 2); interventi ammessi per grado/categoria (art. 13): restauro, risanamento conservativo, ristrutturazione edilizia articolata in D1 (riorganizzazione funzionale interna), D2 (riorganizzazione + adeguamento igienico-sanitario), D3 (con strutture orizzontali), D4 (integrale/demolizione-ricostruzione con h max 12,50 m), demolizione con/senza ricostruzione, ripristino morfologico, ristrutturazione urbanistica, tutela delle cortine ambientali; nuova costruzione solo su lotti liberi resi edificabili (art. 15). L'intervento è vincolato al grado di protezione dell'unità edilizia.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "Norme Centro Storico Rovigo art. 2 (ZTO A, DM 1444/1968), art. 13 (categorie di intervento restauro/risanamento/ristrutturazione D1-D4/ripristino morfologico), art. 15 (nuova costruzione); Variante 9 al PI (DCC 95/2023)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Centro Storico (ZTO A art. 2; categorie di intervento per grado di protezione art. 13; nuova costruzione art. 15 — Norme CS Rovigo)"
+      }
+    },
+    {
+      "codice": "RO_CS_MATERIALI_COPERTURE",
+      "articolo": "Norme Centro Storico Rovigo artt. 20 e 21; Prontuario per la qualità architettonica (elaborato P.07 del PI)",
+      "descrizione": "Nel Centro Storico gli interventi soggetti a titolo devono rispettare le prescrizioni sui materiali e i dettagli costruttivi (art. 20 Norme CS): intonaci a base di calce, pietra naturale locale (trachite euganea, pietra d'Istria, ecc.), copertura esclusivamente in coppi (tegole marsigliesi e lastre ondulate vietate), sporto di gronda non superiore a 40 cm dal filo murario in assenza di riferimenti, terrazze entro la falda ammesse max 10% della superficie di copertura, manto a coppi obbligatorio per la manutenzione straordinaria; specie vegetali negli spazi verdi > 200 mq conformi all'elenco allegato con max 20% di specie diverse (art. 21). Si applica inoltre il Prontuario per la qualità architettonica (P.07).",
+      "tipo": "adempimento",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "MEDIA",
+      "citazione": "Norme Centro Storico Rovigo art. 20 (coppi obbligatori, sporto gronda max 40 cm, terrazze max 10%), art. 21 (specie vegetali max 20% diverse); Prontuario P.07",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "prescrizioni su materiali e coperture del Centro Storico (coppi, sporto gronda max 40 cm, terrazze max 10% — art. 20 Norme CS Rovigo) e Prontuario P.07"
+      }
+    },
+    {
+      "codice": "RO_RAPPORTO_COPERTURA_PERMEABILITA",
+      "articolo": "NTO PI Rovigo art. 32bis (superficie coperta); DGR Veneto 2948/2009 (invarianza idraulica)",
+      "descrizione": "Verifica del rapporto di copertura e della dotazione di superficie permeabile. Nella zona C1D di espansione (art. 32bis NTO) la superficie coperta non può superare il 30% della superficie fondiaria, elevabile al 40% per le case a schiera; la restante superficie fondiaria concorre alla permeabilità e al verde privato. Il contenimento dell'impermeabilizzazione è coordinato con le misure di invarianza idraulica richieste in Veneto (DGR 2948/2009) per le nuove trasformazioni.",
+      "tipo": "verifica",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Rovigo art. 32bis (superficie coperta max 30%, 40% case a schiera); DGR Veneto 2948/2009 (invarianza idraulica)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto di copertura max 30% (40% case a schiera) con superficie residua permeabile (art. 32bis NTO Rovigo); invarianza idraulica DGR 2948/2009"
+      }
+    },
+    {
+      "codice": "RO_TUTELE_FASCE_RISPETTO",
+      "articolo": "NTO PI Rovigo art. 79bis (zona di tutela impianto di sollevamento) e art. 16bis (Schede Urbanistiche)",
+      "descrizione": "Verifica delle fasce di rispetto e delle tutele puntuali dell'NTO. L'art. 79bis istituisce la zona di tutela dell'impianto di sollevamento di Viale Porta Po con fascia di 50 m entro cui è vietata la nuova edificazione residenziale. Vanno inoltre verificate le eventuali prescrizioni delle Schede Urbanistiche (art. 16bis), prevalenti sulla normativa generale, che possono introdurre vincoli e tutele specifiche sul lotto. Adempimento condizionato alla presenza dell'immobile in fascia di rispetto o in ambito soggetto a scheda.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "verifica_fasce_rispetto_e_schede_urbanistiche",
+      "esito_violazione": "Intervento in fascia di tutela (es. 50 m impianto sollevamento Viale Porta Po, art. 79bis) o in ambito di Scheda Urbanistica senza rispetto delle relative prescrizioni",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Rovigo art. 79bis (fascia 50 m impianto sollevamento Viale Porta Po), art. 16bis (Schede Urbanistiche prevalenti)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "rispetto delle fasce di tutela (50 m art. 79bis) e delle Schede Urbanistiche prevalenti (art. 16bis NTO Rovigo)"
+      }
+    },
+    {
+      "codice": "RO_PEREQUAZIONE_CREDITO_EDILIZIO",
+      "articolo": "LR Veneto 11/2004 artt. 35-37 (perequazione, credito edilizio, compensazione); NTO PI Rovigo",
+      "descrizione": "Verifica dell'applicazione degli istituti della perequazione urbanistica, del credito edilizio e della compensazione previsti dalla LR 11/2004 (artt. 35-37) e attuati dal PI di Rovigo negli ambiti di trasformazione e negli accordi pubblico-privati (art. 6 LR 11/2004). Il credito edilizio derivante da demolizione di opere incongrue o da cessioni è iscritto nel Registro dei Crediti Edilizi ed è utilizzabile secondo le previsioni del PI. Adempimento dovuto quando l'intervento genera o utilizza credito edilizio / quote perequative.",
+      "tipo": "adempimento",
+      "parametro_progetto": "perequazione_credito_edilizio",
+      "gravita": "MEDIA",
+      "citazione": "LR Veneto 11/2004 artt. 6 (accordi), 35 (perequazione), 36 (credito edilizio), 37 (compensazione); NTO PI Rovigo",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "perequazione, credito edilizio (Registro) e compensazione ex artt. 35-37 LR 11/2004 attuati dal PI di Rovigo"
+      }
+    },
+    {
+      "codice": "RO_PUA_STRUMENTO_ATTUATIVO",
+      "articolo": "Norme Centro Storico Rovigo art. 13 (D4); LR Veneto 61/1985 (Piano di Recupero); LR Veneto 11/2004 (PUA)",
+      "descrizione": "Per gli interventi che eccedono l'attuazione diretta è richiesto lo strumento attuativo. Nel Centro Storico (art. 13 D4 Norme CS), quando l'adeguamento volumetrico o la demolizione-ricostruzione supera gli indici del PRG/PI o genera volumi superiori a 3.000 mc, è obbligatorio il Piano di Recupero di iniziativa privata ai sensi della LR 61/1985. Negli ambiti di trasformazione/espansione del PI è richiesto il PUA o il permesso convenzionato ai sensi della LR 11/2004. Adempimento condizionato alla soglia dimensionale/ambito.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pua_o_piano_recupero_o_pdc_convenzionato",
+      "esito_violazione": "Intervento che richiede strumento attuativo (Piano di Recupero per volumi > 3.000 mc in Centro Storico ex art. 13 D4, o PUA in ambiti di trasformazione) realizzato senza strumento approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "Norme Centro Storico Rovigo art. 13 D4 (Piano di Recupero per volumi > 3.000 mc); LR Veneto 61/1985; LR Veneto 11/2004 (PUA)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Piano di Recupero (LR 61/1985) per volumi > 3.000 mc in Centro Storico (art. 13 D4) o PUA/permesso convenzionato negli ambiti di trasformazione (LR 11/2004)"
+      }
+    },
+    {
+      "codice": "RO_COMMISSIONE_PAESAGGIO",
+      "articolo": "D.Lgs 42/2004; LR Veneto 10/2011; Regolamento Edilizio Rovigo",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio del Comune di Rovigo per gli interventi in aree tutelate o di rilevanza paesaggistica, propedeutico all'autorizzazione paesaggistica. La Commissione opera ai sensi della LR Veneto 10/2011 (subdeleghe paesaggistiche) e del Regolamento Edilizio comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio del Comune di Rovigo",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "RO_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili e aree con vincolo paesaggistico: autorizzazione paesaggistica ordinaria (art. 146 D.Lgs 42/2004) o semplificata (DPR 31/2017), preventiva rispetto al titolo edilizio. Interessa in particolare gli ambiti fluviali e vincolati del territorio comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+      }
+    },
+    {
+      "codice": "RO_COMPATIBILITA_IDRAULICA",
+      "articolo": "DGR Veneto 2948/2009 (VCI); parere idraulico Consorzio di Bonifica Adige Po",
+      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni e impermeabilizzazioni, con misure di invarianza/laminazione; è richiesto il parere idraulico del Consorzio di Bonifica competente (per il territorio di Rovigo il Consorzio di Bonifica Adige Po). Rovigo è comune di pianura polesana a sensibilità idraulica: la VCI e le opere di mitigazione sono elementi qualificanti delle trasformazioni.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "DGR Veneto 2948/2009 e ss.mm.ii.; parere idraulico Consorzio di Bonifica Adige Po",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "Valutazione di Compatibilità Idraulica (VCI) e parere del Consorzio di Bonifica Adige Po per le nuove impermeabilizzazioni"
+      }
+    },
+    {
+      "codice": "RO_SISMICA_GENIO_CIVILE",
+      "articolo": "NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II; Genio Civile Regione Veneto (sede di Rovigo)",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso l'Unità Organizzativa Genio Civile della Regione Veneto (sede di Rovigo) secondo la classificazione sismica regionale, progettazione conforme alle NTC 2018 e collaudo statico ai sensi del DPR 380/2001 Parte II.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); deposito/autorizzazione sismica Genio Civile Veneto (sede di Rovigo); DPR 380/2001 Parte II",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "deposito/autorizzazione sismica al Genio Civile Veneto (Rovigo) e collaudo statico per le opere strutturali"
+      }
+    },
+    {
+      "codice": "RO_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, Attestato di Prestazione Energetica (APE) quando dovuto e obbligo di quota da fonti rinnovabili per nuovi edifici e ristrutturazioni rilevanti, secondo la normativa nazionale e regionale del Veneto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Veneto",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "RO_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; Regolamento Edilizio Rovigo art. 82",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità ai sensi della L. 13/1989 e del DM 236/1989; il Regolamento Edilizio Comunale di Rovigo disciplina all'art. 82 il superamento delle barriere architettoniche negli interventi edilizi.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; Regolamento Edilizio Comunale di Rovigo art. 82",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 82 REC Rovigo)"
+      }
+    },
+    {
+      "codice": "RO_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi dei Vigili del Fuoco (allegato I al DPR 151/2011): progetto antincendio e SCIA VVF al Comando Provinciale competente. Adempimento condizionato alla presenza di attività soggetta.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "pratica antincendio VVF per le attività soggette"
+      }
+    },
+    {
+      "codice": "RO_IGIENE_ALTEZZA_UTILE",
+      "articolo": "Regolamento Edilizio Rovigo art. 35; Norme Centro Storico Rovigo art. 13 (D2); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili pari ad almeno 2,70 m. Il Regolamento Edilizio (art. 35, altezze minime e rapporti aeroilluminanti) e, per il Centro Storico, l'art. 13 categoria D2 delle Norme CS (adeguamento igienico-sanitario finalizzato al raggiungimento dell'altezza utile di 2,70 m ai piani) fissano il requisito, in coerenza con il DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Rovigo art. 35; Norme Centro Storico art. 13 D2 (2,70 m); DM 05/07/1975",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 35 REC Rovigo; art. 13 D2 Norme CS)"
+      }
+    },
+    {
+      "codice": "RO_PARERE_AULSS",
+      "articolo": "Regolamento Edilizio Rovigo art. 40 (dotazioni igienico sanitarie); T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza dell'Azienda ULSS 5 Polesana quando richiesti dall'intervento; il Regolamento Edilizio di Rovigo disciplina all'art. 40 le dotazioni igienico-sanitarie dei servizi e dei locali ad uso abitativo e commerciale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Rovigo art. 40; Azienda ULSS 5 Polesana; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario AULSS 5 Polesana per gli interventi che lo richiedono (art. 40 REC Rovigo)"
+      }
+    },
+    {
+      "codice": "RO_STANDARD_DOTAZIONI",
+      "articolo": "NTO PI Rovigo art. 32bis (standard primari); LR Veneto 50/2012; DM 1444/1968",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni pubbliche. Nella zona residenziale di espansione C1D (art. 32bis NTO) sono prescritti standard primari pari a 3,5 mq/abitante di parcheggio e 3,00 mq/abitante di verde pubblico primario; le dotazioni territoriali complessive seguono la LR Veneto 50/2012 e il DM 1444/1968. Reperimento in loco o, ove ammesso, monetizzazione.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Rovigo art. 32bis (3,5 mq/ab parcheggio + 3,00 mq/ab verde primario); LR Veneto 50/2012; DM 1444/1968",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "standard primari 3,5 mq/ab parcheggio + 3,00 mq/ab verde (art. 32bis NTO Rovigo); dotazioni LR 50/2012"
+      }
+    },
+    {
+      "codice": "RO_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione primaria e secondaria + costo di costruzione) ove dovuto, secondo le tabelle e le deliberazioni comunali di Rovigo, ai sensi degli artt. 16-19 del DPR 380/2001.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri del Comune di Rovigo",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali di Rovigo"
+      }
+    },
+    {
+      "codice": "RO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Rovigo",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia (SUE) del Comune di Rovigo; a fine lavori Segnalazione Certificata di Agibilità ai sensi dell'art. 24 del DPR 380/2001.",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Rovigo",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "istanze telematiche al SUE di Rovigo; Segnalazione Certificata di Agibilità a fine lavori"
+      }
+    }
+  ]
+}

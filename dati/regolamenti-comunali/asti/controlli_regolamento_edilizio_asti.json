@@ -1,0 +1,309 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_asti",
+    "comune": "Asti",
+    "regione": "Piemonte",
+    "titolo": "Controlli edilizi Asti - pieno (Norme Tecniche di Attuazione del PRGC + quadro regionale Piemonte)",
+    "fonte": "Norme Tecniche di Attuazione (e Tabelle) del Piano Regolatore Generale Comunale del Comune di Asti, approvato con D.G.R. n. 30-71 del 24/05/2000 (B.U.R. n. 23 del 07/06/2000) e successive varianti (elaborato aggiornato: Variante Parziale 38, dicembre 2022, su trasparenza.comune.asti.it; Variante Parziale 39, novembre 2024, sul geoportale SUE ISTAT 005005). Struttura: Titolo I Disposizioni generali artt. 1-16; Titolo II Disciplina delle singole aree artt. 17-32; Titolo III Prescrizioni edilizie artt. 33-43. Quadro regionale Piemonte: LR 56/1977 (PRGC, standard art. 21, aree agricole art. 25), classificazione sismica regionale + NTC 2018, PAI/P.S.F.F. Autorita' di Bacino del Po, autorizzazione paesaggistica D.Lgs 42/2004 + Commissione Locale per il Paesaggio.",
+    "fonte_url": "https://trasparenza.comune.asti.it/media/892/download",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRGC di Asti: classificazione aree art. 4 (28 categorie); tipi di intervento art. 5 (lett. a-m, pertinenziali <= 20%); destinazioni d'uso art. 6; utilizzazione del suolo e indici It/If/Ut/Uf, Rc e altezze art. 7 (altezza virtuale 4,00/3,50 m, altezza reale max 5,00 m); aree per servizi art. 8; fasce fluviali P.S.F.F. art. 10; vincoli di tutela art. 11; distanze artt. 12-13; barriere art. 16; disciplina delle singole aree Titolo II (conservazione art. 17, consolidamento art. 18, trasformazione art. 19, nuovo impianto art. 21, produttive artt. 23-24, agricole art. 27); prescrizioni igienico-edilizie Titolo III (artt. 33-43). Gli indici puntuali If/Ut/Rc e le altezze per singola area sono definiti dalle tabelle/schede di zona allegate alle NTA: il controllo indica l'articolo reale e il valore-quadro, il tecnico verifica sull'area specifica. Integrazione con il quadro regionale piemontese. M3: il software produce la BOZZA istruttoria, non firma ne' trasmette.",
+    "quadro_regionale": "Piemonte: LR 56/1977 (PRGC; standard urbanistici art. 21 con 25 mq/ab; aree agricole art. 25), classificazione sismica regionale + NTC 2018, PAI e P.S.F.F. Autorita' di Bacino del Po, autorizzazione paesaggistica D.Lgs 42/2004 e Commissione Locale per il Paesaggio."
+  },
+  "controlli": [
+    {
+      "codice": "AT_CONFORMITA_PRGC",
+      "articolo": "PRGC Asti artt. 1-2 (elementi e attuazione del PRG), art. 4 (classificazione delle aree); LR 56/1977",
+      "descrizione": "Verifica di conformità dell'intervento al Piano Regolatore Generale Comunale (PRGC) di Asti. L'art. 1 individua gli elementi che compongono il PRG, l'art. 2 ne disciplina l'attuazione e l'art. 4 classifica il territorio in 28 categorie di aree (residenziali di conservazione, consolidate, di consolidamento, di trasformazione e di nuovo impianto; produttive industriali/artigianali; commerciali; turistico-ricettive; agricole; aree per servizi; verde privato e orti urbani). In Piemonte lo strumento urbanistico generale e' il PRGC (LR 56/1977).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Asti artt. 1-2 e 4 (NTA, D.G.R. 30-71 del 24/05/2000 e s.m.i.); LR Piemonte 56/1977",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita' al PRGC di Asti presupposto di ogni titolo (artt. 1-2 e 4 NTA; LR 56/1977)"
+      }
+    },
+    {
+      "codice": "AT_DESTINAZIONE_USO",
+      "articolo": "PRGC Asti art. 6 (destinazioni d'uso), art. 4 (classi d'area); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 6 impone che la destinazione d'uso (in atto e in progetto) sia indicata in modo chiaro e non equivoco nei progetti e negli strumenti urbanistici; le destinazioni ammesse dipendono dalla classe d'area dell'art. 4 (residenziale, produttiva industriale/artigianale, commerciale, turistico-ricettiva, agricola, servizi).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 6 (destinazioni d'uso) e art. 4 (classi d'area); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse per classe d'area (artt. 4 e 6 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_TIPI_INTERVENTO",
+      "articolo": "PRGC Asti art. 5 (tipi di intervento)",
+      "descrizione": "Verifica del tipo di intervento ammesso secondo la classificazione dell'art. 5: a) manutenzione ordinaria; b) manutenzione straordinaria; c.1 restauro conservativo; c.2 risanamento conservativo; d.1 ristrutturazione edilizia; d.2 ristrutturazione conservativa; d.3.1 e d.3.2 ristrutturazione integrale (con o senza variazione di sedime); e) ristrutturazione urbanistica; f) completamento; g) ampliamento; h) nuovo impianto; i) sostituzione edilizia; l) demolizione; m) interventi pertinenziali (fino al 20% del volume esistente). Il tipo ammesso dipende dalla classe d'area e dalla classificazione dell'edificio.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Asti art. 5 (tipi di intervento lett. a-m; interventi pertinenziali <= 20% del volume)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "tipo di intervento ammesso secondo l'art. 5 NTA Asti (lettere a-m)"
+      }
+    },
+    {
+      "codice": "AT_STRUMENTO_ATTUATIVO",
+      "articolo": "PRGC Asti art. 2 (attuazione del PRG), art. 19 (aree residenziali di trasformazione, rimandate a S.U.E.); LR 56/1977",
+      "descrizione": "Per gli interventi che lo richiedono: Strumento Urbanistico Esecutivo (S.U.E.) di iniziativa pubblica o privata oppure intervento edilizio diretto. L'art. 2 disciplina le modalita' di attuazione del PRG; le aree residenziali di trasformazione (art. 19, comprese quelle rimandate a S.U.E. pubblico) sono subordinate all'approvazione dello strumento esecutivo con cessione di aree e standard (LR 56/1977).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "sue_o_intervento_diretto_convenzionato",
+      "esito_violazione": "Intervento in area di trasformazione senza Strumento Urbanistico Esecutivo (S.U.E.) approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Asti art. 2 (attuazione) e art. 19 (trasformazione con S.U.E.); LR Piemonte 56/1977",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "S.U.E. / intervento diretto convenzionato secondo la classe d'area (artt. 2 e 19 NTA Asti; LR 56/1977)"
+      }
+    },
+    {
+      "codice": "AT_STANDARD_SERVIZI",
+      "articolo": "PRGC Asti art. 8 (aree per servizi + Tabelle); LR 56/1977 art. 21",
+      "descrizione": "Reperimento o cessione degli standard urbanistici. L'art. 8 disciplina le aree per servizi (da cedere al Comune o assoggettare a uso pubblico) rinviando agli standard dell'art. 21 della LR 56/1977: per la residenza dotazione minima 25 mq per abitante (istruzione, attrezzature di interesse comune, verde/gioco/sport e parcheggi); per le attivita' produttive e terziarie le quote di legge sulla superficie.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Asti art. 8 (aree per servizi + Tabelle); LR Piemonte 56/1977 art. 21 (25 mq/abitante)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici minimo 25 mq/abitante per la residenza (art. 8 NTA Asti; LR 56/1977 art. 21)"
+      }
+    },
+    {
+      "codice": "AT_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR Piemonte 56/1977; D.Lgs 42/2004; Commissione Locale per il Paesaggio del Comune di Asti",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate o di rilevanza paesaggistica, propedeutico all'autorizzazione paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Piemonte 56/1977; D.Lgs 42/2004; Commissione Locale per il Paesaggio del Comune di Asti",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "AT_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PRGC Asti art. 11 (aree soggette a vincoli di tutela); D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili o aree con vincolo paesaggistico (art. 11 NTA, aree soggette a vincoli di tutela): autorizzazione paesaggistica (ordinaria ex art. 146 D.Lgs 42/2004 o semplificata ex DPR 31/2017) preliminare al titolo edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRGC Asti art. 11; D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (art. 11 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_SISMICA_DEPOSITO",
+      "articolo": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Piemonte; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la classificazione sismica regionale del Piemonte e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Piemonte; DPR 380/2001 Parte II",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e collaudo statico secondo la classificazione regionale del Piemonte e le NTC 2018"
+      }
+    },
+    {
+      "codice": "AT_PAI_GEOLOGIA",
+      "articolo": "PRGC Asti art. 10 (fasce di rispetto e fasce fluviali del P.S.F.F.); PAI Autorita' di Bacino del Po",
+      "descrizione": "Verifica della compatibilita' geologica e idraulica dell'intervento. L'art. 10 disciplina le fasce di rispetto e le fasce fluviali del Piano Stralcio delle Fasce Fluviali (P.S.F.F., fiume Tanaro e reticolo minore); si applicano le classi di idoneita' all'utilizzazione urbanistica della componente geologica del PRGC e il PAI dell'Autorita' di Bacino del Po. Relazione geologica e geotecnica secondo la classe di pericolosita'.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 10 (fasce fluviali P.S.F.F.); classi di idoneita' geologica; PAI Autorita' di Bacino del Po",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica classe di idoneita' geologica, fasce fluviali P.S.F.F. e PAI (art. 10 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Piemonte in materia energetica; D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la normativa regionale piemontese, APE quando dovuto e obbligo di quota da fonti rinnovabili per nuovi edifici e ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Piemonte in materia energetica; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "AT_BARRIERE_ARCHITETTONICHE",
+      "articolo": "PRGC Asti art. 16 (prevalenza norme eliminazione barriere architettoniche); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: l'art. 16 delle NTA sancisce la prevalenza delle norme sull'eliminazione delle barriere architettoniche; relazione e verifica di conformita' (L. 13/1989, DM 236/1989); adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 16; L. 13/1989; DM 236/1989",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita' al superamento delle barriere architettoniche (art. 16 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attivita' soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita' soggetta a controllo VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita' soggette a controllo VVF)",
+      "riscontro_quadro_piemonte": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita' soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "AT_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "PRGC Asti art. 3 (definizioni, altezze interne) e Titolo III (prescrizioni edilizie, artt. 33-43); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali di abitazione >= 2,70 m (DM 05/07/1975). L'art. 3 delle NTA fissa inoltre altezze interne minime specifiche (es. 2,40 m per i sottotetti abitabili e 2,50 m per le autorimesse) e i rapporti aeroilluminanti minimi; superfici minime e requisiti dei locali secondo il Titolo III.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 3 e Titolo III (artt. 33-43); DM 05/07/1975 (altezza utile >= 2,70 m)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali di abitazione (art. 3 e Titolo III NTA Asti; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "AT_PARERE_ASL",
+      "articolo": "PRGC Asti Titolo III (prescrizioni edilizie); Regolamento Edilizio del Comune di Asti; ASL AT; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza ASL AT quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Asti; ASL AT; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL AT per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "AT_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Asti",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia del Comune di Asti; a fine lavori Segnalazione Certificata di Agibilita'.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; Sportello Unico Edilizia del Comune di Asti",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita'; istanze telematiche al SUE di Asti"
+      }
+    },
+    {
+      "codice": "AT_PRG_CENTRO_STORICO",
+      "articolo": "PRGC Asti art. 17 (aree residenziali di conservazione, nuclei di antica formazione/centro storico); art. 5 (restauro c.1, risanamento conservativo c.2, ristrutturazione conservativa d.2)",
+      "descrizione": "Per gli immobili nelle aree residenziali di conservazione (art. 17, centro storico e nuclei di antica formazione) sono ammessi prevalentemente interventi di restauro conservativo (art. 5 lett. c.1), risanamento conservativo (c.2) e ristrutturazione conservativa (d.2), con tutela degli elementi tipologici, formali e strutturali storici; le trasformazioni sono limitate e disciplinate dalle schede/tabelle di zona allegate alle NTA. Nuova edificazione di norma esclusa.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 17 (aree residenziali di conservazione); art. 5 (restauro c.1/risanamento c.2/ristrutturazione conservativa d.2)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "regime conservativo di centro storico/nuclei di antica formazione (art. 17 NTA Asti); interventi c.1/c.2/d.2 dell'art. 5"
+      }
+    },
+    {
+      "codice": "AT_PRG_INDICI_AMBITI",
+      "articolo": "PRGC Asti art. 7 (indici It/If/Ut/Uf, Rc), artt. 18 e 21 (aree residenziali di consolidamento e di nuovo impianto), artt. 23-24 (aree produttive), art. 27 (aree agricole)",
+      "descrizione": "Verifica degli indici edificatori reali dell'area. L'art. 7 definisce gli indici di edificabilita' territoriale (It) e fondiaria (If), gli indici di utilizzazione territoriale (Ut) e fondiaria (Uf) e il rapporto di copertura (Rc). I valori numerici di If/Ut/Rc e le altezze sono fissati per ciascuna area dalle tabelle/schede di zona allegate alle NTA e dalla disciplina delle singole aree: residenziali di consolidamento (art. 18) e di nuovo impianto (art. 21), produttive di riordino/completamento (art. 23) e di nuovo impianto (art. 24), agricole (art. 27). Il controllo verifica l'indice reale sulla scheda dell'area specifica.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 7 (definizione indici It/If/Ut/Uf, Rc); artt. 18, 21, 23-24, 27 (indici per area, da tabelle di zona)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/Ut/Rc per area da art. 7 e tabelle di zona (artt. 18, 21, 23-24, 27 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_PRG_ALTEZZE",
+      "articolo": "PRGC Asti art. 7 (altezze e volume di progetto); tabelle di zona (Titolo II)",
+      "descrizione": "Verifica dell'altezza massima. L'art. 7 stabilisce che il volume di progetto (Vp) e' calcolato con un'altezza virtuale di interpiano di 4,00 m per la generalita' degli edifici e di 3,50 m per gli edifici unifamiliari e a schiera, e che l'altezza reale massima di interpiano non puo' superare 5,00 m all'intradosso del solaio di copertura. L'altezza massima ammissibile del fabbricato (numero di piani / H in metri) e' fissata per ciascuna area dalle tabelle di zona (Titolo II).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti art. 7 (Vp con altezza virtuale 4,00 m / 3,50 m; altezza reale max 5,00 m all'intradosso del solaio); tabelle di zona",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza reale max 5,00 m di interpiano (art. 7 NTA Asti); H del fabbricato per area da tabelle di zona"
+      }
+    },
+    {
+      "codice": "AT_PRG_DISTANZE",
+      "articolo": "PRGC Asti art. 12 (distanze dalle strade, arretramenti e fili di fabbricazione), art. 13 (distanze tra fabbricati e dai confini); DM 1444/1968",
+      "descrizione": "Verifica delle distanze minime: l'art. 12 disciplina le distanze dalle strade, gli arretramenti e i fili di fabbricazione (secondo la categoria/larghezza stradale e le fasce di rispetto); l'art. 13 disciplina le distanze tra i fabbricati e delle costruzioni dai confini di proprieta', nel rispetto dei minimi inderogabili del DM 1444/1968 (10 m tra pareti finestrate; distanza dai confini pari a meta' della distanza prescritta tra fabbricati). I valori puntuali sono specificati dagli artt. 12-13 e dalle tabelle di zona.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Asti artt. 12 e 13; DM 1444/1968 (10 m tra pareti finestrate; confini pari a meta' della distanza tra fabbricati)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze da strade (art. 12) e tra fabbricati/dai confini (art. 13 NTA Asti; DM 1444/1968)"
+      }
+    },
+    {
+      "codice": "AT_PRG_COPERTURA_PERMEABILITA",
+      "articolo": "PRGC Asti art. 7 (rapporto di copertura Rc); art. 4 (aree a verde privato e orti urbani)",
+      "descrizione": "Verifica del rapporto di copertura (Rc = superficie coperta / superficie fondiaria, art. 7) e della dotazione di verde/permeabilita' del lotto secondo la classe d'area; per le aree a verde privato e orti urbani (categoria dell'art. 4) l'edificabilita' e' fortemente limitata. I valori di Rc e della superficie permeabile minima sono fissati dalle tabelle di zona.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Asti art. 7 (rapporto di copertura Rc); art. 4 (aree a verde privato/orti urbani)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto di copertura Rc e permeabilita' per area (art. 7 e tabelle di zona NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_PRG_VINCOLI_TUTELA",
+      "articolo": "PRGC Asti art. 11 (aree soggette a vincoli di tutela), art. 9 (aree destinate alla mobilita'), art. 10 (fasce di rispetto e fasce fluviali)",
+      "descrizione": "Verifica dei vincoli di tutela e delle fasce di rispetto gravanti sul lotto: aree soggette a vincoli di tutela (art. 11, beni culturali/ambientali e tutele storico-paesaggistiche), fasce di rispetto stradale/mobilita' (artt. 9 e 12) e fasce di rispetto/fasce fluviali (art. 10). Gli interventi devono rispettare le prescrizioni e i vincoli sovraordinati applicabili.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PRGC Asti artt. 9, 10, 11 (mobilita', fasce di rispetto/fluviali, vincoli di tutela)",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli di tutela e fasce di rispetto applicabili al lotto (artt. 9-11 NTA Asti)"
+      }
+    },
+    {
+      "codice": "AT_PRG_AREE_AGRICOLE",
+      "articolo": "PRGC Asti art. 27 (aree agricole); LR Piemonte 56/1977 art. 25",
+      "descrizione": "Per gli interventi in area agricola (art. 27): edificabilita' riservata all'imprenditore agricolo secondo gli indici e le condizioni dell'art. 25 della LR 56/1977 (indici in funzione delle colture, vincolo di destinazione decennale, asservimento dei fondi); destinazioni non agricole di norma escluse.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "MEDIA",
+      "citazione": "PRGC Asti art. 27 (aree agricole); LR Piemonte 56/1977 art. 25",
+      "riscontro_quadro_piemonte": {
+        "esito": "PRESCRITTO",
+        "valore": "regime edificatorio in zona agricola per imprenditore agricolo (art. 27 NTA Asti; LR 56/1977 art. 25)"
+      }
+    }
+  ]
+}

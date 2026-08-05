@@ -1,0 +1,325 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_caserta",
+    "comune": "Caserta",
+    "regione": "Campania",
+    "titolo": "Controlli edilizi Caserta - pieno (Norme Tecniche di Attuazione del PRG vigente + quadro regionale Campania)",
+    "fonte": "Norme Tecniche di Attuazione (NTA) del Piano Regolatore Generale (PRG) della Citta' di Caserta, approvato con Decreto del Presidente della Giunta Provinciale di Caserta n. 5664 del 24/07/1987 (BURC n. 51 del 21/10/1987), artt. 1-35. Il PUC ex LR Campania 16/2004 e' in itinere (Preliminare di piano approvato con DGC n. 69 del 14/04/2017) e non e' vigente. Articoli reali citati: art. 1 (zonizzazione A/B/C/D/E/F), artt. 2-3 (indici e parametri: indice di fabbricabilita' territoriale/fondiaria mc/mq, rapporto di copertura, altezze, distacchi, volumi tecnici +2,90 m), artt. 4-5 (strumenti attuativi PPE/LC/PdR, standard DM 2.4.1968, oneri L. 10/1977), art. 6 (Zona A1 emergenze monumentali: Reggia, Parco Reale, San Leucio, Torre di Caserta Vecchia), art. 7 (Zona A2 centri storici Caserta Vecchia e San Leucio-Vaccheria, parere Soprintendenza), art. 8 (Zona A3 centro urbano), artt. 9-11 (Zone B1/B2/B3 If 3,50/3,00/2,30 mc/mq, H 21/21/13 m), artt. 12-17 (Zone C1-C6 It/If, lotti 800-5.000 mq), artt. 18-21 (Zone D1-D4), artt. 22-23 (Zone E1/E2 agricole, If 0,01 e 0,03/0,10 mc/mq), artt. 24-33 (Zone F attrezzature e verde di rispetto), art. 34 (destinazioni e vincoli), art. 35 (rinvio al Regolamento Edilizio Comunale).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PRG di Caserta: zone B di completamento con indice di fabbricabilita' fondiaria 3,50 mc/mq (B1, art. 9), 3,00 mc/mq (B2, art. 10) e 2,30 mc/mq (B3, art. 11), altezze 21,00 m (B1-B2) e 13,00/20,00 m (B3); zone C di espansione con indici territoriale/fondiario da 4,00/5,00 mc/mq (C1, art. 12) a 0,40 mc/mq (C6 turistica, art. 17) e lotti minimi 800-5.000 mq; zone D produttive (D1 stabilimento 1,00 mc/mq e abitazioni 0,50 mc/mq H 7,50 m, art. 18; D3 terziario 3,00 mc/mq H 21,00 m, art. 20; D4 turistico 1,50 mc/mq, art. 21); zone agricole E1 di salvaguardia paesistica If 0,01 mc/mq e H 4,50 m (art. 22) ed E2 agricolo abitazioni 0,03 mc/mq, pertinenze 0,10 mc/mq, H 7,50 m, max 500 mc, distanze confini 8 m e allevamenti 20 m (art. 23); zona A storica e monumentale con solo restauro monumentale sulle emergenze (Reggia, Parco Reale, San Leucio, Caserta Vecchia - art. 6), restauro e risanamento conservativo sui centri storici con PPE e parere Soprintendenza (art. 7) e centro urbano con PPE (art. 8); distacchi tra edifici 100% h (min 10,00 m) e dai confini 50% h (min 5,00 m) (art. 3 e norme di zona); verde di rispetto monumentale/stradale/ferroviario/cimiteriale inedificabile (art. 24). L'altezza utile abitabile minima (2,70 m), i requisiti igienici e le procedure edilizie sono demandati al Regolamento Edilizio Comunale (art. 35) e al DM 05/07/1975. M3: il software produce la BOZZA istruttoria, non firma ne' trasmette.",
+    "quadro_regionale": "Campania: strumento vigente PRG di Caserta (L. 1150/1942, LR Campania 14/1982 e LR 9/1983); PUC ex LR Campania 16/2004 in itinere (Preliminare 2017); PTCP della Provincia di Caserta; classificazione sismica (Caserta zona sismica 2) con deposito/autorizzazione al Settore Provinciale del Genio Civile della Campania di Caserta e NTC 2018 (DM 17/01/2018); PAI dell'Autorita' di Bacino Distrettuale dell'Appennino Meridionale; tutela paesaggistica e dei beni culturali D.Lgs 42/2004 (Reggia di Caserta, Parco Reale, Acquedotto Carolino e Complesso di San Leucio - sito UNESCO dal 1997; decreto Galasso su Casertavecchia); energetico D.Lgs 192/2005 e 199/2021; barriere L. 13/1989 e DM 236/1989; antincendio DPR 151/2011; igiene DM 05/07/1975 e T.U. LL.SS. 1265/1934."
+  },
+  "controlli": [
+    {
+      "codice": "CE_CONFORMITA_PRG",
+      "articolo": "PRG Caserta artt. 1-5 NTA (zonizzazione del territorio, indici e parametri, disposizioni varie, piani attuativi); L. 1150/1942; LR Campania 14/1982 e 9/1983",
+      "descrizione": "Verifica di conformita' dell'intervento al Piano Regolatore Generale (PRG) vigente di Caserta, approvato con Decreto del Presidente della Giunta Provinciale di Caserta n. 5664 del 24/07/1987. L'art. 1 suddivide il territorio nelle zone omogenee A (preesistenze storico-ambientali A1/A2/A3), B (completamento B1/B2/B3), C (espansione C1-C6), D (produttive D1-D4), E (rurale E1/E2) e F (attrezzature pubbliche F1-F10); l'utilizzazione a fini edificatori e' regolata dagli indici e parametri degli artt. 2-3 riferiti alla zona di pertinenza (art. 2). La conformita' al PRG e alla destinazione di zona e' presupposto di ogni titolo edilizio. Il PUC ex LR Campania 16/2004 e' solo in fase di Preliminare di piano (DGC n. 69 del 14/04/2017) e non e' ancora vigente.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Caserta artt. 1-2 NTA (zonizzazione; indici e parametri per zona omogenea); L. 1150/1942; LR Campania 14/1982 e 9/1983",
+      "riscontro_quadro_campania": {
+        "esito": "PRESUPPOSTO",
+        "valore": "conformita' al PRG vigente di Caserta (DPGP 5664/1987) e alla destinazione di zona, presupposto di ogni titolo (artt. 1-2 NTA)"
+      }
+    },
+    {
+      "codice": "CE_DESTINAZIONE_USO",
+      "articolo": "PRG Caserta art. 3 punto 12 e art. 1 NTA (destinazioni d'uso per zona omogenea); art. 5 (mutamento d'uso previo parere C.E.); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa. L'art. 3 punto 12 stabilisce che per ogni zona sono fissate una o piu' destinazioni d'uso specifiche e che non possono essere consentite altre destinazioni funzionali. Le destinazioni discendono dalla zona omogenea (art. 1): residenziale nelle zone A/B/C, produttiva artigianale-commerciale-industriale-terziaria-turistica nelle zone D (artt. 18-21, es. D1 abitazioni solo per dirigenti e custode), agricola nelle zone E (artt. 22-23), attrezzature pubbliche nelle zone F (artt. 24-33). I cambiamenti di destinazione nelle zone residenziali sono motivatamente autorizzati previo parere della Commissione Edilizia (art. 5).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 3 p.12 NTA (una o piu' destinazioni specifiche per zona, no altre destinazioni), art. 1 (zone omogenee), art. 5 (mutamento d'uso previo parere C.E.); DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazione d'uso ammessa per zona omogenea; non sono consentite destinazioni diverse (art. 3 p.12 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_STRUMENTO_ATTUATIVO",
+      "articolo": "PRG Caserta artt. 4-5 NTA (strumenti attuativi PPE/LC/PdR; standard DM 2.4.1968; oneri L. 10/1977); artt. 7-8 (PPE obbligatorio zone A2/A3)",
+      "descrizione": "Per le zone per cui il PRG indica come strumento di attuazione il Piano Particolareggiato di Esecuzione (PPE), la lottizzazione convenzionata (LC) o il Piano di Recupero (PdR), l'edificazione e' consentita solo dopo l'approvazione dei relativi strumenti urbanistici o la stipula della convenzione di lottizzazione (art. 4). La progettazione dei piani attuativi ha carattere unitario per comprensori e deve rispettare gli indici territoriali/fondiari e assicurare gli standard urbanistici del DM 2.4.1968 (art. 5); i proprietari cedono gratuitamente le aree per l'urbanizzazione primaria e secondaria e assumono gli oneri ex L. 10/1977 (art. 5). Il PPE esteso all'intera zona e' obbligatorio nelle zone A2 centri storici (art. 7) e A3 centro urbano (art. 8) e nelle zone C di espansione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "ppe_lc_o_pdr_approvato",
+      "esito_violazione": "Intervento in zona soggetta a PPE/LC/PdR (zone C di espansione, A2, A3) privo dello strumento attuativo approvato o della convenzione di lottizzazione",
+      "gravita": "BLOCCANTE",
+      "citazione": "PRG Caserta art. 4 NTA (edificazione solo dopo PPE/LC/PdR approvato), art. 5 (piani attuativi unitari, standard DM 2.4.1968, oneri L. 10/1977), artt. 7-8 (PPE obbligatorio zone A2/A3)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PPE/LC/PdR approvato (o convenzione) per le zone che lo richiedono - zone C, A2 e A3 (artt. 4-5, 7-8 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PRG Caserta art. 22 NTA (E1: decreto Galasso su Casertavecchia, piano paesistico San Leucio/Vaccheria); artt. 6-7 (beni monumentali)",
+      "descrizione": "Per gli immobili e le aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata ex DPR 31/2017) preliminare al titolo edilizio. Le NTA assoggettano espressamente la zona E1 di Casertavecchia all'applicazione del decreto Galasso (oggi artt. 136 e 142 D.Lgs 42/2004) e richiedono un piano paesistico di recupero ambientale per San Leucio e Vaccheria (art. 22); gli interventi sulle emergenze monumentali (art. 6) e sui centri storici (art. 7) ricadono in ambiti di tutela. Il territorio comunale e' interessato dai vincoli connessi al sito UNESCO 'Reggia di Caserta con il Parco, l'Acquedotto Carolino e il Complesso di San Leucio' (1997).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PRG Caserta art. 22 NTA (decreto Galasso su Casertavecchia; piano paesistico San Leucio/Vaccheria)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (Casertavecchia decreto Galasso, San Leucio/Vaccheria - art. 22 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_SOPRINTENDENZA_REGGIA",
+      "articolo": "PRG Caserta artt. 6-7 NTA (Zona A1 emergenze monumentali; Zona A2 parere Soprintendenza); D.Lgs 42/2004 artt. 20-21 e 146; sito UNESCO Reggia di Caserta",
+      "descrizione": "Per gli interventi su beni culturali e negli ambiti tutelati: l'art. 6 (Zona A1 emergenze monumentali) elenca la Reggia, il Parco Reale, il complesso monumentale del Belvedere di San Leucio, il complesso vescovile e la Torre di Caserta Vecchia e numerose ville e palazzi storici, ammettendo soltanto interventi di restauro monumentale, rimboschimento e destinazioni d'uso congruenti che non alterino la storica organizzazione spazio-volumetrica dei monumenti e dei luoghi; l'art. 7 (Zona A2 centri storici di Caserta Vecchia e San Leucio-Vaccheria) subordina l'approvazione dei piani particolareggiati al parere favorevole della Commissione Provinciale per i Beni Culturali o, in mancanza, della competente Soprintendenza ai Beni Culturali ed Ambientali. Le opere su beni culturali sono soggette ad autorizzazione della Soprintendenza (artt. 20-21 D.Lgs 42/2004); il complesso vanvitelliano e' sito UNESCO.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "adempimento": "autorizzazione_soprintendenza",
+      "esito_violazione": "Opere su emergenza monumentale o centro storico (Reggia, Parco Reale, San Leucio, Caserta Vecchia) prive del parere della Commissione Provinciale Beni Culturali o dell'autorizzazione della Soprintendenza",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 6 NTA (Zona A1: Reggia, Parco Reale, San Leucio, Torre di Caserta Vecchia - solo restauro monumentale), art. 7 (parere Commissione Provinciale Beni Culturali/Soprintendenza); D.Lgs 42/2004 artt. 20-21",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Commissione Provinciale Beni Culturali/autorizzazione Soprintendenza per emergenze monumentali e centri storici (artt. 6-7 NTA Caserta; sito UNESCO Reggia)"
+      }
+    },
+    {
+      "codice": "CE_SISMICA_GENIO_CIVILE",
+      "articolo": "PRG Caserta art. 8 NTA (adeguamento antisismico dell'edilizia esistente, sisma 1980); NTC 2018 (DM 17/01/2018); classificazione sismica Campania (Caserta zona sismica 2); Genio Civile Campania - Settore Provinciale di Caserta",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Settore Provinciale del Genio Civile della Campania (sede di Caserta) e adempimenti secondo le NTC 2018 (DM 17/01/2018), essendo Caserta classificato in zona sismica 2. Le NTA richiamano espressamente l'adeguamento alla normativa antisismica dell'edilizia esistente, anche in relazione al sisma del 1980 (art. 8, zona A3). Collaudo statico a fine opera ai sensi del DPR 380/2001, Parte II.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018 (DM 17/01/2018); classificazione sismica Regione Campania (Caserta zona 2); Genio Civile Campania - Settore Provinciale Caserta; DPR 380/2001 Parte II; PRG Caserta art. 8 NTA (adeguamento antisismico)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "deposito/autorizzazione al Genio Civile della Campania (Caserta) e adempimenti NTC 2018 in zona sismica 2 (art. 8 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_PAI_COMPATIBILITA",
+      "articolo": "PRG Caserta artt. 22 e 24 NTA (E1 salvaguardia paesistica; F1 verde di rispetto inedificabile); PAI Autorita' di Bacino Distrettuale dell'Appennino Meridionale",
+      "descrizione": "Verifica di compatibilita' idraulica e geomorfologica con il Piano Stralcio per l'Assetto Idrogeologico (PAI/PSAI) dell'Autorita' di Bacino Distrettuale dell'Appennino Meridionale, competente per il territorio di Caserta. Le NTA destinano a inedificabilita' le zone E1 di salvaguardia paesistica, limitandole alla sola coltivazione dei fondi (art. 22), e la zona F1 di verde di rispetto monumentale/stradale/ferroviario/cimiteriale, dove e' vietata ogni nuova edificazione anche provvisoria (art. 24). Gli interventi in aree a pericolosita'/rischio idraulico o da frana richiedono la verifica di compatibilita' e, ove previsto, il parere/nulla-osta dell'Autorita' di Bacino.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "compatibilita_idraulica",
+      "adempimento": "compatibilita_idraulica_geomorfologica_pai",
+      "esito_violazione": "Intervento in area a pericolosita'/rischio del PAI privo di verifica di compatibilita' o del parere dell'Autorita' di Bacino Distrettuale dell'Appennino Meridionale",
+      "gravita": "BLOCCANTE",
+      "citazione": "PAI Autorita' di Bacino Distrettuale dell'Appennino Meridionale; PRG Caserta art. 22 NTA (E1 salvaguardia paesistica), art. 24 (F1 verde di rispetto inedificabile)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "compatibilita' con il PAI dell'Autorita' di Bacino Distrettuale dell'Appennino Meridionale e parere ove previsto (artt. 22, 24 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ENERGETICO_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021; PRG Caserta art. 35 NTA (rinvio al Regolamento Edilizio Comunale)",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili ex D.Lgs 199/2021. Le NTA del PRG non contengono prescrizioni energetiche specifiche e rinviano, per quanto non in contrasto, al vigente Regolamento Edilizio Comunale (art. 35); si applicano il D.Lgs 192/2005, il D.Lgs 199/2021 e la normativa energetica regionale della Campania.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; PRG Caserta art. 35 NTA (rinvio al Regolamento Edilizio Comunale)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e quota FER (D.Lgs 192/2005 e 199/2021; art. 35 NTA Caserta rinvia al RE)"
+      }
+    },
+    {
+      "codice": "CE_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; DPR 503/1996; PRG Caserta art. 35 NTA (rinvio al Regolamento Edilizio Comunale)",
+      "descrizione": "Superamento e abbattimento delle barriere architettoniche: relazione e verifica di conformita' ex L. 13/1989 e DM 236/1989, obbligatorie per gli edifici privati residenziali e per quelli aperti al pubblico (DPR 503/1996). Per gli edifici tutelati e nei centri storici (zone A) le soluzioni tecniche vanno concordate con la Soprintendenza. Le NTA rinviano per la disciplina di dettaglio al Regolamento Edilizio Comunale (art. 35).",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DPR 503/1996; PRG Caserta art. 35 NTA (Regolamento Edilizio Comunale)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione e conformita' barriere architettoniche ex L. 13/1989 e DM 236/1989 (art. 35 NTA Caserta rinvia al RE)"
+      }
+    },
+    {
+      "codice": "CE_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; DM 03/08/2015 (Codice di prevenzione incendi); PRG Caserta art. 34 NTA (verifica dei vincoli speciali)",
+      "descrizione": "Per le attivita' soggette ai controlli di prevenzione incendi (allegato I al DPR 151/2011): valutazione del progetto e SCIA antincendio al Comando dei Vigili del Fuoco, secondo il Codice di prevenzione incendi (DM 03/08/2015). L'art. 34 NTA impone la verifica delle previsioni di piano sulla scorta degli eventuali vincoli speciali gravanti sull'area, tra cui quelli antincendio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita' soggetta ai controlli VVF (allegato I DPR 151/2011) priva della valutazione progetto/SCIA antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita' soggette a controllo VVF); DM 03/08/2015 (Codice prevenzione incendi); PRG Caserta art. 34 NTA (vincoli speciali)",
+      "riscontro_quadro_campania": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per attivita' soggette ex DPR 151/2011 (art. 34 NTA Caserta rinvia alla verifica dei vincoli)"
+      }
+    },
+    {
+      "codice": "CE_STANDARD_DOTAZIONI",
+      "articolo": "PRG Caserta art. 5 NTA (standard urbanistici DM 2.4.1968; cessione aree e oneri L. 10/1977); art. 18 (D1: 20% spazi pubblici); DM 1444/1968",
+      "descrizione": "Reperimento/cessione degli standard urbanistici. Nei PPE e nelle lottizzazioni convenzionate devono essere assicurate le aree di uso pubblico secondo gli standard del DM 2.4.1968 (istruzione, attrezzature di interesse comune, verde pubblico attrezzato, parcheggi) e i tracciati stradali di piano (art. 5); i proprietari cedono gratuitamente le aree per l'urbanizzazione primaria e secondaria e assumono gli oneri ex L. 10/1977 (art. 5). Nella zona D1 il 20% della superficie totale e' da destinare a spazi pubblici (art. 18).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Caserta art. 5 NTA (standard DM 2.4.1968; cessione aree e oneri L. 10/1977), art. 18 (D1 20% spazi pubblici)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici del DM 2.4.1968 e cessione aree/oneri di urbanizzazione (art. 5 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_PARCHEGGI_PERTINENZIALI",
+      "articolo": "PRG Caserta artt. 9-13, 20-21 NTA (dotazioni di parcheggio per zona); art. 3 punto 6 (parcheggio obbligatorio nel volume); L. 122/1989",
+      "descrizione": "Dotazione di parcheggi pubblici e pertinenziali secondo le norme di zona. Le NTA fissano la dotazione di parcheggi pubblici in 1 mq ogni 20 mc di costruito nelle zone B (artt. 9-11), 1 mq ogni 30 mc nelle zone C1 e D3 (artt. 12, 20) e i parcheggi privati in 1 mq ogni 15 mc nelle zone D3 e D4 (artt. 20-21). Il volume relativo al parcheggio obbligatorio ex lege, se coperto e ricavato in elevazione, e' computato nel volume (art. 3 punto 6). Si applica la dotazione minima pertinenziale ex L. 122/1989 (1 mq ogni 10 mc).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PRG Caserta artt. 9-11 NTA (parcheggi 1 mq/20 mc zone B), artt. 12 e 20 (1 mq/30 mc), artt. 20-21 (privati 1 mq/15 mc), art. 3 p.6; L. 122/1989",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pubblici 1 mq/20-30 mc per zona e pertinenziali ex L. 122/1989 (artt. 9-21 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_CONTRIBUTO_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24; PRG Caserta art. 5 NTA (oneri di urbanizzazione L. 10/1977, tabelle parametriche Regione Campania); Sportello Unico Edilizia del Comune di Caserta",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione primaria e secondaria + costo di costruzione) ove dovuto, con quote determinate dalle tabelle parametriche della Regione Campania ex art. 5 L. 10/1977 richiamato dall'art. 5 NTA; presentazione telematica delle istanze allo Sportello Unico dell'Edilizia del Comune di Caserta; a fine lavori Segnalazione Certificata di Agibilita' (art. 24 DPR 380/2001).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; PRG Caserta art. 5 NTA (oneri L. 10/1977, tabelle parametriche Regione Campania); SUE Comune di Caserta",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita'; istanze al SUE (DPR 380/2001; art. 5 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_REQUISITI_IGIENE",
+      "articolo": "PRG Caserta art. 35 NTA (rinvio al Regolamento Edilizio Comunale); DM 05/07/1975 (altezze minime e requisiti igienico-sanitari dei locali di abitazione)",
+      "descrizione": "Requisiti igienico-edilizi dei locali abitabili: altezza interna utile minima 2,70 m per i locali di abitazione (DM 05/07/1975), superfici minime e rapporti aeroilluminanti. Le NTA del PRG non fissano l'altezza utile e rinviano, per quanto non in contrasto, al vigente Regolamento Edilizio Comunale (art. 35) e al DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975 (altezza utile 2,70 m locali abitabili); PRG Caserta art. 35 NTA (rinvio al Regolamento Edilizio Comunale)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975; art. 35 NTA Caserta rinvia al RE)"
+      }
+    },
+    {
+      "codice": "CE_PARERE_ASL",
+      "articolo": "T.U. Leggi Sanitarie R.D. 1265/1934; PRG Caserta art. 35 NTA (Regolamento Edilizio Comunale); ASL Caserta",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL quando richiesti dall'intervento (es. insediamenti produttivi, allevamenti zootecnici della zona E2, strutture aperte al pubblico). I requisiti igienico-sanitari di dettaglio sono disciplinati dal Regolamento Edilizio Comunale (art. 35 NTA) e dal T.U. delle Leggi Sanitarie 1265/1934; l'azienda competente e' l'ASL Caserta.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "T.U. Leggi Sanitarie R.D. 1265/1934; PRG Caserta art. 35 NTA (Regolamento Edilizio Comunale); ASL Caserta",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL Caserta per gli interventi che lo richiedono (T.U. 1265/1934; art. 35 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_CENTRO_STORICO_ZONA_A",
+      "articolo": "PRG Caserta artt. 6, 7, 8 NTA (Zona A1 emergenze monumentali; Zona A2 centri storici; Zona A3 centro urbano)",
+      "descrizione": "Per gli immobili in zona A (preesistenze storico-ambientali): nella Zona A1 emergenze monumentali (Reggia, Parco Reale, Belvedere di San Leucio, Torre e complesso vescovile di Caserta Vecchia, ville e palazzi storici) sono ammessi soltanto interventi di restauro monumentale, rimboschimento e destinazioni d'uso congruenti che non alterino la storica organizzazione spazio-volumetrica dei monumenti e dei luoghi (art. 6); nella Zona A2 centri storici (borghi di Caserta Vecchia e San Leucio-Vaccheria) sono ammessi restauro monumentale e risanamento conservativo, con interventi definiti da PPE esteso all'intera zona e parere della Commissione Provinciale per i Beni Culturali o della Soprintendenza (art. 7); nella Zona A3 centro urbano (frange periferiche del centro di Caserta e parte antica di Aldifreda) sono ammessi restauro e risanamento conservativo e ristrutturazione edilizia/urbanistica a parita' di volume per gli edifici privi di pregio, previo PPE; nelle more del PPE solo restauro, manutenzione ordinaria/straordinaria e adeguamento antisismico degli edifici con oltre 50 anni di vita, con mutamento di destinazione d'uso ex L. 457/1978 (art. 8).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 6 NTA (A1 solo restauro monumentale), art. 7 (A2 restauro/risanamento, PPE, parere Soprintendenza), art. 8 (A3 restauro/risanamento/ristrutturazione a parita' volume, PPE)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "regime zona A: A1 solo restauro monumentale, A2/A3 restauro-risanamento con PPE e parere Soprintendenza (artt. 6-8 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ZONE_B_COMPLETAMENTO",
+      "articolo": "PRG Caserta artt. 9, 10, 11 NTA (Zone B1/B2/B3 residenziali di completamento)",
+      "descrizione": "Per gli interventi nelle zone residenziali di completamento: Zona B1 intensiva indice di fabbricabilita' fondiaria 3,50 mc/mq, rapporto di copertura massimo 0,35, altezza massima 21,00 m (art. 9); Zona B2 semintensiva If 3,00 mc/mq, RC 0,30, H max 21,00 m, distacco tra edifici pari al 100% dell'altezza con minimo 10,00 m (art. 10); Zona B3 semiestensiva If 2,30 mc/mq, RC 0,25, H max 13,00 m (elevabile a 20,00 m per Caserta centro e frazioni indicate), distacco tra edifici 100% h (minimo 10,00 m) e dai confini 50% h (minimo 5,00 m) (art. 11). In tutte le zone B parcheggi pubblici 1 mq ogni 20 mc e indice di piantumazione 1 essenza per 100 mq.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 9 (B1 If 3,50 mc/mq, RC 0,35, H 21,00 m), art. 10 (B2 If 3,00 mc/mq, RC 0,30, H 21,00 m, distacco min 10 m), art. 11 (B3 If 2,30 mc/mq, RC 0,25, H 13,00/20,00 m, confini min 5 m)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone B: If 3,50/3,00/2,30 mc/mq, RC 0,35/0,30/0,25, H 21/21/13 m (artt. 9-11 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ZONE_C_ESPANSIONE",
+      "articolo": "PRG Caserta artt. 12-17 NTA (Zone C1-C6 residenziali di espansione)",
+      "descrizione": "Per gli interventi nelle zone residenziali di espansione (attuazione tramite PPE/lottizzazione): Zona C1 intensiva indice territoriale 4,00 mc/mq e fondiario 5,00 mc/mq, RC 0,50, H 21,00 m, lotto minimo 3.000 mq (art. 12); Zona C2 semintensiva It 2,15 e If 2,50 mc/mq, RC 0,33, H 13,50 m, lotto minimo 1.500 mq (art. 13); Zona C3 semiestensiva It 1,50 e If 1,80 mc/mq, RC 0,30, H 10,50 m, distacco tra edifici 10,00 m e dai confini 5,00 m, lotto minimo 800 mq (art. 14); Zona C4 riclassificata come C3 con identici parametri (art. 15); Zona C5 (PEEP L. 167/1962) It 3,00 e If 3,50 mc/mq, RC 0,33, H 17,00 m (art. 16); Zona C6 estensiva turistica If 0,40 mc/mq, RC 0,10, H 7,50 m, lotto minimo 5.000 mq, distacchi 10,00 m e 5,00 m o in aderenza (art. 17).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 12 (C1 It 4,00/If 5,00 mc/mq, lotto 3.000 mq), art. 13 (C2 2,15/2,50 mc/mq), art. 14 (C3 1,50/1,80 mc/mq, H 10,50 m, lotto 800 mq), art. 16 (C5 3,00/3,50 mc/mq, H 17 m), art. 17 (C6 0,40 mc/mq, H 7,50 m, lotto 5.000 mq)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone C di espansione da 4,00/5,00 mc/mq (C1) a 0,40 mc/mq (C6), lotti 800-5.000 mq, previo PPE (artt. 12-17 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ZONE_D_PRODUTTIVE",
+      "articolo": "PRG Caserta artt. 18, 19, 20, 21 NTA (Zone D1-D4 insediamenti produttivi)",
+      "descrizione": "Per gli insediamenti produttivi: Zona D1 artigianali e commerciali indice fondiario 1,00 mc/mq per lo stabilimento e 0,50 mc/mq per le abitazioni (dirigenti/custode), RC 0,25, H max 7,50 m, distacchi 10,00 m dai fabbricati e dai confini, lotto minimo 1.000 mq, 20% della superficie a spazi pubblici (art. 18); Zona D2 industriali soggette al piano ASI di Terra di Lavoro, per gli impianti esistenti non ASI ampliamento massimo del 20% del volume (art. 19); Zona D3 terziari indice territoriale 3,00 mc/mq, RC 0,50, H 21,00 m, parcheggi pubblici 1 mq/30 mc e privati 1 mq/15 mc (art. 20); Zona D4 turistico indice fondiario 1,50 mc/mq, RC 0,33, H 9,50 m (15,00 m nell'area a nord del centro urbano), distacco dai confini 10,00 m, parcheggi 1 mq/15 mc (art. 21).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "MEDIA",
+      "citazione": "PRG Caserta art. 18 (D1 If 1,00/0,50 mc/mq, RC 0,25, H 7,50 m, lotto 1.000 mq, 20% spazi pubblici), art. 19 (D2 ASI, ampliamento 20%), art. 20 (D3 It 3,00 mc/mq, H 21 m), art. 21 (D4 If 1,50 mc/mq, H 9,50 m)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone D: D1 1,00/0,50 mc/mq H 7,50 m, D3 3,00 mc/mq H 21 m, D4 1,50 mc/mq H 9,50 m (artt. 18-21 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ZONE_E_RURALE",
+      "articolo": "PRG Caserta artt. 22 e 23 NTA (Zona E1 salvaguardia paesistica; Zona E2 agricolo)",
+      "descrizione": "Per gli interventi nel territorio rurale: Zona E1 di salvaguardia paesistica ammette la sola coltivazione dei fondi (escluse attivita' estrattive); per le costruzioni agricole esistenti ampliamento massimo del 20% del volume, per le nuove costruzioni agricole indice di fabbricabilita' fondiaria 0,01 mc/mq e altezza massima 4,50 m; per San Leucio e Vaccheria e' richiesto un piano paesistico di recupero ambientale e per Casertavecchia il piano di recupero ambientale con applicazione del decreto Galasso (art. 22). Zona E2 agricolo ammette coltivazione e attivita' estrattive; nuove abitazioni rurali indice 0,03 mc/mq, pertinenze agricole 0,10 mc/mq, altezza massima 7,50 m, distacchi dai confini 8,00 m per i fabbricati rurali e 20,00 m per gli allevamenti zootecnici; l'accorpamento di lotti e' ammesso per volumi abitativi fino a 500 mc con vincolo di inedificabilita' trascritto, riservato agli imprenditori agricoli a titolo principale ex art. 12 L. 153/1975 (art. 23).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_zone_agricole",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 22 (E1 If 0,01 mc/mq, H 4,50 m, ampliamento 20%, decreto Galasso Casertavecchia), art. 23 (E2 abitazioni 0,03 mc/mq, annessi 0,10 mc/mq, H 7,50 m, max 500 mc, distanze 8/20 m)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "indici zone E: E1 0,01 mc/mq H 4,50 m; E2 abitazioni 0,03 mc/mq, annessi 0,10 mc/mq, H 7,50 m, max 500 mc (artt. 22-23 NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_ALTEZZA_MASSIMA",
+      "articolo": "PRG Caserta art. 3 punti 5 e 13 NTA (definizione e limiti di altezza; volumi tecnici); norme di zona artt. 9-23 e 31",
+      "descrizione": "Verifica dell'altezza massima delle pareti secondo la zona omogenea. L'art. 3 punto 5 definisce l'altezza come distanza dalla linea di terra all'estradosso del solaio di copertura del vano abitabile piu' alto e ammette una tolleranza non superiore al 20% ne' a 2,00 m sull'altezza massima consentita; i volumi tecnici possono elevarsi fino a 2,90 m oltre l'altezza del fabbricato (art. 3 punto 13). Altezze massime di zona: 21,00 m in B1/B2 (artt. 9-10), C1 (art. 12) e D3 (art. 20); 13,00 m (20,00 m per il centro) in B3 (art. 11); 13,50 m in C2 (art. 13); 10,50 m in C3/C4 (artt. 14-15); 17,00 m in C5 (art. 16); 7,50 m in C6 (art. 17), D1 (art. 18) ed E2 (art. 23); 9,50 m (15,00 m area nord) in D4 (art. 21); 4,50 m in E1 (art. 22) e nelle cappelle cimiteriali F8 (art. 31).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PRG Caserta art. 3 p.5 (tolleranza altezza max +20% o +2,00 m) e p.13 (volumi tecnici +2,90 m); H per zona: 21 m (B1/B2/C1/D3), 13 m (B3), 10,50 m (C3), 7,50 m (C6/D1/E2), 4,50 m (E1)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona (21 m B1/B2/C1/D3; 13 m B3; 10,50 m C3; 7,50 m C6/D1/E2; 4,50 m E1), tolleranza +20%/+2 m (art. 3 e norme di zona NTA Caserta)"
+      }
+    },
+    {
+      "codice": "CE_DISTANZE_MINIME",
+      "articolo": "PRG Caserta art. 3 punti 8-9 NTA (distacco tra edifici e dai confini); norme di zona artt. 9-23; DM 1444/1968 artt. 8-9",
+      "descrizione": "Verifica delle distanze minime. L'art. 3 definisce il distacco tra edifici (in rapporto all'altezza o misura minima assoluta) e dai confini. Valori di zona: distacco tra fabbricati pari al 100% dell'altezza (con minimo 10,00 m nelle zone B2/B3) e dai confini pari al 50% dell'altezza (con minimo 5,00 m in B3); nelle zone C3/C4 distacco fisso 10,00 m tra edifici e 5,00 m dai confini (artt. 14-15); nella zona C6 turistica 10,00 m e 5,00 m o in aderenza (art. 17); nella zona D1 distacchi di 10,00 m dai fabbricati e dai confini (art. 18); nella zona E2 distacchi dai confini di 8,00 m per i fabbricati rurali e 20,00 m per gli allevamenti zootecnici (art. 23). Restano fermi i minimi inderogabili del DM 1444/1968 (10,00 m tra pareti finestrate).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PRG Caserta art. 3 p.8-9 (distacchi edifici 100% h, confini 50% h), art. 11 (min 10/5 m), artt. 14-15 (C3 10/5 m), art. 18 (D1 10/10 m), art. 23 (E2 8 m fabbricati/20 m allevamenti); DM 1444/1968 artt. 8-9",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "distacchi: edifici 100% h (min 10 m), confini 50% h (min 5 m); E2 8 m fabbricati e 20 m allevamenti (art. 3 e norme di zona NTA Caserta; DM 1444/1968)"
+      }
+    },
+    {
+      "codice": "CE_VERDE_FASCE_RISPETTO",
+      "articolo": "PRG Caserta artt. 24, 25, 27, 28 NTA (Zona F1 verde di rispetto; F2 verde pubblico; F4 parco urbano; F5 verde privato vincolato); DM 2.4.1968",
+      "descrizione": "Verifica delle zone a verde e di rispetto. La Zona F1 (verde di rispetto monumentale, stradale, ferroviario, industriale e cimiteriale) e' inedificabile: e' vietata ogni nuova costruzione anche provvisoria ed e' ammessa la sola coltivazione dei fondi e la manutenzione ordinaria dei fabbricati esistenti (art. 24); la Zona F5 verde privato vincolato e' soggetta a divieto di edificare anche a carattere provvisorio (art. 28); la Zona F2 verde pubblico ammette solo arredi fissi e piccole costruzioni provvisorie fino a 18 mc, con indice di piantumazione 300 alberi/ha (art. 25); la Zona F4 parco urbano ha indice territoriale 0,10 mc/mq, 300 alberi/ha ed e' attuata con piano particolareggiato (art. 27). Le fasce di rispetto stradale, ferroviario e cimiteriale sono determinate dalla zonizzazione di piano, dagli standard del DM 2.4.1968 e dalle norme di settore.",
+      "tipo": "verifica",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PRG Caserta art. 24 (F1 verde di rispetto inedificabile), art. 28 (F5 verde privato vincolato, divieto di edificare), art. 25 (F2 max 18 mc, 300 alb/ha), art. 27 (F4 parco urbano It 0,10 mc/mq)",
+      "riscontro_quadro_campania": {
+        "esito": "PRESCRITTO",
+        "valore": "verde di rispetto F1 e verde privato F5 inedificabili; verde pubblico F2/parco urbano F4 con piantumazione 300 alb/ha (artt. 24-28 NTA Caserta)"
+      }
+    }
+  ]
+}

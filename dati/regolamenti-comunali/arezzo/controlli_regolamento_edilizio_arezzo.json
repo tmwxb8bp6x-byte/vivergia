@@ -1,0 +1,308 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_arezzo",
+    "comune": "Arezzo",
+    "regione": "Toscana",
+    "titolo": "Controlli edilizi Arezzo — pieno (Norme Tecniche di Attuazione del Piano Operativo + quadro regionale Toscana)",
+    "fonte": "Norme Tecniche di Attuazione del Piano Operativo del Comune di Arezzo (Elaborato E1), approvato con Deliberazione del Consiglio Comunale n. 134 del 30/09/2021 ai sensi dell'art. 19 della LR 65/2014, efficace dal 15/04/2022. Testo vigente consultato sul Sistema Informativo Territoriale del Comune di Arezzo (indice_normativa_po, id_variante=17), artt. 1-133 e Appendici 1-3. Quadro regionale Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale e criteri geologico-idraulico-sismici DPGR 53/R/2011.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del Piano Operativo di Arezzo: disposizioni generali e attuazione (artt. 1-9), destinazioni d'uso e carico urbanistico DU_A/.../DU_G (art. 11), parcheggi privati (art. 12), perequazione e compensazione (artt. 13-14), vincoli e fasce di rispetto (art. 16), beni culturali/paesaggistici/archeologia/Natura 2000 (artt. 17-20, 24), ambiti funzionali del territorio urbanizzato a bassa/media/alta trasformabilita (artt. 25-35), centro storico del capoluogo con classificazione edifici RV/VV/SV/NN (art. 28), territorio rurale (artt. 37-90), servizi e standard (artt. 91-110 bis), UTOE ed edificabilita quinquennale (artt. 111-122), fattibilita geologica FG1-FG4 / idraulica FI1-FI4 / sismica FS1-FS4 (artt. 123-127 ter), fotovoltaico (artt. 131 quater-quinquies), rapporto con il Regolamento Edilizio (art. 132) e Appendice 3 barriere architettoniche, integrati con il quadro regionale toscano. I valori ambito/UTOE-dipendenti (indici, altezze, distanze puntuali) sono definiti nelle schede norma e nella Parte IV per singola UTOE: il controllo indica l'articolo e il valore reale, il tecnico verifica sull'ambito specifico. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Toscana: LR 65/2014 (Piano Strutturale + Piano Operativo), PIT-PPR (paesaggio), invarianza idraulica LR 41/2018, classificazione sismica regionale + NTC 2018, criteri di fattibilita DPGR 53/R/2011."
+  },
+  "controlli": [
+    {
+      "codice": "AR_CONFORMITA_PO",
+      "articolo": "NTA Piano Operativo Arezzo artt. 1, 3, 3 bis (Contenuti del Piano Operativo; Rapporto del PO con il Piano Strutturale; Corrispondenza fra disciplina del PO e DM 1444/68); LR 65/2014",
+      "descrizione": "Verifica di conformita dell'intervento al Piano Operativo (PO) e al Piano Strutturale (PS). L'art. 1 definisce i contenuti del PO, l'art. 3 il rapporto con il Piano Strutturale e l'art. 3 bis la corrispondenza fra la disciplina del PO e le zone omogenee del DM 1444/68. In Toscana lo strumento urbanistico e la coppia Piano Strutturale + Piano Operativo (LR 65/2014), approvato per Arezzo con DCC n. 134 del 30/09/2021.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Arezzo artt. 1, 3, 3 bis; LR Toscana 65/2014; DCC Arezzo n. 134/2021",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "conformita al Piano Operativo e al Piano Strutturale di Arezzo (artt. 1, 3, 3 bis NTA; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "AR_DESTINAZIONE_USO",
+      "articolo": "NTA Piano Operativo Arezzo art. 11 (Classificazione delle destinazioni d'uso e carico urbanistico); art. 3 bis",
+      "descrizione": "Verifica della destinazione d'uso ammessa e del carico urbanistico secondo l'art. 11, che classifica le categorie funzionali in DU_A residenziale (carico basso), DU_B industriale e artigianale (basso), DU_C commerciale al dettaglio (basso/medio/alto secondo la struttura di vendita), DU_D turistico-ricettiva (basso), DU_E direzionale e di servizio (medio), DU_F commerciale all'ingrosso e depositi (medio), DU_G agricola (carico nullo). Il carico urbanistico governa le dotazioni conseguenti (parcheggi, standard).",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 11 (categorie DU_A-DU_G e carico urbanistico nullo/basso/medio/alto); art. 3 bis",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria funzionale DU_A-DU_G e classe di carico urbanistico ammesse per l'ambito (art. 11 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_STRUMENTO_ATTUATIVO_PEREQUAZIONE",
+      "articolo": "NTA Piano Operativo Arezzo artt. 9, 13, 14 (Ambiti di trasformazione soggetti a Piano urbanistico attuativo; Perequazione urbanistica; Compensazione urbanistica); LR 65/2014 art. 111",
+      "descrizione": "Per gli interventi negli ambiti di trasformazione e' obbligatorio il Piano Urbanistico Attuativo (art. 9), con schede norma vincolanti per quantita, parametri, destinazioni non ammesse e VAS nei casi previsti; si applicano la perequazione urbanistica (art. 13: ripartizione equa dei diritti edificatori, cessione di aree nella misura minima del 10% della superficie territoriale, esclusi gli insediamenti produttivi) e la compensazione (art. 14). In alternativa, ambiti a Progetto Unitario Convenzionato (art. 8) o Permesso di Costruire convenzionato (art. 7).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_urbanistico_attuativo_o_progetto_unitario_convenzionato",
+      "esito_violazione": "Intervento in ambito di trasformazione senza Piano Urbanistico Attuativo/Progetto Unitario Convenzionato e senza applicazione della perequazione (cessione minima 10% ST) e compensazione",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Arezzo art. 9 (PUA e schede norma vincolanti), art. 13 (perequazione, cessione minima 10% ST), art. 14 (compensazione); LR 65/2014 art. 111",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "strumento attuativo (PUA/PUC) e perequazione-compensazione per gli ambiti di trasformazione (artt. 9, 13, 14 NTA Arezzo; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "AR_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTA Piano Operativo Arezzo artt. 18, 18 bis, 18 ter (Beni paesaggistici); D.Lgs 42/2004 artt. 136, 142, 146; PIT-PPR Toscana; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico e obbligatoria l'autorizzazione paesaggistica preliminare al titolo. L'art. 18 individua i beni paesaggistici ex Parte III del D.Lgs 42/2004: immobili e aree di notevole interesse pubblico ex art. 136 (12 aree dichiarate nel territorio di Arezzo, tavola C5.1 del PS; art. 18 bis) e aree tutelate per legge ex art. 142 (fascia 300 m dai laghi, 150 m da fiumi/torrenti/corsi d'acqua, boschi, usi civici; art. 18 ter). Il PO recepisce integralmente le prescrizioni del PIT-PPR della Regione Toscana. Autorizzazione ex art. 146 (ordinaria o semplificata DPR 31/2017).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Arezzo artt. 18, 18 bis, 18 ter (art. 136: 12 aree; art. 142: laghi 300 m, corsi d'acqua 150 m); D.Lgs 42/2004 art. 146; PIT-PPR Toscana; DPR 31/2017",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 in coerenza con il PIT-PPR per beni ex artt. 136 e 142 (artt. 18-18 ter NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_COMMISSIONE_PAESAGGIO",
+      "articolo": "NTA Piano Operativo Arezzo art. 18; LR 65/2014 art. 153; D.Lgs 42/2004; Commissione Comunale per il Paesaggio del Comune di Arezzo",
+      "descrizione": "Parere della Commissione Comunale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica (beni ex artt. 136 e 142 D.Lgs 42/2004 recepiti dall'art. 18 NTA), ove previsto quale organo consultivo nel procedimento di autorizzazione paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 18; LR Toscana 65/2014 art. 153; Commissione Comunale per il Paesaggio del Comune di Arezzo",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere della Commissione Comunale per il Paesaggio per gli interventi con incidenza paesaggistica (art. 18 NTA Arezzo; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "AR_FATTIBILITA_GEO_IDRAULICA_SISMICA",
+      "articolo": "NTA Piano Operativo Arezzo artt. 123, 124, 125, 126, 127 (Condizioni di fattibilita; Fattibilita Geologica; Idraulica; Sismica; Criteri di fattibilita degli interventi); DPGR 53/R/2011",
+      "descrizione": "Verifica delle condizioni di fattibilita (art. 123) nelle tre componenti: fattibilita geologica FG1-FG4 in funzione della pericolosita geomorfologica G.1-G.4 (art. 124), idraulica FI1-FI4 in funzione della pericolosita I.1-I.4 e delle classi PGRA P1-P3 (art. 125), sismica FS1-FS4 in funzione della pericolosita sismica locale S.1-S.4 (art. 126), secondo il DPGR 53/R/2011. Classe 3 (condizionata) subordina l'attuazione agli esiti degli approfondimenti d'indagine; classe 4 (limitata) richiede interventi di messa in sicurezza, mitigazione e monitoraggio. Relazioni geologica/idraulica/sismica secondo la classe (art. 127).",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo artt. 123-127 (classi FG1-FG4, FI1-FI4, FS1-FS4; pericolosita G/I/S 1-4; PGRA P1-P3); DPGR 53/R/2011",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle classi di fattibilita geologica FG, idraulica FI e sismica FS (1-4) e relative prescrizioni (artt. 123-127 NTA Arezzo; DPGR 53/R/2011)"
+      }
+    },
+    {
+      "codice": "AR_INVARIANZA_IDRAULICA",
+      "articolo": "NTA Piano Operativo Arezzo artt. 125, 127, 127 bis (Fattibilita Idraulica; Criteri di fattibilita; Aree per la riduzione del rischio idraulico); LR 41/2018",
+      "descrizione": "Per le trasformazioni in aree a pericolosita idraulica elevata/molto elevata (classi FI3/FI4, PGRA P2 Tr=200 anni e P3 Tr=30 anni): rispetto delle quote di messa in sicurezza e realizzazione dei volumi di compensazione secondo gli studi idrologico-idraulici allegati al Piano (art. 125). Le aree per la riduzione del rischio idraulico (art. 127 bis) si articolano in casse di espansione, invasi e canali di salvaguardia. Applicazione dei criteri di invarianza idraulica ex LR Toscana 41/2018.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 125 (quote di messa in sicurezza, volumi di compensazione; PGRA Tr 200/30 anni), art. 127 bis (casse di espansione, invasi, canali di salvaguardia); LR Toscana 41/2018",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "quote di messa in sicurezza, volumi di compensazione e misure per la riduzione del rischio idraulico (artt. 125, 127 bis NTA Arezzo; LR 41/2018)"
+      }
+    },
+    {
+      "codice": "AR_SISMICA_DEPOSITO",
+      "articolo": "NTA Piano Operativo Arezzo art. 126 (Fattibilita Sismica); NTC 2018 (DM 17/01/2018); classificazione sismica Regione Toscana; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: verifica della fattibilita sismica FS1-FS4 (art. 126, pericolosita sismica locale S.1-S.4); nelle classi FS3 (elevata) e FS4 (molto elevata) sono obbligatorie indagini geofisiche e geotecniche per la corretta definizione dell'azione sismica. Adempimenti sismici (deposito/autorizzazione al Genio Civile regionale) secondo la classificazione sismica della Toscana e le NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTA PO Arezzo art. 126 (FS1-FS4; indagini geofisiche in FS3/FS4); NTC 2018; classificazione sismica Regione Toscana; DPR 380/2001 Parte II",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e fattibilita FS con indagini geofisiche nelle classi FS3/FS4 (art. 126 NTA Arezzo; NTC 2018; Genio Civile Toscana)"
+      }
+    },
+    {
+      "codice": "AR_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NTA Piano Operativo Arezzo artt. 131 quater, 131 quinquies (Impianti per la produzione di energia fotovoltaica in ambito urbano e in territorio rurale); D.Lgs 192/2005; D.Lgs 199/2021; DGR Toscana in materia energetica",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. Il PO disciplina il fotovoltaico: in ambito urbano (art. 131 quater) gli impianti su copertura fuori dal centro storico sono sempre ammessi senza limiti di potenza (rinvio all'art. 91 del Regolamento Edilizio), mentre nel centro storico si applica l'art. 3.5 dell'appendice al RE e gli impianti a terra sono ammessi esclusivamente all'esterno del perimetro del centro storico; in territorio rurale si applica l'art. 131 quinquies.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo artt. 131 quater (fotovoltaico su copertura fuori CS senza limiti di potenza; a terra solo fuori CS) e 131 quinquies; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici e quota FER; disciplina degli impianti fotovoltaici urbani/rurali (artt. 131 quater-quinquies NTA Arezzo; D.Lgs 199/2021)"
+      }
+    },
+    {
+      "codice": "AR_BARRIERE_ARCHITETTONICHE",
+      "articolo": "NTA Piano Operativo Arezzo Appendice 3 (Disposizioni per l'abbattimento delle barriere architettoniche) e art. 132 (coordinamento con il PEBA); L. 13/1989; DM 236/1989; DPR 503/1996",
+      "descrizione": "Superamento delle barriere architettoniche secondo l'Appendice 3 delle NTA e il PEBA comunale (2016): negli spazi pubblici marciapiedi di larghezza minima 1,50 m (1,80 m nei tratti ad alto traffico), pendenza trasversale non superiore all'1%, dislivello senza rampe non superiore a 2,5 cm, rampe con pendenza 5-12% secondo lunghezza; negli edifici pubblici almeno una zona fruibile da persone a ridotta capacita motoria e un posto ogni 400 per sedie a rotelle. Relazione e verifica di conformita; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo Appendice 3 (marciapiedi 1,50/1,80 m, pendenza trasversale 1%, dislivello 2,5 cm, rampe 5-12%, PEBA 2016) e art. 132; L. 13/1989; DM 236/1989; DPR 503/1996",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche secondo l'Appendice 3 e il PEBA (NTA Arezzo; L. 13/1989; DM 236/1989)"
+      }
+    },
+    {
+      "codice": "AR_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011 (attivita soggette a controllo dei Vigili del Fuoco)",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. Adempimento condizionato alla presenza di attivita ricomprese nell'Allegato I del DPR 151/2011.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attivita soggetta VVF senza pratica antincendio (progetto e SCIA VVF)",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF, Allegato I)",
+      "riscontro_quadro_toscana": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "AR_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "NTA Piano Operativo Arezzo art. 132 (rinvio al Regolamento Edilizio); Regolamento Edilizio del Comune di Arezzo; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: l'art. 132 delle NTA stabilisce che il PO integra la disciplina del Regolamento Edilizio comunale, cui rinvia per i requisiti igienico-sanitari e le altezze dei locali (fermo restando che, in caso di contrasto, le Norme del PO prevalgono sul RE). Altezza interna utile minima dei locali abitabili maggiore o uguale a 2,70 m; superfici minime e rapporti aeroilluminanti secondo il RE e il DM 05/07/1975.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 132; Regolamento Edilizio del Comune di Arezzo; DM 05/07/1975",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (Regolamento Edilizio Arezzo; art. 132 NTA; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "AR_STANDARD_DOTAZIONI",
+      "articolo": "NTA Piano Operativo Arezzo artt. 110 bis, 12, 97 (Dimensionamento minimo aree a standard; Dotazioni di parcheggi privati; Attrezzature della mobilita: parcheggi)",
+      "descrizione": "Reperimento delle dotazioni minime di standard e parcheggi. Il dimensionamento minimo delle aree a standard (art. 110 bis) e calcolato con rapporto di copertura del 50% ed e ripartito per destinazione (residenziale, commerciale, industriale-artigianale, direzionale e di servizio, turistico-ricettivo, ingrosso/depositi) e per UTOE. I parcheggi privati (art. 12) sono commisurati al carico urbanistico: 1 mq ogni 10 mc (carico basso), 1,5 mq ogni 10 mc (medio), 2 mq ogni 10 mc (alto); nel frazionamento 1 posto auto fino a 50 mq e 2 posti auto oltre 50 mq; per le medie/grandi strutture di vendita 1,5-2 mq per mq di superficie di vendita (DPGR 23/R/2020); L. 122/1989. Parcheggi pubblici e attrezzature della mobilita all'art. 97.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo art. 110 bis (standard con RC 50%), art. 12 (parcheggi privati 1 / 1,5 / 2 mq ogni 10 mc; L. 122/1989; DPGR 23/R/2020), art. 97 (parcheggi)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici (art. 110 bis) e parcheggi privati/pubblici (artt. 12, 97 NTA Arezzo; L. 122/1989)"
+      }
+    },
+    {
+      "codice": "AR_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; LR 65/2014; Sportello Unico per l'Edilizia del Comune di Arezzo",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilita.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Toscana 65/2014; Sportello Unico Edilizia del Comune di Arezzo",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilita; istanze telematiche al SUE di Arezzo"
+      }
+    },
+    {
+      "codice": "AR_PARERE_ASL",
+      "articolo": "NTA Piano Operativo Arezzo art. 132 (rinvio al Regolamento Edilizio); Regolamento Edilizio del Comune di Arezzo; T.U. LL.SS. 1265/1934; Azienda USL Toscana Sud Est",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL (Azienda USL Toscana Sud Est) quando richiesti dall'intervento, secondo il Regolamento Edilizio comunale (cui rinvia l'art. 132 delle NTA) e il T.U. delle Leggi Sanitarie 1265/1934.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 132; Regolamento Edilizio del Comune di Arezzo; Azienda USL Toscana Sud Est; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario ASL Toscana Sud Est per gli interventi che lo richiedono (art. 132 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_PO_CATEGORIE_INTERVENTO",
+      "articolo": "NTA Piano Operativo Arezzo artt. 5, 6 (Tipologie degli interventi edilizi; Modalita attuative degli interventi edilizi); LR 65/2014",
+      "descrizione": "Verifica del tipo di intervento ammesso. L'art. 5 stabilisce che gli interventi edilizi sono definiti dalla legge regionale vigente alla data di approvazione del PO, cioe la LR 65/2014 (manutenzione ordinaria e straordinaria, restauro e risanamento conservativo, ristrutturazione edilizia nei suoi gradi, sostituzione edilizia, ristrutturazione urbanistica, nuova edificazione), con rinvii agli artt. 28 e 24 per il centro antico e il patrimonio storico. Le modalita attuative (intervento diretto, PdC convenzionato, PUC, PUA) sono all'art. 6. Il tipo ammesso dipende dall'ambito e dalla classificazione dell'edificio.",
+      "tipo": "verifica",
+      "parametro_progetto": "tipo_intervento_ammesso",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo art. 5 (tipologie interventi per rinvio a LR 65/2014), art. 6 (modalita attuative)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "categoria di intervento edilizio ammessa per ambito/edificio (artt. 5-6 NTA Arezzo; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "AR_PO_CENTRO_STORICO",
+      "articolo": "NTA Piano Operativo Arezzo artt. 28, 29, 30 (centro storico del capoluogo; parchi/giardini/aree verdi interni; ambiti di antica formazione esterni al centro storico)",
+      "descrizione": "Nel centro storico del capoluogo (art. 28, ambiti a bassa trasformabilita di antica formazione) gli edifici sono classificati per valore in RV (rilevante valore), VV (valore), SV (scarso valore) e NN (nullo valore), con interventi progressivamente ammessi dalle categorie A-B-C (manutenzione ordinaria, straordinaria, restauro e risanamento conservativo) fino alla ristrutturazione edilizia di grado 1, 2/a, 2/b e 3 secondo la classe. Non e ammesso alcun aumento di volume ne di altezza dei fabbricati salvo recupero; per le coperture pendenza massima 35% con incremento del cordolo fino a 30 cm. Parchi, giardini e aree verdi interni al centro storico all'art. 29; ambiti di antica formazione esterni al centro storico all'art. 30.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 28 (classificazione RV/VV/SV/NN; interventi A-B-C fino a ristrutturazione 1/2a/2b/3; niente aumento volume/altezza; copertura max 35%, cordolo 30 cm), artt. 29-30",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "regime del centro storico del capoluogo: classi edilizie RV/VV/SV/NN, interventi ammessi e divieto di aumento volume/altezza (art. 28 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_PO_AMBITI_INDICI",
+      "articolo": "NTA Piano Operativo Arezzo artt. 25, 26, 27, 32, 33, 34, 35 (Classificazione del territorio urbanizzato per ambiti funzionali; mixite urbana; ambiti specializzati; media e alta trasformabilita)",
+      "descrizione": "Verifica della disciplina e degli indici reali per l'ambito funzionale del territorio urbanizzato. L'art. 25 classifica il territorio in ambiti non specializzati della mixite urbana (art. 26) e ambiti specializzati produttivi/commerciali (art. 27), articolati per grado di trasformabilita: bassa (artt. 28-31), media non specializzata (art. 32), della produzione (art. 33) e del commercio (art. 34), alta trasformabilita (art. 35). Gli indici e i parametri dimensionali degli ambiti a media e alta trasformabilita sono definiti per ciascuna UTOE nella Parte IV delle norme e nelle schede norma: il controllo indica l'articolo e il tecnico verifica il valore sull'ambito/UTOE specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 25 (ambiti funzionali), artt. 26-27 (mixite/specializzati), artt. 32-35 (media/alta trasformabilita; indici per UTOE in Parte IV)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "indici e disciplina dell'ambito funzionale a bassa/media/alta trasformabilita (artt. 25-35 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_PO_UTOE_EDIFICABILITA",
+      "articolo": "NTA Piano Operativo Arezzo artt. 111, 111 bis, 112-122 (Previsioni quinquennali; Disposizioni generali sull'edificabilita; UTOE 01-15)",
+      "descrizione": "Verifica del dimensionamento e delle previsioni per Unita Territoriale Organica Elementare. Le previsioni del PO che comportano trasformazione degli assetti insediativi sono soggette a decadenza quinquennale (art. 111); le disposizioni generali sull'edificabilita sono all'art. 111 bis. Il dimensionamento massimo (residenziale e non) e articolato per le UTOE 01-15 (artt. 112-122), ad es. UTOE 01 Sistema urbano della citta murata (art. 112), UTOE 03 settore meridionale di Saione/San Donato/Pescaiola (art. 114), UTOE 11 Piana agricola di Arezzo (art. 120). Il rispetto del dimensionamento residuo dell'UTOE e condizione dell'intervento.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTA PO Arezzo art. 111 (decadenza quinquennale), art. 111 bis (edificabilita), artt. 112-122 (UTOE 01-15)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "rispetto del dimensionamento e delle previsioni quinquennali per UTOE (artt. 111-122 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_PO_TUTELE_BENI",
+      "articolo": "NTA Piano Operativo Arezzo artt. 17, 19, 20, 24 (Beni culturali; Aree di potenziale interesse e tutela archeologica; Aree Natura 2000; Patrimonio storico urbano ed extraurbano); D.Lgs 42/2004 Parte II",
+      "descrizione": "Verifica delle tutele su beni e aree soggette a vincolo diverso dal paesaggistico: beni culturali ex Parte II del D.Lgs 42/2004 (art. 17), aree di potenziale interesse e tutela archeologica con prescrizioni per lo scavo (art. 19), aree della rete ecologica comunitaria Natura 2000 con eventuale valutazione di incidenza (art. 20), patrimonio storico urbano ed extraurbano ed edifici soggetti a restauro/ristrutturazione conservativa (artt. 24, 24 quater). Adempimenti e autorizzazioni degli enti competenti (Soprintendenza) secondo il vincolo.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo art. 17 (beni culturali), art. 19 (tutela archeologica), art. 20 (Natura 2000), art. 24 (patrimonio storico); D.Lgs 42/2004 Parte II",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "tutele su beni culturali, aree archeologiche, Natura 2000 e patrimonio storico (artt. 17, 19, 20, 24 NTA Arezzo)"
+      }
+    },
+    {
+      "codice": "AR_PO_TERRITORIO_RURALE",
+      "articolo": "NTA Piano Operativo Arezzo artt. 37, 39, 67, 84, 85 (Il territorio rurale; Articolazione e classificazione; Condizioni per il mutamento di destinazione d'uso agricola; Superfici fondiarie minime e parametri dimensionali; Interventi di nuova edificazione); LR 65/2014 Titolo IV Capo III",
+      "descrizione": "Per gli interventi nel territorio rurale: rispetto della disciplina degli artt. 37-90. Il territorio rurale (art. 37) e articolato in aree ad elevato grado di naturalita TR.N e aree agricole e forestali TR.A (art. 39). Il mutamento della destinazione d'uso agricola e ammesso solo alle condizioni dell'art. 67; la nuova edificazione rurale (abitazioni e annessi agricoli, art. 85) e subordinata alle superfici fondiarie minime e ai parametri dimensionali dell'art. 84 e, dove richiesto, al Programma Aziendale Pluriennale di Miglioramento Agricolo Ambientale (PAPMAA), in coerenza con la LR 65/2014.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo art. 37 (territorio rurale), art. 39 (TR.N/TR.A), art. 67 (mutamento uso agricolo), artt. 84-85 (superfici fondiarie minime, nuova edificazione); LR 65/2014",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "disciplina del territorio rurale TR.N/TR.A, superfici fondiarie minime e mutamento d'uso agricolo (artt. 37-85 NTA Arezzo; LR 65/2014)"
+      }
+    },
+    {
+      "codice": "AR_PO_FASCE_RISPETTO",
+      "articolo": "NTA Piano Operativo Arezzo art. 16 (Vincoli e fasce di rispetto)",
+      "descrizione": "Verifica del rispetto dei vincoli e delle fasce di rispetto indicati all'art. 16: fascia stradale, ferroviaria, cimiteriale, degli elettrodotti, del reticolo idrografico, del depuratore, del metanodotto e del GPL; la rappresentazione del vincolo segnala la presenza del gravame e comporta la verifica puntuale secondo la normativa di settore. Prescrizione specifica: non sono ammesse nuove emissioni in atmosfera da stabilimenti produttivi entro 1.000 metri dal perimetro dell'impianto di termovalorizzazione (salvo impianti di riscaldamento degli ambienti di lavoro).",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "MEDIA",
+      "citazione": "NTA PO Arezzo art. 16 (fasce stradale/ferroviaria/cimiteriale/elettrodotti/reticolo idrografico/depuratore/metanodotto/GPL; 1.000 m dal termovalorizzatore)",
+      "riscontro_quadro_toscana": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica puntuale dei vincoli e delle fasce di rispetto, incl. 1.000 m dal termovalorizzatore (art. 16 NTA Arezzo)"
+      }
+    }
+  ]
+}
