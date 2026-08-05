@@ -1,0 +1,229 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_parma",
+    "comune": "Parma",
+    "regione": "Emilia-Romagna",
+    "titolo": "Controlli edilizi Parma — v1 (quadro regionale Emilia-Romagna + strumento comunale)",
+    "fonte": "Quadro regionale Emilia-Romagna (LR 24/2017 PUG, LR 19/2008 sismica, CQAP, DGR 967/2015) + RUE/PUG Comune di Parma (da arricchire).",
+    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
+    "numero_controlli": 16,
+    "nota_copertura": "v1 sul quadro regionale emiliano reale (LR 24/2017 PUG / LR 20/2000 RUE, LR 19/2008 sismica, CQAP, DGR 967/2015 energetico). Articoli specifici del RUE/PUG comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+  },
+  "controlli": [
+    {
+      "codice": "PR_CONFORMITA_PUG_RUE",
+      "articolo": "LR E-R 24/2017 (PUG) / LR 20/2000 (PSC-RUE)",
+      "descrizione": "Verifica di conformità allo strumento urbanistico: PUG (LR 24/2017) o, in regime transitorio, PSC/RUE (LR 20/2000).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pug_rue",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Emilia-Romagna 24/2017 (PUG); LR 20/2000 (PSC/RUE); strumento di Parma",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PUG o PSC/RUE di Parma presupposto di ogni titolo"
+      }
+    },
+    {
+      "codice": "PR_DESTINAZIONE_USO",
+      "articolo": "RUE Parma; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il RUE/PUG.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "RUE/PUG di Parma; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+      }
+    },
+    {
+      "codice": "PR_ACCORDO_OPERATIVO_PUA",
+      "articolo": "LR E-R 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
+      "descrizione": "Per gli interventi in ambiti di trasformazione: Accordo Operativo (LR 24/2017) o PUA/permesso convenzionato con convenzione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Emilia-Romagna 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "Accordo Operativo / PUA per gli interventi in ambiti di trasformazione"
+      },
+      "adempimento": "accordo_operativo_o_pua",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza Accordo Operativo/PUA"
+    },
+    {
+      "codice": "PR_CENTRO_STORICO",
+      "articolo": "RUE Parma; LR E-R (centri storici)",
+      "descrizione": "Per gli interventi nei centri storici (forte tutela in Emilia-Romagna): categorie di intervento e prescrizioni del RUE/PUG.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "RUE/PUG di Parma; disciplina dei centri storici Emilia-Romagna",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "interventi nei centri storici soggetti alle categorie di tutela del RUE/PUG"
+      }
+    },
+    {
+      "codice": "PR_CQAP",
+      "articolo": "LR Emilia-Romagna; Commissione Qualità Architettonica e Paesaggio",
+      "descrizione": "Parere della Commissione per la Qualità Architettonica e il Paesaggio (CQAP) per gli interventi rilevanti sotto il profilo architettonico/paesaggistico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Emilia-Romagna; Commissione per la Qualità Architettonica e il Paesaggio (CQAP)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere CQAP per gli interventi con incidenza architettonico-paesaggistica"
+      }
+    },
+    {
+      "codice": "PR_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+      }
+    },
+    {
+      "codice": "PR_SISMICA_AUTORIZZAZIONE",
+      "articolo": "LR E-R 19/2008; NTC 2018",
+      "descrizione": "Emilia-Romagna a rischio sismico rilevante: autorizzazione/deposito sismico ex LR 19/2008 secondo la classificazione; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Emilia-Romagna 19/2008 (riduzione rischio sismico); NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "autorizzazione/deposito sismico ex LR 19/2008 e collaudo statico per le opere strutturali"
+      }
+    },
+    {
+      "codice": "PR_INVARIANZA_IDRAULICA",
+      "articolo": "Direttive regionali Emilia-Romagna; PTCP",
+      "descrizione": "Invarianza idraulica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo le direttive regionali/PTCP.",
+      "tipo": "adempimento",
+      "parametro_progetto": "invarianza_idraulica",
+      "gravita": "ALTA",
+      "citazione": "Direttive regionali Emilia-Romagna sull'invarianza idraulica; PTCP provinciale",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianza idraulica per le nuove impermeabilizzazioni"
+      }
+    },
+    {
+      "codice": "PR_PARERE_AUSL_ARPAE",
+      "articolo": "Regolamento Edilizio (RUE) del Comune di Parma; AUSL; ARPAE",
+      "descrizione": "Pareri igienico-sanitario (AUSL) e ambientale (ARPAE) quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio (RUE) del Comune di Parma; AUSL territoriale; ARPAE Emilia-Romagna; T.U. LL.SS. 1265/1934",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "pareri AUSL (igiene) e ARPAE (ambiente) per gli interventi che li richiedono"
+      }
+    },
+    {
+      "codice": "PR_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio (RUE) del Comune di Parma; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio (RUE) del Comune di Parma; DM 05/07/1975",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      },
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m"
+    },
+    {
+      "codice": "PR_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR E-R 967/2015; D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica (atto di coordinamento tecnico regionale), APE quando dovuto e obbligo FER.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Emilia-Romagna 967/2015 e ss.; D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici regionali (DGR 967/2015) + obbligo FER"
+      }
+    },
+    {
+      "codice": "PR_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; DGR Emilia-Romagna",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "PR_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "pratica antincendio VVF per le attività soggette"
+      },
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+    },
+    {
+      "codice": "PR_STANDARD_DOTAZIONI",
+      "articolo": "LR E-R 24/2017 (dotazioni territoriali); RUE Parma",
+      "descrizione": "Reperimento o monetizzazione delle dotazioni territoriali dovute secondo il PUG/RUE.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "LR Emilia-Romagna 24/2017 (dotazioni territoriali); RUE di Parma",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni territoriali (reperimento o monetizzazione) secondo PUG/RUE"
+      }
+    },
+    {
+      "codice": "PR_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Parma",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione ove dovuto"
+      }
+    },
+    {
+      "codice": "PR_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; SUE Parma",
+      "descrizione": "Presentazione telematica allo Sportello Unico; a fine lavori Segnalazione Certificata di Conformità Edilizia e Agibilità (SCEA).",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24; SCEA; Sportello Unico Edilizia del Comune di Parma",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Conformità Edilizia e Agibilità a fine lavori"
+      }
+    }
+  ]
+}
