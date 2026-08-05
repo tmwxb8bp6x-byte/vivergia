@@ -3,226 +3,305 @@
     "id": "controlli_regolamento_edilizio_bologna",
     "comune": "Bologna",
     "regione": "Emilia-Romagna",
-    "titolo": "Controlli edilizi Bologna — v1 (quadro regionale Emilia-Romagna + strumento comunale)",
-    "fonte": "Quadro regionale Emilia-Romagna (LR 24/2017 PUG, LR 19/2008 sismica, CQAP, DGR 967/2015) + RUE/PUG Comune di Bologna (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale emiliano reale (LR 24/2017 PUG / LR 20/2000 RUE, LR 19/2008 sismica, CQAP, DGR 967/2015 energetico). Articoli specifici del RUE/PUG comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Bologna — pieno (RUE Regolamento Urbanistico Edilizio + quadro regionale Emilia-Romagna)",
+    "fonte": "Regolamento Urbanistico Edilizio (RUE) del Comune di Bologna, testo normativo — variante 2019 (l'elaborato normativo estratto reca l'intestazione interna 'RUE Variante 2018'). Articoli reali citati: Art.1/3/4/5 (natura del RUE e rapporti con PSC/POC/PUA), Art.22-25 (distanze), Art.28-32 (classificazione usi, impatti, cambio d'uso, disciplina di alcuni usi), Art.38 (aree per parcheggio), Art.55-57 (edifici, invarianza idraulica, edifici d'interesse storico), Art.60-61 (Ambiti storici), Art.80 (CQAP), Art.90-91 (perequazione urbanistica), Art.96 (titoli in deroga), Art.103 (autorizzazione paesaggistica), Art.110-111 (denuncia cemento armato e adempimenti sismici), Art.114-122 (agibilità, dotazioni territoriali e contributo di costruzione). Quadro regionale Emilia-Romagna: LR 20/2000 (PSC/POC/RUE), LR 24/2017 (PUG), LR 15/2013 (titoli edilizi), LR 19/2008 (sismica), DGR 922/2017 (DTU), DGR 967/2015 (energetico).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali del RUE di Bologna (distanze art.22-25; usi e soglie commerciali art.28/32; parcheggi PE/PU art.38/115; Ambiti storici con densità fondiaria art.60; dotazioni territoriali art.115-116; contributo di costruzione art.119-121; CQAP art.80; sismica art.111; agibilità art.114) integrati con il quadro regionale emiliano (LR 20/2000 PSC-POC-RUE, LR 24/2017 PUG, LR 15/2013 titoli edilizi, LR 19/2008 sismica, DGR 922/2017 DTU, DGR 967/2015 energetico). Lo strumento comunale di Bologna è PSC+RUE+POC (LR 20/2000), in transizione verso il PUG (LR 24/2017). Molti valori sono Ambito/uso-dipendenti: il controllo indica l'articolo reale e il valore, il tecnico verifica il caso specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Emilia-Romagna: LR 20/2000 (PSC/POC/RUE) in transizione a LR 24/2017 (PUG); LR 15/2013 (titoli edilizi, SCIA/CILA); LR 19/2008 (riduzione rischio sismico, Genio Civile); DGR 922/2017 (Definizioni Tecniche Uniformi); DGR 967/2015 (requisiti energetici); Commissione per la Qualità Architettonica e il Paesaggio (CQAP)."
   },
   "controlli": [
     {
-      "codice": "BO_CONFORMITA_PUG_RUE",
-      "articolo": "LR E-R 24/2017 (PUG) / LR 20/2000 (PSC-RUE)",
-      "descrizione": "Verifica di conformità allo strumento urbanistico: PUG (LR 24/2017) o, in regime transitorio, PSC/RUE (LR 20/2000).",
+      "codice": "BO_CONFORMITA_PSC_RUE_POC",
+      "articolo": "RUE Bologna artt. 1, 3, 4, 5; LR E-R 20/2000 (PSC/POC/RUE); LR 24/2017 (PUG)",
+      "descrizione": "Verifica di conformità allo strumento urbanistico comunale. L'art. 1 del RUE ne definisce natura e oggetto; l'art. 3 disciplina il rapporto con il Piano Strutturale Comunale (PSC), l'art. 4 con il Piano Operativo Comunale (POC) e l'art. 5 con i Piani Urbanistici Attuativi (PUA). Lo strumento di Bologna è PSC+RUE+POC (LR 20/2000), in regime transitorio verso il PUG (LR 24/2017).",
       "tipo": "verifica",
-      "parametro_progetto": "conformita_pug_rue",
+      "parametro_progetto": "conformita_strumento_urbanistico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 24/2017 (PUG); LR 20/2000 (PSC/RUE); strumento di Bologna",
+      "citazione": "RUE Bologna artt. 1 (natura e oggetto), 3 (rapporto con PSC), 4 (rapporto con POC), 5 (rapporto con PUA); LR E-R 20/2000; LR 24/2017 (PUG)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "conformità al PUG o PSC/RUE di Bologna presupposto di ogni titolo"
+        "valore": "conformità a PSC/RUE/POC di Bologna presupposto di ogni titolo (artt. 1, 3, 4, 5 RUE; LR 20/2000; LR 24/2017)"
       }
     },
     {
       "codice": "BO_DESTINAZIONE_USO",
-      "articolo": "RUE Bologna; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il RUE/PUG.",
+      "articolo": "RUE Bologna artt. 28, 29, 30, 31; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 28 classifica gli usi in sei categorie funzionali (a residenziale, b turistico-ricettiva, c produttiva, d direzionale, e commerciale, f rurale) individuando gli usi principali; l'art. 29 disaggrega gli impatti urbanistici (deficit infrastrutturale, pericolosità, disagio/disturbo, impoverimento ecologico); l'art. 30 fissa le condizioni di ammissibilità urbanistica in relazione agli impatti per gli usi soggetti a verifica; l'art. 31 (cambio d'uso) rinvia alla LR 15/2013.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "RUE/PUG di Bologna; DPR 380/2001 art. 23-ter",
+      "citazione": "RUE Bologna art. 28 (classificazione degli usi), art. 29 (usi e impatti urbanistici), art. 30 (condizioni di ammissibilità), art. 31 (cambio d'uso, LR 15/2013); DPR 380/2001 art. 23-ter",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+        "valore": "destinazioni d'uso, categorie funzionali e verifica di ammissibilità in relazione agli impatti (artt. 28-31 RUE Bologna)"
       }
     },
     {
-      "codice": "BO_ACCORDO_OPERATIVO_PUA",
-      "articolo": "LR E-R 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Accordo Operativo (LR 24/2017) o PUA/permesso convenzionato con convenzione.",
+      "codice": "BO_STRUMENTO_ATTUATIVO_POC_PUA",
+      "articolo": "RUE Bologna artt. 5, 90, 116; LR E-R 24/2017 (Accordo Operativo); LR 20/2000 (POC/PUA)",
+      "descrizione": "Per gli interventi negli Ambiti di trasformazione (nuovi insediamenti, sostituzione, riqualificazione) è richiesto lo strumento attuativo: inserimento nel POC e Piano Urbanistico Attuativo (PUA) ex art. 5 RUE, con perequazione urbanistica per comparti ex art. 90 e cessione delle dotazioni territoriali ex art. 116. In regime LR 24/2017 lo strumento è l'Accordo Operativo.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "poc_pua_o_accordo_operativo",
+      "esito_violazione": "Intervento in Ambito di trasformazione che richiede strumento attuativo senza POC/PUA o Accordo Operativo approvato",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
+      "citazione": "RUE Bologna art. 5 (rapporto con PUA), art. 90 (perequazione e comparti), art. 116 (dotazioni per interventi soggetti a POC e PUA); LR 24/2017 (Accordo Operativo); LR 20/2000 (POC/PUA)",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "Accordo Operativo / PUA per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "accordo_operativo_o_pua",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Accordo Operativo/PUA"
+        "esito": "OBBLIGATORIO",
+        "valore": "POC/PUA (o Accordo Operativo LR 24/2017) per gli interventi negli Ambiti di trasformazione (artt. 5, 90, 116 RUE Bologna)"
+      }
     },
     {
       "codice": "BO_CENTRO_STORICO",
-      "articolo": "RUE Bologna; LR E-R (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (forte tutela in Emilia-Romagna): categorie di intervento e prescrizioni del RUE/PUG.",
+      "articolo": "RUE Bologna artt. 60, 61, 57 (Ambiti storici ed edifici d'interesse storico-architettonico)",
+      "descrizione": "Per gli interventi negli Ambiti storici (art. 60: Nucleo di antica formazione, Quartieri giardino, Tessuti compatti) si applica la disciplina speciale del RUE: usi esclusi (2c deposito a cielo aperto, 4a grandi strutture, 4b medio-grandi, 4f carburanti, 5b strutture all'aperto, 8 rurali); interventi ammessi manutenzione ordinaria e straordinaria, restauro e risanamento conservativo, ristrutturazione edilizia e nuova costruzione secondo le Schede d'Ambito; densità fondiaria media di riferimento Nucleo di antica formazione 9,6 mc/mq, Quartiere giardino 4,2 mc/mq, Tessuto compatto 6,0 mc/mq, con nuove costruzioni non oltre il 50% di tali valori e in nessun caso oltre 5 mc/mq. Gli edifici d'interesse storico-architettonico e documentale sono disciplinati dall'art. 57 (restauro); l'art. 61 riguarda gli Ambiti storici specializzati.",
       "tipo": "verifica",
       "parametro_progetto": "ambito_centro_storico",
       "gravita": "ALTA",
-      "citazione": "RUE/PUG di Bologna; disciplina dei centri storici Emilia-Romagna",
+      "citazione": "RUE Bologna art. 60 (Ambiti storici: usi esclusi, tipi di intervento, densità fondiaria 9,6/4,2/6,0 mc/mq, nuove ≤50% e ≤5 mc/mq), art. 61 (Ambiti storici specializzati), art. 57 (edifici d'interesse storico-architettonico e documentale)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti alle categorie di tutela del RUE/PUG"
+        "valore": "regime speciale Ambiti storici: usi esclusi, tipi di intervento e densità fondiaria (9,6/4,2/6,0 mc/mq; nuove ≤50% e ≤5 mc/mq) — artt. 60, 61, 57 RUE Bologna"
       }
     },
     {
       "codice": "BO_CQAP",
-      "articolo": "LR Emilia-Romagna; Commissione Qualità Architettonica e Paesaggio",
-      "descrizione": "Parere della Commissione per la Qualità Architettonica e il Paesaggio (CQAP) per gli interventi rilevanti sotto il profilo architettonico/paesaggistico.",
+      "articolo": "RUE Bologna art. 80 (Commissione per la Qualità Architettonica e il Paesaggio)",
+      "descrizione": "Parere della Commissione per la Qualità Architettonica e il Paesaggio (CQAP), organo consultivo che formula pareri obbligatori e non vincolanti. Ai sensi dell'art. 80 il parere è obbligatorio su: a) Piani urbanistici attuativi e relative varianti; b) interventi soggetti ad autorizzazione paesaggistica e accertamento di compatibilità paesaggistica (escluse le autorizzazioni semplificate ex art. 146 comma 9 D.Lgs 42/2004); c) interventi (permesso di costruire, SCIA, CILA) su edifici di interesse storico-architettonico e documentale, salvo quelli già autorizzati dalla Soprintendenza.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "LR Emilia-Romagna; Commissione per la Qualità Architettonica e il Paesaggio (CQAP)",
+      "citazione": "RUE Bologna art. 80 (CQAP; parere obbligatorio su PUA, interventi paesaggistici ed edifici d'interesse storico-architettonico e documentale)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "parere CQAP per gli interventi con incidenza architettonico-paesaggistica"
+        "valore": "parere obbligatorio CQAP per PUA, interventi paesaggistici ed edifici d'interesse storico-architettonico/documentale (art. 80 RUE Bologna)"
       }
     },
     {
       "codice": "BO_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "articolo": "RUE Bologna art. 103; D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) e accertamento di compatibilità paesaggistica, procedura richiamata dall'art. 103 del RUE. Il vincolo si verifica sulla Tavola dei Vincoli del PSC.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "RUE Bologna art. 103 (autorizzazione paesaggistica e accertamento di compatibilità); D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (art. 103 RUE Bologna)"
       }
     },
     {
-      "codice": "BO_SISMICA_AUTORIZZAZIONE",
-      "articolo": "LR E-R 19/2008; NTC 2018",
-      "descrizione": "Emilia-Romagna a rischio sismico rilevante: autorizzazione/deposito sismico ex LR 19/2008 secondo la classificazione; collaudo statico.",
+      "codice": "BO_SISMICA_DEPOSITO",
+      "articolo": "RUE Bologna artt. 111, 110; LR E-R 19/2008; NTC 2018",
+      "descrizione": "Emilia-Romagna a rischio sismico rilevante. L'art. 111 del RUE (adempimenti in materia sismica) rinvia agli adempimenti procedurali obbligatori per le costruzioni in zona sismica secondo il DPR 380/2001 e le delibere regionali; l'art. 110 (denuncia delle opere in cemento armato) richiama gli artt. 65 e 67 del DPR 380/2001 e gli artt. 15 e 19 della LR 19/2008. Autorizzazione/deposito sismico secondo la classificazione e collaudo statico.",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 19/2008 (riduzione rischio sismico); NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "citazione": "RUE Bologna art. 111 (adempimenti in materia sismica) e art. 110 (denuncia opere in c.a.; artt. 65 e 67 DPR 380/2001, artt. 15 e 19 LR 19/2008); NTC 2018 (DM 17/01/2018)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "autorizzazione/deposito sismico ex LR 19/2008 e collaudo statico per le opere strutturali"
+        "valore": "autorizzazione/deposito sismico ex LR 19/2008 e collaudo statico per le opere strutturali (artt. 110-111 RUE Bologna)"
       }
     },
     {
       "codice": "BO_INVARIANZA_IDRAULICA",
-      "articolo": "Direttive regionali Emilia-Romagna; PTCP",
-      "descrizione": "Invarianza idraulica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo le direttive regionali/PTCP.",
+      "articolo": "RUE Bologna artt. 55 (scheda A 5.1) e 56; direttive regionali E-R invarianza idraulica",
+      "descrizione": "Invarianza idraulica per le nuove impermeabilizzazioni/trasformazioni: il RUE prescrive, tra i requisiti prestazionali degli edifici e delle loro aggregazioni, l'obiettivo di invarianza idraulico-ambientale e riuso delle acque (scheda A 5.1 dell'art. 55, richiamata anche dall'art. 56), con dimensionamento dei manufatti idraulici e misure di laminazione secondo le direttive regionali.",
       "tipo": "adempimento",
-      "parametro_progetto": "invarianza_idraulica",
+      "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "Direttive regionali Emilia-Romagna sull'invarianza idraulica; PTCP provinciale",
+      "citazione": "RUE Bologna art. 55 scheda A 5.1 (invarianza idraulico-ambientale e riuso delle acque) e art. 56 (requisiti prestazionali degli edifici); direttive regionali E-R sull'invarianza idraulica",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "invarianza idraulica per le nuove impermeabilizzazioni"
+        "valore": "invarianza idraulico-ambientale per le nuove impermeabilizzazioni (art. 55 scheda A 5.1, art. 56 RUE Bologna)"
       }
     },
     {
       "codice": "BO_PARERE_AUSL_ARPAE",
-      "articolo": "Regolamento Edilizio (RUE) del Comune di Bologna; AUSL; ARPAE",
-      "descrizione": "Pareri igienico-sanitario (AUSL) e ambientale (ARPAE) quando richiesti dall'intervento.",
+      "articolo": "RUE Bologna artt. 29-30 (salubrità e impatti); AUSL; ARPAE; T.U. LL.SS. 1265/1934",
+      "descrizione": "Pareri igienico-sanitario (AUSL) e ambientale (ARPAE) quando richiesti dall'intervento. Il RUE, negli artt. 29-30, correla gli usi ai fattori di pericolosità (rischio di inquinamento e contaminazione delle matrici ambientali, uso di sostanze nocive) e alle condizioni di salubrità del contesto, subordinando gli usi impattanti alla verifica di ammissibilità.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio (RUE) del Comune di Bologna; AUSL territoriale; ARPAE Emilia-Romagna; T.U. LL.SS. 1265/1934",
+      "citazione": "RUE Bologna artt. 29 (usi e impatti: pericolosità/salubrità) e 30 (condizioni di ammissibilità); AUSL territoriale; ARPAE Emilia-Romagna; T.U. Leggi Sanitarie 1265/1934",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "pareri AUSL (igiene) e ARPAE (ambiente) per gli interventi che li richiedono"
+        "valore": "pareri AUSL (igiene) e ARPAE (ambiente) per gli interventi con fattori di pericolosità/salubrità (artt. 29-30 RUE Bologna)"
       }
     },
     {
       "codice": "BO_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio (RUE) del Comune di Bologna; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "articolo": "RUE Bologna art. 56; DGR E-R 922/2017 (DTU); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: l'art. 56 del RUE detta le specificazioni sulle dotazioni igienico-sanitarie dei servizi e dei locali ad uso abitativo e commerciale; altezza interna utile minima dei locali abitabili >= 2,70 m (DM 05/07/1975), superfici minime e rapporti aeroilluminanti.",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio (RUE) del Comune di Bologna; DM 05/07/1975",
-      "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
       "operatore": ">=",
       "limite": 2.7,
-      "unita": "m"
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "RUE Bologna art. 56 (dotazioni igienico-sanitarie dei locali abitabili); DGR E-R 922/2017 (DTU); DM 05/07/1975",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (art. 56 RUE Bologna; DM 05/07/1975)"
+      }
     },
     {
       "codice": "BO_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "DGR E-R 967/2015; D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica (atto di coordinamento tecnico regionale), APE quando dovuto e obbligo FER.",
+      "articolo": "RUE Bologna art. 56; DGR E-R 967/2015; D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica: l'art. 56 del RUE detta i requisiti prestazionali degli edifici riferiti all'efficienza energetica e al comfort abitativo, finalizzati al contenimento dei consumi energetici e idrici, all'utilizzo di fonti rinnovabili e di materiali ecocompatibili e alla riduzione delle emissioni. APE quando dovuto e obbligo FER secondo l'atto di coordinamento tecnico regionale (DGR 967/2015).",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "DGR Emilia-Romagna 967/2015 e ss.; D.Lgs 192/2005; D.Lgs 199/2021",
+      "citazione": "RUE Bologna art. 56 (requisiti prestazionali energetici); DGR Emilia-Romagna 967/2015 e ss.; D.Lgs 192/2005; D.Lgs 199/2021",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "requisiti energetici regionali (DGR 967/2015) + obbligo FER"
+        "valore": "requisiti energetici regionali (DGR 967/2015) e obbligo FER (art. 56 RUE Bologna)"
       }
     },
     {
       "codice": "BO_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "articolo": "RUE Bologna art. 56; L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: l'art. 56 del RUE disciplina il superamento delle barriere architettoniche, le rampe e le altre misure per l'abbattimento delle barriere; relazione e verifica di conformità ai sensi della L. 13/1989 e del DM 236/1989.",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989; DGR Emilia-Romagna",
+      "citazione": "RUE Bologna art. 56 (superamento barriere architettoniche); L. 13/1989; DM 236/1989",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (art. 56 RUE Bologna; L. 13/1989)"
       }
     },
     {
       "codice": "BO_VVF_ANTINCENDIO",
       "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF secondo il DPR 151/2011.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
       "citazione": "DPR 151/2011",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette (DPR 151/2011)"
+      }
     },
     {
-      "codice": "BO_STANDARD_DOTAZIONI",
-      "articolo": "LR E-R 24/2017 (dotazioni territoriali); RUE Bologna",
-      "descrizione": "Reperimento o monetizzazione delle dotazioni territoriali dovute secondo il PUG/RUE.",
+      "codice": "BO_DOTAZIONI_TERRITORIALI",
+      "articolo": "RUE Bologna artt. 115, 116, 117, 118; LR E-R 20/2000 (Allegato)",
+      "descrizione": "Reperimento, cessione o monetizzazione delle dotazioni territoriali. Per gli interventi diretti (art. 115) sono dovute quote minime di parcheggi pubblici per l'urbanizzazione (PU) e verde pubblico correlate agli usi (es. verde pubblico 60% SU per servizi 3/4/5a/6 e 80% SU per pubblici esercizi 5c); per demolizione-ricostruzione con volume totale oltre 7.000 mc si applicano le dotazioni dell'art. 116. Per gli interventi soggetti a POC/PUA (art. 116) è dovuta la cessione di aree pari a 100 mq ogni 100 mq di SU per gli usi abitativi (di cui almeno 30 mq a parcheggi PU) e per i servizi 3/4/5/6 (di cui almeno 40 mq a PU), e al 15% della superficie territoriale per gli usi industriali/artigianali. Localizzazione ex art. 117, monetizzazione ex art. 118.",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "LR Emilia-Romagna 24/2017 (dotazioni territoriali); RUE di Bologna",
+      "citazione": "RUE Bologna art. 115 (dotazioni per interventi diretti: PU e verde pubblico), art. 116 (cessione POC/PUA: 100 mq/100 mq SU abitativi min 30 PU; servizi 100 mq/100 mq SU min 40 PU; industriali 15% ST), artt. 117-118 (localizzazione e monetizzazione)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "dotazioni territoriali (reperimento o monetizzazione) secondo PUG/RUE"
+        "valore": "dotazioni territoriali (cessione/monetizzazione) secondo gli artt. 115-118 RUE Bologna"
       }
     },
     {
       "codice": "BO_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+      "articolo": "RUE Bologna artt. 119, 120, 121, 122; DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione dovuto per il permesso di costruire e la SCIA onerosa, commisurato agli oneri di urbanizzazione primaria (U1) e secondaria (U2) e al costo di costruzione (CC), ex art. 119. Il costo di costruzione è determinato ex art. 120; gli oneri di urbanizzazione ex art. 121 sono definiti da cinque tabelle parametriche distinte per usi (Tabella A usi abitativi, B servizi economici/commerciali/ricreativi, C industriali/artigianali, D ricettivi, E rurali). Versamento ex art. 122.",
       "tipo": "adempimento",
       "parametro_progetto": "contributo_costruzione",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Bologna",
+      "citazione": "RUE Bologna art. 119 (contributo = U1+U2+CC), art. 120 (costo di costruzione), art. 121 (oneri di urbanizzazione, cinque tabelle A-E per uso), art. 122 (versamento); DPR 380/2001 artt. 16-19",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto"
+        "valore": "contributo di costruzione (U1+U2+CC) secondo le tabelle A-E per uso (artt. 119-122 RUE Bologna)"
       }
     },
     {
       "codice": "BO_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Bologna",
-      "descrizione": "Presentazione telematica allo Sportello Unico; a fine lavori Segnalazione Certificata di Conformità Edilizia e Agibilità (SCEA).",
+      "articolo": "RUE Bologna artt. 114, 92, 93, 109; LR E-R 15/2013; DPR 380/2001 art. 24",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia. Il processo edilizio e i titoli abilitativi sono disciplinati dagli artt. 92-93 del RUE; gli adempimenti ed esecuzione delle opere dall'art. 109; a fine lavori il certificato di conformità edilizia e agibilità è disciplinato dall'art. 114, che rinvia alla LR 15/2013.",
       "tipo": "adempimento",
       "parametro_progetto": "agibilita_sue",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; SCEA; Sportello Unico Edilizia del Comune di Bologna",
+      "citazione": "RUE Bologna art. 114 (certificato di conformità edilizia e agibilità, LR 15/2013), artt. 92-93 (processo edilizio e titoli), art. 109 (adempimenti ed esecuzione); DPR 380/2001 art. 24",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Conformità Edilizia e Agibilità a fine lavori"
+        "valore": "istanze telematiche al SUE e certificato di conformità edilizia e agibilità a fine lavori (art. 114 RUE Bologna; LR 15/2013)"
+      }
+    },
+    {
+      "codice": "BO_DISTANZE",
+      "articolo": "RUE Bologna artt. 22, 23, 24, 25 (distanze)",
+      "descrizione": "Verifica delle distanze minime reali del RUE. Calcolo secondo la DGR 922/2017 (art. 22). Distanze dai confini di proprietà e da aree pubbliche (art. 23): per nuove costruzioni, ampliamenti e sopraelevazioni 1/2 dell'altezza dell'edificio con un minimo di 5,00 m, sia per pareti finestrate sia non finestrate. Distanze tra edifici (art. 24): negli Ambiti storici e negli Ambiti consolidati misti e specializzati minimo 10,00 m tra pareti finestrate (cono visuale 180°) e 3,00 m tra pareti non finestrate; al di fuori di tali Ambiti, se gli edifici si fronteggiano per uno sviluppo inferiore a 12,00 m la distanza è 10,00 m, se pari o superiore a 12,00 m la distanza è pari all'altezza del fabbricato più alto con un minimo di 10,00 m; ammessa la costruzione in aderenza. Deroghe ex art. 25 (es. muri di cinta fino a 3,00 m entro il perimetro del centro abitato).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "RUE Bologna art. 22 (calcolo), art. 23 (dai confini: 1/2 H, min 5,00 m), art. 24 (tra edifici: 10,00 m finestrate e 3,00 m non finestrate negli Ambiti storici/consolidati; fuori, sviluppo ≥12,00 m → H max, min 10,00 m), art. 25 (deroghe)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime dai confini (1/2 H, min 5,00 m) e tra edifici (10,00 m finestrate, 3,00 m non finestrate) — artt. 22-25 RUE Bologna"
+      }
+    },
+    {
+      "codice": "BO_PARCHEGGI_PERTINENZIALI",
+      "articolo": "RUE Bologna artt. 115 (comma 1) e 38",
+      "descrizione": "Verifica delle dotazioni minime di parcheggi pertinenziali (PE, al servizio degli edifici) e pubblici per l'urbanizzazione (PU) correlate agli usi ex art. 115 comma 1: uso 1a (abitazioni) PE = 50% SU e comunque non meno di un posto auto per unità immobiliare, PU = 10% SU; usi 2a/2b PE = 20% SU, PU = 10% SU; uso 2c PE = 1 posto auto/200 mq SF; uso 3a PE = 50% SU e 3b PE = 40% SU, PU = 40% SU; usi 4d/4e/4g PE = 35% SU, PU = 20% SU; uso 5c PE = 60% SU, PU = 20% SU; uso 6 PE = 1 posto auto/3 utenti, PU = 40% SU; usi 7a/7b/7c PE = 40% SU. Il dimensionamento delle aree per parcheggio (art. 38) prevede superficie minima per singolo posto auto di 25 mq e soglia di significatività del parcheggio a 15 posti auto ovvero almeno 375 mq.",
+      "tipo": "verifica",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "ALTA",
+      "citazione": "RUE Bologna art. 115 comma 1 (PE/PU per uso: es. 1a PE 50% SU e min 1 posto/unità, PU 10% SU); art. 38 (25 mq per posto auto; parcheggio significativo 15 posti/375 mq)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazioni parcheggi PE/PU per uso (art. 115 c.1) e dimensionamento posto auto 25 mq (art. 38 RUE Bologna)"
+      }
+    },
+    {
+      "codice": "BO_DOTAZIONE_VERDE_PERMEABILITA",
+      "articolo": "RUE Bologna artt. 115 (comma 2), 40, 12",
+      "descrizione": "Reperimento della dotazione di verde pubblico e della superficie permeabile. Ai sensi dell'art. 115 comma 2 gli interventi diretti comportano quote minime di verde pubblico correlate agli usi: servizi economici e amministrativi (3) 60% SU, servizi commerciali e artigianato di servizio (4) 60% SU, servizi ricettivi/ristorativi (5) 60% SU per l'uso 5a e 80% SU per i pubblici esercizi 5c, servizi ricreativi (6) 60% SU. La disciplina delle aree verdi è dettata dall'art. 40; la superficie permeabile (SP) è definita dall'art. 12 secondo le DTU (DGR 922/2017).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "RUE Bologna art. 115 comma 2 (verde pubblico 60% SU per usi 3/4/5a/6, 80% SU per 5c), art. 40 (aree verdi), art. 12 (superficie permeabile SP, DGR 922/2017)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di verde pubblico correlata agli usi (60%-80% SU) e superficie permeabile (artt. 115 c.2, 40, 12 RUE Bologna)"
+      }
+    },
+    {
+      "codice": "BO_USI_COMMERCIALI_SOGLIE",
+      "articolo": "RUE Bologna artt. 28 (lett. e) e 32 (comma 1)",
+      "descrizione": "Verifica delle soglie dimensionali degli usi commerciali e degli adempimenti connessi. L'art. 28 classifica il commercio per superficie di vendita (Sv): strutture di vicinato 4d fino a 250 mq, medio-piccole 4c superiore a 250 fino a 1.500 mq, medio-grandi 4b superiore a 1.500 fino a 2.500 mq, grandi strutture e centri commerciali 4a oltre 2.500 mq (con le gallerie/complessi commerciali di vicinato fino a un massimo di 3.500 mq di Sv). L'art. 32 comma 1 prevede che le procedure per l'insediamento di usi commerciali con Sv superiore a 1.500 mq siano regolate dal Piano Operativo degli Insediamenti Commerciali (POIC); le attività di vicinato (4d) possono ampliarsi fino alla soglia delle medio-piccole strutture (4c).",
+      "tipo": "verifica",
+      "parametro_progetto": "usi_commerciali_soglie_sv",
+      "gravita": "ALTA",
+      "citazione": "RUE Bologna art. 28 lett. e (Sv: vicinato ≤250 mq, medio-piccole 250-1.500 mq, medio-grandi 1.500-2.500 mq, grandi >2.500 mq, gallerie max 3.500 mq), art. 32 c.1 (POIC per Sv >1.500 mq)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "soglie di superficie di vendita e POIC per il commercio >1.500 mq (artt. 28 lett. e, 32 c.1 RUE Bologna)"
+      }
+    },
+    {
+      "codice": "BO_PEREQUAZIONE_URBANISTICA",
+      "articolo": "RUE Bologna artt. 90, 91",
+      "descrizione": "Per gli interventi negli Ambiti di trasformazione soggetti a perequazione urbanistica (art. 90): i proprietari partecipano in misura proporzionale sia alla capacità edificatoria riconosciuta dal POC sia agli oneri per la realizzazione delle dotazioni territoriali; il POC individua i comparti edificatori (continui o discontinui), definisce le quantità da edificare e da cedere, e attribuisce gli indici perequativi a ciascuna classe di suoli (nel range fissato dall'art. 39 del Quadro normativo del PSC). Le quote premiali di edificabilità sono riconosciute anche per l'edilizia residenziale sociale (ERS). L'edificabilità complessiva del comparto è disciplinata dall'art. 91.",
+      "tipo": "verifica",
+      "parametro_progetto": "perequazione_urbanistica",
+      "gravita": "MEDIA",
+      "citazione": "RUE Bologna art. 90 (perequazione urbanistica: comparti, cessione, indici perequativi, ERS e quote premiali), art. 91 (edificabilità complessiva del comparto)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "perequazione urbanistica per comparti con cessione, indici perequativi ed ERS (artt. 90-91 RUE Bologna)"
+      }
+    },
+    {
+      "codice": "BO_AMPLIAMENTO_PRODUTTIVO_VTE",
+      "articolo": "RUE Bologna art. 32 (comma 2)",
+      "descrizione": "Per gli edifici che ospitano usi industriali e artigianali (2a, 2b) negli Ambiti a caratterizzazione funzionale mista, l'art. 32 comma 2 ammette interventi di ampliamento fino al 10% del volume totale esistente (Vte), anche riferito a singole unità immobiliari; è ammesso un ulteriore incremento del 5% del Vte in caso di presenza e contestuale rimozione completa di elementi in cemento-amianto o amianto friabile (secondo le modalità dell'art. 56). In tale caso la richiesta di titolo deve essere accompagnata da atto trascritto che impegni a non mutare la destinazione d'uso per almeno 10 anni. Negli Ambiti in cui l'uso è escluso occorrono le verifiche di ammissibilità dell'art. 30.",
+      "tipo": "verifica",
+      "parametro_progetto": "ampliamento_produttivo_vte",
+      "gravita": "MEDIA",
+      "citazione": "RUE Bologna art. 32 comma 2 (usi 2a/2b: ampliamento fino al 10% Vte; +5% con rimozione amianto; atto trascritto 10 anni; verifiche art. 30 negli ambiti con uso escluso)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "ampliamento edifici produttivi (usi 2a/2b) fino al 10% Vte, +5% con rimozione amianto e vincolo decennale (art. 32 c.2 RUE Bologna)"
       }
     }
   ]

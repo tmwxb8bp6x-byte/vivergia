@@ -3,160 +3,296 @@
     "id": "controlli_regolamento_edilizio_milano",
     "comune": "Milano",
     "regione": "Lombardia",
-    "titolo": "Controlli edilizi Milano — v1 (Commissione Paesaggio Milano + quadro regionale lombardo + Piano delle Regole PGT)",
-    "fonte": "Regolamento della Commissione per il Paesaggio del Comune di Milano (art. 81 LR 12/2005; DGR XI/4348/2021) - estratto reale dei casi soggetti; Piano delle Regole del PGT di Milano vigente (Norme di Attuazione - struttura NAF/Tessuti/ADR, articoli da arricchire dal PDF ufficiale); quadro regionale Lombardia (LR 12/2005, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 20,
-    "nota_copertura": "v1: la Commissione Paesaggio è da fonte diretta Milano; il quadro regionale lombardo è legge vigente; i controlli urbanistici del Piano delle Regole (destinazioni, indici, NAF/ADR) sono citati in modo generale perché i server di Milano bloccano il download automatico delle Norme di Attuazione (403/404). Da arricchire con il PDF ufficiale del Piano delle Regole (link forniti a Loris). Il tecnico valida; il software non attesta conformità né firma.",
-    "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione del Paesaggio art. 81, esame impatto paesistico art. 30, recupero sottotetti art. 64, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
+    "titolo": "Controlli edilizi Milano — pieno (Norme di Attuazione del Piano delle Regole del PGT + quadro regionale lombardo)",
+    "fonte": "Norme di Attuazione del Piano delle Regole del PGT del Comune di Milano, testo vigente aggiornato al 04/12/2025 (artt. 1-53). Quadro regionale Lombardia: LR 12/2005 (PGT, Commissione Paesaggio art. 81, Registro diritti edificatori art. 11), LR 33/2015 (sismica), RR 7/2017 (invarianza idraulica), CENED (energia).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 25,
+    "nota_copertura": "Pieno sugli articoli reali del Piano delle Regole di Milano (IT unico 0,35 mq/mq e IT massimo 0,70/1,0 art. 6; perequazione generalizzata e Registro diritti edificatori art. 7; destinazioni art. 8; Edilizia Residenziale Sociale art. 9; sostenibilità/riduzione impatto climatico art. 10; edifici abbandonati art. 11; parcheggi privati art. 12; attuazione e Commissione Paesaggio art. 13; piani attuativi art. 26; tutele sovraordinate art. 36; vincoli aeroportuali Linate art. 37-41; fattibilità geologica art. 42-46; sismica art. 47; rischio idraulico art. 48-51) integrati con il quadro regionale lombardo. I valori sono ambito-dipendenti (TUC, aree ad elevata accessibilità, tessuti art. 19/21/23): il controllo indica l'articolo e il valore reale, il tecnico verifica sul lotto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Lombardia: LR 12/2005 (PGT, Commissione Paesaggio art. 81, Registro diritti edificatori art. 11), sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
   },
   "controlli": [
     {
       "codice": "MI_CONFORMITA_PGT_PIANO_REGOLE",
-      "articolo": "Piano delle Regole PGT Milano (Norme di Attuazione); LR 12/2005",
-      "descrizione": "Verifica di conformità dell'intervento al Piano delle Regole del PGT di Milano (Nuclei di Antica Formazione, Tessuti urbani, Ambiti di Rinnovamento) e al Piano dei Servizi.",
+      "articolo": "PdR Milano artt. 1-3 (ambito, natura e contenuti, rapporti con strumenti sovraordinati); LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). Gli artt. 1-3 del PdR di Milano definiscono ambito di applicazione, natura vincolante e rapporti con la pianificazione sovraordinata. In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pgt",
       "gravita": "BLOCCANTE",
-      "citazione": "Piano delle Regole PGT Milano vigente (Norme di Attuazione); LR Lombardia 12/2005",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "conformità al Piano delle Regole (NAF/Tessuti/ADR) presupposto di ogni titolo; articoli specifici da PDF ufficiale"}
+      "citazione": "PdR Milano artt. 1-3; LR Lombardia 12/2005",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PGT di Milano presupposto di ogni titolo (artt. 1-3 PdR; LR 12/2005)"
+      }
     },
     {
-      "codice": "MI_DESTINAZIONE_FUNZIONI",
-      "articolo": "Piano delle Regole PGT Milano; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica delle funzioni urbane ammesse e dei mutamenti di destinazione d'uso; a Milano ampia flessibilità funzionale ma con verifica di compatibilità e dotazioni.",
+      "codice": "MI_INDICE_EDIFICABILITA_IT",
+      "articolo": "PdR Milano Art. 6 (Indice di edificabilità territoriale)",
+      "descrizione": "Verifica dell'Indice di edificabilità Territoriale reale del PdR: alle aree del Tessuto Urbano Consolidato (TUC) è attribuito un IT unico pari a 0,35 mq/mq, che genera diritti edificatori perequati (art. 7); nel TUC è consentito il raggiungimento di un IT massimo di 0,70 mq/mq mediante diritti perequati/premialità/ERS; negli ambiti ad elevata accessibilità (art. 17) l'IT massimo è elevato a 1,0 mq/mq. Il raggiungimento dell'IT massimo è subordinato alla verifica delle indicazioni morfologiche (artt. 19, 21, 23).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano art. 6 (IT unico 0,35 mq/mq; IT massimo 0,70 mq/mq nel TUC; 1,0 mq/mq in aree ad elevata accessibilità)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "IT unico 0,35 e IT massimo 0,70/1,0 mq/mq secondo ambito (art. 6 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_PARAMETRI_URBANISTICI",
+      "articolo": "PdR Milano Art. 5 (definizioni e parametri urbanistici)",
+      "descrizione": "Verifica dei parametri urbanistici reali definiti dall'art. 5 PdR (in coerenza con la DGR XI/695/2018): ST (Superficie Territoriale), IT/IF (indici di edificabilità), SL (Superficie Lorda) e SA (Superficie Accessoria), VU (Volume urbanistico), H (altezza dell'edificio), AU (Altezza urbanistica convenzionale pari a 3,00 m), IC (Indice di Copertura), SP/IP (Superficie e Indice di Permeabilità), lotto funzionale e autonomo, funzioni urbane (residenziale, produttivo, direzionale/turistico-ricettivo/servizi privati, commerciale, rurale).",
+      "tipo": "verifica",
+      "parametro_progetto": "parametri_urbanistici_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano art. 5 (ST, IT, IF, SL, SA, VU, H, AU 3,00 m, IC, SP, IP; funzioni urbane)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri urbanistici SL/SA/VU/H/AU/IC/IP e funzioni urbane (art. 5 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_ALTEZZA_MORFOLOGIA",
+      "articolo": "PdR Milano artt. 5, 19, 21, 23 (altezza e indicazioni morfologiche dei tessuti)",
+      "descrizione": "Verifica del rispetto dell'altezza (H) e delle indicazioni morfologiche reali dei tessuti (artt. 19, 21, 23: linea di altezza LH, inviluppo limite IL). La modifica delle indicazioni morfologiche è ammessa solo previo parere favorevole e vincolante della Commissione per il Paesaggio (art. 6 comma 8).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano artt. 5 (H, AU, LH, IL), 19, 21, 23 (indicazioni morfologiche dei tessuti)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza e indicazioni morfologiche dei tessuti (artt. 19, 21, 23 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_PEREQUAZIONE_DIRITTI",
+      "articolo": "PdR Milano Art. 7 (perequazione e compensazione urbanistica); LR 12/2005 art. 11",
+      "descrizione": "La perequazione urbanistica attribuisce a tutte le aree il medesimo IT unico; l'utilizzo dei diritti edificatori comporta la cessione gratuita al Comune delle aree del Piano dei Servizi. I contratti che trasferiscono/costituiscono/modificano diritti edificatori vanno redatti come atto pubblico o scrittura privata autenticata, trascritti nei Registri Immobiliari (art. 2643 c.2-bis c.c.) e annotati nel Registro delle Cessioni dei diritti edificatori (art. 11 LR 12/2005).",
+      "tipo": "adempimento",
+      "parametro_progetto": "perequazione_diritti_edificatori",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano art. 7; LR Lombardia 12/2005 art. 11 (Registro delle Cessioni dei diritti edificatori); art. 2643 c.2-bis c.c.",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "diritti edificatori perequati trascritti e annotati nel Registro delle Cessioni (art. 7 PdR; art. 11 LR 12/2005)"
+      }
+    },
+    {
+      "codice": "MI_DESTINAZIONE_USO",
+      "articolo": "PdR Milano Art. 8 (disciplina delle destinazioni d'uso e loro mutamenti); DPR 380/2001 art. 23-ter",
+      "descrizione": "Nel TUC le funzioni urbane sono liberamente insediabili senza rapporto percentuale predefinito (fatte salve le funzioni accessorie delle GFU art. 16 c.2 e i siti contaminati). Il mutamento di destinazione d'uso, con o senza opere, determina variazione del fabbisogno di servizi (art. 33 PdR e art. 11 PdS). Per interventi >10.000 mq di SL con residenza ≥20% scatta l'obbligo ERS (art. 9).",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano delle Regole PGT Milano (funzioni urbane); DPR 380/2001 art. 23-ter",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "funzioni urbane principali/complementari e mutamenti d'uso soggetti a verifica di compatibilità e dotazioni"}
+      "citazione": "PdR Milano art. 8; DPR 380/2001 art. 23-ter; art. 52 c.3 LR 12/2005",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "funzioni urbane libere nel TUC; mutamenti d'uso con verifica del fabbisogno di servizi (art. 8 PdR Milano)"
+      }
     },
     {
-      "codice": "MI_NAF_CITTA_STORICA",
-      "articolo": "Piano delle Regole PGT Milano - Nuclei di Antica Formazione (NAF)",
-      "descrizione": "Per gli interventi nei Nuclei di Antica Formazione (città storica di Milano): prescrizioni morfologiche e di tutela specifiche del Piano delle Regole.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_naf",
+      "codice": "MI_EDILIZIA_RESIDENZIALE_SOCIALE",
+      "articolo": "PdR Milano Art. 9 (Edilizia Residenziale Sociale)",
+      "descrizione": "Per interventi di nuova costruzione con ST complessiva > 10.000 mq (o mutamenti d'uso > 10.000 mq di SL, art. 8 c.5) che prevedano funzioni residenziali per almeno il 20% della SL, è obbligatorio riservare una quota pari al 40% della SL residenziale a Edilizia Residenziale Sociale (max 50% in vendita convenzionata art. 9.2.a, min 50% in locazione art. 9.2.b, con durata ≥ 30 anni).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_edilizia_residenziale_sociale",
+      "adempimento": "quota_ers_40_percento",
+      "esito_violazione": "Intervento residenziale > 10.000 mq (ST o SL) con residenza ≥20% senza la quota ERS del 40% della SL",
       "gravita": "ALTA",
-      "citazione": "Piano delle Regole PGT Milano - disciplina dei Nuclei di Antica Formazione (NAF)",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "interventi nei NAF soggetti a prescrizioni morfologiche e di tutela del Piano delle Regole"}
+      "citazione": "PdR Milano art. 9 (ST/SL > 10.000 mq, residenza ≥20% → 40% SL a ERS; locazione ≥30 anni)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "quota ERS 40% della SL per interventi residenziali > 10.000 mq (art. 9 PdR Milano)"
+      }
     },
     {
-      "codice": "MI_PIANO_ATTUATIVO_CONVENZIONATO",
-      "articolo": "Piano delle Regole/Servizi PGT Milano; LR 12/2005",
-      "descrizione": "Per gli interventi rilevanti (es. Ambiti di Rinnovamento Urbano) o che richiedono programmazione negoziata: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica (dotazioni, opere).",
+      "codice": "MI_SOSTENIBILITA_IMPATTO_CLIMATICO",
+      "articolo": "PdR Milano Art. 10 (sostenibilità ambientale e resilienza urbana)",
+      "descrizione": "Gli interventi devono minimizzare le emissioni di CO2e (riduzione 15% per restauro/risanamento/ristrutturazione; neutralità carbonica per nuova costruzione e demolizione-ricostruzione) e rispettare un indice di 'riduzione impatto climatico' (rapporto superfici verdi/ST): ≥0,1 per ristrutturazione su superfici esterne, ≥0,2 per demolizione-ricostruzione e nuova costruzione, ≥0,3 negli ambiti di Rigenerazione Ambientale. Nei piani attuativi è obbligatorio un indice di permeabilità ≥30% della ST.",
+      "tipo": "adempimento",
+      "parametro_progetto": "indice_riduzione_impatto_climatico",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano art. 10 (riduzione CO2e; indice riduzione impatto climatico 0,1-0,3; permeabilità ≥30% ST nei piani attuativi)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "riduzione CO2e e indice di riduzione impatto climatico (0,1-0,3) + permeabilità 30% ST (art. 10 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_EDIFICI_ABBANDONATI",
+      "articolo": "PdR Milano Art. 11 (edifici abbandonati e degradati)",
+      "descrizione": "Gli edifici dismessi da più di 1 anno che determinano pericolo per sicurezza/salubrità/decoro (individuati nella Tav. R.10, aggiornata annualmente) sono soggetti a recupero: la proprietà deve presentare piano attuativo o titolo abilitativo e avviare i lavori entro 18 mesi, in alternativa alla demolizione. Sono esclusi gli edifici vincolati ex D.Lgs 42/2004 e il tessuto rurale (art. 21 c.5).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "edificio_abbandonato_degradato",
+      "adempimento": "recupero_o_demolizione_entro_termini",
+      "esito_violazione": "Edificio dismesso >1 anno (Tav. R.10) senza recupero avviato entro 18 mesi né demolizione",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano art. 11 (dismessi >1 anno, Tav. R.10; recupero entro 18 mesi o demolizione)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "recupero entro 18 mesi o demolizione per edifici abbandonati >1 anno (art. 11 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_PARCHEGGI_PRIVATI",
+      "articolo": "PdR Milano Art. 12 (parcheggi privati); art. 41-sexies L. 1150/1942",
+      "descrizione": "Dotazione minima di parcheggi privati ex art. 41-sexies L. 1150/1942. In tutti gli interventi di nuova costruzione e ristrutturazione con demolizione-ricostruzione i parcheggi non vanno realizzati a raso ma in sottosuolo o in struttura entro l'involucro dell'edificio non prospiciente lo spazio pubblico; i parcheggi a raso richiedono la piantumazione di 2 alberi per posto auto. Almeno il 10% della dotazione va riservato a biciclette e mezzi a fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano art. 12 (art. 41-sexies L. 1150/1942; non a raso; 2 alberi/posto auto a raso; 10% biciclette)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi privati in sottosuolo/struttura, 2 alberi per posto auto a raso, 10% biciclette (art. 12 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_ATTUAZIONE_PIANI_ATTUATIVI",
+      "articolo": "PdR Milano artt. 13, 26 (attuazione del Piano; Piani Attuativi obbligatori)",
+      "descrizione": "L'attuazione avviene con modalità diretta, diretta con parere della Commissione per il Paesaggio, o diretta convenzionata. È richiesta la modalità diretta convenzionata per gli interventi di ristrutturazione edilizia con demolizione-ricostruzione che interessano una SL superiore a 20.000 mq o che superano l'IF di 7 mc/mq, oltre ai Piani Attuativi obbligatori individuati dall'art. 26.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
-      "adempimento": "piano_attuativo_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "adempimento": "piano_attuativo_o_convenzione",
+      "esito_violazione": "Intervento soggetto a Piano Attuativo obbligatorio (art. 26) o convenzionamento (SL >20.000 mq o IF >7 mc/mq) senza strumento",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Milano (Ambiti di Rinnovamento/piani attuativi); LR Lombardia 12/2005",
-      "riscontro_pgt_milano": {"esito": "OBBLIGATORIO", "valore": "piani attuativi / permesso convenzionato con convenzione per gli interventi rilevanti (es. ADR)"}
-    },
-    {
-      "codice": "MI_DOTAZIONI_SERVIZI",
-      "articolo": "Piano dei Servizi PGT Milano; LR 12/2005 art. 9",
-      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta in relazione all'intervento, secondo il Piano dei Servizi.",
-      "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
-      "gravita": "MEDIA",
-      "citazione": "Piano dei Servizi PGT Milano; LR Lombardia 12/2005 art. 9",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "dotazione territoriale di servizi (reperimento o monetizzazione) secondo il Piano dei Servizi"}
-    },
-    {
-      "codice": "MI_PARCHEGGI_PERTINENZIALI",
-      "articolo": "L. 122/1989; Piano delle Regole PGT Milano",
-      "descrizione": "Dotazione minima di parcheggi pertinenziali in relazione alla Slp e alla destinazione d'uso.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parcheggi_pertinenziali",
-      "gravita": "MEDIA",
-      "citazione": "L. 122/1989 (Tognoli); Piano delle Regole PGT Milano",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "quota minima di parcheggi pertinenziali secondo Slp e destinazione"}
+      "citazione": "PdR Milano art. 13 (diretta convenzionata: SL >20.000 mq o IF >7 mc/mq), art. 26 (Piani Attuativi obbligatori)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Piano Attuativo/convenzione per interventi rilevanti (SL >20.000 mq o IF >7 mc/mq; art. 26) — artt. 13, 26 PdR Milano"
+      }
     },
     {
       "codice": "MI_COMMISSIONE_PAESAGGIO",
-      "articolo": "LR 12/2005 art. 81; DGR XI/4348/2021; Regolamento Commissione Paesaggio Milano",
-      "descrizione": "Parere obbligatorio (non vincolante) della Commissione per il Paesaggio del Comune di Milano per: autorizzazioni paesaggistiche (art. 146 D.Lgs 42/2004, DPR 31/2017), accertamenti di compatibilità (artt. 167 e 181), impatto paesistico dei recuperi di sottotetti (art. 64 c. 8 LR 12/2005), progetti secondo il PPR, provvedimenti a sanatoria.",
+      "articolo": "PdR Milano art. 13; LR 12/2005 art. 81; DGR XI/4348/2021",
+      "descrizione": "Parere obbligatorio e preventivo della Commissione per il Paesaggio per gli interventi di ristrutturazione con modifica di sagoma/sedime che modificano le indicazioni morfologiche (artt. 19, 21, 23), e per le relative varianti. Il parere è vincolante nei casi di modifica delle indicazioni morfologiche (art. 6 c.8).",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "LR Lombardia 12/2005 art. 81 c. 3; DGR XI/4348 del 22/02/2021; Regolamento Commissione per il Paesaggio del Comune di Milano",
-      "riscontro_commissione_paesaggio_milano": {"esito": "OBBLIGATORIO", "valore": "parere obbligatorio non vincolante per autorizzazioni paesaggistiche (146), accertamenti compatibilità (167/181), impatto paesistico sottotetti (art. 64 c.8), progetti PPR, sanatorie"}
+      "citazione": "PdR Milano art. 13; LR Lombardia 12/2005 art. 81; DGR XI/4348/2021 (Commissione per il Paesaggio)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Commissione per il Paesaggio per modifica di sagoma/sedime e indicazioni morfologiche (art. 13 PdR; art. 81 LR 12/2005)"
+      }
+    },
+    {
+      "codice": "MI_DOTAZIONI_SERVIZI",
+      "articolo": "PdR Milano Art. 33 (dotazioni di servizi); Piano dei Servizi; LR 12/2005 art. 9",
+      "descrizione": "Reperimento o monetizzazione della dotazione di servizi dovuta secondo l'art. 33 PdR e le Norme di attuazione del Piano dei Servizi, in relazione alle funzioni insediate e ai mutamenti d'uso.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano art. 33; Norme di attuazione del Piano dei Servizi; LR Lombardia 12/2005 art. 9",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione di servizi (reperimento o monetizzazione) secondo art. 33 PdR e Piano dei Servizi"
+      }
+    },
+    {
+      "codice": "MI_ATTIVITA_COMMERCIALI",
+      "articolo": "PdR Milano artt. 27-32 (destinazioni d'uso commerciali; parcheggi commerciali art. 31)",
+      "descrizione": "Per le attività di vendita al dettaglio (esercizi di vicinato, medie e grandi strutture) si applicano le definizioni e la disciplina degli artt. 27-30 (localizzazione e modalità di intervento), la dotazione di parcheggi commerciali (art. 31) e il coordinamento tra procedimento commerciale e procedimento urbanistico-edilizio (art. 32).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_commerciale",
+      "adempimento": "verifica_disciplina_commerciale",
+      "esito_violazione": "Attività di vendita senza verifica della disciplina commerciale (localizzazione, parcheggi, procedimento)",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano artt. 27-32 (Titolo III commercio; parcheggi commerciali art. 31)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "disciplina commerciale (localizzazione, parcheggi, procedimento) per le attività di vendita (artt. 27-32 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_TUTELE_SOVRAORDINATE",
+      "articolo": "PdR Milano artt. 34-36 (beni e aree soggette a tutele sovraordinate e piani di settore)",
+      "descrizione": "Verifica dei beni e delle aree soggette a tutele sovraordinate e a piani di settore individuati dagli artt. 34-36 del PdR (beni culturali e paesaggistici ex D.Lgs 42/2004, vincoli e fasce di rispetto). L'intervento deve rispettare le prescrizioni delle tutele applicabili al lotto.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano artt. 34-36; D.Lgs 42/2004 (beni culturali e paesaggistici)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica delle tutele sovraordinate e dei piani di settore sul lotto (artt. 34-36 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_VINCOLO_AEROPORTUALE_LINATE",
+      "articolo": "PdR Milano artt. 37-41 (piano di rischio e vincoli aeroportuali - Linate)",
+      "descrizione": "Per gli immobili nelle aree soggette ai vincoli aeroportuali di Linate: rispetto del Piano di rischio aeroportuale (art. 38), delle mappe di rumore aeroportuale (art. 39), delle limitazioni per radar (art. 40) e delle norme su ostacoli e pericoli per la navigazione aerea (art. 41), secondo il regolamento ENAC.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "ambito_vincolo_aeroportuale",
+      "adempimento": "verifica_piano_rischio_aeroportuale",
+      "esito_violazione": "Intervento in ambito di vincolo aeroportuale Linate senza verifica del Piano di rischio/ostacoli (artt. 37-41)",
+      "gravita": "MEDIA",
+      "citazione": "PdR Milano artt. 37-41 (Piano di rischio aeroportuale, rumore, radar, ostacoli navigazione aerea - Linate; regolamento ENAC)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica dei vincoli aeroportuali di Linate (Piano di rischio, rumore, ostacoli) — artt. 37-41 PdR Milano"
+      }
+    },
+    {
+      "codice": "MI_FATTIBILITA_GEOLOGICA",
+      "articolo": "PdR Milano artt. 42-46 (componente geologica; classi di fattibilità)",
+      "descrizione": "Verifica della classe di fattibilità geologica dell'area (art. 43) e rispetto delle Norme Geologiche di Piano: Classe II fattibilità con modeste limitazioni (art. 44), Classe III con consistenti limitazioni (art. 45), Classe IV con gravi limitazioni (art. 46). Relazione geologica e geotecnica secondo la classe.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fattibilita_geologica",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano artt. 42-46 (classi di fattibilità geologica II/III/IV; Norme Geologiche di Piano)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica della classe di fattibilità geologica e relazione geologica-geotecnica (artt. 42-46 PdR Milano)"
+      }
+    },
+    {
+      "codice": "MI_SISMICA_MICROZONAZIONE",
+      "articolo": "PdR Milano Art. 47 (pericolosità sismica e microzonazione); LR 33/2015",
+      "descrizione": "Per le opere strutturali: verifica della pericolosità sismica e microzonazione (art. 47 PdR), deposito/denuncia e adempimenti sismici ex LR 33/2015 e NTC 2018; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "PdR Milano art. 47; LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici e microzonazione (art. 47 PdR; LR 33/2015; NTC 2018)"
+      }
+    },
+    {
+      "codice": "MI_RISCHIO_IDRAULICO_INVARIANZA",
+      "articolo": "PdR Milano artt. 48-51 (rischio idraulico; connessione Naviglio Martesana-Darsena); RR 7/2017",
+      "descrizione": "Rispetto del Documento semplificato del rischio idraulico (art. 48) e della disciplina degli ambiti a rischio idraulico (artt. 49-50), inclusa la connessione idraulica Naviglio Martesana-Darsena (art. 51). Per le nuove impermeabilizzazioni si applica l'invarianza idraulica e idrologica ex RR Lombardia 7/2017.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PdR Milano artt. 48-51 (rischio idraulico; Naviglio Martesana-Darsena); RR Lombardia 7/2017 (invarianza idraulica)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica del rischio idraulico (artt. 48-51 PdR) e invarianza idraulica ex RR 7/2017"
+      }
     },
     {
       "codice": "MI_AUTORIZZAZIONE_PAESAGGISTICA",
       "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico (Navigli, parchi, ambiti tutelati di Milano): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017 (procedura semplificata)",
-      "riscontro_commissione_paesaggio_milano": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 con parere della Commissione per il Paesaggio"}
-    },
-    {
-      "codice": "MI_ESAME_IMPATTO_PAESISTICO",
-      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
-      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali, quando l'intervento supera le soglie di rilevanza.",
-      "tipo": "adempimento",
-      "parametro_progetto": "esame_impatto_paesistico",
-      "gravita": "MEDIA",
-      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
-      "riscontro_pgt_milano": {"esito": "PRESCRITTO", "valore": "esame dell'impatto paesistico dei progetti per aree non vincolate"}
-    },
-    {
-      "codice": "MI_RECUPERO_SOTTOTETTI",
-      "articolo": "LR 12/2005 artt. 63-65",
-      "descrizione": "Per il recupero abitativo dei sottotetti: disciplina regionale (requisiti di altezza media, rapporti aeroilluminanti) ed eventuale esame di impatto paesistico (art. 64 c. 8).",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "recupero_sottotetto",
-      "adempimento": "conformita_recupero_sottotetti",
-      "esito_violazione": "Recupero sottotetto senza verifica dei requisiti LR 12/2005",
-      "gravita": "MEDIA",
-      "citazione": "LR Lombardia 12/2005 artt. 63, 64 (c. 8 impatto paesistico) e 65",
-      "riscontro_commissione_paesaggio_milano": {"esito": "CONDIZIONATO", "valore": "impatto paesistico dei recuperi di sottotetti soggetto a parere Commissione Paesaggio (art. 64 c. 8 LR 12/2005)"}
-    },
-    {
-      "codice": "MI_PARERE_ATS",
-      "articolo": "Regolamento d'igiene Milano; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS Città Metropolitana di Milano (abitabilità, requisiti igienici) quando richiesti dall'intervento.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_ats",
-      "gravita": "ALTA",
-      "citazione": "Regolamento locale d'igiene del Comune di Milano; ATS Città Metropolitana di Milano; T.U. Leggi Sanitarie 1265/1934",
-      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono"}
-    },
-    {
-      "codice": "MI_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento d'igiene Milano; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
-      "tipo": "limite_numerico",
-      "parametro_progetto": "altezza_utile_abitabile_m",
-      "operatore": ">=",
-      "limite": 2.70,
-      "unita": "m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento locale d'igiene del Comune di Milano; DM 05/07/1975",
-      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili"}
-    },
-    {
-      "codice": "MI_SISMICA_DEPOSITO",
-      "articolo": "LR Lombardia 33/2015; NTC 2018",
-      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la LR 33/2015 e la classificazione sismica regionale (Milano zona 3); collaudo statico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "deposito_sismico",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
-      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018 per le opere strutturali"}
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate"
+      }
     },
     {
       "codice": "MI_EFFICIENZA_ENERGETICA_FER",
       "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED lombarda), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021 (FER)",
-      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "requisiti energetici CENED + obbligo fonti rinnovabili per nuovi edifici e ristrutturazioni rilevanti"}
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici CENED + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
     },
     {
       "codice": "MI_BARRIERE_ARCHITETTONICHE",
@@ -166,7 +302,10 @@
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
       "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
-      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità al superamento delle barriere architettoniche"}
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
     },
     {
       "codice": "MI_VVF_ANTINCENDIO",
@@ -178,49 +317,39 @@
       "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
       "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
-      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"}
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
     },
     {
-      "codice": "MI_INVARIANZA_IDRAULICA",
-      "articolo": "RR Lombardia 7/2017",
-      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo il regolamento regionale.",
-      "tipo": "adempimento",
-      "parametro_progetto": "invarianza_idraulica",
+      "codice": "MI_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Milano; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
       "gravita": "ALTA",
-      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
-      "riscontro_quadro_lombardia": {"esito": "OBBLIGATORIO", "valore": "invarianza idraulica e idrologica ex RR 7/2017 per le nuove impermeabilizzazioni"}
+      "citazione": "Regolamento Edilizio del Comune di Milano; DM 05/07/1975",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      }
     },
     {
-      "codice": "MI_BONIFICA_AREE",
-      "articolo": "D.Lgs 152/2006 Parte IV",
-      "descrizione": "Per le numerose aree ex-industriali di Milano oggetto di rigenerazione: verifica ambientale e, se necessario, bonifica preventiva del suolo prima dell'intervento.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "area_ex_industriale",
-      "adempimento": "verifica_o_bonifica_ambientale",
-      "esito_violazione": "Intervento su area potenzialmente contaminata senza verifica/bonifica",
-      "gravita": "ALTA",
-      "citazione": "D.Lgs 152/2006 Parte IV (bonifiche); rigenerazione aree dismesse Milano",
-      "riscontro_quadro_lombardia": {"esito": "CONDIZIONATO", "valore": "verifica/bonifica ambientale per aree ex-industriali/dismesse (frequenti a Milano)"}
-    },
-    {
-      "codice": "MI_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle del Comune di Milano.",
+      "codice": "MI_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; SUE Milano",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze al SUE; a fine lavori Segnalazione Certificata di Agibilità.",
       "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
+      "parametro_progetto": "contributo_e_agibilita",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Milano",
-      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"}
-    },
-    {
-      "codice": "MI_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Comune di Milano",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità con la documentazione prescritta.",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24 (agibilità); Sportello Unico Edilizia del Comune di Milano (SUE telematico)",
-      "riscontro_quadro_lombardia": {"esito": "PRESCRITTO", "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"}
+      "citazione": "DPR 380/2001 artt. 16-19 (contributo) e 24 (agibilità); Sportello Unico Edilizia del Comune di Milano",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e Segnalazione Certificata di Agibilità; istanze telematiche al SUE"
+      }
     }
   ]
 }

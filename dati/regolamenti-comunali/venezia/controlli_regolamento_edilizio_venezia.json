@@ -3,139 +3,211 @@
     "id": "controlli_regolamento_edilizio_venezia",
     "comune": "Venezia",
     "regione": "Veneto",
-    "titolo": "Controlli edilizi Venezia — v1 (quadro regionale Veneto + strumento comunale)",
-    "fonte": "Quadro regionale Veneto (LR 11/2004 PAT/PI, VCI, Genio Civile sismica) + PI/RE Comune di Venezia (da arricchire; nota: laguna e centro storico con tutele specifiche).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale veneto reale (LR 11/2004, PAT/PI, VCI DGR 2948/2009, Genio Civile sismica). Articoli specifici del PI/Regolamento Edilizio comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Venezia — pieno (Regolamento Edilizio comunale 2020 + quadro regionale Veneto)",
+    "fonte": "Regolamento Edilizio del Comune di Venezia, approvato con DCC n. 70 del 13/12/2019, pubblicato dal 04/02/2020, esecutivo dal 15/02/2020 (artt. 1-106). Articoli reali utilizzati: art. 4 (ambiti territoriali), art. 5 (SUE), art. 8 (procedimenti telematici), art. 9 (controlli a campione), art. 10 (Commissione locale per il paesaggio NON istituita), art. 17 (contributo di costruzione), art. 30-35 (cantiere, scavi, sicurezza, ritrovamenti archeologici), art. 37 (caratteristiche costruttive e funzionali: 37.2 altezze, 37.3 quota d'imposta, 37.4 superfici, 37.5 dotazione alloggi, 37.6 ventilazione, 37.12 protezione allagamenti Città Antica), art. 38 (efficienza energetica e FER), art. 42 (dotazioni igienico-sanitarie), art. 48 (aree per parcheggio), art. 70-74 (decoro, facciate, piano del colore), art. 86 (barriere architettoniche), art. 90-91 (cortili, cavedi, chiostrine), art. 94 (materiali Città Antica). NB: le norme urbanistiche del P.I./P.R.G. (indici di zona, altezze massime di zona) NON erano estraibili dall'estratto (scansione-immagine), pertanto per gli indici di zona si cita genericamente il P.I./P.R.G. di Venezia senza indicare numeri inventati. Quadro regionale Veneto: LR 11/2004 (PAT/PI), DGR 2948/2009 (VCI), Genio Civile sismica, LR 50/2012 (standard).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali del Regolamento Edilizio del Comune di Venezia 2020 (SUE art. 5, controlli a campione art. 9, requisiti igienico-edilizi art. 37 con altezza abitabile 2,70 m e superficie alloggio 38 mq, protezione da allagamenti Città Antica art. 37.3/37.12 con quota piano terra 1,30 m ZMPS, decoro/facciate art. 70-74, cortili e cavedi art. 90-91, cantiere art. 30-35, parcheggi pertinenziali art. 48) integrati con il quadro regionale Veneto (LR 11/2004, VCI DGR 2948/2009, Genio Civile sismica, standard LR 50/2012). Specificità di Venezia recepite dagli articoli reali: Città Antica e Isole, tutela lagunare, quote di salvaguardia dalle maree (ZMPS Punta della Salute), competenza della Soprintendenza (la Commissione Locale per il Paesaggio NON è stata istituita, art. 10 RE). Gli indici e le altezze di zona dipendono dal P.I./P.R.G. non estraibile: il controllo indica l'articolo/quadro e il tecnico verifica il valore della zona specifica. Il software produce la BOZZA istruttoria, non firma né trasmette; il tecnico valida.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI), Valutazione di Compatibilità Idraulica DGR 2948/2009, deposito/autorizzazione sismica Genio Civile Veneto, standard LR 50/2012."
   },
   "controlli": [
     {
       "codice": "VE_CONFORMITA_PI_PAT",
-      "articolo": "LR Veneto 11/2004; PI/PAT Venezia",
-      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). In Veneto lo strumento è PAT+PI, non il PRG.",
+      "articolo": "RE Venezia art. 9 (conformità allo strumento urbanistico vigente) e art. 14 (CDU); LR Veneto 11/2004; PAT/PI Venezia",
+      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). In Veneto lo strumento è PAT+PI, non il PRG. L'art. 9 RE include la 'conformità dell'intervento allo strumento urbanistico vigente' tra i quattro elementi verificati nei controlli a campione; l'art. 14 RE disciplina il Certificato di Destinazione Urbanistica (CDU), rilasciato entro 30 giorni. NB: gli indici e i parametri di zona dipendono dal P.I./P.R.G. non estraibile dall'estratto: il tecnico verifica il valore della zona specifica.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pi_pat",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004; PAT e PI del Comune di Venezia",
+      "citazione": "RE Venezia art. 9 (conformità allo strumento urbanistico vigente), art. 14 (CDU); LR Veneto 11/2004; PAT e PI del Comune di Venezia",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "conformità a PAT+PI di Venezia presupposto di ogni titolo (LR 11/2004)"
+        "valore": "conformità a PAT+PI di Venezia presupposto di ogni titolo (art. 9 RE; LR 11/2004); indici di zona da P.I./P.R.G. da verificare dal tecnico"
       }
     },
     {
       "codice": "VE_DESTINAZIONE_USO",
-      "articolo": "PI Venezia; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il Piano degli Interventi.",
+      "articolo": "RE Venezia art. 37.1 (applicazione ai cambi d'uso) e art. 42 (destinazioni residenziale/commerciale/collettiva); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il Piano degli Interventi. L'art. 37.1 RE prescrive che le norme sulle caratteristiche dei locali si applichino integralmente agli interventi di nuova costruzione, ampliamento, ristrutturazione e cambio d'uso; l'art. 42 RE distingue i requisiti per edifici e locali residenziali, commerciali, di somministrazione, ricettivi e di uso collettivo.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano degli Interventi di Venezia; DPR 380/2001 art. 23-ter",
+      "citazione": "RE Venezia art. 37.1 (cambio d'uso), art. 42 (destinazioni); Piano degli Interventi di Venezia; DPR 380/2001 art. 23-ter",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità (artt. 37.1, 42 RE Venezia)"
       }
     },
     {
       "codice": "VE_PUA_CONVENZIONATO",
-      "articolo": "LR Veneto 11/2004 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica.",
+      "articolo": "RE Venezia art. 5 (i procedimenti di approvazione dei PUA sono esclusi dalla competenza SUE); LR Veneto 11/2004 (PUA)",
+      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica. L'art. 5 RE precisa che i procedimenti relativi all'approvazione dei Piani Urbanistici Attuativi sono esclusi dalla competenza del SUE (seguono il procedimento urbanistico proprio); la disciplina sostanziale del PUA resta la LR 11/2004.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004 (Piano Urbanistico Attuativo)",
+      "citazione": "RE Venezia art. 5 (PUA esclusi dalla competenza SUE); LR Veneto 11/2004 (Piano Urbanistico Attuativo)",
       "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione"
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione (art. 5 RE; LR 11/2004)"
       },
       "adempimento": "pua_o_pdc_convenzionato",
       "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato"
     },
     {
       "codice": "VE_CENTRO_STORICO",
-      "articolo": "LR Veneto 11/2004; PI Venezia (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (schedatura degli edifici e gradi di protezione del PI): prescrizioni specifiche di tutela.",
+      "articolo": "RE Venezia art. 4 (ambiti territoriali di particolare applicazione), art. 94 (materiali e tecniche costruttive in Città Antica/Isole e ZTO A) e art. 37 (parametri specifici Città Antica); L. Speciale 171/1973",
+      "descrizione": "Per gli interventi nella Città Antica e Isole, nelle ZTO 'A' e negli edifici Codificati con grado di protezione del P.I. si applicano le prescrizioni speciali del RE: l'art. 4 individua gli ambiti territoriali di particolare applicazione (Centri Storici dell'intero territorio comunale); l'art. 94 impone il rispetto delle specifiche prescrizioni costruttive delle NTA per gli edifici della Città Antica/Isole, delle ZTO 'A' e degli edifici Codificati di valore storico/testimoniale; l'art. 37 fissa parametri dimensionali specifici (es. altezza usi collettivi 2,70 m in Città Antica/ZTO A contro 3,00 m in terraferma, punto più basso dei soffitti non orizzontali 1,50 m contro 1,80 m). Gli edifici condonati della Città Antica sono disciplinati dalla Legge Speciale n. 171/1973.",
       "tipo": "verifica",
       "parametro_progetto": "ambito_centro_storico",
       "gravita": "ALTA",
-      "citazione": "LR Veneto 11/2004; schedatura centri storici del PI di Venezia",
+      "citazione": "RE Venezia art. 4 (ambiti particolari), art. 94 (materiali Città Antica/ZTO A), art. 37 (parametri Città Antica); L. Speciale 171/1973",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti al grado di protezione della schedatura del PI"
+        "valore": "regime speciale Città Antica e Isole/ZTO A e edifici Codificati con grado di protezione (artt. 4, 94, 37 RE Venezia; L. 171/1973)"
       }
     },
     {
       "codice": "VE_COMMISSIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004; LR Veneto (subdelega paesaggistica)",
-      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "articolo": "RE Venezia art. 10 (la Commissione Locale per il Paesaggio NON è istituita); D.Lgs 42/2004; art. 45 nonies LR Veneto 11/2004",
+      "descrizione": "SPECIFICITÀ DI VENEZIA: l'art. 10 RE stabilisce espressamente che 'Non viene istituita la Commissione Locale per il Paesaggio ai sensi dell'art. 45 nonies della L.R. 11/2004'. Pertanto a Venezia il parere paesaggistico non è reso da una CLP comunale: la valutazione paesaggistica e la tutela dei beni sono di competenza della Soprintendenza Archeologia Belle Arti e Paesaggio per Venezia e Laguna (che ha contribuito alla redazione del RE) e dell'autorità individuata dalla norma statale/regionale. Il controllo verifica l'attivazione del corretto canale di parere paesaggistico previsto per l'intervento.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio",
+      "citazione": "RE Venezia art. 10 (CLP non istituita, art. 45 nonies LR 11/2004); D.Lgs 42/2004; competenza Soprintendenza per Venezia e Laguna",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
+        "valore": "CLP non istituita a Venezia (art. 10 RE): parere/valutazione paesaggistica di competenza della Soprintendenza e dell'autorità di legge"
       }
     },
     {
       "codice": "VE_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; RE Venezia art. 71 (elementi architettonici di pregio, richiamo D.Lgs 42/2004 art. 50) e art. 83 (beni culturali ed edifici storici)",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata). L'art. 71 RE, per gli interventi sui prospetti, fa salve le disposizioni del D.Lgs 42/2004 (con particolare riferimento all'art. 50) e del DPR 31/2017; l'art. 83 RE richiama la disciplina dei beni culturali e degli edifici storici.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "D.Lgs 42/2004 artt. 146, 167 (e art. 50 richiamato); DPR 31/2017; RE Venezia artt. 71, 83",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (fatte salve dall'art. 71 RE Venezia)"
       }
     },
     {
       "codice": "VE_COMPATIBILITA_IDRAULICA",
-      "articolo": "DGR Veneto 2948/2009 (VCI)",
-      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione.",
+      "articolo": "DGR Veneto 2948/2009 (VCI); RE Venezia art. 37.3 (le quote d'imposta non devono ridurre il deflusso delle acque né il volume di invaso) e art. 61 (tutela del suolo e del sottosuolo)",
+      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione. L'art. 37.3 RE prescrive che le quote d'imposta degli interventi edilizi e urbanistici non comportino limitazioni alla capacità di deflusso delle acque dei terreni circostanti né riduzione del volume di invaso preesistente; l'art. 61 RE disciplina la tutela del suolo e del sottosuolo. Tema centrale per la tutela della Laguna.",
       "tipo": "adempimento",
       "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "DGR Veneto 2948/2009 e ss.; valutazione di compatibilità idraulica",
+      "citazione": "DGR Veneto 2948/2009 e ss.; RE Venezia art. 37.3 (deflusso/invaso), art. 61 (tutela suolo)",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "Valutazione di Compatibilità Idraulica (VCI) per le nuove impermeabilizzazioni"
+        "valore": "Valutazione di Compatibilità Idraulica (VCI) e non riduzione del deflusso/invaso (DGR 2948/2009; art. 37.3 RE Venezia)"
       }
     },
     {
       "codice": "VE_PARERE_AULSS",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Venezia; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza AULSS quando richiesti dall'intervento.",
+      "articolo": "RE Venezia art. 42 (dotazioni igienico-sanitarie dei servizi e dei locali); Regolamento d'Igiene comunale e Circolare Regionale 13 del 1/07/1997; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari e rispetto del Regolamento d'Igiene quando richiesti dall'intervento. L'art. 42 RE specifica le dotazioni igienico-sanitarie dei servizi e dei locali ad uso abitativo e commerciale, rinviando al vigente Regolamento d'Igiene e alla Circolare Regionale n. 13/1997; per gli edifici della Città Antica ante T.U.L.S.S. 1934 e della terraferma ante L. 1150/1942 sono ammesse deroghe purché siano assicurate le condizioni igienico-sanitarie complessive.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Venezia; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "citazione": "RE Venezia art. 42; Regolamento d'Igiene e Circolare Regionale 13/1997; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "parere igienico-sanitario AULSS per gli interventi che lo richiedono"
+        "valore": "requisiti igienico-sanitari e Regolamento d'Igiene per gli interventi che li richiedono (art. 42 RE Venezia)"
       }
     },
     {
       "codice": "VE_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Venezia; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "articolo": "RE Venezia art. 37.2 (altezze minime); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi di altezza interna utile. L'art. 37.2 RE fissa per gli spazi ad uso abitativo un'altezza interna minima di m 2,70; per i locali accessori è riducibile a m 2,40 e per i locali di servizio a m 2,20; per i locali ad usi collettivi (negozi, uffici aperti al pubblico, ristoranti) l'altezza utile minima è m 3,00, ridotta a m 2,70 per la Città Antica e Isole e per le ZTO 'A'; in caso di soffitto non orizzontale il punto più basso utilizzabile non deve essere inferiore a m 1,80 (m 1,50 per Città Antica e Isole). Il controllo verifica l'altezza utile abitabile minima di m 2,70.",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Venezia; DM 05/07/1975",
+      "citazione": "RE Venezia art. 37.2 (abitativo 2,70 m; accessori 2,40 m; usi collettivi 3,00 m, 2,70 m in Città Antica/ZTO A); DM 05/07/1975",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+        "valore": "altezza utile minima 2,70 m per i locali ad uso abitativo (art. 37.2 RE Venezia)"
       },
       "operatore": ">=",
       "limite": 2.7,
       "unita": "m"
     },
     {
+      "codice": "VE_REQUISITI_SUPERFICI_ALLOGGIO",
+      "articolo": "RE Venezia art. 37.4 (superfici minime) e art. 37.5 (dotazione degli alloggi); DM 05/07/1975",
+      "descrizione": "Requisiti dimensionali dell'alloggio. L'art. 37.4 RE prescrive per l'alloggio una superficie minima utile di pavimento, comprensiva dei servizi, non inferiore a mq 38; i locali abitabili devono avere superficie di almeno mq 9,00 con lato minimo m 2,00; è richiesta una superficie abitabile di mq 14,00 per abitante (da 2 a 4 abitanti) e mq 10,00 per ciascuno dei successivi. L'art. 37.5 RE dettaglia le dotazioni minime (soggiorno mq 14, cucina mq 9 o vano unico cucina-soggiorno mq 16, camera mq 9 per una persona / mq 14 per due, almeno un servizio igienico). Il controllo verifica la superficie minima utile dell'alloggio di mq 38.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "superficie_minima_alloggio_mq",
+      "gravita": "ALTA",
+      "citazione": "RE Venezia art. 37.4 lett. b) (alloggio min mq 38; locali abitabili min mq 9,00 lato min 2,00), art. 37.5 (dotazioni)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie minima utile dell'alloggio non inferiore a mq 38 (art. 37.4 RE Venezia)"
+      },
+      "operatore": ">=",
+      "limite": 38,
+      "unita": "mq"
+    },
+    {
+      "codice": "VE_PROTEZIONE_ALLAGAMENTI_CITTA_ANTICA",
+      "articolo": "RE Venezia art. 37.3 (quota d'imposta del piano terra) e art. 37.12 (protezione da allagamenti nella Città Antica e isole)",
+      "descrizione": "SPECIFICITÀ DI VENEZIA (tutela lagunare / acqua alta). L'art. 37.3 RE prescrive che nella Città Antica e Isole i piani terra adibiti o adibibili a residenza, attività economiche e usi collettivi si pongano a una quota non inferiore a m 1,30 rispetto allo zero mareografico di Punta della Salute (ZMPS); per le unità esistenti la quota del pavimento può essere portata fino a m 1,00 ZMPS solo con idonea difesa dalle maree a quota di salvaguardia non inferiore a m 1,60; per le nuove costruzioni insulari la quota sul medio mare deve essere almeno m 1,60. L'art. 37.12 RE, per gli interventi sui piani terra, prescrive impianto elettrico ad altezza non inferiore a ml 1,10 dal pavimento, paratie anti-allagamento, elettropompa sommergibile e gruppo di continuità funzionante per almeno 6 ore. Il controllo verifica la quota minima del piano terra in Città Antica (1,30 m ZMPS).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "quota_minima_piano_terra_citta_antica_m",
+      "gravita": "ALTA",
+      "citazione": "RE Venezia art. 37.3 (quota piano terra Città Antica ≥ 1,30 m ZMPS; salvaguardia 1,60 m), art. 37.12 (impianto elettrico ≥ 1,10 m, paratie, gruppo continuità ≥ 6 ore)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "quota piano terra in Città Antica e Isole non inferiore a 1,30 m ZMPS + dotazioni anti-allagamento (artt. 37.3, 37.12 RE Venezia)"
+      },
+      "operatore": ">=",
+      "limite": 1.3,
+      "unita": "m"
+    },
+    {
+      "codice": "VE_VENTILAZIONE_AEROILLUMINAZIONE",
+      "articolo": "RE Venezia art. 37.6 (ventilazione ed aerazione); Circolare Regionale 13 del 1/07/1997; DM 05/07/1975",
+      "descrizione": "Requisiti di aeroilluminazione dei locali. L'art. 37.6 RE prescrive un fattore medio di luce diurno non inferiore a 0,02 e una superficie di aerazione naturale diretta non inferiore a 1/8 (12,5%) della superficie in pianta del locale; i requisiti si ritengono soddisfatti quando le superfici finestrate apribili non sono inferiori al 12,5% della superficie del pavimento; nei bagni ciechi è richiesta aspirazione forzata di 6 volumi/ora in espulsione continua o 12 volumi/ora in aspirazione intermittente. Sono consentiti arrotondamenti per eccesso in Città Antica/Isole, ZTO 'A' ed edifici Codificati.",
+      "tipo": "verifica",
+      "parametro_progetto": "requisiti_aeroilluminazione",
+      "gravita": "MEDIA",
+      "citazione": "RE Venezia art. 37.6 (fattore luce ≥ 0,02; aerazione ≥ 1/8 della superficie; bagni ciechi 6/12 volumi/ora); Circolare Regionale 13/1997",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "rapporto aeroilluminante minimo 1/8 (12,5%) della superficie del pavimento (art. 37.6 RE Venezia)"
+      }
+    },
+    {
+      "codice": "VE_CORTILI_CAVEDI",
+      "articolo": "RE Venezia art. 90 (strade, passaggi privati e cortili) e art. 91 (cavedi, pozzi luce e chiostrine)",
+      "descrizione": "Verifica dimensionale degli spazi scoperti interni al lotto. L'art. 90 RE definisce il cortile come spazio delimitato da fabbricazione lungo l'intero perimetro destinato a illuminare e ventilare anche locali abitabili, con superficie non inferiore al 25% della somma delle superfici delle pareti che lo circondano e distanza minima tra le pareti non inferiore all'altezza della parete più elevata, con un minimo di m 5. L'art. 91 RE fissa per i cavedi/pozzi luce/chiostrine una superficie non inferiore al 7% della somma delle pareti perimetrali e dimensioni minime: fino a m 8,50 di altezza area mq 12,00, lato minore m 3,00, diametro m 4,00; oltre m 8,50 area mq 16,00, lato minore m 4,00, diametro m 4,50 (nelle ZTO 'A' il lato minimo dei cavedi esistenti si soddisfa con m 2,00).",
+      "tipo": "verifica",
+      "parametro_progetto": "cortili_cavedi_aeroilluminazione",
+      "gravita": "MEDIA",
+      "citazione": "RE Venezia art. 90 (cortile ≥ 25% delle pareti; distanza min = altezza parete più alta, min 5 m), art. 91 (cavedio ≥ 7% delle pareti; min mq 12/16, lato 3/4 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "cortili ≥ 25% e cavedi ≥ 7% della somma delle pareti, con dimensioni minime di legge (artt. 90-91 RE Venezia)"
+      }
+    },
+    {
+      "codice": "VE_DECORO_FACCIATE",
+      "articolo": "RE Venezia art. 70 (pubblico decoro), art. 71 (facciate ed elementi architettonici di pregio) e art. 74 (piano del colore)",
+      "descrizione": "Verifica del decoro e delle prescrizioni sulle facciate. L'art. 70 RE impone che le costruzioni rispettino nell'aspetto esterno il decoro edilizio e si inseriscano armonicamente nel contesto, con manutenzione dei fronti. L'art. 71 RE vieta di modificare, semplificare o eliminare senza autorizzazione modanature, cornici, elementi decorativi, dipinti murali, lapidi e stemmi; per la Città Antica/Isole e ZTO 'A' impone il recupero dei serramenti di interesse storico, esclude alluminio anodizzato, materiali plastici esterni e vetri a specchio/riflettenti, e prescrive intonaci di calce escludendo le malte cementizie. L'art. 74 RE (Piano del Colore) stabilisce, per i Centri Storici e gli edifici Codificati, l'uso di malte di calce aerea o idraulica escludendo i cementi, con intervento esteso all'intera facciata; i cappotti esterni sono ammessi solo su edifici privi di grado di protezione (art. 2 c.3 LR 21/1996).",
+      "tipo": "verifica",
+      "parametro_progetto": "decoro_facciate_centro_storico",
+      "gravita": "MEDIA",
+      "citazione": "RE Venezia art. 70 (decoro), art. 71 (facciate Città Antica/ZTO A: no alluminio anodizzato, no vetri specchio, intonaci di calce), art. 74 (Piano del Colore)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "decoro edilizio e prescrizioni su facciate, serramenti, intonaci e colore in Città Antica/ZTO A (artt. 70, 71, 74 RE Venezia)"
+      }
+    },
+    {
       "codice": "VE_SISMICA_DEPOSITO",
-      "articolo": "NTC 2018; Genio Civile Regione Veneto",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Genio Civile regionale secondo la classificazione sismica; collaudo statico.",
+      "articolo": "NTC 2018 (DM 17/01/2018); Genio Civile Regione Veneto; DPR 380/2001 Parte II",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Genio Civile regionale secondo la classificazione sismica; collaudo statico. Adempimento del quadro nazionale/regionale (il Regolamento Edilizio comunale non disciplina il procedimento sismico, di competenza del Genio Civile Veneto).",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
@@ -147,40 +219,40 @@
     },
     {
       "codice": "VE_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "articolo": "RE Venezia art. 38 (requisiti prestazionali, efficienza energetica e fonti rinnovabili); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. L'art. 38 RE disciplina l'efficienza energetica dell'involucro (38.2, rinvio a D.Lgs 102/2014 e norme UNI, marcatura CE dei materiali isolanti), le indicazioni progettuali (38.3) e le fonti energetiche rinnovabili (38.5-38.6); nella Città Antica e Isole l'isolamento esterno a cappotto è di norma escluso, salvo edifici realizzati dopo il 31/12/1945 privi di valore storico e previa autorizzazione della Soprintendenza. L'art. 38.8 prescrive cisterne per le acque meteoriche non inferiori a 1 mc ogni 30 mq di copertura.",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Veneto",
+      "citazione": "RE Venezia art. 38 (38.2 efficienza involucro, 38.5-38.6 FER, cappotto escluso in Città Antica); D.Lgs 192/2005; D.Lgs 199/2021",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+        "valore": "requisiti energetici + obbligo FER; limiti al cappotto esterno in Città Antica (art. 38 RE Venezia)"
       }
     },
     {
       "codice": "VE_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "articolo": "RE Venezia art. 86 (superamento delle barriere architettoniche); L. 13/1989; DM 236/1989; DGRV 1428/2011 e DGRV 1898/2014; DPR 380/2001 art. 82",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità. L'art. 86 RE impone la conformità alle norme nazionali e regionali (DGRV n. 1428/2011 integrata con DGRV n. 1898/2014) garantendo accessibilità, visitabilità e adattabilità; per gli edifici aperti al pubblico prescrive l'adeguamento anche per interventi di grado inferiore alla ristrutturazione (art. 82 DPR 380/2001), l'accessibilità di almeno un servizio igienico e degli accessi dal piano strada; nelle nuove costruzioni la soglia tra balcone/terrazza e ambiente interno non deve superare cm 1. Le istanze richiedono dichiarazione asseverata e relazione del tecnico abilitato.",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989",
+      "citazione": "RE Venezia art. 86 (DGRV 1428/2011 e 1898/2014; art. 82 DPR 380/2001; soglia max 1 cm); L. 13/1989; DM 236/1989",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+        "valore": "relazione asseverata di conformità al superamento delle barriere architettoniche (art. 86 RE Venezia; DGRV 1428/2011 e 1898/2014)"
       }
     },
     {
       "codice": "VE_VVF_ANTINCENDIO",
       "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. Adempimento del quadro nazionale, condizionato alla soggezione dell'attività ai controlli di prevenzione incendi.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
       "gravita": "BLOCCANTE",
       "citazione": "DPR 151/2011",
       "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
+        "esito": "OBBLIGATORIO",
         "valore": "pratica antincendio VVF per le attività soggette"
       },
       "adempimento": "pratica_antincendio_vvf",
@@ -188,42 +260,83 @@
     },
     {
       "codice": "VE_STANDARD_DOTAZIONI",
-      "articolo": "LR Veneto 11/2004 (standard); PI Venezia",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo il Piano degli Interventi.",
+      "articolo": "RE Venezia art. 48 (aree per parcheggio: parcheggi pertinenziali mq 1,00 per ogni 10,00 mc); LR Veneto 50/2012 (standard); PI Venezia",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici e delle dotazioni pertinenziali. L'art. 48 RE subordina gli interventi di nuova costruzione, ampliamento e recupero dei sottotetti al reperimento di spazi a parcheggio non inferiori a mq 1,00 per ogni 10,00 mc di costruzione, con il minimo di un parcheggio per unità, con possibilità di monetizzazione qualora il reperimento non sia possibile; prescrive inoltre almeno un posto disabili largo m 3,20 ogni 50 posti e un albero ogni 75 mq di asfalto. Per le attività non residenziali va reperito anche lo standard pubblico (parcheggio e verde) previsto dal PRG. Gli standard urbanistici generali seguono la LR 50/2012 e il P.I.",
       "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
+      "parametro_progetto": "standard_parcheggi",
       "gravita": "MEDIA",
-      "citazione": "LR Veneto 11/2004; standard del PI di Venezia",
+      "citazione": "RE Venezia art. 48 (parcheggi pertinenziali mq 1,00 / 10,00 mc, min 1 per unità; disabili 1/50 largh 3,20 m); LR Veneto 50/2012; PI Venezia",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo il PI"
+        "valore": "parcheggi pertinenziali mq 1,00 per 10,00 mc (min 1/unità) e standard pubblici (art. 48 RE Venezia; LR 50/2012)"
       }
     },
     {
       "codice": "VE_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+      "articolo": "RE Venezia art. 17 (contributo di costruzione: criteri applicativi e rateizzazioni); DPR 380/2001 artt. 16, 17, 19; LRV 61/85",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto. L'art. 17 RE precisa che il contributo di cui agli artt. 16, 17 e 19 del DPR 380/2001, regolato dalla LRV 61/85 e ss.mm.ii., è determinato con Delibera del Consiglio Comunale; l'art. 17 disciplina inoltre criteri applicativi e rateizzazioni.",
       "tipo": "adempimento",
       "parametro_progetto": "contributo_costruzione",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Venezia",
+      "citazione": "RE Venezia art. 17 (LRV 61/85; Delibera del Consiglio Comunale); DPR 380/2001 artt. 16, 17, 19",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
+        "valore": "contributo di costruzione ove dovuto, determinato con Delibera del Consiglio Comunale (art. 17 RE Venezia)"
       }
     },
     {
       "codice": "VE_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Venezia",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
+      "articolo": "RE Venezia art. 5 (SUE), art. 8 (procedimenti telematici), art. 25 (comunicazione di fine lavori) e art. 16 (inagibilità); DPR 380/2001 artt. 24-25",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico e agibilità. L'art. 5 RE istituisce il SUE e stabilisce che le pratiche edilizie siano presentate esclusivamente in modalità telematica attraverso il portale www.impresainungiorno.gov.it gestito dal SUAP; l'art. 8 RE rende irricevibili le istanze cartacee e fissa in 30 giorni il termine per le integrazioni; l'art. 25 RE disciplina la comunicazione di fine lavori; l'art. 16 RE regola la sospensione dell'uso e la dichiarazione di inagibilità (con distacco delle utenze ex art. 48 DPR 380/2001). A fine lavori è dovuta la Segnalazione Certificata di Agibilità (SCIA Agibilità).",
       "tipo": "adempimento",
       "parametro_progetto": "agibilita_sue",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Venezia",
+      "citazione": "RE Venezia art. 5 (portale impresainungiorno.gov.it), art. 8 (telematico, integrazioni 30 gg), art. 25 (fine lavori), art. 16 (inagibilità); DPR 380/2001 artt. 24-25",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+        "valore": "istanze telematiche al SUE via impresainungiorno.gov.it; SCIA Agibilità a fine lavori (artt. 5, 8, 25 RE Venezia)"
       }
+    },
+    {
+      "codice": "VE_CONTROLLI_CAMPIONE_CILA_SCIA",
+      "articolo": "RE Venezia art. 9 (controlli a campione)",
+      "descrizione": "Idoneità del titolo e completezza documentale. L'art. 9 RE assoggetta le CILA, le SCIA e le SCIA Agibilità a controlli a campione nella misura minima del 10% delle pratiche pervenute; le pratiche selezionate sono verificate su quattro elementi: idoneità dell'istituto della CILA/SCIA rispetto alla classificazione tecnico-giuridica dell'intervento; conformità dell'intervento allo strumento urbanistico vigente; veridicità delle dichiarazioni sostitutive; veridicità di quanto asseverato dal tecnico nella relazione tecnica. Tutte le pratiche sono comunque sottoposte al controllo di completezza documentale. Il controllo verifica la corretta scelta del titolo (CILA/SCIA/PdC) e la completezza degli allegati.",
+      "tipo": "verifica",
+      "parametro_progetto": "controlli_campione_cila_scia",
+      "gravita": "ALTA",
+      "citazione": "RE Venezia art. 9 (controlli a campione min 10%; verifica su 4 elementi: idoneità titolo, conformità urbanistica, veridicità dichiarazioni e asseverazione)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "idoneità dell'istituto CILA/SCIA e completezza documentale; controllo a campione ≥ 10% (art. 9 RE Venezia)"
+      }
+    },
+    {
+      "codice": "VE_CANTIERE_SICUREZZA",
+      "articolo": "RE Venezia art. 30 (conduzione del cantiere), art. 31 (cartelli di cantiere), art. 32 (scavi e demolizioni) e art. 34 (sicurezza nei cantieri); D.Lgs 81/2008",
+      "descrizione": "Adempimenti di conduzione e sicurezza del cantiere. L'art. 30 RE prescrive il rispetto delle norme antinfortunistiche, antincendio e ambientali, recinzioni provvisorie decorose di altezza non inferiore a m 2,00 e opere provvisionali soprastanti luoghi pubblici a distanza dal suolo non inferiore a m 4,50 per la viabilità veicolare e m 2,50 per il transito pedonale, con obbligo di tenere in cantiere copia del titolo abilitativo. L'art. 31 RE impone il cartello di cantiere con i dati identificativi dell'opera e dei responsabili. L'art. 32 RE disciplina i criteri per scavi e demolizioni (stabilità dei terreni, protezione degli edifici adiacenti, gestione delle terre e rocce da scavo). L'art. 34 RE richiama integralmente il D.Lgs 81/2008 per la sicurezza nei cantieri.",
+      "tipo": "adempimento",
+      "parametro_progetto": "sicurezza_cantiere",
+      "gravita": "MEDIA",
+      "citazione": "RE Venezia art. 30 (recinzioni h ≥ 2,00 m; opere provvisionali ≥ 4,50/2,50 m), art. 31 (cartelli), art. 32 (scavi/demolizioni), art. 34 (D.Lgs 81/2008)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "conduzione e sicurezza del cantiere: recinzioni, cartelli, scavi/demolizioni e D.Lgs 81/2008 (artt. 30-34 RE Venezia)"
+      }
+    },
+    {
+      "codice": "VE_RITROVAMENTI_ARCHEOLOGICI",
+      "articolo": "RE Venezia art. 35 (salvaguardia dei ritrovamenti archeologici); D.Lgs 42/2004 art. 90",
+      "descrizione": "In caso di ritrovamenti di carattere archeologico, storico o artistico durante i lavori, l'art. 35 RE impone all'intestatario del titolo edilizio l'immediata comunicazione alla competente Soprintendenza secondo le modalità dell'art. 90 del D.Lgs 42/2004, con immediata sospensione dei lavori nella parte interessata per lasciare inalterato quanto rinvenuto; per le opere pubbliche la verifica dell'interesse archeologico è anticipata alla fase del progetto di fattibilità. Adempimento condizionato al verificarsi di ritrovamenti in corso d'opera.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "ritrovamenti_archeologici",
+      "gravita": "ALTA",
+      "citazione": "RE Venezia art. 35 (comunicazione immediata alla Soprintendenza ex art. 90 D.Lgs 42/2004 e sospensione dei lavori)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "comunicazione alla Soprintendenza e sospensione dei lavori in caso di ritrovamenti archeologici (art. 35 RE Venezia)"
+      },
+      "adempimento": "comunicazione_soprintendenza_ritrovamenti",
+      "esito_violazione": "Ritrovamento archeologico non comunicato alla Soprintendenza o lavori non sospesi (art. 35 RE Venezia)"
     }
   ]
 }

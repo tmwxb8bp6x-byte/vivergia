@@ -3,227 +3,333 @@
     "id": "controlli_regolamento_edilizio_varese",
     "comune": "Varese",
     "regione": "Lombardia",
-    "titolo": "Controlli edilizi Varese — v1 (quadro regionale lombardo + PGT/RE comunale)",
-    "fonte": "Piano delle Regole PGT del Comune di Varese (Norme di Attuazione - da arricchire, disponibili su Ordine Architetti VA / mirror); quadro regionale Lombardia.",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale lombardo. Le Norme del Piano delle Regole di Varese sono da arricchire dal PDF ufficiale (server comunale non raggiungibile dal cloud: redirect-loop/robots). Il tecnico valida.",
+    "titolo": "Controlli edilizi Varese — pieno (Norme di Attuazione del Piano delle Regole del PGT 2013 + quadro regionale lombardo)",
+    "fonte": "Piano delle Regole — Norme di Attuazione del PGT vigente del Comune di Varese (PGT 2013, Elab. 02, elaborato che recepisce le osservazioni accolte con Del. C.C. 27 del 12/06/2014), artt. 01-62 (Titolo I norme generali; Titolo II regole di trasformazione: NAF art. 25, Ville V1/V2 artt. 26-27, TUC-R1 artt. 28-30, TUC-R2 artt. 31-33, TUC-S art. 34, AES artt. 35-37, TUC-PD artt. 38-40, TUC-C artt. 41-43, AC art. 44, aree agricole artt. 45-49; Titolo III ambiente/vincoli/geologia artt. 53-57; Titolo IV artt. 58-62). Quadro regionale Lombardia: LR 12/2005, LR 33/2015, RR 7/2017, CENED.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali del Piano delle Regole di Varese (indici If/It e rapporto di copertura rc, altezze massime, distanze dc/df/ds, superficie a verde permeabile svp, NAF art. 25, Ville V1/V2, tessuti TUC-R1/R2/PD/C) integrati con il quadro regionale lombardo (LR 12/2005 Commissione Paesaggio art. 81, sismica LR 33/2015, invarianza RR 7/2017, energetico CENED). I valori numerici sono tessuto-dipendenti: il controllo indica l'articolo e il valore reale, il tecnico verifica il valore del tessuto specifico. Il software produce la BOZZA istruttoria, non firma ne trasmette.",
     "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione Paesaggio art. 81, esame impatto paesistico art. 30, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
   },
   "controlli": [
     {
       "codice": "VA_CONFORMITA_PGT_PIANO_REGOLE",
-      "articolo": "PGT Varese - Piano delle Regole; LR 12/2005",
-      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "articolo": "PdR Varese Art. 01 (Il Piano delle Regole); LR 12/2005 art. 10",
+      "descrizione": "Verifica di conformita dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). L'art. 01 del PdR di Varese attribuisce alle prescrizioni del Piano delle Regole carattere vincolante e con effetti diretti sul regime giuridico dei suoli, e identifica (comma 5) i parametri da rispettare: caratteristiche tipologiche e allineamenti, consistenza volumetrica, rapporti di copertura, altezze massime, destinazioni non ammissibili, ambiti paesaggistici, requisiti di efficienza energetica. In Lombardia lo strumento urbanistico generale e il PGT, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pgt",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Varese (Piano delle Regole); LR Lombardia 12/2005",
+      "citazione": "PdR Varese art. 01 (carattere vincolante, effetti diretti sul regime dei suoli; comma 5 parametri; comma 6 attuazione mediante PdC/DIA/piani attuativi/PII); LR Lombardia 12/2005 art. 10",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "conformità al PGT di Varese presupposto di ogni titolo (LR 12/2005)"
+        "valore": "conformita al PGT di Varese presupposto di ogni titolo (art. 01 PdR; LR 12/2005)"
       }
     },
     {
       "codice": "VA_DESTINAZIONE_USO",
-      "articolo": "PGT Varese; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso, con eventuale dotazione aggiuntiva di servizi.",
+      "articolo": "PdR Varese Art. 03 (classi funzionali di destinazioni d'uso, modifiche di destinazione d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso (art. 03 PdR: classi funzionali residenza, attivita produttive e direzionali, commerciali, agricole, servizi). Nei NAF e nei tessuti a prevalente destinazione residenziale (TUC-R1, TUC-R2, TUC-S, AES) sono non compatibili attivita industriali, agricole e grandi strutture di vendita. Non costituisce mutamento d'uso rilevante la modifica dell'uso in atto per non piu del 30% del volume e comunque max 90 mc (art. 03 comma 10). Il cambio d'uso e subordinato alla dotazione di aree per servizi ed eventuale conguaglio del contributo di costruzione.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano delle Regole PGT Varese; DPR 380/2001 art. 23-ter",
+      "citazione": "PdR Varese art. 03 (classi funzionali; comma 2 incompatibilita nei tessuti residenziali; comma 10 soglia 30% vol / 90 mc); DPR 380/2001 art. 23-ter",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità e dotazioni"
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilita e dotazioni (art. 03 PdR Varese)"
       }
     },
     {
       "codice": "VA_PIANO_ATTUATIVO_CONVENZIONATO",
-      "articolo": "PGT Varese; LR 12/2005",
-      "descrizione": "Per gli interventi rilevanti o in ambiti di trasformazione: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica.",
+      "articolo": "PdR Varese Art. 17 (piani attuativi) e Art. 18 (permessi di costruire convenzionati); LR 12/2005",
+      "descrizione": "Per gli interventi rilevanti: Piano Attuativo o Permesso di Costruire convenzionato. L'art. 17 comma 7 PdR assoggetta a obbligo di Piano Attuativo tutti gli interventi con potenzialita edificatoria superiore a 12.000 mc a destinazione prevalentemente residenziale e superiore a 5.000 mq di superficie coperta a destinazione produttiva-direzionale o commerciale; comma 8: acquisizione di almeno un terzo del volume attraverso diritti edificatori da compensazione e premialita. L'art. 18 comma 4 consente l'atto unilaterale d'obbligo in luogo della convenzione per opere pubbliche di importo inferiore a 40.000 euro.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
       "adempimento": "piano_attuativo_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "esito_violazione": "Intervento sopra soglia (art. 17 c.7: >12.000 mc residenziale o >5.000 mq sc produttivo/commerciale) o prescritto dalle norme di tessuto senza Piano Attuativo/PdC convenzionato",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Varese; LR Lombardia 12/2005 (piani attuativi)",
+      "citazione": "PdR Varese art. 17 (soglie 12.000 mc / 5.000 mq sc; acquisizione 1/3 volume in diritti edificatori) e art. 18 (PdC convenzionato; atto unilaterale sotto 40.000 euro); LR Lombardia 12/2005",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "piano attuativo / permesso convenzionato per gli interventi rilevanti"
+        "valore": "piano attuativo / permesso convenzionato per interventi sopra soglia (artt. 17-18 PdR Varese)"
       }
     },
     {
       "codice": "VA_COMMISSIONE_PAESAGGIO",
-      "articolo": "LR 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Varese",
-      "descrizione": "Parere obbligatorio (non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico.",
+      "articolo": "LR 12/2005 art. 81; PGT/RE del Comune di Varese",
+      "descrizione": "Parere obbligatorio (non vincolante) della Commissione per il Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico, ex art. 81 LR 12/2005.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
       "citazione": "LR Lombardia 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Varese",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "parere Commissione del Paesaggio ex art. 81 LR 12/2005 per interventi con incidenza paesaggistica"
+        "valore": "parere Commissione per il Paesaggio ex art. 81 LR 12/2005 per interventi con incidenza paesaggistica"
       }
     },
     {
       "codice": "VA_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017; PdR Varese Art. 56 (vincoli ed aree tutelate) e Art. 01 comma 2",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. Il PdR di Varese individua i vincoli su beni culturali e paesaggistici ex D.Lgs 42/2004 (art. 01 comma 2 lett. b; art. 56 comma 4 lett. a) e rappresenta cartograficamente le aree vincolate e tutelate (art. 56), inclusi i vincoli aeroportuale, ferroviario, di rispetto stradale, elettrodotti, cimiteriale e idraulico.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PdR Varese art. 56 (vincoli ed aree tutelate) e art. 01 comma 2 lett. b",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate"
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate individuate al PdR (art. 56)"
       }
     },
     {
       "codice": "VA_ESAME_IMPATTO_PAESISTICO",
-      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
-      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali sopra le soglie di rilevanza.",
+      "articolo": "LR 12/2005 art. 30; DGR 8/11/2002 n. 7/11045; PdR Varese Art. 53 (tutela ambiente e paesaggio) e Art. 01 comma 5 lett. g",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali. Il PdR di Varese (art. 01 comma 5 lett. g) richiama gli ambiti entro i quali occorre procedere alla valutazione paesistica dei progetti della DGR 08.11.2002 n. 7/11045; l'art. 53 disciplina la tutela nelle aree di classe IV e V della carta della sensibilita paesistica e nei coni visuali (verifica di non interferenza con la visuale privilegiata da dimostrare in sede di titolo).",
       "tipo": "adempimento",
       "parametro_progetto": "esame_impatto_paesistico",
       "gravita": "MEDIA",
-      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
+      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045; PdR Varese art. 53 (sensibilita paesistica classe IV-V, coni visuali) e art. 01 comma 5 lett. g",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "esame impatto paesistico dei progetti per aree non vincolate"
+        "valore": "esame impatto paesistico dei progetti per aree non vincolate; verifica sui coni visuali e classi IV-V (art. 53 PdR Varese)"
       }
     },
     {
       "codice": "VA_PARERE_ATS",
-      "articolo": "Regolamento Edilizio/PGT del Comune di Varese; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS quando richiesti dall'intervento (abitabilità, requisiti igienici).",
+      "articolo": "PdR Varese Art. 59 (rapporti con il Regolamento Edilizio) e Art. 25 comma 10; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS quando richiesti dall'intervento (abitabilita, requisiti igienici). L'art. 59 comma 2 PdR demanda al Regolamento Edilizio Comunale, in forma coordinata con le Norme, le norme igieniche d'interesse edilizio; l'art. 25 comma 10 subordina la modifica delle attivita agricole nei NAF a preventiva verifica di carattere igienico-sanitario che accerti l'assenza di molestie per le abitazioni vicine.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio/PGT del Comune di Varese; ATS territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "citazione": "PdR Varese art. 59 comma 2 (norme igieniche d'interesse edilizio nel RE) e art. 25 comma 10 (verifica igienico-sanitaria); ATS territoriale; T.U. Leggi Sanitarie 1265/1934",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono"
+        "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono (art. 59 PdR Varese; RE comunale)"
       }
     },
     {
       "codice": "VA_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio/PGT del Comune di Varese; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "articolo": "PdR Varese Art. 59 (norme igieniche d'interesse edilizio) e Art. 02 (altezza dell'edificio); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. L'art. 02 del PdR (definizione di altezza dell'edificio) precisa che nella determinazione dell'altezza massima dei tessuti si e utilizzato un interpiano pari a 3,25 m per tenere conto di coibentazione e sistemi di riscaldamento a bassa temperatura; le norme igieniche d'interesse edilizio sono demandate al Regolamento Edilizio Comunale (art. 59 comma 2).",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
       "operatore": ">=",
       "limite": 2.7,
       "unita": "m",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio/PGT del Comune di Varese; DM 05/07/1975",
+      "citazione": "PdR Varese art. 59 comma 2 (norme igieniche d'interesse edilizio) e art. 02 (altezza edificio, interpiano 3,25 m); DM 05/07/1975",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+        "valore": "altezza utile minima 2,70 m per i locali abitabili; norme igieniche rinviate al RE (art. 59 PdR Varese)"
       }
     },
     {
       "codice": "VA_SISMICA_DEPOSITO",
-      "articolo": "LR Lombardia 33/2015; NTC 2018",
-      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico.",
+      "articolo": "PdR Varese Art. 57 (norme di fattibilita geologica); LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico. L'art. 57 PdR subordina il territorio alle Classi di Fattibilita Geologica dello studio di settore, prescrive gli approfondimenti sismici di secondo livello in relazione agli interventi (comma 1), l'ottemperanza al D.M. 14/01/2008 NTC per le classi II e III, e per la classe IV la relazione geologica e geotecnica che dimostri la compatibilita con la situazione di rischio idrogeologico (esclusa nuova edificazione salvo eccezioni).",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "citazione": "PdR Varese art. 57 (classi fattibilita geologica, approfondimenti sismici di 2 livello, relazione geologica e geotecnica); LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018"
+        "valore": "adempimenti sismici e classi di fattibilita geologica ex art. 57 PdR Varese; LR 33/2015 e NTC 2018"
       }
     },
     {
       "codice": "VA_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "articolo": "PdR Varese Art. 23 (sostenibilita ambientale degli interventi edilizi); DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili. L'art. 23 PdR prescrive che tutti gli interventi di nuova costruzione e sostituzione edilizia residenziale raggiungano almeno la classe energetica B (comma 5 lett. a), utilizzino sistemi di riscaldamento a bassa temperatura e prevedano almeno un impianto FER o l'allacciamento al teleriscaldamento; per gli edifici commerciali la classe minima e C (comma 6 lett. a) con almeno il 50% del consumo elettrico da fonti rinnovabili (comma 6 lett. d).",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "citazione": "PdR Varese art. 23 (classe energetica minima B residenziale / C commerciale; impianto FER o teleriscaldamento; 50% consumo elettrico da rinnovabili per il commerciale); DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "requisiti energetici CENED + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+        "valore": "classe energetica min B (residenziale) / C (commerciale) + obbligo FER ex art. 23 PdR Varese; requisiti CENED"
       }
     },
     {
       "codice": "VA_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989; PdR Varese Art. 60 comma 2",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita; adeguamento obbligatorio per edifici pubblici e aperti al pubblico. L'art. 60 comma 2 PdR ammette in ogni caso, anche sugli immobili legittimamente esistenti non conformi al PGT, gli interventi connessi all'abbattimento delle barriere architettoniche.",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989; PdR Varese art. 60 comma 2 (abbattimento barriere ammesso su immobili non conformi)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+        "valore": "relazione di conformita al superamento delle barriere architettoniche"
       }
     },
     {
       "codice": "VA_VVF_ANTINCENDIO",
       "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
       "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "esito_violazione": "Attivita soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
       }
     },
     {
       "codice": "VA_INVARIANZA_IDRAULICA",
-      "articolo": "RR Lombardia 7/2017",
-      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione ex regolamento regionale.",
+      "articolo": "RR Lombardia 7/2017; PdR Varese Art. 23 comma 5 e Art. 56 comma 11 (vincolo di rispetto idraulico)",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione ex regolamento regionale. Il PdR di Varese (art. 23 comma 5 lett. c) prescrive per nuova costruzione e sostituzione edilizia residenziale il riutilizzo delle acque meteoriche da coperture e piazzali, con apposite vasche dimensionate su un evento meteorico di 5 cm di pioggia; l'art. 56 comma 11 disciplina il vincolo di rispetto idraulico e il reticolo idrico minore (con valore prescrittivo dello studio geologico-idraulico allegato).",
       "tipo": "adempimento",
       "parametro_progetto": "invarianza_idraulica",
       "gravita": "ALTA",
-      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "citazione": "RR Lombardia 7/2017; PdR Varese art. 23 comma 5 lett. c (vasche acque meteoriche su evento 5 cm) e art. 56 comma 11 (vincolo di rispetto idraulico, reticolo idrico minore)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "invarianza idraulica ex RR 7/2017 per le nuove impermeabilizzazioni"
+        "valore": "invarianza idraulica ex RR 7/2017 + riutilizzo acque meteoriche (art. 23 PdR Varese) per le nuove impermeabilizzazioni"
       }
     },
     {
       "codice": "VA_STANDARD_DOTAZIONI",
-      "articolo": "Piano dei Servizi PGT Varese; LR 12/2005 art. 9",
-      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi.",
+      "articolo": "Piano dei Servizi PGT Varese; LR 12/2005 art. 9; PdR Varese Art. 07 (edificabilita e opere di urbanizzazione)",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi. L'art. 07 PdR subordina l'edificabilita delle aree alla presenza di adeguate opere di urbanizzazione (primarie ex art. 44 comma 3 e secondarie ex art. 44 comma 4 LR 12/2005), realizzabili a scomputo del contributo, con garanzia fideiussoria; l'art. 17 comma 5 impone nei piani attuativi la cessione gratuita delle aree per urbanizzazioni e attrezzature pubbliche.",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "Piano dei Servizi PGT Varese; LR Lombardia 12/2005 art. 9",
+      "citazione": "Piano dei Servizi PGT Varese; LR Lombardia 12/2005 art. 9; PdR Varese art. 07 (opere di urbanizzazione primaria/secondaria, scomputo, fideiussione) e art. 17 comma 5 (cessione aree)",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione)"
+        "valore": "dotazione territoriale di servizi e opere di urbanizzazione (reperimento o monetizzazione) ex art. 07 PdR Varese"
       }
     },
     {
       "codice": "VA_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali.",
+      "articolo": "DPR 380/2001 artt. 16-19; PdR Varese Art. 25 comma 18 (incentivi sul contributo per il recupero dei NAF)",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali. Il PdR di Varese (art. 25 commi 16-18) prevede, per il recupero urbano e architettonico degli edifici dei Nuclei di Antica Formazione prospicienti la pubblica via, incentivi che incidono sull'entita del contributo di costruzione, secondo le modalita del Piano del Colore da definire nel Regolamento Edilizio.",
       "tipo": "adempimento",
       "parametro_progetto": "contributo_costruzione",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Varese",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Varese; PdR Varese art. 25 commi 16-18 (incentivi sul contributo per recupero NAF)",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
+        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali; incentivi recupero NAF (art. 25 PdR Varese)"
       }
     },
     {
       "codice": "VA_AGIBILITA_SUE",
       "articolo": "DPR 380/2001 art. 24; SUE Varese",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità.",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilita.",
       "tipo": "adempimento",
       "parametro_progetto": "agibilita_sue",
       "gravita": "MEDIA",
       "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Varese",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilita a fine lavori"
+      }
+    },
+    {
+      "codice": "VA_PR_NAF_CENTRO_STORICO",
+      "articolo": "PdR Varese Art. 25 (Nuclei di Antica Formazione - NAF)",
+      "descrizione": "Per gli immobili nei Nuclei di Antica Formazione (tessuto storico della citta, insediamenti riconoscibili al rilievo Nistri 1934) si applica il regime speciale dell'art. 25 PdR: categorie di intervento limitate a quelle dell'art. 27 LR 12/2005 commi 1 lett. a), b), c) con titolo diretto e lett. d) con espresso divieto di demolizione e ricostruzione, previa presentazione del Progetto di Inserimento (art. 19); recupero dei sottotetti ammesso solo senza sopralzo delle coperture ne modifica di sagoma e caratteri architettonici (comma 4); demolizione/ricostruzione o sostituzione edilizia solo per edifici privi di valenza storica e previa approvazione di piano attuativo (comma 5, con limiti di densita, altezze e distanze del DM 1444/1968); destinazioni d'uso non ammesse (comma 9: attivita agricole/forestali, industriali e artigianali moleste, impianti tecnologici molesti, medie e grandi strutture di vendita, vendita all'ingrosso materiali edili, impianti distribuzione carburante); divieto di costruzione di manufatti accessori (comma 15).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PdR Varese art. 25 (NAF: interventi art. 27 LR 12/2005 lett. a-d con Progetto di Inserimento; comma 4 recupero sottotetti senza sopralzo; comma 5 deroga con piano attuativo e limiti DM 1444/1968; comma 9 destinazioni vietate; comma 15 divieto manufatti accessori)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale NAF: categorie di intervento limitate, Progetto di Inserimento, destinazioni vietate, divieto manufatti accessori (art. 25 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_INDICI_EDIFICATORI",
+      "articolo": "PdR Varese Art. 02 (definizioni It/If/rc) + artt. 27, 28, 31, 38, 41 (parametri di tessuto)",
+      "descrizione": "Verifica degli indici e parametri edificatori reali del PdR di Varese per il tessuto dell'immobile. Parametri (art. 02): It (indice di edificabilita territoriale = V/st), If (indice di edificabilita fondiario = V/sf), rc (rapporto di copertura = sc/sf). Valori reali per tessuto: TUC-R1 completamento residenziale (art. 28 comma 5) lotto minimo 800 mq di sf, If 0,5 mc/mq con indice aggiuntivo facoltativo 0,1 mc/mq, volume massimo per singolo edificio 1000 mc, lunghezza massima fronte edilizio 20 mt; TUC-R2 trasformazione residenziale (art. 31 comma 5) nessuna nuova edificazione su lotti liberi; V2 villa con giardino (art. 27 comma 3 lett. c) ampliamento e sostituzione max 15% del volume esistente; TUC-PD produttivo-direzionale (art. 38 comma 5 lett. c) rapporto di copertura massimo 50%; TUC-C commerciale (art. 41 comma 5 lett. c) rapporto di copertura massimo 50%.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Varese art. 02 (It, If, rc) + art. 28 (TUC-R1: lotto min 800 mq, If 0,5+0,1 mc/mq, volume max 1000 mc, fronte max 20 mt), art. 31 (TUC-R2: no nuova edificazione su lotti liberi), art. 27 (V2: ampliamento max 15% vol), art. 38 e art. 41 (rc max 50%)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/It e rapporto di copertura rc per tessuto (art. 02 + artt. 27/28/31/38/41 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_ALTEZZA_MAX_TESSUTI",
+      "articolo": "PdR Varese Art. 02 (altezza dell'edificio) + artt. 27, 28, 31, 38, 41 (altezza massima per tessuto)",
+      "descrizione": "Verifica del rispetto dell'altezza massima reale del PdR per il tessuto (misurata secondo la definizione dell'art. 02: differenza tra quota 0,00 del terreno e intradosso del solaio piu elevato). Valori reali: TUC-R1 (art. 28) altezza massima 6,50 mt per la nuova edificazione, 9,75 mt in caso di sostituzione edilizia (comma 8 lett. a); TUC-R2 (art. 31 comma 8 lett. a) 9,75 mt per edifici esistenti inferiori a 1000 mc, 16,50 mt per gli altri, comunque non superiore all'edificio piu alto nel raggio di 50 m; V2 (art. 27 comma 3 lett. c) 9,50 mt per edifici uni-bifamiliari, 16,50 mt per gli altri, comunque non superiore all'edificio piu alto nel raggio di 50 mt; TUC-PD (art. 38 comma 5 lett. a) 14 mt; TUC-C (art. 41 comma 5 lett. a) 14 mt.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PdR Varese art. 02 (definizione altezza edificio) + art. 28 (TUC-R1 6,50 mt; sostituzione 9,75 mt), art. 31 (TUC-R2 9,75/16,50 mt), art. 27 (V2 9,50/16,50 mt), art. 38 (TUC-PD 14 mt), art. 41 (TUC-C 14 mt)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per tessuto da 6,50 mt a 16,50 mt (art. 02 + artt. 27/28/31/38/41 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_DISTANZE",
+      "articolo": "PdR Varese Art. 02 (definizioni dc/df/ds) + artt. 27, 28, 31, 38, 41 e Art. 58 (distanza minima tra fabbricati)",
+      "descrizione": "Verifica delle distanze minime reali del PdR (definite all'art. 02: dc = distanza dai confini e tra i diversi tessuti/ambiti; df = distanza tra fabbricati, misurata tra le pareti esterne con esclusione degli aggetti non superiori a 2,00 mt; ds = distanza dalle strade, nel rispetto delle fasce di rispetto del Codice della Strada). Valori reali ricorrenti nei tessuti: distanza tra fabbricati (df) 10 mt, distanza dai confini (dc) 5 mt, distanza dalle strade (ds) 5 mt (art. 27 comma 3, art. 28 commi 5 e 8, art. 31 comma 8, art. 38 comma 5). L'art. 58 comma 2 conferma che agli atti del PGT non si applica il DM 1444/68 salvo, per le sole nuove costruzioni, il rispetto della distanza minima tra fabbricati pari a 10 metri, derogabile all'interno dei piani attuativi.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PdR Varese art. 02 (dc, df, ds) + artt. 27/28/31/38 (df 10 mt, dc 5 mt, ds 5 mt) e art. 58 comma 2 (distanza minima tra fabbricati 10 mt per nuove costruzioni, derogabile in piani attuativi)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime df 10 mt, dc 5 mt, ds 5 mt (art. 02 + artt. 27/28/31/38 e art. 58 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_VERDE_PERMEABILE",
+      "articolo": "PdR Varese Art. 02 (superficie a verde permeabile svp) + artt. 27, 28, 31, 38, 41 (percentuali per tessuto)",
+      "descrizione": "Reperimento della dotazione di superficie a verde permeabile reale del PdR. L'art. 02 definisce la svp come superficie di terreno che consente alle acque di raggiungere naturalmente le falde, non interessata da manufatti (anche in profondita) ne da alcuna pavimentazione, non destinabile a parcheggio o deposito e trattata esclusivamente a verde. Percentuali reali di svp per tessuto: TUC-R1 (art. 28 comma 5 lett. g) 40%, ridotta al 30% in caso di sostituzione edilizia (comma 8 lett. c); TUC-R2 (art. 31 comma 8 lett. b) 30% per edifici inferiori a 1000 mc, 20% per gli altri; V2 (art. 27 comma 3 lett. c) 30% per edifici uni-bifamiliari, 20% per gli altri; TUC-PD (art. 38 comma 5 lett. b) 20%; TUC-C (art. 41 comma 5 lett. b) 20%.",
+      "tipo": "verifica",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PdR Varese art. 02 (definizione svp) + art. 28 (TUC-R1 40%, sostituzione 30%), art. 31 (TUC-R2 30%/20%), art. 27 (V2 30%/20%), art. 38 (TUC-PD 20%), art. 41 (TUC-C 20%)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie a verde permeabile svp per tessuto dal 20% al 40% (art. 02 + artt. 27/28/31/38/41 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_PARCHEGGI",
+      "articolo": "PdR Varese Art. 08 (Parcheggi) + artt. 30 e 40 (posti auto e manufatti accessori nei tessuti)",
+      "descrizione": "Reperimento della dotazione minima di posti auto secondo l'art. 08 PdR. Il posto auto deve avere dimensioni minime 2,50 x 5,00 mt (comma 3); nei parcheggi pubblici o ad uso pubblico e riservato ai disabili almeno 1 posto auto ogni 50 (comma 8); in caso di monetizzazione la superficie convenzionale e pari a 25 mq per posto auto (comma 11). Dotazioni private minime (comma 9): residenza minimo un posto auto per unita immobiliare e 1 posto auto ogni 150 mc di volume; attivita produttive 1 posto auto ogni 200 mq di sc; attivita terziarie-direzionali 1 posto auto ogni 300 mc di volume. La realizzazione di manufatti accessori e ammessa per un massimo di superficie pari al 5% della superficie fondiaria (art. 30 comma 5 per il TUC-R1; art. 40 comma 4 per il TUC-PD).",
+      "tipo": "verifica",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Varese art. 08 (posto auto min 2,50x5,00 mt; disabili 1/50; monetizzazione 25 mq/posto; residenza min 1/unita e 1/150 mc; produttive 1/200 mq sc; terziarie-direzionali 1/300 mc) + artt. 30 e 40 (manufatti accessori max 5% sf)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione minima di posti auto per destinazione d'uso e dimensioni (art. 08 + artt. 30/40 PdR Varese)"
+      }
+    },
+    {
+      "codice": "VA_PR_PROGETTO_INSERIMENTO",
+      "articolo": "PdR Varese Art. 19 (Progetto di Inserimento)",
+      "descrizione": "Il Progetto di Inserimento e lo strumento di inquadramento e coordinamento a scala urbanistica degli interventi edilizi attuati mediante permesso di costruire (anche convenzionato), che concorre alla formazione del titolo edilizio e consegue il parere della Commissione Urbanistica (art. 19 commi 1-3). L'ambito territoriale minimo di applicazione valuta una fascia di 25 m dal perimetro dell'area/edificio in progetto (comma 4). E' richiesto per gli interventi nei Nuclei di Antica Formazione (art. 25 comma 2 lett. b), nelle Ville V1 (art. 26 comma 2 lett. b-c) e nel tessuto V2 (art. 27 comma 3), nonche per il recupero abitativo dei sottotetti con modifica della sagoma nelle zone non vincolate dei perimetri NAF/V1/V2 (art. 10 comma 2).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "progetto_inserimento_pgt",
+      "adempimento": "progetto_di_inserimento_art19",
+      "esito_violazione": "Intervento in NAF (art. 25), Ville V1/V2 (artt. 26-27) o recupero sottotetti con modifica di sagoma (art. 10 comma 2) presentato senza il Progetto di Inserimento ex art. 19",
+      "gravita": "ALTA",
+      "citazione": "PdR Varese art. 19 (Progetto di Inserimento: concorre al titolo, parere Commissione Urbanistica, fascia minima 25 m) richiamato da art. 25 (NAF), art. 26 (V1), art. 27 (V2) e art. 10 comma 2 (sottotetti con modifica sagoma)",
+      "riscontro_pdr_varese": {
+        "esito": "OBBLIGATORIO",
+        "valore": "Progetto di Inserimento ex art. 19 PdR Varese per interventi in NAF/V1/V2 e sottotetti con modifica di sagoma"
+      }
+    },
+    {
+      "codice": "VA_PR_COMMISSIONE_URBANISTICA",
+      "articolo": "PdR Varese Art. 20 (Commissione Urbanistica e Consulta per la qualita urbana)",
+      "descrizione": "Parere della Commissione Urbanistica, che si avvale di una Consulta per la qualita urbana costituita da 4 esperti selezionati con bando pubblico (art. 20 comma 3). Il parere della Commissione e obbligatorio e prescrittivo riguardo alla classificazione degli edifici storici, alla dotazione di aree ed infrastrutture pubbliche e alla realizzazione di servizi, mentre costituisce orientamento propositivo per la valutazione della qualita architettonica degli interventi (comma 2). La Consulta e interpellata obbligatoriamente sulle medesime materie e sulla qualita architettonica (comma 4).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_urbanistica",
+      "gravita": "MEDIA",
+      "citazione": "PdR Varese art. 20 (Commissione Urbanistica: parere obbligatorio e prescrittivo su classificazione edifici storici, dotazione aree/infrastrutture pubbliche, servizi; orientamento propositivo su qualita architettonica; Consulta per la qualita urbana di 4 esperti)",
+      "riscontro_pdr_varese": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Urbanistica / Consulta per la qualita urbana ex art. 20 PdR Varese"
       }
     }
   ]

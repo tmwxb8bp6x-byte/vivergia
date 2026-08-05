@@ -3,92 +3,92 @@
     "id": "controlli_regolamento_edilizio_brescia",
     "comune": "Brescia",
     "regione": "Lombardia",
-    "titolo": "Controlli edilizi Brescia — v1 (quadro regionale lombardo + PGT/RE comunale)",
-    "fonte": "PGT del Comune di Brescia (Piano delle Regole / Norme Tecniche di Attuazione - da arricchire); quadro regionale Lombardia (LR 12/2005, LR 33/2015, RR 7/2017, CENED, D.Lgs 42/2004).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale lombardo. Gli articoli specifici del PGT/Regolamento Edilizio di Brescia sono da arricchire dal PDF ufficiale (il server comunale ha restituito 410 sull'URL indicizzato). Il tecnico valida.",
+    "titolo": "Controlli edilizi Brescia — pieno (Norme Tecniche di Attuazione del PGT vigente, DP-PS-PR + quadro regionale lombardo)",
+    "fonte": "Norme Tecniche di Attuazione (NTA) del PGT vigente del Comune di Brescia — IV Variante, Testo esplicito delle modifiche (DP – PS – PR), aggiornato alle delibere fino a D.C.C. n. 65 del 28/11/2024. Piano delle Regole: Art. 68 (finalità PR e tessuto urbano consolidato), Art. 71 (classificazione del territorio), Artt. 72-73-76-80 (città storica NP/NM/TS), Art. 70 (edifici isolati di valore storico), Art. 81 (tessuti di recente formazione, indici per tessuto), Art. 83 (città in trasformazione), Art. 99 (radon), Art. 104 (barriere architettoniche). Norme Generali: Art. 6 (componente geologica-idrogeologica-sismica), Art. 11 (superficie permeabile), Art. 14 (altezza fabbricati), Artt. 15-17 (distanze De/Dc/arretramento), Artt. 19-23 (indici IUTb/IUT/IUF/IC/Rc), Artt. 24-28 (parcheggi), Art. 27 (destinazioni d'uso), Art. 29-30 (attuazione e piani attuativi). Documento di Piano: Art. 36 bis (ARU/ART) e Art. 49 (programmi di rigenerazione urbana). Piano dei Servizi: Art. 61 (standard). Quadro regionale Lombardia: LR 12/2005, LR 33/2015, RR 7/2017, CENED, D.Lgs 42/2004.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle NTA del PGT di Brescia (IV Variante, DP-PS-PR). I controlli-quadro del quadro regionale lombardo sono arricchiti con i numeri di articolo reali dell'NTA (Art. 6 geologica/sismica, Art. 11 permeabilità, Artt. 27/29 destinazioni, Art. 30 piani attuativi, Artt. 69/73/100 paesaggio, Art. 61 standard, Art. 104 barriere) e sono aggiunti 7 controlli nuovi sugli articoli specifici del Piano delle Regole (Art. 81 tessuti/indici, Art. 14 altezza, Artt. 72-76 città storica, Artt. 15-17 distanze, Art. 11 permeabilità, Artt. 24-28 parcheggi, Artt. 36 bis/49 rigenerazione). I valori numerici (indice fondiario, rapporto di copertura, percentuale di superficie permeabile, altezza) sono tessuto-dipendenti e riportati alla tavola V-PR02: il controllo indica l'articolo e il valore reale, il tecnico verifica il valore del tessuto specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
     "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione Paesaggio art. 81, esame impatto paesistico art. 30, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
   },
   "controlli": [
     {
       "codice": "BS_CONFORMITA_PGT_PIANO_REGOLE",
-      "articolo": "PGT Brescia - Piano delle Regole; LR 12/2005",
-      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "articolo": "PdR Brescia Art. 68 (Finalità del Piano delle Regole) e Art. 71 (Classificazione del territorio comunale); LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al PGT vigente (Documento di Piano, Piano dei Servizi, Piano delle Regole). L'art. 68 del PdR definisce gli ambiti del tessuto urbano consolidato; l'art. 71 classifica il territorio comunale in Ambito del Tessuto Urbano Consolidato (città storica, tessuti di recente formazione, città in trasformazione) e Ambito del Territorio Non Urbanizzato (aree destinate all'agricoltura, aree di valore paesaggistico-ambientale ed ecologico). In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pgt",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Brescia (Piano delle Regole); LR Lombardia 12/2005",
+      "citazione": "PdR Brescia artt. 68 e 71; LR Lombardia 12/2005",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "conformità al PGT di Brescia presupposto di ogni titolo (LR 12/2005)"
+        "valore": "conformità al PGT di Brescia presupposto di ogni titolo (artt. 68 e 71 PdR; LR 12/2005)"
       }
     },
     {
       "codice": "BS_DESTINAZIONE_USO",
-      "articolo": "PGT Brescia; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso, con eventuale dotazione aggiuntiva di servizi.",
+      "articolo": "PdR Brescia Art. 27 (Destinazioni d'uso) e Art. 29 (Regole generali per le destinazioni d'uso); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso. L'art. 27 individua le destinazioni principali: A (attività agricole), I (manifatturiere/logistiche), As (artigianali di servizio), Im (produzione beni immateriali), C (commerciali), Ri (ricettive), T (direzionali), R (residenza), S (servizi e attrezzature di interesse generale). L'art. 29 stabilisce che negli interventi regolati dal PdR soggetti a Piano Attuativo la destinazione d'uso prevalente deve impegnare almeno il 60% della slp prevista; nel tessuto urbano consolidato è sempre ammesso il cambio da esercizi di vicinato a pubblici esercizi e da Attività Direzionali a Produzione di Beni Immateriali.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano delle Regole PGT Brescia; DPR 380/2001 art. 23-ter",
+      "citazione": "PdR Brescia artt. 27 e 29 (60% slp destinazione prevalente in Piano Attuativo); DPR 380/2001 art. 23-ter",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità e dotazioni"
+        "valore": "destinazioni d'uso principali e mutamenti soggetti a verifica di compatibilità (artt. 27 e 29 PdR Brescia)"
       }
     },
     {
       "codice": "BS_PIANO_ATTUATIVO_CONVENZIONATO",
-      "articolo": "PGT Brescia; LR 12/2005",
-      "descrizione": "Per gli interventi rilevanti o in ambiti di trasformazione: Piano Attuativo o Permesso di Costruire convenzionato con convenzione urbanistica.",
+      "articolo": "PdR Brescia Art. 30 (Piani Attuativi e provvedimenti convenzionati); LR 12/2005",
+      "descrizione": "Per gli interventi rilevanti: Piano Attuativo o Permesso di Costruire convenzionato. Ai sensi dell'art. 30 sono subordinati a Piano Attuativo gli interventi di ristrutturazione urbanistica, la nuova edificazione o ristrutturazione con cambio d'uso (direzionale, beni immateriali, ricettivo, artigianale, commerciale, servizi, residenziale) con slp superiore a 2.500 mq, la nuova edificazione con edifici di altezza superiore a 20 m e i nuovi insediamenti manifatturieri con slp superiore a 5.000 mq. Sono subordinati a permesso di costruire convenzionato/atto d'obbligo gli interventi di nuova edificazione o ristrutturazione con cambio d'uso superiori a 1.500 mq di slp, le nuove strutture alberghiere e le nuove medie strutture di vendita sopra i 600 mq di s.v.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
       "adempimento": "piano_attuativo_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "esito_violazione": "Intervento che supera le soglie dell'art. 30 (slp > 2.500 mq, H > 20 m, manifatturiere > 5.000 mq, o cambio d'uso/nuova edificazione > 1.500 mq slp) senza Piano Attuativo o PdC convenzionato",
       "gravita": "BLOCCANTE",
-      "citazione": "PGT Brescia; LR Lombardia 12/2005 (piani attuativi)",
+      "citazione": "PdR Brescia art. 30 (Piano Attuativo se slp > 2.500 mq o H > 20 m o manifatturiere > 5.000 mq; PdC convenzionato se > 1.500 mq slp o medie strutture > 600 mq s.v.); LR Lombardia 12/2005",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "piano attuativo / permesso convenzionato per gli interventi rilevanti"
+        "valore": "piano attuativo / permesso convenzionato secondo le soglie dell'art. 30 PdR Brescia"
       }
     },
     {
       "codice": "BS_COMMISSIONE_PAESAGGIO",
-      "articolo": "LR 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Brescia",
-      "descrizione": "Parere obbligatorio (non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico.",
+      "articolo": "LR 12/2005 art. 81; PdR Brescia Art. 73 (città storica) e Art. 100 (edifici alberghieri)",
+      "descrizione": "Parere obbligatorio (non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico. L'art. 73 del PdR (Nucleo Storico Principale e Nuclei Storici Minori), come pure gli artt. 80 (Tessuti Storici) e Allegato 2, subordinano l'installazione di pannelli fotovoltaici o termici in copertura degli edifici storici alla previa valutazione della Commissione Paesaggio; l'art. 100 subordina l'ampliamento degli edifici alberghieri alla valutazione della Commissione Paesaggio.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "LR Lombardia 12/2005 art. 81; Regolamento Edilizio/PGT del Comune di Brescia",
+      "citazione": "LR Lombardia 12/2005 art. 81; PdR Brescia artt. 73, 80 e 100 (pannelli FV/termici e ampliamenti soggetti a Commissione Paesaggio)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "parere Commissione del Paesaggio ex art. 81 LR 12/2005 per interventi con incidenza paesaggistica"
+        "valore": "parere Commissione del Paesaggio ex art. 81 LR 12/2005; casi specifici artt. 73/80/100 PdR Brescia"
       }
     },
     {
       "codice": "BS_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "articolo": "D.Lgs 42/2004 artt. 146 e 167; PdR Brescia Art. 69 (beni vincolati, Tav. PR07); DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. L'art. 69 del PdR richiama l'allegato alla Tav. PR07 'Elenco dei beni vincolati' che elenca a titolo ricognitivo i beni soggetti a tutela ai sensi della Parte II del D.Lgs 42/2004; il Comune è interessato dal Sito UNESCO 'Centri di potere e culto nell'Italia Longobarda'.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PdR Brescia art. 69 (beni vincolati Tav. PR07)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate"
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (beni Tav. PR07, art. 69 PdR)"
       }
     },
     {
       "codice": "BS_ESAME_IMPATTO_PAESISTICO",
-      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
-      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali sopra le soglie di rilevanza.",
+      "articolo": "LR 12/2005 art. 30; PdR Brescia Art. 69 (classi di sensibilità paesaggistica); DGR 7/11045/2002",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali. L'art. 69 del PdR, ai sensi dell'art. 35 delle NTA del PPR, prevede che in tutto il territorio comunale i progetti che incidono sull'aspetto esteriore dei luoghi e degli edifici — a partire dalla manutenzione straordinaria — siano soggetti a esame di impatto paesistico secondo le 'Linee guida per l'esame paesistico dei progetti' approvate con D.G.R. n. 7/11045 dell'8 novembre 2002.",
       "tipo": "adempimento",
       "parametro_progetto": "esame_impatto_paesistico",
       "gravita": "MEDIA",
-      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
+      "citazione": "LR Lombardia 12/2005 art. 30; PdR Brescia art. 69 (esame impatto paesistico dalla manutenzione straordinaria); DGR 8/11/2002 n. 7/11045",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "esame impatto paesistico dei progetti per aree non vincolate"
+        "valore": "esame impatto paesistico dei progetti per aree non vincolate (art. 69 PdR Brescia; DGR 7/11045/2002)"
       }
     },
     {
@@ -122,41 +122,41 @@
     },
     {
       "codice": "BS_SISMICA_DEPOSITO",
-      "articolo": "LR Lombardia 33/2015; NTC 2018",
-      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico.",
+      "articolo": "LR Lombardia 33/2015; PdR Brescia Art. 6 (Componente geologica, idrogeologica e sismica); NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico. L'art. 6 del PGT disciplina la Componente geologica, idrogeologica e sismica ai sensi dell'art. 57 LR 12/2005, comprende lo Studio di Microzonazione Sismica (O.C.D.P. 20/02/2013 n. 5) e richiede che gli interventi con incidenza sulla componente siano accompagnati dalla Relazione Geologica ai sensi della D.G.R. IX/2616 del 30/11/2011 (che non sostituisce la relazione geologica e geotecnica ex NTC).",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "citazione": "LR Lombardia 33/2015; PdR Brescia art. 6 (Relazione Geologica DGR IX/2616/2011; Microzonazione Sismica); NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018"
+        "valore": "adempimenti sismici e Relazione Geologica ex LR 33/2015, art. 6 PGT Brescia, DGR IX/2616/2011 e NTC 2018"
       }
     },
     {
       "codice": "BS_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021; PdR Brescia Artt. 10 e 12",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED), APE quando dovuto e obbligo di quota da fonti rinnovabili. Il PdR di Brescia esclude dal calcolo della Superficie coperta (art. 10) e della slp (art. 12) le porzioni di pareti perimetrali realizzate in applicazione della normativa vigente in materia di risparmio energetico; l'art. 81 condiziona gli interventi di demolizione e ricostruzione al miglioramento dell'efficienza energetica.",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021; PdR Brescia artt. 10, 12 e 81 (incentivi energetici)",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "requisiti energetici CENED + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+        "valore": "requisiti energetici CENED + obbligo FER; esclusioni Sc/slp per risparmio energetico (artt. 10, 12 PdR Brescia)"
       }
     },
     {
       "codice": "BS_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e aperti al pubblico.",
+      "articolo": "PdR Brescia Art. 104 (Accessibilità e abbattimento barriere architettoniche); L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche. L'art. 104 del PdR prescrive che tutte le nuove costruzioni abbiano verificati i requisiti di accessibilità, visitabilità e adattabilità secondo le disposizioni vigenti; i piani attuativi devono dimostrare l'accessibilità tra spazi comuni/pubblici e aree esterne; non sono ammessi cambi d'uso in costruzioni non conformi alla normativa sull'abbattimento delle barriere; non è ammessa l'alterazione di spazi pubblici per il superamento delle barriere di edifici privati.",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "citazione": "PdR Brescia art. 104 (accessibilità, visitabilità e adattabilità); L. 13/1989; DM 236/1989",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+        "valore": "requisiti di accessibilità/visitabilità/adattabilità per le nuove costruzioni (art. 104 PdR Brescia)"
       }
     },
     {
@@ -176,41 +176,41 @@
     },
     {
       "codice": "BS_INVARIANZA_IDRAULICA",
-      "articolo": "RR Lombardia 7/2017",
-      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione ex regolamento regionale.",
+      "articolo": "RR Lombardia 7/2017; PdR Brescia Art. 6 (invarianza idraulica e idrogeologica) e Art. 81 (bacini di accumulo acque meteoriche)",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione. L'art. 6 del PGT recepisce le indicazioni per l'invarianza idraulica e idrogeologica del R.R. 23/11/2017 n. 7 e prescrive lo Studio di Compatibilità Idraulica per le aree allagabili ricadenti nelle classi e sottoclassi di fattibilità geologica 3 e 4. L'art. 81 impone, negli interventi di nuova costruzione/ampliamento/ristrutturazione con superficie coperta eccedente 500 mq (tessuti C e Pr) o 100 mq (tessuto P), il recapito delle acque meteoriche in bacini di accumulo temporaneo evitando il convogliamento diretto in fognatura.",
       "tipo": "adempimento",
       "parametro_progetto": "invarianza_idraulica",
       "gravita": "ALTA",
-      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "citazione": "RR Lombardia 7/2017; PdR Brescia art. 6 (Studio Compatibilità Idraulica classi 3-4) e art. 81 (bacini di accumulo Sc > 500 mq / > 100 mq)",
       "riscontro_quadro_lombardia": {
         "esito": "OBBLIGATORIO",
-        "valore": "invarianza idraulica ex RR 7/2017 per le nuove impermeabilizzazioni"
+        "valore": "invarianza idraulica ex RR 7/2017 e artt. 6/81 PdR Brescia per le nuove impermeabilizzazioni"
       }
     },
     {
       "codice": "BS_STANDARD_DOTAZIONI",
-      "articolo": "Piano dei Servizi PGT Brescia; LR 12/2005 art. 9",
-      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi.",
+      "articolo": "PS Brescia Art. 61 (Determinazione delle aree per servizi pubblici e degli spazi a parcheggio); LR 12/2005 art. 9",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi. L'art. 61 fissa gli standard minimi: Residenze 40 mq ogni 50 mq di slp; Attività manifatturiere 20% della superficie territoriale; Artigianato di servizio 50% della slp; Produzione di beni immateriali 80% della slp; Attività direzionali e ricettive 100% della slp; media struttura di vendita al dettaglio con s.v. > 600 mq 120% della slp (> 1.500 mq 150% della slp); grande struttura di vendita 200% della slp. Il Comune ha facoltà di chiedere la monetizzazione.",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "Piano dei Servizi PGT Brescia; LR Lombardia 12/2005 art. 9",
+      "citazione": "PS Brescia art. 61 (Residenze 40/50 mq slp; manifatturiere 20% ST; direzionali/ricettive 100% slp; grande struttura 200% slp); LR Lombardia 12/2005 art. 9",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione)"
+        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione) secondo l'art. 61 PS Brescia"
       }
     },
     {
       "codice": "BS_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali.",
+      "articolo": "DPR 380/2001 artt. 16-19; DP Brescia Art. 36 bis (misure incentivanti ARU/ART)",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali. Per gli Ambiti di Rigenerazione Urbana (ARU) e Territoriale (ART) l'art. 36 bis del Documento di Piano prevede, tra le misure incentivanti introdotte con D.C.C. n. 110 del 21.12.2021, la riduzione del contributo di costruzione e, per gli ARU, la riduzione del Canone Unico Patrimoniale e lo scomputo degli oneri di urbanizzazione secondaria per opere di bonifica.",
       "tipo": "adempimento",
       "parametro_progetto": "contributo_costruzione",
       "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Brescia",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Brescia; PdR/DP Brescia art. 36 bis (riduzioni per ARU/ART)",
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
+        "valore": "contributo di costruzione ove dovuto; riduzioni per ARU/ART ex art. 36 bis DP Brescia"
       }
     },
     {
@@ -224,6 +224,99 @@
       "riscontro_quadro_lombardia": {
         "esito": "PRESCRITTO",
         "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+      }
+    },
+    {
+      "codice": "BS_PR_INDICI_TESSUTI",
+      "articolo": "PdR Brescia Art. 81 (Tessuti di recente formazione) + Artt. 19-23 (indici IUTb, IUT, IUF, IC, Rc)",
+      "descrizione": "Verifica degli indici e parametri edificatori reali del PdR per il tessuto dell'immobile. Parametri (artt. 19-23): IUF indice di utilizzazione fondiaria (slp/Se), IUT/IUTb indici di utilizzazione territoriale, IC indice di compensazione, Rc rapporto di copertura (Sc/lotto). Valori reali per tessuto (art. 81): R - Tessuto a prevalente destinazione residenziale, rapporto di copertura non superiore a 0,35 mq/mq; C - Tessuto commerciale e distributivo, indice fondiario 0,6 mq/mq e rapporto di copertura 0,5 mq/mq; T - Tessuto terziario e direzionale, indice fondiario 0,6 mq/mq e rapporto di copertura 0,5 mq/mq; P - Tessuto produttivo e artigianale, rapporto di copertura 0,5 mq/mq (ampliamento una tantum del 15% della slp/Sc esistente al 30/06/2011); Pr - Ambiti produttivi in tessuti residenziali, rapporto di copertura 0,5 mq/mq; Rap - Tessuto residenziale in ambito di elevato valore paesistico-ambientale, rapporto di copertura max 0,10 mq/mq (nessuna nuova costruzione; ampliamento una tantum 20% slp fino a 50 mq); Pa - grandi poli produttivi (es. Cembre indice fondiario 0,75 mq/mq, Rc 0,5 mq/mq). Gli indici sono riportati alla tavola V-PR02.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Brescia art. 81 (R Rc 0,35; C/T IUF 0,6 e Rc 0,5; P/Pr Rc 0,5; Rap Rc 0,10) + artt. 19-23 (definizioni indici); tavola V-PR02",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici IUF/Rc per tessuto (art. 81 + artt. 19-23 PdR Brescia): R Rc 0,35; C/T IUF 0,6 e Rc 0,5; P/Pr Rc 0,5; Rap Rc 0,10"
+      }
+    },
+    {
+      "codice": "BS_PR_ALTEZZA_MAX",
+      "articolo": "PdR Brescia Art. 14 (Altezza dei fabbricati H) + Art. 81 e Art. 73",
+      "descrizione": "Verifica del rispetto dell'altezza massima dei fabbricati. L'art. 14 definisce l'altezza H e, per le nuove costruzioni/ampliamenti/ristrutturazioni con demolizione e ricostruzione con variazione di sagoma quando l'altezza è espressa in numero di piani, fissa l'altezza massima di interpiano in 4,50 m rispetto alla quota del terreno per il piano terra e 3,50 m per i piani superiori; restano prevalenti i limiti inderogabili di altezza del D.M. 1444/1968. Valori speciali per tessuto/ambito: art. 81 tessuto Rap altezza massima 7 m (anche nel recupero dei sottotetti); art. 73 città storica (NP e NM) altezza massima pari a quella di gronda e di colmo esistente nei diversi punti dell'edificio.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PdR Brescia art. 14 (interpiano 4,50 m PT / 3,50 m piani superiori; DM 1444/1968), art. 81 (Rap H max 7 m), art. 73 (città storica H = gronda/colmo esistente)",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima dei fabbricati per tessuto/ambito (art. 14 + art. 81 Rap 7 m + art. 73 città storica gronda/colmo)"
+      }
+    },
+    {
+      "codice": "BS_PR_CITTA_STORICA",
+      "articolo": "PdR Brescia Art. 72 (Città storica), Art. 73 (Nucleo Storico Principale e Nuclei Storici Minori), Art. 76 (Nucleo Storico Principale - destinazioni), Art. 80 (Tessuti Storici TS), Art. 70 (Edifici isolati di valore storico)",
+      "descrizione": "Per gli immobili nella Città storica si applicano le prescrizioni speciali reali del PdR. L'art. 72 distingue Nucleo Storico Principale (NP), Nuclei Storici Minori (NM) e Tessuti di origine storica (TS). L'art. 73 (NP e NM) prescrive in via generale la conservazione degli edifici esistenti mediante manutenzione ordinaria/straordinaria, restauro e risanamento conservativo; sono ammessi interventi di ristrutturazione anche con demolizione e ricostruzione nei casi e modalità dell'Allegato 2; sono vietate nuove costruzioni e ampliamenti; l'altezza massima è quella di gronda e colmo esistente; per i cambi di destinazione d'uso non sono richiesti parcheggi pertinenziali; nei NM sono ammesse piscine fino a 50 mq; l'installazione di pannelli fotovoltaici/termici è consentita previa valutazione della Commissione Paesaggio. L'art. 76 elenca le destinazioni d'uso non ammesse nel NP (grandi strutture di vendita e medie oltre 1.500 mq di s.v., commercio all'ingrosso, attività manifatturiere, sale gioco/agenzie scommesse, money transfer, phone center, ecc.). L'art. 80 disciplina i Tessuti Storici TS (individuati in tav. V-PR03.1). L'art. 70 assoggetta gli edifici isolati di valore storico e architettonico a modalità di intervento conservative (Allegato 2). Sono esclusi gli immobili vincolati ex D.Lgs 42/2004.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PdR Brescia artt. 72, 73 (conservazione; vietate nuove costruzioni/ampliamenti; H = gronda/colmo; piscine NM max 50 mq; FV previa Commissione Paesaggio), 76 (destinazioni non ammesse), 80 (Tessuti Storici) e 70 (edifici isolati di valore storico)",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Città storica NP/NM/TS: conservazione, divieto nuove costruzioni/ampliamenti, altezza gronda/colmo, destinazioni limitate (artt. 72-73-76-80-70 PdR Brescia)"
+      }
+    },
+    {
+      "codice": "BS_PR_DISTANZE",
+      "articolo": "PdR Brescia Art. 15 (Distacco dagli edifici De), Art. 16 (Distanza dai confini Dc), Art. 17 (Arretramento dalle strade) + Art. 81",
+      "descrizione": "Verifica delle distanze minime reali del PdR. Distacco dagli edifici (art. 15): per le nuove costruzioni e/o ampliamenti deve essere mantenuto un distacco tra gli edifici pari ad almeno 10 metri (distacco minimo 5 m per interventi unitari con pareti fronteggianti cieche o munite di sole luci); è vietata la costruzione in aderenza ad edifici dei nuclei e tessuti storici; il distacco non è derogabile e restano prevalenti i limiti del D.M. 1444/1968. Distanza dai confini (art. 16): almeno 5 metri, derogabile previo consenso del vicino con atto registrato e trascritto. Arretramento dalle strade (art. 17): secondo le tavole di PR e il Codice della Strada. L'art. 81 conferma per i tessuti di recente formazione: distanza dal confine non inferiore a 5 m, distacco dagli edifici non inferiore a 10 m, arretramento dalle strade non inferiore a 5 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PdR Brescia art. 15 (De >= 10 m; 5 m pareti cieche), art. 16 (Dc >= 5 m), art. 17 (arretramento strade) e art. 81 (Dc 5 m, De 10 m, arretramento 5 m); DM 1444/1968",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime: distacco edifici >= 10 m (art. 15), distanza confini >= 5 m (art. 16), arretramento strade >= 5 m (artt. 17/81 PdR Brescia)"
+      }
+    },
+    {
+      "codice": "BS_PR_PERMEABILITA_VERDE",
+      "articolo": "PdR Brescia Art. 11 (Superficie permeabile SPer, verde profondo e verde di mitigazione) + Art. 81 (percentuali per tessuto)",
+      "descrizione": "Reperimento della dotazione di superficie permeabile e verde. L'art. 11 stabilisce, fatta salva la disciplina dei diversi ambiti, una percentuale di superficie permeabile pari almeno al 30% del lotto edificabile, di cui almeno il 20% trattato a verde profondo; non sono considerate permeabili le superfici di sosta e le strisce carrabili. L'art. 81 specifica per tessuto: R - Tessuto residenziale, superficie permeabile almeno 40% del lotto (almeno 20% a verde); C - Tessuto commerciale, almeno 30% (almeno 60% a verde); T - Tessuto terziario, almeno 30% (almeno 60% a verde); P - Tessuto produttivo, almeno 15% (almeno 80% a verde di mitigazione); Pr - Ambiti produttivi in tessuti residenziali, almeno 25% (almeno 80% a verde); Rap - Tessuto residenziale di valore paesistico, almeno 60% (almeno 60% a verde).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PdR Brescia art. 11 (SPer >= 30% lotto, 20% a verde profondo) e art. 81 (R 40%, C/T 30%, P 15%, Pr 25%, Rap 60% di SPer per tessuto)",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "superficie permeabile minima 30% del lotto (art. 11) e per tessuto (art. 81 PdR Brescia: R 40%, C/T 30%, P 15%, Pr 25%, Rap 60%)"
+      }
+    },
+    {
+      "codice": "BS_PR_PARCHEGGI_PERTINENZIALI",
+      "articolo": "PdR Brescia Art. 28 (Determinazione degli spazi pertinenziali a parcheggio) + Art. 24 (Spazio di parcheggio Sp)",
+      "descrizione": "Reperimento dei parcheggi pertinenziali. L'art. 28 stabilisce la dotazione minima di spazi pertinenziali a parcheggio: Residenza (R) 30% della slp; Artigianato di servizio 30% della slp; attività ricettive/direzionali fino a 300 mq di slp 30% della slp (100%/50% oltre); media e grande struttura di vendita 100% della slp (di cui almeno metà/tre quarti aperta al pubblico); i parcheggi devono essere integralmente reperiti in caso di nuova costruzione. L'art. 24 fissa una dotazione di 1 posto auto ogni 30 mq. Nel Nucleo Principale (NP), nei Nuclei Minori (NM) e nei Tessuti Storici (artt. 76, 79, 80) per i cambi di destinazione d'uso non sono richiesti parcheggi pertinenziali.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Brescia art. 28 (Residenza 30% slp; medie/grandi strutture 100% slp) e art. 24 (1 posto auto ogni 30 mq)",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali: Residenza 30% slp, medie/grandi strutture di vendita 100% slp (art. 28); 1 posto auto ogni 30 mq (art. 24 PdR Brescia)"
+      }
+    },
+    {
+      "codice": "BS_RIGENERAZIONE_URBANA",
+      "articolo": "DP Brescia Art. 36 bis (Ambiti di Rigenerazione Urbana ARU e Territoriale ART) e Art. 49 (Programmi di rigenerazione urbana); LR 12/2005 art. 8bis",
+      "descrizione": "Per gli interventi ricadenti negli ambiti di rigenerazione: verifica delle modalità attuative e delle misure incentivanti. L'art. 36 bis individua, ai sensi dell'art. 8bis della LR 12/2005 e con D.C.C. n. 110 del 21.12.2021, 6 Ambiti di Rigenerazione Urbana (ARU A-F: Torrente Garza, Caserme Randaccio-Ottaviani, Via Milano, Via Orzinuovi/Scalo Merci, Stazione FFSS/Via Sostegno, Porta Est dei Parchi) e 4 Ambiti di Rigenerazione Territoriale (ART G-L), con misure incentivanti (semplificazione e accelerazione dei procedimenti, riduzione del contributo di costruzione e del Canone Unico Patrimoniale, usi temporanei). L'art. 49 individua i Programmi di rigenerazione urbana di Via Milano e Via Orzinuovi, attuati mediante Piani Particolareggiati.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "rigenerazione_urbana_ambito",
+      "adempimento": "verifica_ambito_rigenerazione_e_modalita_attuative",
+      "esito_violazione": "Intervento in ambito ARU/ART (art. 36 bis) o in Programma di rigenerazione urbana Via Milano/Via Orzinuovi (art. 49) senza verifica delle modalità attuative (Piano Particolareggiato) e delle misure incentivanti applicabili",
+      "gravita": "MEDIA",
+      "citazione": "DP Brescia art. 36 bis (6 ARU + 4 ART, DCC 110 del 21.12.2021, art. 8bis LR 12/2005) e art. 49 (Programmi rigenerazione Via Milano e Via Orzinuovi)",
+      "riscontro_pgt_brescia": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica ambito di rigenerazione ARU/ART e Programmi di rigenerazione urbana (artt. 36 bis e 49 DP Brescia; art. 8bis LR 12/2005)"
       }
     }
   ]

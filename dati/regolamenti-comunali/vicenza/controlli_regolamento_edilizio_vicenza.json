@@ -3,75 +3,156 @@
     "id": "controlli_regolamento_edilizio_vicenza",
     "comune": "Vicenza",
     "regione": "Veneto",
-    "titolo": "Controlli edilizi Vicenza — v1 (quadro regionale Veneto + strumento comunale)",
-    "fonte": "Quadro regionale Veneto (LR 11/2004 PAT/PI, VCI, Genio Civile sismica) + PI/RE Comune di Vicenza (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale veneto reale (LR 11/2004, PAT/PI, VCI DGR 2948/2009, Genio Civile sismica). Articoli specifici del PI/Regolamento Edilizio comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Vicenza — pieno (Norme Tecniche Operative del Piano degli Interventi + quadro regionale Veneto)",
+    "fonte": "Norme Tecniche Operative (NTO) del Piano degli Interventi del Comune di Vicenza, luglio 2014 (artt. 1-66: attuazione, perequazione/credito edilizio, vincoli e fasce di rispetto, ZTO A-F, rete ecologica). Quadro regionale Veneto: LR 11/2004 (PAT/PI), DGR 2948/2009 (VCI), Genio Civile sismica, LR 50/2012 (standard).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali dell'NTO del PI di Vicenza (attuazione IED/PUA art. 3-5, Prontuario qualità art. 9, perequazione e credito edilizio art. 10-12, vincoli e tutele art. 13-14 con UNESCO/mura storiche 50 m, fasce di rispetto art. 15, ZTO A-F art. 36-44, rete ecologica art. 45-51) integrati con il quadro regionale veneto. I valori di indice/altezza sono ZTO-dipendenti e in parte rinviati alle schede urbanistiche: il controllo indica l'articolo e il valore reale, il tecnico verifica sulla ZTO specifica. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI), Valutazione di Compatibilità Idraulica DGR 2948/2009, deposito sismico Genio Civile, standard LR 50/2012."
   },
   "controlli": [
     {
       "codice": "VI_CONFORMITA_PI_PAT",
-      "articolo": "LR Veneto 11/2004; PI/PAT Vicenza",
-      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). In Veneto lo strumento è PAT+PI, non il PRG.",
+      "articolo": "NTO PI Vicenza artt. 1-3 (finalità, attuazione); LR Veneto 11/2004",
+      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). L'art. 1 NTO definisce finalità ed efficacia del PI (validità 5 anni per i PUA non approvati); l'art. 3 le modalità di attuazione (intervento edilizio diretto IED, IED convenzionato, PUA, comparti). In Veneto lo strumento è PAT+PI, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pi_pat",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004; PAT e PI del Comune di Vicenza",
+      "citazione": "NTO PI Vicenza artt. 1-3; LR Veneto 11/2004; PAT e PI del Comune di Vicenza",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "conformità a PAT+PI di Vicenza presupposto di ogni titolo (LR 11/2004)"
+        "valore": "conformità a PAT+PI di Vicenza presupposto di ogni titolo (artt. 1-3 NTO; LR 11/2004)"
+      }
+    },
+    {
+      "codice": "VI_NTO_ZTO_PARAMETRI",
+      "articolo": "NTO PI Vicenza artt. 17-18, 36-44 (parametri, distanze e ZTO)",
+      "descrizione": "Verifica dei parametri edificatori reali per la ZTO dell'immobile: parametri urbanistici Su (Superficie utile), If/It (indici di fabbricabilità), H (altezze) definiti dall'art. 17; distanze dall'art. 18; zone territoriali omogenee art. 36 ZTO A (interesse storico/artistico/ambientale — Centro Storico), art. 37 ZTO B (residenziale mista e completamento), art. 38 ZTO C (espansione soggetta a PUA), art. 39 ZTO D (produttivo), art. 40 ZTO E (rurale), art. 44 ZTO F (attrezzature di interesse generale). I valori puntuali di indice/altezza sono nelle schede urbanistiche (art. 6).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Vicenza art. 17 (Su, If/It, H), art. 18 (distanze), artt. 36-44 (ZTO A-F)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parametri Su/If/It/H e disciplina per ZTO A-F (artt. 17-18, 36-44 NTO Vicenza)"
+      }
+    },
+    {
+      "codice": "VI_CENTRO_STORICO",
+      "articolo": "NTO PI Vicenza art. 36 (ZTO A) e art. 14 (tutela UNESCO, mura storiche)",
+      "descrizione": "Per gli interventi nel Centro Storico (ZTO A, art. 36) si applicano la disciplina conservativa e le tutele dell'art. 14: patrimonio UNESCO (Centro Storico, Villa Rotonda, ville palladiane) con fotoinserimenti obbligatori nelle buffer zone per le sopraelevazioni; mura storiche con fascia di tutela di 50 m (interventi di manutenzione/restauro/ristrutturazione con riqualificazione dei fronti); edifici tutelati (monumentali, architettonici rs1/rs2, ambientali r/r*, testimoniali).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Vicenza art. 36 (ZTO A) e art. 14 (UNESCO Centro Storico e Villa Rotonda; mura storiche fascia 50 m; edifici tutelati)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale ZTO A Centro Storico e tutele UNESCO/mura (artt. 36, 14 NTO Vicenza)"
+      }
+    },
+    {
+      "codice": "VI_NTO_VINCOLI_TUTELE",
+      "articolo": "NTO PI Vicenza artt. 13-14 (vincoli e disposizioni di tutela)",
+      "descrizione": "Verifica dei vincoli e delle tutele reali gravanti sul lotto (artt. 13-14): beni culturali e paesaggistici (D.Lgs 42/2004), vincolo archeologico, zone boscate (LR 52/1978), vincolo idrogeologico-forestale (RD 3267/1923), zona sismica 3 sull'intero territorio; Piano di Assetto Idrogeologico (PAI), Piano d'Area Monti Berici (PAMOB), siti Rete Natura 2000 SIC/ZPS con Valutazione di Incidenza (VIncA); impianti a rischio di incidente rilevante (RIR — Acciaierie Valbruna) con divieto di destinazioni non produttive entro 50 m dal limite dell'area di danno.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Vicenza artt. 13-14 (beni culturali/paesaggistici, PAI, PAMOB, VIncA SIC/ZPS, zona sismica 3, RIR Valbruna 50 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "verifica di vincoli e tutele (culturali, paesaggistici, PAI, PAMOB, VIncA, RIR) sul lotto (artt. 13-14 NTO Vicenza)"
+      }
+    },
+    {
+      "codice": "VI_NTO_FASCE_RISPETTO",
+      "articolo": "NTO PI Vicenza art. 15 (fasce di rispetto)",
+      "descrizione": "Verifica delle fasce di rispetto reali (art. 15): depuratori 100 m; acquedotti 20 m per lato; ossigenodotto 3 m per lato; risorgiva 20 m dal ciglio; servitù idraulica 10 m dal limite fluviale; ferrovia 30 m dalla rotaia esterna; elettrodotti ≥50 kV con Distanza di Prima Approssimazione (DPA, L. 36/2001) e divieto di luoghi con permanenza ≥4 ore/giorno (abitazioni, scuole, aree gioco) nella DPA; cimiteri (RD 1265/1934, DPR 285/1990). Corsi d'acqua in zona di tutela fluviale: 20 m (periurbane) e 50 m (rurali) dall'argine.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Vicenza art. 15 (depuratori 100 m, acquedotti 20 m, ferrovia 30 m, elettrodotti DPA, corsi d'acqua 20-50 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "fasce di rispetto da infrastrutture e corsi d'acqua (art. 15 NTO Vicenza)"
       }
     },
     {
       "codice": "VI_DESTINAZIONE_USO",
-      "articolo": "PI Vicenza; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il Piano degli Interventi.",
+      "articolo": "NTO PI Vicenza artt. 36-44 (destinazioni per ZTO); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo la ZTO (artt. 36-44 NTO). Per le attività commerciali si applicano le soglie e le discipline settoriali richiamate dall'NTO.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano degli Interventi di Vicenza; DPR 380/2001 art. 23-ter",
+      "citazione": "NTO PI Vicenza artt. 36-44 (destinazioni per ZTO); DPR 380/2001 art. 23-ter",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+        "valore": "destinazioni d'uso e mutamenti per ZTO (artt. 36-44 NTO Vicenza)"
+      }
+    },
+    {
+      "codice": "VI_NTO_ARCHEOLOGIA",
+      "articolo": "NTO PI Vicenza art. 14 (aree a rischio archeologico)",
+      "descrizione": "Nelle aree a rischio archeologico ('alto rischio' e 'a rischio') individuate dall'art. 14, gli scavi che superano la profondità di 0,70 m richiedono la preventiva approvazione dell'autorità competente (Soprintendenza Archeologia). Adempimento condizionato alla presenza di scavi profondi in area archeologica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "scavi_area_archeologica",
+      "adempimento": "parere_soprintendenza_archeologia",
+      "esito_violazione": "Scavi >0,70 m in area a rischio archeologico senza preventiva approvazione della Soprintendenza",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Vicenza art. 14 (aree archeologiche 'alto rischio/a rischio': scavi >0,70 m con preventiva approvazione)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "preventiva approvazione per scavi >0,70 m in area a rischio archeologico (art. 14 NTO Vicenza)"
       }
     },
     {
       "codice": "VI_PUA_CONVENZIONATO",
-      "articolo": "LR Veneto 11/2004 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica.",
+      "articolo": "NTO PI Vicenza artt. 3, 5, 6 (PUA e comparti); LR Veneto 11/2004",
+      "descrizione": "Per gli interventi in ambiti di trasformazione (ZTO C art. 38, schede urbanistiche art. 6): Piano Urbanistico Attuativo (PUA) o IED convenzionato. Gli ambiti superiori a 50.000 mq sono suddivisi in comparti (art. 5); la modifica dei perimetri PUA è ammessa con incremento massimo del 15% della superficie (20% complessivo).",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pua_o_ied_convenzionato",
+      "esito_violazione": "Intervento in ambito soggetto a PUA (es. ZTO C o scheda urbanistica) senza strumento attuativo approvato",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004 (Piano Urbanistico Attuativo)",
+      "citazione": "NTO PI Vicenza artt. 3, 5 (comparti >50.000 mq), 6 (schede); LR Veneto 11/2004",
       "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "pua_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato"
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA / IED convenzionato per gli ambiti di trasformazione (artt. 3, 5, 6 NTO Vicenza)"
+      }
     },
     {
-      "codice": "VI_CENTRO_STORICO",
-      "articolo": "LR Veneto 11/2004; PI Vicenza (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (schedatura degli edifici e gradi di protezione del PI): prescrizioni specifiche di tutela.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "LR Veneto 11/2004; schedatura centri storici del PI di Vicenza",
+      "codice": "VI_NTO_CREDITO_PEREQUAZIONE",
+      "articolo": "NTO PI Vicenza artt. 10-12 (perequazione, compensazione, credito edilizio)",
+      "descrizione": "La perequazione urbanistica (art. 10) si applica agli interventi di nuova urbanizzazione e riqualificazione; nel centro storico/tessuto consolidato scatta per volumetria >10.000 mc o superficie >10.000 mq, con obbligo di almeno 6 alloggi di edilizia residenziale pubblica e sociale e garanzia fidejussoria. Il credito edilizio (art. 12), misurato in Superficie utile (Su), è generato da demolizioni/qualità urbana, iscritto nel registro digitale (Elaborato 8) e liberamente commerciabile con atto notarile.",
+      "tipo": "adempimento",
+      "parametro_progetto": "perequazione_credito_edilizio",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Vicenza art. 10 (perequazione >10.000 mc/mq, min 6 alloggi ERP), art. 11 (compensazione), art. 12 (credito edilizio, registro Elab. 8)",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti al grado di protezione della schedatura del PI"
+        "valore": "perequazione e credito edilizio con registro digitale (artt. 10-12 NTO Vicenza)"
+      }
+    },
+    {
+      "codice": "VI_NTO_PRONTUARIO_QUALITA",
+      "articolo": "NTO PI Vicenza art. 9 (Prontuario per la qualità architettonica e la mitigazione ambientale)",
+      "descrizione": "Gli interventi devono rispettare il Prontuario per la qualità architettonica e la mitigazione ambientale (art. 9), che contiene indicazioni e prescrizioni (alcune obbligatorie) a supporto della progettazione urbanistica ed edilizia.",
+      "tipo": "adempimento",
+      "parametro_progetto": "prontuario_qualita_architettonica",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Vicenza art. 9 (Prontuario per la qualità architettonica e la mitigazione ambientale)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "rispetto del Prontuario per la qualità architettonica e mitigazione ambientale (art. 9 NTO Vicenza)"
       }
     },
     {
       "codice": "VI_COMMISSIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004; LR Veneto (subdelega paesaggistica)",
-      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "articolo": "D.Lgs 42/2004; LR Veneto 10/2011; NTO PI Vicenza art. 14 (UNESCO/tutele)",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica, incluse le aree UNESCO e i contesti figurativi delle ville venete (art. 14 NTO).",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio",
+      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011; Commissione Locale per il Paesaggio; NTO Vicenza art. 14",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
@@ -79,12 +160,12 @@
     },
     {
       "codice": "VI_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017; NTO PI Vicenza art. 13",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (individuati anche dall'art. 13 NTO): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; NTO Vicenza art. 13 (beni paesaggistici)",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
@@ -92,25 +173,25 @@
     },
     {
       "codice": "VI_COMPATIBILITA_IDRAULICA",
-      "articolo": "DGR Veneto 2948/2009 (VCI)",
-      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione.",
+      "articolo": "NTO PI Vicenza art. 3 (compatibilità idraulica); DGR Veneto 2948/2009 (VCI)",
+      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria: l'art. 3 NTO la richiede per le impermeabilizzazioni superiori a 1.000 mq; si applica la disciplina regionale DGR 2948/2009 con misure di invarianza/laminazione.",
       "tipo": "adempimento",
       "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "DGR Veneto 2948/2009 e ss.; valutazione di compatibilità idraulica",
+      "citazione": "NTO PI Vicenza art. 3 (VCI per impermeabilizzazioni >1.000 mq); DGR Veneto 2948/2009",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "Valutazione di Compatibilità Idraulica (VCI) per le nuove impermeabilizzazioni"
+        "valore": "Valutazione di Compatibilità Idraulica per impermeabilizzazioni >1.000 mq (art. 3 NTO Vicenza; DGR 2948/2009)"
       }
     },
     {
       "codice": "VI_PARERE_AULSS",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Vicenza; T.U. LL.SS. 1265/1934",
+      "articolo": "Regolamento Edilizio / PI del Comune di Vicenza; T.U. LL.SS. 1265/1934",
       "descrizione": "Parere/accertamenti igienico-sanitari di competenza AULSS quando richiesti dall'intervento.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Vicenza; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "citazione": "Regolamento Edilizio / PI del Comune di Vicenza; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "parere igienico-sanitario AULSS per gli interventi che lo richiedono"
@@ -118,31 +199,31 @@
     },
     {
       "codice": "VI_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Vicenza; DM 05/07/1975",
+      "articolo": "Regolamento Edilizio / PI del Comune di Vicenza; DM 05/07/1975",
       "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Vicenza; DM 05/07/1975",
+      "citazione": "Regolamento Edilizio / PI del Comune di Vicenza; DM 05/07/1975",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
+      }
     },
     {
       "codice": "VI_SISMICA_DEPOSITO",
-      "articolo": "NTC 2018; Genio Civile Regione Veneto",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Genio Civile regionale secondo la classificazione sismica; collaudo statico.",
+      "articolo": "NTO PI Vicenza art. 13 (zona sismica 3); NTC 2018; Genio Civile Veneto",
+      "descrizione": "L'intero territorio comunale è in zona sismica 3 (art. 13 NTO). Per le opere strutturali: deposito/autorizzazione sismica presso il Genio Civile regionale secondo la classificazione; collaudo statico.",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "NTC 2018 (DM 17/01/2018); deposito/autorizzazione sismica Genio Civile Veneto; DPR 380/2001 Parte II",
+      "citazione": "NTO PI Vicenza art. 13 (zona sismica 3); NTC 2018 (DM 17/01/2018); Genio Civile Veneto; DPR 380/2001 Parte II",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "deposito/autorizzazione sismica al Genio Civile e collaudo statico per le opere strutturali"
+        "valore": "adempimenti sismici (zona 3) e collaudo statico per le opere strutturali (art. 13 NTO; NTC 2018)"
       }
     },
     {
@@ -177,26 +258,26 @@
       "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
       "citazione": "DPR 151/2011",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+      }
     },
     {
       "codice": "VI_STANDARD_DOTAZIONI",
-      "articolo": "LR Veneto 11/2004 (standard); PI Vicenza",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo il Piano degli Interventi.",
+      "articolo": "NTO PI Vicenza art. 19 (dotazioni PUA), art. 35 (parcheggi); LR Veneto 11/2004",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici e delle dotazioni di spazi pubblici dovuti nelle zone soggette a PUA (art. 19) e dei parcheggi (art. 35), secondo il PI e la LR 11/2004.",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "LR Veneto 11/2004; standard del PI di Vicenza",
+      "citazione": "NTO PI Vicenza art. 19 (dotazione spazi pubblici PUA), art. 35 (parcheggi); LR Veneto 11/2004",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo il PI"
+        "valore": "standard urbanistici e parcheggi (artt. 19, 35 NTO Vicenza; LR 11/2004)"
       }
     },
     {
