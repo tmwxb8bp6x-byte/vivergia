@@ -6,6 +6,9 @@ Un provider AI reale potra' essere innestato senza spostare logica nel browser.
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -74,8 +77,42 @@ def parse_unified_intake(text: str) -> dict[str, Any]:
     return fields
 
 
+def _ocr_file(path: Path) -> tuple[str, str]:
+    executable = shutil.which("tesseract")
+    if not executable:
+        return "", "VER_OCR_TOOL_ASSENTE"
+    try:
+        result = subprocess.run([executable, str(path), "stdout", "-l", "ita+eng", "--psm", "6"], capture_output=True, text=True, timeout=30, check=False)
+        if result.returncode != 0:
+            return "", f"VER_OCR_FALLITO:{result.returncode}"
+        return result.stdout, "ocr_tesseract_locale"
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return "", f"VER_OCR_FALLITO:{type(exc).__name__}"
+
+
+def _ocr_content(filename: str, content: bytes) -> tuple[str, str]:
+    suffix = Path(filename or "upload.bin").suffix.lower()
+    with tempfile.TemporaryDirectory(prefix="vivergia-ocr-") as directory:
+        source = Path(directory) / f"source{suffix or '.bin'}"
+        source.write_bytes(content)
+        if suffix == ".pdf":
+            converter = shutil.which("pdftoppm")
+            if not converter:
+                return "", "VER_OCR_PDF_RENDERER_ASSENTE"
+            prefix = Path(directory) / "page"
+            try:
+                subprocess.run([converter, "-f", "1", "-l", "3", "-r", "200", "-png", str(source), str(prefix)], capture_output=True, timeout=30, check=True)
+            except (OSError, subprocess.SubprocessError) as exc:
+                return "", f"VER_OCR_PDF_RENDER_FALLITO:{type(exc).__name__}"
+            chunks = [_ocr_file(image)[0] for image in sorted(Path(directory).glob("page-*.png"))]
+            return "\n".join(chunks), "ocr_tesseract_locale_pdf"
+        if suffix in {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}:
+            return _ocr_file(source)
+    return "", "VER_TIPO_DOCUMENTO_NON_SUPPORTATO"
+
+
 def extract_document_bytes(filename: str, content: bytes) -> dict[str, Any]:
-    """Estrae soltanto pattern leggibili; nessun campo trovato viene inventato."""
+    """Testo diretto prima, OCR locale dopo; ogni valore resta una proposta."""
     suffix = Path(filename or "").suffix.lower()
     text = ""
     extraction = "bytes_non_analizzati"
@@ -90,6 +127,10 @@ def extract_document_bytes(filename: str, content: bytes) -> dict[str, Any]:
     elif suffix in {".txt", ".csv", ".json"}:
         text = content.decode("utf-8", errors="replace")
         extraction = "testo_plain"
+    elif suffix in {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}:
+        text, extraction = _ocr_content(filename, content)
+    if not text.strip() and suffix == ".pdf":
+        text, extraction = _ocr_content(filename, content)
     fields: dict[str, Any] = {}
     patterns = {
         "foglio": r"(?:foglio|fg)\s*[:n.]?\s*([0-9]+)",
@@ -97,9 +138,14 @@ def extract_document_bytes(filename: str, content: bytes) -> dict[str, Any]:
         "subalterno": r"(?:subalterno|sub)\s*[:n.]?\s*([0-9]+)",
         "pod": r"\b(IT\d{3}[A-Z]\d{8,})\b",
         "potenza_kw": r"(?:potenza|kw)\s*[:=]?\s*([0-9]+(?:[.,][0-9]+)?)\s*kw\b",
+        "partita_iva": r"(?:p\.?\s*iva|partita\s+iva)\s*[:=]?\s*([0-9]{11})",
+        "denominazione": r"(?:denominazione|ragione\s+sociale)\s*[:=]\s*([^\n,;]{2,100})",
+        "sede": r"(?:sede\s+legale|indirizzo)\s*[:=]\s*([^\n;]{4,120})",
     }
+    provenance: dict[str, str] = {}
     for name, pattern in patterns.items():
         match = re.search(pattern, text, flags=re.I)
         if match:
-            fields[name] = float(match.group(1).replace(",", ".")) if name == "potenza_kw" else match.group(1)
-    return {"filename": Path(filename or "upload.bin").name, "bytes": len(content), "estrazione": extraction, "campi": fields, "campi_non_trovati": [name for name in patterns if name not in fields], "stato": "ESTRATTO_DA_VALIDARE" if fields else "VER_NESSUN_CAMPO_STRUTTURATO", "ai_label": AI_LABEL}
+            fields[name] = float(match.group(1).replace(",", ".")) if name == "potenza_kw" else match.group(1).strip()
+            provenance[name] = "OCR_LOCALE_DA_VERIFICARE" if extraction.startswith("ocr_") else "TESTO_DIRETTO_DA_VERIFICARE"
+    return {"filename": Path(filename or "upload.bin").name, "bytes": len(content), "estrazione": extraction, "campi": fields, "campi_provenienza": provenance, "campi_ver": list(fields) if extraction.startswith("ocr_") else [], "campi_non_trovati": [name for name in patterns if name not in fields], "stato": "ESTRATTO_DA_VALIDARE" if fields else extraction if extraction.startswith("VER_") else "VER_NESSUN_CAMPO_STRUTTURATO", "ai_label": AI_LABEL}
