@@ -3,75 +3,143 @@
     "id": "controlli_regolamento_edilizio_padova",
     "comune": "Padova",
     "regione": "Veneto",
-    "titolo": "Controlli edilizi Padova — v1 (quadro regionale Veneto + strumento comunale)",
-    "fonte": "Quadro regionale Veneto (LR 11/2004 PAT/PI, VCI, Genio Civile sismica) + PI/RE Comune di Padova (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale veneto reale (LR 11/2004, PAT/PI, VCI DGR 2948/2009, Genio Civile sismica). Articoli specifici del PI/Regolamento Edilizio comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Padova — pieno (Norme Tecniche Operative del Piano degli Interventi + quadro regionale Veneto)",
+    "fonte": "Norme Tecniche Operative (NTO) del Piano degli Interventi del Comune di Padova, testo aggiornato al 15/06/2021 (artt. 1-50, Parti I-IV; Parte III Centro Storico artt. 41-50). Quadro regionale Veneto: LR 11/2004 (PAT/PI), DGR 2948/2009 (VCI), Genio Civile sismica, LR 50/2012 (standard).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 22,
+    "nota_copertura": "Pieno sugli articoli reali dell'NTO del PI di Padova (zone residenziali ZR1-ZR4 con If/H, perequazione Pu/Pi/Pa, trasformazione integrata IR, distanze art. 7, centro storico Parte III, archeologia art. 5, standard art. 32) integrati con il quadro regionale veneto (LR 11/2004, VCI DGR 2948/2009, Genio Civile sismica). I valori sono zona-dipendenti: il controllo indica l'articolo e il range reale, il tecnico verifica il valore della zona specifica. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI), Valutazione di Compatibilità Idraulica DGR 2948/2009, deposito sismico Genio Civile, standard LR 50/2012."
   },
   "controlli": [
     {
       "codice": "PD_CONFORMITA_PI_PAT",
-      "articolo": "LR Veneto 11/2004; PI/PAT Padova",
-      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). In Veneto lo strumento è PAT+PI, non il PRG.",
+      "articolo": "NTO PI Padova artt. 1-2 (contenuto e strumenti di attuazione); LR Veneto 11/2004",
+      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). L'art. 1 NTO disciplina destinazioni, strumenti attuativi, indici e infrastrutture; l'art. 2 elenca gli strumenti di attuazione (piani particolareggiati, PEP, piani di recupero, permessi, SCIA, accordi di programma). In Veneto lo strumento è PAT+PI, non il PRG.",
       "tipo": "verifica",
       "parametro_progetto": "conformita_pi_pat",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004; PAT e PI del Comune di Padova",
+      "citazione": "NTO PI Padova artt. 1-2; LR Veneto 11/2004; PAT e PI del Comune di Padova",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "conformità a PAT+PI di Padova presupposto di ogni titolo (LR 11/2004)"
+        "valore": "conformità a PAT+PI di Padova presupposto di ogni titolo (artt. 1-2 NTO; LR 11/2004)"
+      }
+    },
+    {
+      "codice": "PD_NTO_INDICI_ZONE",
+      "articolo": "NTO PI Padova artt. 4, 10-16, 17bis (indici edificatori per zona)",
+      "descrizione": "Verifica degli indici edificatori reali dell'NTO per la zona dell'immobile. Attuazione diretta (art. 4): If max 3 mc/mq su aree dotate di infrastrutture. Zone residenziali: ZR1 completamento If 7 mc/mq H 30 m; ZR2 If 4 mc/mq H 20 m; ZR3 If 3 mc/mq H 15 m; ZR4 espansione If 1,50 mc/mq H 8,50 m (strumento attuativo obbligatorio). Perequazione urbanistica (art. 16): Pu If 0,5 mc/mq H 10,50 m cessione 50%; Pi If 0,25 mc/mq H 8,50 m cessione 70%; Pa If 0,15 mc/mq H 6,50 m cessione 75%. Trasformazione integrata (art. 17bis): IR1 It 0,9 mq SLP/mq H 15 m cessione 40%; IR2 It 1,0 mc/mq H 10,50 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Padova art. 4 (If max 3 mc/mq diretta), artt. 10-15bis (ZR1-ZR4), art. 16 (perequazione Pu/Pi/Pa), art. 17bis (IR1/IR2)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If/It e cessioni per zona (artt. 4, 10-16, 17bis NTO Padova)"
+      }
+    },
+    {
+      "codice": "PD_NTO_ALTEZZE",
+      "articolo": "NTO PI Padova artt. 10-22 (altezze massime per zona)",
+      "descrizione": "Verifica del rispetto dell'altezza massima reale per la zona: residenziale ZR1 30 m, ZR2 20 m, ZR3 15 m, ZR4 8,50 m; perequazione Pu 10,50 m, Pi 8,50 m, Pa 6,50 m; trasformazione integrata IR1 15 m, IR2 10,50 m; zona industriale (art. 21) 12 m; zone polifunzionali (art. 22) 15 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Padova artt. 10-15bis (residenziali), 16 (perequazione), 17bis (IR), 21 (industriale), 22 (polifunzionali)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona da 6,50 m a 30 m (artt. 10-22 NTO Padova)"
+      }
+    },
+    {
+      "codice": "PD_NTO_DISTANZE",
+      "articolo": "NTO PI Padova artt. 3 e 7 (limiti di distanza)",
+      "descrizione": "Verifica delle distanze minime reali dell'NTO: distanza tra edifici pari alla semisomma delle altezze con minimo 10 m (pareti finestrate); pareti non finestrate minimo 5 m; dai confini ½ dell'altezza dell'edificio con minimo 5 m; parcheggi pertinenziali 10 m dalle finestre e 5 m dai confini (art. 7). Nelle variazioni di perimetro degli strumenti attuativi resta la distanza minima di 10 m tra pareti finestrate (art. 3).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Padova art. 3 (min 10 m pareti finestrate) e art. 7 (semisomma altezze min 10 m; confini ½ H min 5 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime tra edifici (10 m), pareti non finestrate (5 m) e dai confini (½ H, min 5 m) — artt. 3, 7 NTO Padova"
       }
     },
     {
       "codice": "PD_DESTINAZIONE_USO",
-      "articolo": "PI Padova; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il Piano degli Interventi.",
+      "articolo": "NTO PI Padova art. 43 (destinazioni centro storico) e artt. 10-22 (destinazioni di zona); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo l'NTO del PI: in centro storico (art. 43) residenziale, commerciale, direzionale, culturale; nelle zone di trasformazione quote minime di residenza (es. art. 16 Pu residenza 51% min, Pi/Pa 85% min).",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "Piano degli Interventi di Padova; DPR 380/2001 art. 23-ter",
+      "citazione": "NTO PI Padova art. 43 (destinazioni centro storico), artt. 10-22 (destinazioni di zona); DPR 380/2001 art. 23-ter",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+        "valore": "destinazioni d'uso e quote residenziali minime per zona (artt. 43, 10-22 NTO Padova)"
+      }
+    },
+    {
+      "codice": "PD_CENTRO_STORICO",
+      "articolo": "NTO PI Padova art. 9 e Parte III artt. 41-50 (Centro Storico)",
+      "descrizione": "Per gli interventi nel Centro Storico si applica la disciplina speciale della Parte III dell'NTO: finalità di recupero/conservazione/rigenerazione (art. 41); interventi per unità di piano — restauro, ristrutturazione, demolizione-ricostruzione (art. 42); destinazioni ammesse (art. 43); parcheggi e autorimesse prevalentemente interrati con 0,4 mq/mq SLP per medie strutture (art. 44); spazi pubblici, porticati, corti e piazze storiche (art. 45); PUA interno al centro storico (art. 46); prescrizioni particolari ex DGR 6294/1992, 3659/1997, 4158/2008 (art. 49); tutela dell'Orto Botanico (art. 50).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Padova art. 9 e artt. 41-50 (Parte III Centro Storico; art. 44 parcheggi interrati 0,4 mq/mq; art. 50 Orto Botanico)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Centro Storico Parte III (artt. 41-50 NTO Padova): interventi per unità di piano, parcheggi interrati, tutele particolari"
+      }
+    },
+    {
+      "codice": "PD_NTO_ARCHEOLOGIA",
+      "articolo": "NTO PI Padova art. 5 (protezione del patrimonio archeologico)",
+      "descrizione": "Per gli scavi di profondità superiore a 1,50 m nel Centro Storico è richiesto il parere preventivo della Soprintendenza Archeologia. Adempimento condizionato alla presenza di scavi profondi in ambito storico.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "scavi_centro_storico",
+      "adempimento": "parere_soprintendenza_archeologia",
+      "esito_violazione": "Scavi >1,50 m in Centro Storico senza parere della Soprintendenza Archeologia",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Padova art. 5 (scavi >1,50 m in Centro Storico richiedono parere Soprintendenza)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Soprintendenza Archeologia per scavi >1,50 m in Centro Storico (art. 5 NTO Padova)"
       }
     },
     {
       "codice": "PD_PUA_CONVENZIONATO",
-      "articolo": "LR Veneto 11/2004 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica.",
+      "articolo": "NTO PI Padova artt. 2, 36, 46 (PUA); LR Veneto 11/2004",
+      "descrizione": "Per gli interventi in ambiti di trasformazione o di espansione (es. ZR4, zone di perequazione con stralcio minimo — Pi 20.000 mq, Pa 50% Sz): Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica. Art. 36 disciplina i PUA esterni al centro storico, art. 46 quelli interni.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004 (Piano Urbanistico Attuativo)",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
       "adempimento": "pua_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato"
+      "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Padova artt. 2, 16 (stralci minimi), 36 e 46 (PUA); LR Veneto 11/2004",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione (artt. 2, 36, 46 NTO Padova)"
+      }
     },
     {
-      "codice": "PD_CENTRO_STORICO",
-      "articolo": "LR Veneto 11/2004; PI Padova (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (schedatura degli edifici e gradi di protezione del PI): prescrizioni specifiche di tutela.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "LR Veneto 11/2004; schedatura centri storici del PI di Padova",
+      "codice": "PD_NTO_PEREQUAZIONE_CREDITO",
+      "articolo": "NTO PI Padova artt. 15.3-15.5 (accordi, compensazione, credito edilizio)",
+      "descrizione": "Negli accordi pubblico-privati (art. 15.3) è dovuta al Comune una quota di 'convenienza pubblica' (50% del plus-valore; 10% del valore di mercato per aree libere; 3% del valore della SLP trasformata per rigenerazione). Il credito edilizio (art. 15.5) da demolizione di costruzioni incongrue è attuabile in sedi diverse (max 0,25-0,50 mc/mq), trascritto in registro e commerciabile.",
+      "tipo": "adempimento",
+      "parametro_progetto": "perequazione_credito_edilizio",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Padova artt. 15.3 (convenienza pubblica 50% plus-valore), 15.4 (compensazione), 15.5 (credito edilizio)",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti al grado di protezione della schedatura del PI"
+        "valore": "quota di convenienza pubblica e credito edilizio negli accordi/trasformazioni (artt. 15.3-15.5 NTO Padova)"
       }
     },
     {
       "codice": "PD_COMMISSIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004; LR Veneto (subdelega paesaggistica)",
-      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "articolo": "D.Lgs 42/2004; LR Veneto 10/2011; NTO PI Padova art. 50 (Orto Botanico)",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica (incluse le aree con vincolo come l'Orto Botanico, art. 50 NTO).",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio",
+      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio; NTO Padova art. 50",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
@@ -92,25 +160,38 @@
     },
     {
       "codice": "PD_COMPATIBILITA_IDRAULICA",
-      "articolo": "DGR Veneto 2948/2009 (VCI)",
-      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione.",
+      "articolo": "DGR Veneto 2948/2009 (VCI); NTO PI Padova (invarianza idraulica P.R.U./trasformazioni)",
+      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione. L'NTO prescrive l'invarianza idraulica per le trasformazioni del territorio (es. P.R.U. Fra Sarpi-A. da Bassano).",
       "tipo": "adempimento",
       "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "DGR Veneto 2948/2009 e ss.; valutazione di compatibilità idraulica",
+      "citazione": "DGR Veneto 2948/2009 e ss.; NTO PI Padova (invarianza idraulica prescritta per le trasformazioni)",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "Valutazione di Compatibilità Idraulica (VCI) per le nuove impermeabilizzazioni"
       }
     },
     {
+      "codice": "PD_NTO_PERMEABILITA_VERDE",
+      "articolo": "NTO PI Padova artt. 16, 19bis, 28-29 (permeabilità e verde)",
+      "descrizione": "Reperimento della dotazione di verde e permeabilità reale dell'NTO: permeabilità minima 30% della Sz nelle zone di perequazione (55-65% per Pi/Pa), ≥40% Sz nella zona insediativa periurbana (art. 19bis); alberature 40-60 unità/Ha e arbusti 60-80 unità/Ha; verde pubblico 9 mq/abitante (LR 50/2012).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Padova art. 16 (permeabilità 30-65% Sz), art. 19bis (≥40% Sz), artt. 28-29 (verde); LR 50/2012 (9 mq/ab)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "permeabilità minima e dotazione arborea per zona (artt. 16, 19bis, 28-29 NTO Padova)"
+      }
+    },
+    {
       "codice": "PD_PARERE_AULSS",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Padova; T.U. LL.SS. 1265/1934",
+      "articolo": "Regolamento Edilizio / PI del Comune di Padova; T.U. LL.SS. 1265/1934",
       "descrizione": "Parere/accertamenti igienico-sanitari di competenza AULSS quando richiesti dall'intervento.",
       "tipo": "adempimento",
       "parametro_progetto": "parere_ats",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Padova; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
+      "citazione": "Regolamento Edilizio / PI del Comune di Padova; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "parere igienico-sanitario AULSS per gli interventi che lo richiedono"
@@ -118,19 +199,19 @@
     },
     {
       "codice": "PD_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Padova; DM 05/07/1975",
+      "articolo": "Regolamento Edilizio / PI del Comune di Padova; DM 05/07/1975",
       "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
       "tipo": "limite_numerico",
       "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
       "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Padova; DM 05/07/1975",
+      "citazione": "Regolamento Edilizio / PI del Comune di Padova; DM 05/07/1975",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
+      }
     },
     {
       "codice": "PD_SISMICA_DEPOSITO",
@@ -177,26 +258,26 @@
       "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
       "citazione": "DPR 151/2011",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
         "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+      }
     },
     {
       "codice": "PD_STANDARD_DOTAZIONI",
-      "articolo": "LR Veneto 11/2004 (standard); PI Padova",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo il Piano degli Interventi.",
+      "articolo": "NTO PI Padova artt. 8-8ter, 32; LR Veneto 50/2012 (standard)",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni: servizi di quartiere 4,5 mq/abitante (art. 32, LR 50/2012); parcheggi pertinenziali secondo art. 8-8ter (residenziale 1 mq/10 mc + 1 posto per nuova unità; commerciale 0,4-1,80 mq/mq SLP per tipologia; centro storico monetizzabile a €100/mq).",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "LR Veneto 11/2004; standard del PI di Padova",
+      "citazione": "NTO PI Padova art. 32 (4,5 mq/ab), artt. 8-8ter (parcheggi pertinenziali); LR Veneto 50/2012",
       "riscontro_quadro_veneto": {
         "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo il PI"
+        "valore": "standard 4,5 mq/ab e parcheggi pertinenziali (artt. 32, 8-8ter NTO Padova)"
       }
     },
     {
