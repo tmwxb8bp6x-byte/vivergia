@@ -13,6 +13,7 @@ from ape.caso_torino import calculate_torino_case
 from edilizia.demo import via_bidone
 from edilizia.flusso import FlussoPratica
 from pnrr_mur import valida_via_bidone
+from edilizia.tessuto_indici import verifica_bologna
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,30 @@ def build_vertical_result(vertical: str, payload: dict[str, Any] | None = None) 
         ], gates=[{"label": "Input pratica", "state": "OK_INPUT_REALE"}, {"label": "Export DOCET", "state": "DA_CLIENTE"}], note="Il calcolo usa il motore APE server-side. L'assoluto resta da riconciliare con export DOCET dello stesso edificio.")
     if vertical == "edilizia":
         comune = str(payload.get("comune") or "Torino")
+        if comune.strip().casefold() == "bologna":
+            def optional_float(name: str) -> float | None:
+                raw = payload.get(name)
+                try:
+                    return float(raw) if raw not in (None, "") else None
+                except (TypeError, ValueError):
+                    return None
+
+            tissue = verifica_bologna(
+                tessuto=payload.get("tessuto") or None,
+                x=optional_float("x"), y=optional_float("y"),
+                indice_proposto_mc_mq=optional_float("indice_proposto_mc_mq"),
+                altezza_proposta_m=optional_float("altezza_proposta_m"),
+            )
+            discipline = tissue.get("disciplina") or {}
+            comparison = tissue.get("confronto") or {}
+            checks = comparison.get("checks", [])
+            tissue_gate = tissue.get("gate", "VER")
+            return _base("edilizia", source=tissue.get("fonte", "PUG Bologna · endpoint da verificare"), status="BOZZA_DA_VALIDARE", inputs={"comune": comune, "tessuto": tissue.get("tessuto") or payload.get("tessuto") or "VER", "x": payload.get("x"), "y": payload.get("y")}, values=[
+                {"label": "Tessuto PUG", "value": tissue.get("tessuto", "VER"), "state": tissue.get("stato", "VER")},
+                {"label": "Indice nuova costruzione", "value": f"{discipline.get('indice_nuova_costruzione_mc_mq', 'N/D')} mc/mq", "state": discipline.get("stato", "VER")},
+                {"label": "Altezza massima", "value": f"{discipline.get('altezza_max_m', 'N/D')} m", "state": "VER" if discipline.get("altezza_max_m") is None else discipline.get("stato", "VER")},
+                {"label": "Confronto progetto", "value": tissue_gate, "state": ", ".join(c["esito"] for c in checks) or tissue_gate},
+            ], gates=[{"label": "Tessuto georiferito", "state": tissue.get("stato", "VER")}, {"label": "Indici/altezza", "state": tissue_gate}, {"label": "Fonte PUG Variante 2", "state": discipline.get("stato", "VER")}, {"label": "Firmatari", "state": "DA_ASSOCIARE"}], note="Il layer REST identifica il tessuto. I limiti numerici sono separati e restano VER finche la disciplina PUG Variante 2 non e citata puntualmente.")
         pratica = via_bidone() if comune.lower() == "torino" else via_bidone()
         quadro = FlussoPratica(pratica).genera_regole()
         reg = quadro["regolamento_comunale"]

@@ -25,3 +25,15 @@ def test_verticals_require_portal_authentication():
     with TestClient(app) as client:
         for vertical in ("ape", "edilizia", "fv", "pnrr"):
             assert client.get(f"/portal/{vertical}").status_code == 401
+
+
+def test_bologna_tessuto_gate_is_visible_in_edilizia_wizard():
+    with TestClient(app) as client:
+        assert client.post("/portal/login", data={"email": "operatore@vivergia.local", "password": "demo-operatore"}).status_code == 200
+        response = client.post("/portal/edilizia", data={
+            "comune": "Bologna", "tessuto": "TS_NA", "indice_proposto_mc_mq": "5.01", "altezza_proposta_m": "8"
+        })
+        assert response.status_code == 200
+        assert "TS_NA" in response.text
+        assert "SUPERA_LIMITE" in response.text
+        assert "RUE Bologna art. 60" in response.text or "DA_CONFERMARE_PUG_VAR2" in response.text
