@@ -15,6 +15,7 @@ from edilizia.flusso import FlussoPratica
 from pnrr_mur import valida_via_bidone
 from edilizia.tessuto_indici import verifica_bologna
 from .fv_producibilita import riconcilia_p50, stima_p50
+from .pvgis import fetch_pvgis_pvcalc, pontecorvo_inputs, riconcilia_indipendente
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,13 +95,22 @@ def build_vertical_result(vertical: str, payload: dict[str, Any] | None = None) 
         impianto = benchmark["impianto"]
         reference = float(benchmark["producibilita_pvsyst"]["energia_iniettata_rete_kwh_anno"])
         kwp = float(payload.get("kwp") or impianto["potenza_picco_kwp"])
-        p50 = stima_p50(kwp=kwp, irraggiamento_effettivo_kwh_m2=float(benchmark["producibilita_pvsyst"]["irradiazione_effettiva_su_collettori_kwh_mq"]), performance_ratio=float(benchmark["producibilita_pvsyst"]["performance_ratio_pr_perc"]) / 100, moduli=impianto["moduli"]["numero"], wp_modulo=impianto["moduli"]["potenza_wp"], inverter=impianto["inverter"]["numero"], tracker=True, azimut_gradi=impianto["struttura"]["azimut_gradi"])
-        reconciliation = riconcilia_p50(p50, reference)
-        return _base("fv", source=benchmark["meta"]["fonte"], status=reconciliation["stato"], inputs={"kwp": kwp, "sito": benchmark["localizzazione"]["comune"], "moduli": impianto["moduli"]["numero"], "modello_modulo": impianto["moduli"]["modello"], "inverter": impianto["inverter"]["numero"], "tracker": True, "azimut_gradi": 0}, values=[
-            {"label": "Stima P50", "value": f"{p50['p50_kwh_anno']:,.0f} kWh", "state": p50["stato"]},
+        location = pontecorvo_inputs()
+        lat = float(location["lat"])
+        lon = float(location["lon"])
+        try:
+            lat = float(payload.get("lat") or location["lat"])
+            lon = float(payload.get("lon") or location["lon"])
+            pvgis = fetch_pvgis_pvcalc(lat=lat, lon=lon, kwp=kwp, tracker_type=1, system_loss_percent=14.0)
+        except (TypeError, ValueError, KeyError):
+            pvgis = {"stato": "VER_COORDINATE_MANCANTI"}
+        independent = riconcilia_indipendente(pvgis, reference)
+        p50_value = independent.get("p50_kwh_anno")
+        return _base("fv", source=pvgis.get("fonte", "PVGIS 5.3"), status=independent["stato"], inputs={"kwp": kwp, "sito": benchmark["localizzazione"]["comune"], "lat": lat, "lon": lon, "coordinate_stato": location["stato"], "moduli": impianto["moduli"]["numero"], "modello_modulo": impianto["moduli"]["modello"], "inverter": impianto["inverter"]["numero"], "tracker": True, "azimut_gradi": 0, "system_loss_percent": 14.0}, values=[
+            {"label": "Stima P50 PVGIS", "value": f"{p50_value:,.0f} kWh" if p50_value else "N/D", "state": pvgis.get("stato", "VER")},
             {"label": "Benchmark PVsyst", "value": f"{reference:,.0f} kWh", "state": "OK_CASO_REALE_DEPOSITATO"},
-            {"label": "Scostamento", "value": f"{reconciliation['scarto_percento']:.2f}%", "state": reconciliation["stato"]},
-        ], gates=[{"label": "Benchmark Pontecorvo", "state": reconciliation["stato"]}, {"label": "Etichetta bancabile", "state": "NON_ABILITATA"}], note="Il P50 usa irraggiamento effettivo e PR del caso reale come parametri di modello; il benchmark energetico serve solo al confronto. La bancabilita resta disabilitata.")
+            {"label": "Scostamento", "value": f"{independent['scarto_percento']:.2f}%" if independent.get("scarto_percento") is not None else "N/D", "state": independent["stato"]},
+        ], gates=[{"label": "PVGIS indipendente", "state": independent["stato"]}, {"label": "Loss-tree", "state": "system_loss=14%"}, {"label": "Etichetta bancabile", "state": "ABILITATA_SOLO_SE_VALIDATO_INDIPENDENTE" if independent["stato"] == "VALIDATO_INDIPENDENTE" else "NON_ABILITATA"}], note="Il P50 usa PVGIS 5.3 e non usa irraggiamento/PR del report PVsyst. Il benchmark entra solo nel confronto; coordinate attuali = centroide comunale VER, da sostituire col sito.")
     if vertical == "pnrr":
         result = valida_via_bidone()
         calc = result["calcolo"]

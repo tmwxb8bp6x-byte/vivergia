@@ -39,11 +39,12 @@ def test_bologna_tessuto_gate_is_visible_in_edilizia_wizard():
         assert "RUE Bologna art. 60" in response.text or "DA_CONFERMARE_PUG_VAR2" in response.text
 
 
-def test_fv_wizard_shows_reconciled_p50_and_keeps_bankability_disabled():
+def test_fv_wizard_shows_independent_p50_and_keeps_bankability_disabled(monkeypatch):
+    monkeypatch.setattr("backend.portal_verticals.fetch_pvgis_pvcalc", lambda **kwargs: {"stato": "OK_PVGIS", "fonte": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc", "energia_kwh_anno": 4205219})
     with TestClient(app) as client:
         assert client.post("/portal/login", data={"email": "operatore@vivergia.local", "password": "demo-operatore"}).status_code == 200
         response = client.post("/portal/fv", data={"kwp": "3390"})
         assert response.status_code == 200
         assert "STIMA P50" in response.text
-        assert "VALIDATO_BENCHMARK" in response.text
+        assert "DA_TARARE" in response.text
         assert "NON_ABILITATA" in response.text
