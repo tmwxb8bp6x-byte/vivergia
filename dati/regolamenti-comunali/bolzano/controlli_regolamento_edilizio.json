@@ -1,0 +1,229 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_bolzano",
+    "comune": "Bolzano",
+    "regione": "Provincia Autonoma di Bolzano",
+    "titolo": "Controlli edilizi Bolzano — v1 (quadro regionale Provincia Autonoma di Bolzano + strumento comunale)",
+    "fonte": "Quadro regionale Provincia Autonoma di Bolzano: LP Bolzano 9/2018 (Territorio e paesaggio), Piano comunale per il territorio e il paesaggio, sismica, PAI, paesaggio; Regolamento Edilizio del Comune di Bolzano (da arricchire).",
+    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
+    "numero_controlli": 16,
+    "nota_copertura": "v1 sul quadro regionale reale della Provincia Autonoma di Bolzano. Articoli specifici dello strumento urbanistico e del Regolamento Edilizio di Bolzano da arricchire dal PDF ufficiale. Il tecnico valida; il software non firma."
+  },
+  "controlli": [
+    {
+      "codice": "B_CONFORMITA_STRUMENTO",
+      "articolo": "LP Bolzano 9/2018 (Territorio e paesaggio); Piano comunale per il territorio e il paesaggio Bolzano",
+      "descrizione": "Verifica di conformità dell'intervento allo strumento urbanistico generale (Piano comunale per il territorio e il paesaggio) e alle norme di attuazione.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_strumento_urbanistico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LP Bolzano 9/2018 (Territorio e paesaggio); Piano comunale per il territorio e il paesaggio del Comune di Bolzano",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al Piano comunale per il territorio e il paesaggio di Bolzano presupposto di ogni titolo (LP Bolzano 9/2018 (Territorio e paesaggio))"
+      }
+    },
+    {
+      "codice": "B_DESTINAZIONE_USO",
+      "articolo": "Piano comunale per il territorio e il paesaggio Bolzano; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo lo strumento urbanistico.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "Piano comunale per il territorio e il paesaggio di Bolzano; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+      }
+    },
+    {
+      "codice": "B_STRUMENTO_ATTUATIVO",
+      "articolo": "LP Bolzano 9/2018 (Territorio e paesaggio)",
+      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano di attuazione con convenzione urbanistica.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "gravita": "BLOCCANTE",
+      "citazione": "LP Bolzano 9/2018 (Territorio e paesaggio) (Piano di attuazione)",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "Piano di attuazione per gli interventi in ambiti di trasformazione"
+      },
+      "adempimento": "strumento_attuativo_convenzionato",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza piano/convenzione"
+    },
+    {
+      "codice": "B_CENTRO_STORICO",
+      "articolo": "Piano comunale per il territorio e il paesaggio Bolzano (centri storici)",
+      "descrizione": "Per gli interventi nei centri storici: categorie di intervento e prescrizioni di tutela dello strumento urbanistico.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "Piano comunale per il territorio e il paesaggio di Bolzano; disciplina dei centri storici",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "interventi nei centri storici soggetti alle categorie di tutela dello strumento"
+      }
+    },
+    {
+      "codice": "B_COMMISSIONE_PAESAGGIO",
+      "articolo": "LP Bolzano 9/2018; Commissione per la tutela del paesaggio",
+      "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LP Bolzano 9/2018; Commissione per la tutela del paesaggio",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "parere della Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"
+      }
+    },
+    {
+      "codice": "B_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "autorizzazione paesaggistica provinciale (LP Bolzano 9/2018)",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "autorizzazione paesaggistica provinciale (LP Bolzano 9/2018)",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "autorizzazione paesaggistica per aree vincolate"
+      }
+    },
+    {
+      "codice": "B_SISMICA",
+      "articolo": "NTC 2018; deposito sismico provinciale",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica secondo la classificazione regionale; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTC 2018; deposito sismico provinciale",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "deposito/autorizzazione sismica e collaudo statico per le opere strutturali"
+      }
+    },
+    {
+      "codice": "B_RISCHIO_IDROGEOLOGICO",
+      "articolo": "Piano delle zone di pericolo; PAI provinciale",
+      "descrizione": "Verifica di compatibilità con la pericolosità idraulica e idrogeologica dell'area (PAI, invarianza idraulica).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idrogeologica",
+      "gravita": "ALTA",
+      "citazione": "Piano delle zone di pericolo; PAI provinciale",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "compatibilità con la pericolosità idraulica/idrogeologica dell'area"
+      }
+    },
+    {
+      "codice": "B_PARERE_ASL",
+      "articolo": "Regolamento Edilizio del Comune di Bolzano; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza Azienda Sanitaria dell'Alto Adige quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Bolzano; Azienda Sanitaria dell'Alto Adige; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario Azienda Sanitaria dell'Alto Adige per gli interventi che lo richiedono"
+      }
+    },
+    {
+      "codice": "B_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Bolzano; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e aeroilluminazione.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Bolzano; DM 05/07/1975",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili"
+      },
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m"
+    },
+    {
+      "codice": "B_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Provincia Autonoma di Bolzano",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "B_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "B_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "pratica antincendio VVF per le attività soggette"
+      },
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+    },
+    {
+      "codice": "B_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Bolzano",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione ove dovuto"
+      }
+    },
+    {
+      "codice": "B_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; SUE Bolzano",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Bolzano",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+      }
+    },
+    {
+      "codice": "B_STANDARD_DOTAZIONI",
+      "articolo": "LP Bolzano 9/2018 (Territorio e paesaggio) (standard); Piano comunale per il territorio e il paesaggio Bolzano",
+      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo lo strumento urbanistico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "LP Bolzano 9/2018 (Territorio e paesaggio); standard del Piano comunale per il territorio e il paesaggio di Bolzano",
+      "riscontro_quadro_provincia_autonoma_di_bolzano": {
+        "esito": "PRESCRITTO",
+        "valore": "standard urbanistici (reperimento o monetizzazione) secondo lo strumento"
+      }
+    }
+  ]
+}
