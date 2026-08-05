@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import BinaryIO
 
-from .config import STORAGE_DIR
+from .config import S3_BUCKET, S3_ENDPOINT_URL, S3_REGION, STORAGE_BACKEND, STORAGE_DIR
 
 
 class LocalStorage:
@@ -34,4 +34,34 @@ class LocalStorage:
         return ref
 
 
-storage = LocalStorage()
+class S3Storage:
+    """Small object-storage adapter; local disk remains the default in dev."""
+
+    def __init__(self, bucket: str, endpoint_url: str | None = None, region: str = "eu-central-1") -> None:
+        if not bucket:
+            raise ValueError("VIVERGIA_S3_BUCKET è obbligatorio quando STORAGE_BACKEND=s3")
+        import boto3
+
+        self.bucket = bucket
+        self.client = boto3.client("s3", endpoint_url=endpoint_url, region_name=region)
+
+    def ref_for(self, dichiarazione_id: int, filename: str) -> str:
+        return str(Path("dichiarazioni") / str(dichiarazione_id) / filename)
+
+    def save_upload(self, dichiarazione_id: int, filename: str, src: BinaryIO) -> str:
+        ref = self.ref_for(dichiarazione_id, filename)
+        self.client.upload_fileobj(src, self.bucket, ref)
+        return ref
+
+    def read_bytes(self, ref: str) -> bytes:
+        response = self.client.get_object(Bucket=self.bucket, Key=ref)
+        return response["Body"].read()
+
+    def write_bytes(self, ref: str, data: bytes) -> None:
+        self.client.put_object(Bucket=self.bucket, Key=ref, Body=data)
+
+
+if STORAGE_BACKEND == "s3":
+    storage = S3Storage(S3_BUCKET, S3_ENDPOINT_URL, S3_REGION)
+else:
+    storage = LocalStorage()
