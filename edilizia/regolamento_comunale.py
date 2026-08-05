@@ -40,8 +40,12 @@ def carica_ruleset(comune: str, ruleset_dir: str | Path = RULESETS) -> dict[str,
             "controlli": [],
             "manifest": {"stato": "VER", "nota": "Nessun ruleset comunale disponibile."},
         }
-    data = json.loads(candidates[0].read_text(encoding="utf-8"))
-    return {**data, "stato_copertura": "OK_RULESET_PARZIALE", "comune": comune, "ruleset_path": str(candidates[0])}
+    # Preferisce il ruleset arricchito con il nome canonico del comune quando
+    # coesiste con un archivio nazionale generico dello stesso comune.
+    specifico = directory / f"controlli_regolamento_edilizio_{comune_key}.json"
+    selected = specifico if specifico.exists() else candidates[0]
+    data = json.loads(selected.read_text(encoding="utf-8"))
+    return {**data, "stato_copertura": "OK_RULESET_PARZIALE", "comune": comune, "ruleset_path": str(selected)}
 
 
 def _project_values(pratica: Any) -> dict[str, Any]:
