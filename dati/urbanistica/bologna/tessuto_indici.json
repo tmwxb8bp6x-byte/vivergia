@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "bologna_tessuto_indici",
+    "comune": "Bologna",
+    "strumento": "PUG Variante 2",
+    "versione": "2026-08-06",
+    "data_ingest": "2026-08-06",
+    "fonte_url": "https://sitmappe.comune.bologna.it/arcgis/rest/services/PUG/PUG_0_PER_ORIENTARSI/MapServer/7",
+    "endpoint_produzione": true,
+    "layer_id": 7,
+    "campo_tessuto": "COD",
+    "stato": "OK_LAYER_VER_LIMITI",
+    "nota": "Il layer ufficiale identifica TS_NA, TS_QG e TS_C. I valori numerici provengono dal quadro RUE gia presente nel repository e sono marcati VER finche la disciplina della Variante 2 non viene citata puntualmente."
+  },
+  "tessuti": {
+    "TS_NA": {
+      "descrizione": "nucleo di antica formazione",
+      "indice_edificabilita_mc_mq": 9.6,
+      "indice_nuova_costruzione_mc_mq": 5.0,
+      "altezza_max_m": null,
+      "parametri_ammessi": ["densita fondiaria", "nuova costruzione non oltre il 50% del valore di riferimento"],
+      "articolo": "RUE Bologna art. 60",
+      "citazione": "RUE Bologna art. 60: densita fondiaria media 9,6 mc/mq; nuove costruzioni <= 50% e comunque <= 5 mc/mq",
+      "fonte": "dati/regolamenti-comunali/bologna/controlli_regolamento_edilizio_bologna.json",
+      "stato": "VER_DA_CONFERMARE_PUG_VAR2"
+    },
+    "TS_QG": {
+      "descrizione": "quartiere giardino",
+      "indice_edificabilita_mc_mq": 4.2,
+      "indice_nuova_costruzione_mc_mq": 2.1,
+      "altezza_max_m": null,
+      "parametri_ammessi": ["densita fondiaria", "nuova costruzione non oltre il 50% del valore di riferimento"],
+      "articolo": "RUE Bologna art. 60",
+      "citazione": "RUE Bologna art. 60: densita fondiaria media 4,2 mc/mq; nuove costruzioni <= 50%",
+      "fonte": "dati/regolamenti-comunali/bologna/controlli_regolamento_edilizio_bologna.json",
+      "stato": "VER_DA_CONFERMARE_PUG_VAR2"
+    },
+    "TS_C": {
+      "descrizione": "compatto",
+      "indice_edificabilita_mc_mq": 6.0,
+      "indice_nuova_costruzione_mc_mq": 3.0,
+      "altezza_max_m": null,
+      "parametri_ammessi": ["densita fondiaria", "nuova costruzione non oltre il 50% del valore di riferimento"],
+      "articolo": "RUE Bologna art. 60",
+      "citazione": "RUE Bologna art. 60: densita fondiaria media 6,0 mc/mq; nuove costruzioni <= 50%",
+      "fonte": "dati/regolamenti-comunali/bologna/controlli_regolamento_edilizio_bologna.json",
+      "stato": "VER_DA_CONFERMARE_PUG_VAR2"
+    }
+  }
+}

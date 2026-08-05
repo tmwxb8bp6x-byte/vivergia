@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "id": "pvgis_pontecorvo_location",
+    "versione": "2026-08-06",
+    "data_ingest": "2026-08-06",
+    "stato": "OK_M6_COORDINATA_CENTROIDE",
+    "fonte_url": "https://nominatim.openstreetmap.org/search?q=Pontecorvo%2C+FR%2C+Italia&format=jsonv2&limit=1",
+    "nota": "Centroide amministrativo di Pontecorvo, non coordinate dell'impianto: sostituire con il punto del sito prima di una validazione definitiva."
+  },
+  "comune": "Pontecorvo",
+  "provincia": "FR",
+  "lat": 41.4616237,
+  "lon": 13.6667039,
+  "stato": "VER_CENTROIDE_NON_SITO"
+}
