@@ -3,227 +3,31 @@
     "id": "controlli_regolamento_edilizio_verona",
     "comune": "Verona",
     "regione": "Veneto",
-    "titolo": "Controlli edilizi Verona — v1 (quadro regionale Veneto + strumento comunale)",
-    "fonte": "Quadro regionale Veneto (LR 11/2004 PAT/PI, VCI, Genio Civile sismica) + PI/RE Comune di Verona (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale veneto reale (LR 11/2004, PAT/PI, VCI DGR 2948/2009, Genio Civile sismica). Articoli specifici del PI/Regolamento Edilizio comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Verona — pieno (NTO del Piano degli Interventi reali + LR Veneto 11/2004)",
+    "fonte": "Norme Tecniche Operative del Piano degli Interventi di Verona (articoli citati puntualmente); LR Veneto 11/2004; quadro regionale veneto (VCI idraulica, Genio Civile sismica, paesaggio).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 18,
+    "nota_copertura": "Controlli estratti dalle NTO del PI di Verona (articoli reali) + quadro veneto. Verona: centro storico patrimonio UNESCO. Il tecnico valida; il software non firma.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI), VCI (DGR 2948/2009), Genio Civile sismica, paesaggio (D.Lgs 42/2004)."
   },
   "controlli": [
-    {
-      "codice": "VR_CONFORMITA_PI_PAT",
-      "articolo": "LR Veneto 11/2004; PI/PAT Verona",
-      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). In Veneto lo strumento è PAT+PI, non il PRG.",
-      "tipo": "verifica",
-      "parametro_progetto": "conformita_pi_pat",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004; PAT e PI del Comune di Verona",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "conformità a PAT+PI di Verona presupposto di ogni titolo (LR 11/2004)"
-      }
-    },
-    {
-      "codice": "VR_DESTINAZIONE_USO",
-      "articolo": "PI Verona; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il Piano degli Interventi.",
-      "tipo": "verifica",
-      "parametro_progetto": "destinazione_uso_coerente",
-      "gravita": "ALTA",
-      "citazione": "Piano degli Interventi di Verona; DPR 380/2001 art. 23-ter",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
-      }
-    },
-    {
-      "codice": "VR_PUA_CONVENZIONATO",
-      "articolo": "LR Veneto 11/2004 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA) o permesso convenzionato con convenzione urbanistica.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "richiede_strumento_attuativo",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Veneto 11/2004 (Piano Urbanistico Attuativo)",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "PUA / permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "pua_o_pdc_convenzionato",
-      "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato"
-    },
-    {
-      "codice": "VR_CENTRO_STORICO",
-      "articolo": "LR Veneto 11/2004; PI Verona (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (schedatura degli edifici e gradi di protezione del PI): prescrizioni specifiche di tutela.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "LR Veneto 11/2004; schedatura centri storici del PI di Verona",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti al grado di protezione della schedatura del PI"
-      }
-    },
-    {
-      "codice": "VR_COMMISSIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004; LR Veneto (subdelega paesaggistica)",
-      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_commissione_paesaggio",
-      "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; LR Veneto 10/2011 (subdeleghe paesaggistiche); Commissione Locale per il Paesaggio",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "parere Commissione Locale per il Paesaggio per interventi con incidenza paesaggistica"
-      }
-    },
-    {
-      "codice": "VR_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
-      "tipo": "adempimento",
-      "parametro_progetto": "autorizzazione_paesaggistica",
-      "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
-      }
-    },
-    {
-      "codice": "VR_COMPATIBILITA_IDRAULICA",
-      "articolo": "DGR Veneto 2948/2009 (VCI)",
-      "descrizione": "Valutazione di Compatibilità Idraulica (VCI) obbligatoria in Veneto per le nuove trasformazioni/impermeabilizzazioni, con misure di invarianza/laminazione.",
-      "tipo": "adempimento",
-      "parametro_progetto": "compatibilita_idraulica",
-      "gravita": "ALTA",
-      "citazione": "DGR Veneto 2948/2009 e ss.; valutazione di compatibilità idraulica",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "Valutazione di Compatibilità Idraulica (VCI) per le nuove impermeabilizzazioni"
-      }
-    },
-    {
-      "codice": "VR_PARERE_AULSS",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Verona; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza AULSS quando richiesti dall'intervento.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_ats",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Verona; AULSS territoriale; T.U. Leggi Sanitarie 1265/1934",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "parere igienico-sanitario AULSS per gli interventi che lo richiedono"
-      }
-    },
-    {
-      "codice": "VR_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio / Piano degli Interventi del Comune di Verona; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
-      "tipo": "limite_numerico",
-      "parametro_progetto": "altezza_utile_abitabile_m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio / Piano degli Interventi del Comune di Verona; DM 05/07/1975",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
-    },
-    {
-      "codice": "VR_SISMICA_DEPOSITO",
-      "articolo": "NTC 2018; Genio Civile Regione Veneto",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica presso il Genio Civile regionale secondo la classificazione sismica; collaudo statico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "deposito_sismico",
-      "gravita": "BLOCCANTE",
-      "citazione": "NTC 2018 (DM 17/01/2018); deposito/autorizzazione sismica Genio Civile Veneto; DPR 380/2001 Parte II",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "deposito/autorizzazione sismica al Genio Civile e collaudo statico per le opere strutturali"
-      }
-    },
-    {
-      "codice": "VR_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
-      "tipo": "adempimento",
-      "parametro_progetto": "requisiti_energetici_fer",
-      "gravita": "MEDIA",
-      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Veneto",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
-      }
-    },
-    {
-      "codice": "VR_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "relazione_accessibilita",
-      "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
-      }
-    },
-    {
-      "codice": "VR_VVF_ANTINCENDIO",
-      "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "attivita_soggetta_vvf",
-      "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
-    },
-    {
-      "codice": "VR_STANDARD_DOTAZIONI",
-      "articolo": "LR Veneto 11/2004 (standard); PI Verona",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo il Piano degli Interventi.",
-      "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
-      "gravita": "MEDIA",
-      "citazione": "LR Veneto 11/2004; standard del PI di Verona",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo il PI"
-      }
-    },
-    {
-      "codice": "VR_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
-      "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Verona",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
-      }
-    },
-    {
-      "codice": "VR_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Verona",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Verona",
-      "riscontro_quadro_veneto": {
-        "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
-      }
-    }
+    {"codice": "VR_CONFORMITA_PI", "articolo": "NTO PI Verona; LR Veneto 11/2004", "descrizione": "Verifica di conformità alle Norme Tecniche Operative del Piano degli Interventi (e al PAT).", "tipo": "verifica", "parametro_progetto": "conformita_strumento_urbanistico", "gravita": "BLOCCANTE", "citazione": "NTO del Piano degli Interventi di Verona; LR Veneto 11/2004", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "conformità alle NTO del PI (e al PAT) presupposto di ogni titolo"}},
+    {"codice": "VR_DESTINAZIONE_USO", "articolo": "NTO PI Verona artt. 12-13", "descrizione": "Disciplina funzionale degli usi; il cambio d'uso è subordinato al reperimento parcheggi se supera la soglia minima; destinazioni non ammesse e limiti in percentuale sulla SUL.", "tipo": "verifica", "parametro_progetto": "destinazione_uso_coerente", "gravita": "ALTA", "citazione": "NTO PI Verona artt. 12-13; DPR 380/2001 art. 23-ter", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "artt. 12-13: cambio d'uso subordinato al reperimento parcheggi oltre soglia"}},
+    {"codice": "VR_CENTRO_STORICO", "articolo": "NTO PI Verona artt. 68-80", "descrizione": "Nel centro storico (UNESCO): progetti di coordinamento urbanistico, categorie di intervento per unità edilizia, norme su fronti/elementi percettivi/spazi aperti; disciplina differenziata tra centro storico maggiore e minori.", "tipo": "verifica", "parametro_progetto": "ambito_centro_storico", "gravita": "ALTA", "citazione": "NTO PI Verona artt. 68-80 (centro storico)", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "artt. 68-80: categorie di intervento e tutela nel centro storico"}},
+    {"codice": "VR_INDICI_PARAMETRI", "articolo": "NTO PI Verona artt. 08-10", "descrizione": "Verifica delle definizioni e degli indici (ST, SF, SC, SUL, H, volume; UT, UF, IC, IP, RC) secondo destinazione e tessuto.", "tipo": "verifica", "parametro_progetto": "indici_parametri_verificati", "gravita": "ALTA", "citazione": "NTO PI Verona artt. 08-10 (definizioni e indici)", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "artt. 08-10: indici UT/UF/IC/IP/RC per destinazione e tessuto"}},
+    {"codice": "VR_PUA_ATTUATIVO", "articolo": "NTO PI Verona art. 04", "descrizione": "Per gli interventi in ambiti di trasformazione: Piano Urbanistico Attuativo (PUA), che può modificare il PI entro i limiti (perimetro max 10%, indici max 15% per PUA pubblici).", "tipo": "adempimento_condizionato", "parametro_progetto": "richiede_strumento_attuativo", "adempimento": "pua_convenzionato", "esito_violazione": "Intervento che richiede PUA senza strumento attuativo approvato", "gravita": "BLOCCANTE", "citazione": "NTO PI Verona art. 04 (PUA e varianti)", "riscontro_nto_verona": {"esito": "OBBLIGATORIO", "valore": "art. 04: PUA per gli ambiti di trasformazione (varianti entro limiti)"}},
+    {"codice": "VR_ALTEZZE", "articolo": "NTO PI Verona art. 09; DM 1444/1968", "descrizione": "Altezza misurata tra quota di sistemazione esterna e linea di gronda (superabili solo volumi tecnici); rispetto delle distanze minime inderogabili del D.M. 1444/68.", "tipo": "verifica", "parametro_progetto": "altezza_massima_rispettata", "gravita": "ALTA", "citazione": "NTO PI Verona art. 09; DM 1444/1968 (distanze)", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "art. 09: altezza tra sistemazione esterna e gronda; distanze inderogabili D.M. 1444/68"}},
+    {"codice": "VR_PARCHEGGI_STANDARD", "articolo": "NTO PI Verona artt. 14-20", "descrizione": "Dotazioni minime di parcheggi (P1/P2 secondo carico urbanistico; residenziali 4 mq P1/10 mq SUL) e standard/servizi con modalità perequative negli interventi di trasformazione.", "tipo": "adempimento", "parametro_progetto": "standard_parcheggi", "gravita": "MEDIA", "citazione": "NTO PI Verona artt. 14-20; L. 122/1989", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "art. 14: parcheggi P1/P2 (residenziali 4 mq/10 mq SUL); standard perequativi"}},
+    {"codice": "VR_COMPATIBILITA_IDRAULICA", "articolo": "NTO PI Verona art. 44; DGR Veneto 2948/2009", "descrizione": "Valutazione di Compatibilità Idraulica (VCI): interventi per impatto idraulico e ristagno, mantenimento della permeabilità secondo il PTA.", "tipo": "adempimento", "parametro_progetto": "compatibilita_idraulica", "gravita": "ALTA", "citazione": "NTO PI Verona art. 44; DGR Veneto 2948/2009 (VCI); PTA", "riscontro_nto_verona": {"esito": "OBBLIGATORIO", "valore": "art. 44: VCI e mantenimento della permeabilità secondo il PTA"}},
+    {"codice": "VR_VINCOLI_SOVRAORDINATI", "articolo": "NTO PI Verona artt. 25-56", "descrizione": "Verifica dei vincoli sovraordinati (archeologico, monumentale, idrogeologico, sismico), tutela degli acquiferi, distanze da infrastrutture/cimiteri/elettrodotti, siti di interesse comunitario.", "tipo": "adempimento", "parametro_progetto": "verifica_vincoli", "gravita": "ALTA", "citazione": "NTO PI Verona artt. 25-56 (vincoli sovraordinati)", "riscontro_nto_verona": {"esito": "PRESCRITTO", "valore": "artt. 25-56: vincoli archeologico/monumentale/idrogeologico/sismico, acquiferi, SIC, distanze"}},
+    {"codice": "VR_AUTORIZZAZIONE_PAESAGGISTICA", "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017", "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).", "tipo": "adempimento", "parametro_progetto": "autorizzazione_paesaggistica", "gravita": "BLOCCANTE", "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017", "riscontro_nto_verona": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"}},
+    {"codice": "VR_COMMISSIONE_PAESAGGIO", "articolo": "D.Lgs 42/2004; LR Veneto 10/2011; Commissione locale per il Paesaggio", "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate.", "tipo": "adempimento", "parametro_progetto": "parere_commissione_paesaggio", "gravita": "ALTA", "citazione": "D.Lgs 42/2004; LR Veneto 10/2011; Commissione locale per il Paesaggio di Verona", "riscontro_quadro_veneto": {"esito": "OBBLIGATORIO", "valore": "parere Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"}},
+    {"codice": "VR_SISMICA", "articolo": "NTC 2018; Genio Civile Regione Veneto", "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica al Genio Civile regionale; collaudo statico.", "tipo": "adempimento", "parametro_progetto": "deposito_sismico", "gravita": "BLOCCANTE", "citazione": "NTC 2018; deposito/autorizzazione sismica Genio Civile Veneto; DPR 380/2001 Parte II", "riscontro_quadro_veneto": {"esito": "OBBLIGATORIO", "valore": "deposito/autorizzazione sismica al Genio Civile e collaudo statico"}},
+    {"codice": "VR_PARERE_AULSS", "articolo": "Regolamento Edilizio Verona; T.U. LL.SS. 1265/1934", "descrizione": "Parere/accertamenti igienico-sanitari AULSS 9 Scaligera quando richiesti.", "tipo": "adempimento", "parametro_progetto": "parere_ats", "gravita": "ALTA", "citazione": "Regolamento Edilizio del Comune di Verona; AULSS 9 Scaligera; T.U. LL.SS. 1265/1934", "riscontro_quadro_veneto": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario AULSS ove richiesto"}},
+    {"codice": "VR_REQUISITI_ALTEZZA_IGIENE", "articolo": "Regolamento Edilizio Verona; DM 05/07/1975", "descrizione": "Altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e aeroilluminazione.", "tipo": "limite_numerico", "parametro_progetto": "altezza_utile_abitabile_m", "operatore": ">=", "limite": 2.70, "unita": "m", "gravita": "ALTA", "citazione": "Regolamento Edilizio del Comune di Verona; DM 05/07/1975", "riscontro_quadro_veneto": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili"}},
+    {"codice": "VR_EFFICIENZA_ENERGETICA_FER", "articolo": "D.Lgs 192/2005; D.Lgs 199/2021", "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo FER.", "tipo": "adempimento", "parametro_progetto": "requisiti_energetici_fer", "gravita": "MEDIA", "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Veneto", "riscontro_quadro_veneto": {"esito": "PRESCRITTO", "valore": "requisiti energetici + obbligo FER"}},
+    {"codice": "VR_BARRIERE_ARCHITETTONICHE", "articolo": "L. 13/1989; DM 236/1989", "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.", "tipo": "adempimento", "parametro_progetto": "relazione_accessibilita", "gravita": "ALTA", "citazione": "L. 13/1989; DM 236/1989", "riscontro_quadro_veneto": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità barriere architettoniche"}},
+    {"codice": "VR_VVF_ANTINCENDIO", "articolo": "DPR 151/2011", "descrizione": "Attività soggette ai controlli VVF: progetto antincendio e SCIA VVF.", "tipo": "adempimento_condizionato", "parametro_progetto": "attivita_soggetta_vvf", "adempimento": "pratica_antincendio_vvf", "esito_violazione": "Attività soggetta VVF senza pratica antincendio", "gravita": "BLOCCANTE", "citazione": "DPR 151/2011", "riscontro_quadro_veneto": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette"}},
+    {"codice": "VR_CONTRIBUTO_E_AGIBILITA", "articolo": "DPR 380/2001 artt. 16-19 e 24; SUE Verona", "descrizione": "Contributo di costruzione ove dovuto; istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori.", "tipo": "adempimento", "parametro_progetto": "contributo_e_agibilita", "gravita": "MEDIA", "citazione": "DPR 380/2001 artt. 16-19 e 24; SUE Comune di Verona", "riscontro_quadro_veneto": {"esito": "PRESCRITTO", "valore": "contributo ove dovuto; SCA a fine lavori; istanze telematiche al SUE"}}
   ]
 }
