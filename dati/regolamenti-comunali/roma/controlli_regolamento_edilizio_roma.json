@@ -2,10 +2,13 @@
   "manifest": {
     "id": "controlli_regolamento_edilizio_roma",
     "comune": "Roma",
-    "titolo": "Controlli edilizi Roma Capitale — da 2 casi reali pubblici (città storica + verde pubblico in deroga)",
-    "fonte": "Due casi reali pubblici: (1) PFTE Demolizione/Ricostruzione Asilo Nido San Gregorio al Celio (Municipio Roma I Centro, Foglio 507 part. 28/31 — città storica, edificio vincolato); (2) Delibera Commissario Straordinario Comune di Roma n.1 del 07/02/2001, Accordo di Programma 'Villaggio della Solidarietà' CEIS, Via Appia Nuova 1251/Capannelle (Zona N Verde Pubblico, deroga art.15 NTA via Accordo di Programma). + NTA PRG Roma + D.Lgs 42/2004.",
-    "stato": "OK_DA_CASO_REALE",
-    "nota_copertura": "Copertura PARZIALE ma su DUE regimi diversi (città storica vincolata + verde pubblico in deroga). NON è l'intero regolamento. A Roma le regole stanno nelle NTA del PRG + vincoli (Soprintendenza/archeologico/PAI) + procedure (Conferenza di Servizi, Accordo di Programma per le deroghe). Il tecnico verifica il resto; il software non attesta conformità.",
+    "titolo": "Controlli edilizi Roma Capitale — da 8 casi reali pubblici + 4 deliberazioni urbanistiche (Assemblea Capitolina): città storica, verde pubblico in deroga, scuole vincolate, housing sociale, PNRR/PON, PdC in deroga art.14, Piani di Recupero, Carta per la Qualità",
+    "fonte": "Otto casi reali pubblici: (1) PFTE Demolizione/Ricostruzione Asilo Nido San Gregorio al Celio (Municipio I, Foglio 507 part. 28/31 — città storica, edificio vincolato); (2) Delibera Commissario Straordinario n.1 del 07/02/2001, Accordo di Programma 'Villaggio della Solidarietà' CEIS, Via Appia Nuova 1251/Capannelle (Zona N Verde Pubblico, deroga art.15 NTA via Accordo di Programma); (3) PFTE scuola Di Donato, Via N. Bixio 83/85, Municipio I, Foglio 502 part. 180/181 (bene tutelato per vetustà, Commissione Stabili Pericolanti, adeguamento antincendio, edilizia scolastica); (4) PFTE Farmer's Market Corviale, Municipio XI, Foglio 769 part. 633 (classi d'uso/SUL art.4 NTA, verifica vulnerabilità sismica OPCM 3274/2003, relazione geologica e geotecnica); (5) Studio di Fattibilità housing sociale Santa Palomba, Ambito 1 PriInt n.3, Municipio IX (piano attuativo/convenzione urbanistica, oneri di urbanizzazione a scomputo, requisiti igienici di abitabilità); (6) DD CA/2989/2025 scuola Elsa Morante, Via A. Volta 41/43, Municipio I, IBU 2168-2177 (PNRR M4C1-I3.3, bene di interesse culturale art.10 D.Lgs 42/2004, miglioramento sismico NTC2018, principio DNSH); (7) DD CA/3373/2022 aree ludiche plessi scolastici Municipio I (doppia autorizzazione Soprintendenza Statale + Sovrintendenza Capitolina, Prezzario Regione Lazio, relazione paesaggistica); (8) DDD CI/3196/2020 palestra scuola Guido Milanesi, Municipio VII, IBU 2874 (abbattimento barriere architettoniche, adeguamento sicurezza). + riscontro chiusura lavori Determina CU/755/2021 Municipio XV (CRE/rendicontazione). + 4 deliberazioni dell'Assemblea Capitolina (Dipartimento Programmazione e Attuazione Urbanistica): PdC in deroga art.14 DPR 380/2001 (Stazione Termini), Piani di Recupero L.457/1978 (Via Guido Reni ed altro), Piano di Zona PEEP (Monte Stallonara). + NTA PRG Roma + D.Lgs 42/2004.",
+    "stato": "OK_DA_CASI_REALI",
+    "numero_controlli": 32,
+    "numero_casi_reali": 8,
+    "numero_deliberazioni_urbanistiche": 4,
+    "nota_copertura": "Copertura PARZIALE ma su regimi molto diversi (città storica vincolata, verde pubblico in deroga, scuole tutelate, housing sociale con piano attuativo, opere pubbliche PNRR/PON). NON è l'intero regolamento. A Roma le regole stanno nelle NTA del PRG + vincoli (Soprintendenza Statale + Sovrintendenza Capitolina + archeologico + PAI) + procedure (Conferenza di Servizi, Accordo di Programma per le deroghe, Piano Attuativo/convenzione). Il tecnico verifica il resto; il software non attesta conformità.",
     "citta_storica": "dipende dalla zona (vedi controllo RM_ZONA_DEROGA_NTA)"
   },
   "controlli": [
@@ -27,7 +30,9 @@
       "parametro_progetto": "autorizzazione_soprintendenza",
       "gravita": "BLOCCANTE",
       "citazione": "D.Lgs 42/2004 Parte II (beni culturali) e Parte III (paesaggio); NTA Roma Città Storica",
-      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "edificio soggetto a vincolo di interesse culturale; progettazione condivisa con Soprintendenza"}
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "edificio soggetto a vincolo di interesse culturale; progettazione condivisa con Soprintendenza"},
+      "riscontro_elsa_morante": {"esito": "OBBLIGATORIO", "valore": "immobile dichiarato di interesse storico-artistico particolarmente importante ex art.10 c.1 D.Lgs 42/2004 - Decreto MIC Soprintendenza Belle Arti e Paesaggio SR-LAZ rep. 27 del 13/02/2019; soggetto a tutte le tutele del Codice"},
+      "riscontro_aree_ludiche": {"esito": "OBBLIGATORIO", "valore": "progetto autorizzato dalla Soprintendenza Speciale Archeologia Belle Arti e Paesaggio di Roma (SS-ABAP-RM, prott. agosto-settembre 2021); logica del parere con prescrizioni ex art.21 D.Lgs 42/2004"}
     },
     {
       "codice": "RM_VINCOLO_ARCHEOLOGICO",
@@ -56,14 +61,16 @@
     {
       "codice": "RM_VVF_ANTINCENDIO",
       "articolo": "DPR 151/2011",
-      "descrizione": "Attività soggetta ai controlli VVF (asilo/scuola/strutture collettive): progetto antincendio + SCIA VVF, uscite di sicurezza/REI.",
+      "descrizione": "Attività soggetta ai controlli VVF (asilo/scuola/strutture collettive/mercato/pubblico spettacolo): progetto antincendio + SCIA VVF, uscite di sicurezza/REI.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
       "adempimento": "pratica_antincendio_vvf",
       "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
       "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011 (attività soggette); norme prevenzione incendi scuole",
-      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "autorizzazione VVF (asilo nido); impianto e uscite antincendio previsti"}
+      "citazione": "DPR 151/2011 (attività soggette); DM 27/07/2010 (mercati coperti); DM 19/08/1996 (pubblico spettacolo); norme prevenzione incendi scuole",
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "autorizzazione VVF (asilo nido); impianto e uscite antincendio previsti"},
+      "riscontro_didonato": {"esito": "OBBLIGATORIO", "valore": "adeguamento alla normativa antincendio del plesso scolastico Di Donato (attività scolastica soggetta VVF)"},
+      "riscontro_corviale": {"esito": "OBBLIGATORIO", "valore": "attività soggette VVF: mercato coperto DM 27/07/2010 e pubblico spettacolo in cavea DM 19/08/1996; compartimentazioni REI 90 e calcolo moduli di uscita ante/post operam"}
     },
     {
       "codice": "RM_ASL_IGIENICO_SANITARIO",
@@ -124,7 +131,8 @@
       "parametro_progetto": "conferenza_servizi",
       "gravita": "ALTA",
       "citazione": "L. 241/1990 artt. 14 e ss.; art. 34 D.Lgs 267/2000 per gli Accordi di Programma",
-      "riscontro_villaggio_solidarieta": {"esito": "ESPLETATA", "valore": "Conferenza di Servizi 1999-2000: pareri di Comune, Regione, Soprintendenza, ASL, VIA, Demanio acquisiti"}
+      "riscontro_villaggio_solidarieta": {"esito": "ESPLETATA", "valore": "Conferenza di Servizi 1999-2000: pareri di Comune, Regione, Soprintendenza, ASL, VIA, Demanio acquisiti"},
+      "riscontro_santa_palomba": {"esito": "ESPLETATA", "valore": "conferenze di servizi interna ed esterna concluse positivamente (Determinazione Dirigenziale rep.1446/2015 prot.171322/2015) per i progetti delle opere di urbanizzazione a scomputo"}
     },
     {
       "codice": "RM_SISMICA_NTC2018",
@@ -134,7 +142,9 @@
       "parametro_progetto": "progetto_sismico_depositato",
       "gravita": "BLOCCANTE",
       "citazione": "NTC 2018 (DM 17/01/2018); DGR Lazio 387/2009 zona 3A; DPR 380/2001 parte II sismica",
-      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "zona sismica 3A, Classe d'uso 3; verifica sismica stato attuale NON soddisfatta"}
+      "riscontro_san_gregorio": {"esito": "OBBLIGATORIO", "valore": "zona sismica 3A, Classe d'uso 3; verifica sismica stato attuale NON soddisfatta"},
+      "riscontro_elsa_morante": {"esito": "OBBLIGATORIO", "valore": "miglioramento sismico ex NTC2018; relazione strutturale Univ. La Sapienza (prot. CA/45305 del 18/03/2022) su pregiudizi statici dei solai"},
+      "riscontro_corviale": {"esito": "OBBLIGATORIO", "valore": "rispetto delle norme statiche NTC 17/01/2018 per la suddivisione dell'immobile"}
     },
     {
       "codice": "RM_VINCOLO_PAI_IDROGEOLOGICO",
@@ -154,7 +164,9 @@
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
       "citazione": "L. 13/1989; DM 236/1989",
-      "riscontro_san_gregorio": {"esito": "PREVISTO", "valore": "marciapiede di protezione + rampe di raccordo"}
+      "riscontro_san_gregorio": {"esito": "PREVISTO", "valore": "marciapiede di protezione + rampe di raccordo"},
+      "riscontro_milanesi": {"esito": "PREVISTO", "valore": "abbattimento barriere architettoniche mediante costruzione di rampa (palestra scuola Guido Milanesi)"},
+      "riscontro_corviale": {"esito": "PREVISTO", "valore": "rampe di accesso per disabili, montascale in Farmacap e Ufficio Postale, superamento barriere architettoniche"}
     },
     {
       "codice": "RM_CAM_PGRC_AMIANTO",
@@ -184,7 +196,180 @@
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
       "citazione": "NTA PRG Roma art. 6; DPR 380/2001 art. 23-ter",
-      "riscontro_san_gregorio": {"esito": "COERENTE", "valore": "edilizia scolastica/servizi; funzioni invariate"}
+      "riscontro_san_gregorio": {"esito": "COERENTE", "valore": "edilizia scolastica/servizi; funzioni invariate"},
+      "riscontro_corviale": {"esito": "COERENTE", "valore": "classi d'uso II e III (commerciale/servizi); nessun innalzamento di classe d'uso a seguito della suddivisione in Farmer's Market, Farmacap, Ufficio Postale e presidio di Polizia"}
+    },
+    {
+      "codice": "RM_SOVRINTENDENZA_CAPITOLINA",
+      "articolo": "D.Lgs 42/2004; Sovrintendenza Capitolina ai Beni Culturali di Roma Capitale",
+      "descrizione": "A Roma, oltre alla Soprintendenza statale (MIC), esiste la Sovrintendenza Capitolina ai Beni Culturali di Roma Capitale: per interventi su beni/aree di competenza comunale (edifici storici comunali, aree di pregio, verde storico) serve anche la sua autorizzazione/parere. Spesso occorre la DOPPIA autorizzazione (Statale + Capitolina).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_sovrintendenza_capitolina",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004; Regolamento Sovrintendenza Capitolina di Roma Capitale",
+      "riscontro_aree_ludiche": {"esito": "OBBLIGATORIO", "valore": "progetto autorizzato SIA dalla Soprintendenza Speciale statale (SS-ABAP-RM) SIA dalla Sovrintendenza Capitolina (prot. RI/28152 del 12/09/2022): doppia autorizzazione"}
+    },
+    {
+      "codice": "RM_VERIFICA_INTERESSE_CULTURALE",
+      "articolo": "D.Lgs 42/2004 artt. 10 e 12 (verifica dell'interesse culturale)",
+      "descrizione": "Per gli immobili di proprietà di enti pubblici o persone giuridiche private senza fine di lucro, con più di 70 anni e opera di autore non più vivente, vige la presunzione di interesse culturale: fino alla verifica ex art.12 (o alla dichiarazione ex art.10) l'immobile è sottoposto a tutela e ogni intervento richiede autorizzazione della Soprintendenza.",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_interesse_culturale",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 art. 10 c.1 (dichiarazione) e art. 12 (verifica interesse culturale; edifici pubblici > 70 anni)",
+      "riscontro_didonato": {"esito": "TUTELATO", "valore": "scuola del 1924-1927: per vetustà e valore storico-artistico l'edificio risulta un bene tutelato (presunzione ex art.12 D.Lgs 42/2004)"},
+      "riscontro_elsa_morante": {"esito": "DICHIARATO", "valore": "interesse storico-artistico particolarmente importante dichiarato ex art.10 c.1 con Decreto MIC SR-LAZ rep. 27 del 13/02/2019"},
+      "riscontro_guido_reni": {"esito": "NEGATIVO", "valore": "verifica di interesse culturale ex art.12 D.Lgs 42/2004 esperita: il MIBACT (note prott. 24327 e 24360 del 24/12/2013) ha attestato che area e immobili NON hanno rilevanza storico-artistica"}
+    },
+    {
+      "codice": "RM_STABILI_PERICOLANTI",
+      "articolo": "Regolamento edilizio di Roma; Commissione Comunale Stabili Pericolanti",
+      "descrizione": "In presenza di dissesti statici o segnalazioni di pericolo, interviene la Commissione Comunale Stabili Pericolanti con sopralluogo e verbale che prescrive indagini/opere di messa in sicurezza. Le prescrizioni sono vincolanti per la progettazione dell'intervento.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "dissesto_statico_segnalato",
+      "adempimento": "verbale_commissione_stabili_pericolanti",
+      "esito_violazione": "Dissesto statico senza verbale/prescrizioni della Commissione Stabili Pericolanti",
+      "gravita": "ALTA",
+      "citazione": "Regolamento edilizio Roma Capitale; T.U. edilizia DPR 380/2001 (sicurezza statica)",
+      "riscontro_didonato": {"esito": "ATTIVATA", "valore": "la Commissione Stabili Pericolanti, dopo sopralluogo del 15/06/2017, ha redatto il verbale n.21 prot. QN 100165/2017 prescrivendo indagini sull'edificio"}
+    },
+    {
+      "codice": "RM_VULNERABILITA_SISMICA_OPCM3274",
+      "articolo": "art. 2 c. 3 OPCM 3274/2003 (verifica sismica edifici rilevanti/strategici)",
+      "descrizione": "Per gli edifici di interesse strategico o rilevanti per le conseguenze di un collasso (scuole, strutture collettive) e in caso di cambio d'uso o interventi rilevanti, è obbligatoria la verifica di sicurezza comprensiva di verifica di vulnerabilità sismica; se non verificato si valuta miglioramento/adeguamento sismico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_vulnerabilita_sismica",
+      "gravita": "ALTA",
+      "citazione": "OPCM 20/03/2003 n. 3274 art. 2 c. 3; NTC 2018 cap. 8 (costruzioni esistenti)",
+      "riscontro_corviale": {"esito": "OBBLIGATORIO", "valore": "ai sensi dell'art.2 co.3 OPCM 3274/2003 necessaria la verifica di sicurezza con verifica di vulnerabilità sismica dell'immobile centrale (in corso di affidamento); a seguire eventuale miglioramento/adeguamento sismico"}
+    },
+    {
+      "codice": "RM_RELAZIONE_GEOLOGICA_GEOTECNICA",
+      "articolo": "NTC 2018 cap. 6; DM 17/01/2018",
+      "descrizione": "Per gli interventi che interessano il suolo/le fondazioni sono obbligatorie le indagini geognostiche in situ, la relazione geologica e la relazione geotecnica, coerenti con la caratterizzazione del sito.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_geologica_geotecnica",
+      "gravita": "ALTA",
+      "citazione": "NTC 2018 (DM 17/01/2018) cap. 6; DPR 380/2001",
+      "riscontro_corviale": {"esito": "OBBLIGATORIO", "valore": "previste indagini geognostiche in situ e indagini strutturali, con redazione di apposita relazione geologica e relazione geotecnica"},
+      "riscontro_didonato": {"esito": "PREVISTO", "valore": "prove diagnostiche sui solai e prove strutturali nel vano scala a supporto del progetto"}
+    },
+    {
+      "codice": "RM_EDILIZIA_SCOLASTICA_DM1975",
+      "articolo": "DM 18/12/1975 (norme tecniche edilizia scolastica)",
+      "descrizione": "Per gli interventi su edifici scolastici si applicano le norme tecniche relative all'edilizia scolastica (dimensionamento aule, servizi igienici, spazi), oltre alle norme antincendio e di accessibilità specifiche.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "destinazione_scolastica",
+      "adempimento": "conformita_norme_edilizia_scolastica",
+      "esito_violazione": "Intervento su edificio scolastico senza verifica delle norme tecniche di edilizia scolastica",
+      "gravita": "ALTA",
+      "citazione": "DM 18/12/1975; norme prevenzione incendi scuole; L. 13/1989 accessibilità",
+      "riscontro_didonato": {"esito": "APPLICATO", "valore": "rifacimento dei locali bagni in conformità alla normativa tecnica per l'edilizia scolastica del 18.12.1975"}
+    },
+    {
+      "codice": "RM_CONFORMITA_IMPIANTI_DM37",
+      "articolo": "DM 37/2008 (impianti negli edifici)",
+      "descrizione": "Gli impianti (elettrico, idrico-sanitario, termico, ecc.) vanno progettati e realizzati a regola d'arte con rilascio della dichiarazione di conformità ai sensi del DM 37/2008; per le soglie previste è obbligatorio il progetto dell'impianto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "conformita_impianti_dm37",
+      "gravita": "MEDIA",
+      "citazione": "DM 22/01/2008 n. 37",
+      "riscontro_didonato": {"esito": "APPLICATO", "valore": "interventi eseguiti in conformità al DM 37 del 22.01.2008 (impianti)"}
+    },
+    {
+      "codice": "RM_SUL_NTA_ART4",
+      "articolo": "NTA PRG Roma art. 4 (Superficie Utile Lorda - SUL)",
+      "descrizione": "La capacità edificatoria e le verifiche urbanistiche a Roma si misurano in Superficie Utile Lorda (SUL) ai sensi dell'art. 4 delle NTA del PRG. Va redatta la distinta delle superfici (SUL per destinazione d'uso) e verificato il rispetto della SUL ammessa dal PRG/piano attuativo.",
+      "tipo": "verifica",
+      "parametro_progetto": "sul_nta_verificata",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Roma Capitale art. 4 (definizione e computo della SUL)",
+      "riscontro_corviale": {"esito": "COMPUTATA", "valore": "distinta delle superfici con Superficie Utile Lorda (SUL) ai sensi dell'art.4 della NTA del PRG di Roma Capitale, per le diverse destinazioni d'uso"},
+      "riscontro_santa_palomba": {"esito": "RIPARTITA", "valore": "SUL complessiva Ambito 1 pari a 91.720 mq ripartita tra SUL Pubblica (30.814 mq) e SUL Privata; verifica conformità al PRG/PriInt"},
+      "riscontro_termini": {"esito": "INVARIATA", "valore": "quadro sintetico superfici SUL ante 30.517,41 mq e SUL post 30.218,39 mq: intervento senza aumento di SUL"}
+    },
+    {
+      "codice": "RM_PIANO_ATTUATIVO_CONVENZIONE",
+      "articolo": "L. 1150/1942; NTA PRG Roma (strumenti attuativi); art. 34 D.Lgs 267/2000",
+      "descrizione": "Per gli interventi che richiedono strumento urbanistico attuativo (Piano Attuativo, Programma Integrato di Intervento - PriInt) serve: strumento attuativo conforme al PRG, delibera dell'Assemblea Capitolina, convenzione urbanistica (cessione aree, opere di urbanizzazione a scomputo). Precede il titolo edilizio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_convenzione_approvati",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/convenzione approvati",
+      "gravita": "BLOCCANTE",
+      "citazione": "L. 1150/1942; NTA PRG Roma (Piani Attuativi/PriInt); Statuto Roma Capitale (Assemblea Capitolina); art. 34 D.Lgs 267/2000",
+      "riscontro_santa_palomba": {"esito": "NECESSARIO", "valore": "intervento attuato tramite Piano Attuativo conforme al PRG (PriInt n.3 Santa Palomba); necessaria delibera dell'Assemblea Capitolina per la convenzione urbanistica, la cessione delle aree al Comune e le opere di urbanizzazione"},
+      "riscontro_monte_stallonara": {"esito": "CONVENZIONATO", "valore": "Piano di Zona (PEEP) B50 'Monte Stallonara': edificazione residenziale disciplinata da convenzione urbanistica a rogito notarile; obblighi convenzionali del soggetto attuatore"}
+    },
+    {
+      "codice": "RM_ONERI_URBANIZZAZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19 (contributo di costruzione)",
+      "descrizione": "Il titolo edilizio comporta il contributo di costruzione: oneri di urbanizzazione primaria e secondaria + costo di costruzione. Possibile lo scomputo a fronte della realizzazione diretta di opere di urbanizzazione, previa convenzione.",
+      "tipo": "adempimento",
+      "parametro_progetto": "oneri_urbanizzazione_calcolati",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16, 17, 18, 19; tabelle oneri Roma Capitale",
+      "riscontro_santa_palomba": {"esito": "QUANTIFICATO", "valore": "oneri di urbanizzazione per circa 16,6 mln di euro (primaria ~6,2 mln, secondaria ~8,4 mln, contributo ~1,9 mln), con opere di urbanizzazione a scomputo"}
+    },
+    {
+      "codice": "RM_REQUISITI_IGIENICO_ALTEZZA",
+      "articolo": "DM 05/07/1975 (requisiti igienico-sanitari alloggi); regolamento edilizio",
+      "descrizione": "Requisiti igienico-edilizi minimi di abitabilità: altezza interna utile dei locali abitabili >= 2,70 m (locali accessori e tecnici >= 2,20 m), rapporti aeroilluminanti minimi, superfici minime dei vani. Eventuali deroghe vanno motivate.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.70,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "DM 05/07/1975; regolamento edilizio/d'igiene di Roma Capitale",
+      "riscontro_santa_palomba": {"esito": "RISPETTATO", "valore": "requisiti minimi previsti: altezza utile locali abitabili 2,70 m (accessori/locali tecnici 2,20 m), interpiano 3,20 m; max 7 piani abitabili fuori terra"}
+    },
+    {
+      "codice": "RM_DNSH_PNRR",
+      "articolo": "art. 17 Reg. UE 2020/852; Reg. Delegato UE 2021/2139; Circolare MEF 33/2021",
+      "descrizione": "Per gli interventi finanziati con fondi PNRR/PNC va rispettato il principio DNSH (Do No Significant Harm - non arrecare un danno significativo agli obiettivi ambientali): schede tecniche DNSH per fase (progettazione, appalto, esecuzione) e relative evidenze documentali.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "finanziamento_pnrr",
+      "adempimento": "conformita_dnsh",
+      "esito_violazione": "Intervento finanziato PNRR senza verifica di conformità DNSH",
+      "gravita": "ALTA",
+      "citazione": "art. 17 Reg. UE 2020/852 (Tassonomia); Reg. Delegato UE 2021/2139; Circolare MEF n. 33 del 13/10/2021; Guida operativa DNSH",
+      "riscontro_elsa_morante": {"esito": "OBBLIGATORIO", "valore": "obbligo contrattuale di eseguire l'appalto PNRR in conformità al principio DNSH (art.17 Reg. UE 2020/852) assunto dall'operatore economico nel contratto di finanziamento PNRR M4C1-I3.3"}
+    },
+    {
+      "codice": "RM_PDC_DEROGA_ART14",
+      "articolo": "art. 14 DPR 380/2001 (permesso di costruire in deroga)",
+      "descrizione": "Per edifici e impianti pubblici o di interesse pubblico è ammesso il Permesso di Costruire in deroga allo strumento urbanistico generale, previa deliberazione del Consiglio Comunale (a Roma: Assemblea Capitolina) che accerta l'interesse pubblico; la deroga riguarda destinazioni d'uso, altezze e densità, non i limiti inderogabili. Spesso accompagnato da convenzione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_deroga_pdc_art14",
+      "adempimento": "delibera_assemblea_capitolina_deroga",
+      "esito_violazione": "Intervento in deroga allo strumento urbanistico senza PdC in deroga ex art.14 deliberato",
+      "gravita": "BLOCCANTE",
+      "citazione": "art. 14 DPR 380/2001; deliberazione Assemblea Capitolina (accertamento interesse pubblico)",
+      "riscontro_termini": {"esito": "DELIBERATO", "valore": "riqualificazione del Fabbricato Viaggiatori della Stazione Termini in deroga allo Strumento Urbanistico Generale ex art.14 DPR 380/2001 (ristrutturazione edilizia RE1, foglio 482 part.65/218); istanza PdC di Grandi Stazioni Retail, Convenzione n.9898 serie 3 del 27/09/2016; senza aumento di SUL né volumetria"}
+    },
+    {
+      "codice": "RM_PIANO_DI_RECUPERO",
+      "articolo": "L. 457/1978 artt. 27-28 (zone e piani di recupero); L. 1150/1942 art. 15; LR Lazio 36/1987",
+      "descrizione": "Per il recupero del patrimonio edilizio e urbanistico esistente: individuazione della Zona di Recupero (art.27 L.457/1978) e formazione/adozione del Piano di Recupero (art.28), con deliberazione dell'Assemblea Capitolina, indirizzi urbanistici prescrittivi ed eventuale variante al PRG; segue convenzione urbanistica con oneri e, se previsto, incrementi di SUL.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_piano_di_recupero",
+      "adempimento": "piano_di_recupero_adottato",
+      "esito_violazione": "Intervento in zona di recupero senza Piano di Recupero adottato",
+      "gravita": "BLOCCANTE",
+      "citazione": "L. 457/1978 artt. 27-28; L. 1150/1942 art. 15; LR Lazio 36/1987 art. 4; variante PRG ex LR 22/1997 ove PInt",
+      "riscontro_guido_reni": {"esito": "ADOTTATO", "valore": "ex Stabilimento Militare di Via Guido Reni (55.480 mq, 267.003 mc): individuazione Zona di Recupero e Piano di Recupero ex artt.27-28 L.457/1978, in variante al PRG (procedura art.4 LR 36/1987), subordinato a Protocollo d'Intesa Roma Capitale-CDP Investimenti SGR e convenzione con oneri straordinari stimati >= 43 mln"},
+      "riscontro_piano_recupero_142": {"esito": "ADOTTATO", "valore": "istanza di Piano di Recupero ex artt.27-30 L.457/1978 (procedura art.1-bis LR 36/1987) con aumento di SUL e stipula della convenzione urbanistica"}
+    },
+    {
+      "codice": "RM_CARTA_QUALITA",
+      "articolo": "NTA PRG Roma art. 16 (Carta per la Qualità, elaborato gestionale G1/G1b)",
+      "descrizione": "Verifica se l'immobile/area è censito nella Carta per la Qualità del PRG di Roma (elementi di valore tipo-morfologico, archeologico-monumentale, storico-testimoniale). In tal caso si applicano le prescrizioni dell'art.16 NTA; se l'elemento è tutelato per legge, l'approvazione del progetto è subordinata al parere favorevole delle Soprintendenze statali o della Regione.",
+      "tipo": "adempimento",
+      "parametro_progetto": "verifica_carta_qualita",
+      "gravita": "ALTA",
+      "citazione": "NTA PRG Roma art. 16 (commi 5 e 9); elaborati gestionali G1 e G1b Carta per la Qualità",
+      "riscontro_termini": {"esito": "CENSITO", "valore": "Fabbricato Viaggiatori Stazione Termini classificato nella Carta per la Qualità G1b come 'Edificio e Complesso Moderno di rilevante interesse' e 'Tipologia Edilizia Speciale ad impianto Nodale - SF'; art.16 c.9 NTA: approvazione subordinata al parere favorevole delle Soprintendenze; vincolo monumentale diretto"}
     }
   ]
 }
