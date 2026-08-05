@@ -33,6 +33,39 @@ class SessionToken(Base):
     user = relationship("Utente")
 
 
+class WebAuthnCredential(Base):
+    """Public FIDO2 credential; biometric material never enters this table."""
+
+    __tablename__ = "webauthn_credentials"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=False, index=True)
+    credential_id = Column(String, unique=True, nullable=False, index=True)
+    public_key = Column(Text, nullable=False)
+    sign_count = Column(Integer, nullable=False, default=0)
+    device_type = Column(String, nullable=True)
+    backed_up = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    last_used_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente", backref="webauthn_credentials")
+
+
+class WebAuthnChallenge(Base):
+    """Short-lived one-time server challenge for registration or login."""
+
+    __tablename__ = "webauthn_challenges"
+
+    id = Column(String, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=True, index=True)
+    purpose = Column(String, nullable=False)
+    challenge = Column(String, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    used_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente")
+
+
 class Abbonamento(Base):
     """Accesso a listino con canone fisso, mai legato a pratiche o percentuali."""
 
