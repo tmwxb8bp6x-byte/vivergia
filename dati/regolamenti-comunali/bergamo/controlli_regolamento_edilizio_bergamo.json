@@ -1,0 +1,254 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_bergamo",
+    "comune": "Bergamo",
+    "regione": "Lombardia",
+    "titolo": "Controlli edilizi Bergamo — da fonte primaria (Regolamento Edilizio di Bergamo + LR 12/2005 + PGT)",
+    "fonte": "Regolamento Edilizio del Comune di Bergamo (8a stesura, testo emendato con DCC n. 11 del 24/02/2025); LR Lombardia 12/2005 (governo del territorio); PGT Bergamo (Documento di Piano, Piano delle Regole, Piano dei Servizi). Fonte diretta del regolamento comunale (non caso): articoli citati puntualmente.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Copertura estratta direttamente dal Regolamento Edilizio comunale e dal quadro LR 12/2005 + PGT. In Lombardia lo strumento è il PGT (non il PRG): la conformità si verifica sul Piano delle Regole. Il tecnico valida; il software non attesta conformità né firma.",
+    "quadro_regionale": "Lombardia: LR 12/2005 (legge madre), PGT, Commissione del Paesaggio (art. 81 LR 12/2005), esame impatto paesistico (art. 30 LR 12/2005), sismica (LR 33/2015), invarianza idraulica (RR 7/2017)."
+  },
+  "controlli": [
+    {
+      "codice": "BG_CONFORMITA_PGT_PIANO_REGOLE",
+      "articolo": "LR 12/2005; PGT Bergamo - Piano delle Regole",
+      "descrizione": "Verifica di conformità dell'intervento al PGT, in particolare al Piano delle Regole (tessuti, indici, destinazioni) e al Piano dei Servizi. In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Lombardia 12/2005; PGT Bergamo (Piano delle Regole, Piano dei Servizi)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "conformità al PGT presupposto di ogni titolo; edilizia privata gestita 'conforme al PGT' (LR 12/2005)"}
+    },
+    {
+      "codice": "BG_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; RE Bergamo art. 16",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria, semplificata DPR 31/2017, o accertamento di compatibilità). Preliminare al titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017 (procedura semplificata); RE Bergamo art. 16",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "autorizzazioni paesaggistiche (ordinaria, semplificata, accertamento compatibilità) gestite dall'ufficio edilizia privata; esame preliminare impatto paesistico"}
+    },
+    {
+      "codice": "BG_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR 12/2005 art. 81; RE Bergamo artt. 5-6",
+      "descrizione": "Parere obbligatorio (motivato, non vincolante) della Commissione del Paesaggio per gli interventi rilevanti sulla qualità urbana e sulla tutela paesaggistica, secondo lo strumento urbanistico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Lombardia 12/2005 art. 81; RE Bergamo artt. 5-6 (Commissione Territorio e Commissione Paesaggio)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 6 RE: la Commissione Paesaggio esprime pareri obbligatori motivati e non vincolanti per gli interventi con valutazioni di merito richieste dallo strumento urbanistico"}
+    },
+    {
+      "codice": "BG_ESAME_IMPATTO_PAESISTICO",
+      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002; RE Bergamo art. 16",
+      "descrizione": "Per le aree NON soggette a vincolo paesaggistico: esame dell'impatto paesistico dei progetti (giudizio di impatto paesistico) secondo le linee guida regionali, quando l'intervento supera le soglie di rilevanza.",
+      "tipo": "adempimento",
+      "parametro_progetto": "esame_impatto_paesistico",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045; RE Bergamo art. 16 (parere preliminare)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 16 RE: parere preliminare obbligatorio per interventi con incidenza urbanistica significativa, con esame dell'impatto paesistico"}
+    },
+    {
+      "codice": "BG_PARERE_ATS_IGIENICO",
+      "articolo": "RE Bergamo artt. 12-14; T.U. LL.SS. 1265/1934",
+      "descrizione": "Accertamenti e pareri igienico-sanitari di competenza ATS (abitabilità, alloggio antigienico, inabitabilità per ragioni igieniche), quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo artt. 12-14; ATS Bergamo; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "artt. 12-14 RE: dichiarazioni di abitabilità/antigienicità e inabitabilità per ragioni igieniche di competenza ATS"}
+    },
+    {
+      "codice": "BG_REQUISITI_IGIENICI_ALTEZZA",
+      "articolo": "RE Bergamo artt. 68-69; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici e volumi minimi dei vani; rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.70,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo artt. 68-69 (superfici e altezze minime); DM 05/07/1975",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 68-69 RE: tipologia dei locali, superfici minime, volumi minimi ammissibili e altezze utili minime dei locali"}
+    },
+    {
+      "codice": "BG_SERVIZI_IGIENICI",
+      "articolo": "RE Bergamo artt. 70-71",
+      "descrizione": "Caratteristiche obbligatorie dei servizi igienici e degli spazi cucina per gli alloggi (dotazioni, aeroilluminazione, dimensioni).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_servizi_igienici",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 70-71",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 70-71 RE: caratteristiche di servizi igienici e spazi cucina obbligatori per gli alloggi"}
+    },
+    {
+      "codice": "BG_STRUTTURE_DL_STRUTTURALE",
+      "articolo": "RE Bergamo art. 27; DPR 380/2001 Parte II",
+      "descrizione": "Per nuove costruzioni, ristrutturazioni e demolizioni con ricostruzione: nomina del direttore dei lavori strutturale e progetto delle strutture.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "opere_strutturali",
+      "adempimento": "direttore_lavori_strutturale_e_progetto",
+      "esito_violazione": "Opere strutturali senza direttore lavori strutturale e progetto delle strutture",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo art. 27; DPR 380/2001 Parte II (artt. 64 e ss.)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 27 RE: direttore lavori strutturale obbligatorio per nuove costruzioni, ristrutturazioni e demolizioni con ricostruzione"}
+    },
+    {
+      "codice": "BG_SISMICA_DEPOSITO",
+      "articolo": "RE Bergamo art. 22; LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Deposito/denuncia dei lavori strutturali e adempimenti sismici; collaudo statico. In Lombardia le procedure sismiche seguono la LR 33/2015 e la classificazione sismica regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "RE Bergamo art. 22; LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 22 RE: documentazione sismica e collaudo statico obbligatori nel fascicolo del fabbricato"}
+    },
+    {
+      "codice": "BG_FASCICOLO_FABBRICATO",
+      "articolo": "RE Bergamo art. 22",
+      "descrizione": "Predisposizione/aggiornamento del fascicolo del fabbricato con la documentazione tecnica (inclusa quella sismica) prevista dal regolamento edilizio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "fascicolo_fabbricato",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo art. 22",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "art. 22 RE: fascicolo del fabbricato con documentazione sismica e collaudo statico"}
+    },
+    {
+      "codice": "BG_EFFICIENZA_ENERGETICA",
+      "articolo": "RE Bergamo artt. 55-57; DGR Lombardia 3868/2015; D.Lgs 192/2005",
+      "descrizione": "Requisiti minimi di prestazione energetica per gli interventi sull'involucro e sugli impianti; relazione ex L. 10/91 e APE quando dovuto (procedure energetiche regionali lombarde - CENED).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 55-57; DGR Lombardia 3868/2015 e ss.mm.; D.Lgs 192/2005; procedura CENED",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 55-57 RE: classificazione e requisiti energetici per interventi sull'involucro edilizio"}
+    },
+    {
+      "codice": "BG_FER_RINNOVABILI",
+      "articolo": "RE Bergamo artt. 97-98; D.Lgs 199/2021",
+      "descrizione": "Obbligo di copertura di una quota del fabbisogno energetico con fonti rinnovabili (fotovoltaico/pompe di calore) per nuovi edifici e ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "obbligo_fer",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 97-98; D.Lgs 199/2021 (obbligo FER)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 97-98 RE: fonti rinnovabili e pompe di calore, obblighi di copertura del fabbisogno energetico"}
+    },
+    {
+      "codice": "BG_BARRIERE_ARCHITETTONICHE",
+      "articolo": "RE Bergamo artt. 50, 53; L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "descrizione": "Superamento delle barriere architettoniche: requisiti di ascensori, scale e percorsi; relazione di conformità e, per edifici pubblici, adeguamento obbligatorio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo artt. 50 e 53; L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "artt. 50 e 53 RE: ascensori e scale con adeguamento barriere architettoniche per edifici pubblici e privati"}
+    },
+    {
+      "codice": "BG_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; RE Bergamo",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF; certificato di prevenzione incendi nel fascicolo del fabbricato.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011; RE Bergamo (fascicolo fabbricato - certificato prevenzione incendi)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "certificati di prevenzione incendi inclusi nel fascicolo del fabbricato (RE); attività soggette ex DPR 151/2011"}
+    },
+    {
+      "codice": "BG_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "RE Bergamo artt. 15, 23; DPR 380/2001 artt. 16-19",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione): calcolo e versamento entro i termini; versamento prima dell'inizio lavori a validità del titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 15 e 23; DPR 380/2001 artt. 16-19; tabelle oneri Comune di Bergamo",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "art. 15 RE: contributo di costruzione e oneri di urbanizzazione versati entro 30 giorni dalla notifica; art. 23 versamento prima dell'inizio lavori"}
+    },
+    {
+      "codice": "BG_INVARIANZA_IDRAULICA",
+      "articolo": "RE Bergamo art. 54; RR Lombardia 7/2017",
+      "descrizione": "Invarianza idraulica e idrologica e superficie permeabile minima (30% residenziale, 15% produttivo): relazione e opere di laminazione ove dovute.",
+      "tipo": "adempimento",
+      "parametro_progetto": "invarianza_idraulica",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo art. 54 (superficie permeabile); RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 54 RE: superficie permeabile minima 30% residenziale e 15% produttivo; RR 7/2017 invarianza idraulica"}
+    },
+    {
+      "codice": "BG_BONIFICA_TERRENI",
+      "articolo": "RE Bergamo art. 43; D.Lgs 152/2006 Parte IV",
+      "descrizione": "Per terreni potenzialmente/precedentemente inquinati: verifica e, se necessario, bonifica preventiva prima dell'intervento edilizio.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "terreno_potenzialmente_inquinato",
+      "adempimento": "bonifica_o_verifica_ambientale",
+      "esito_violazione": "Intervento su terreno potenzialmente inquinato senza verifica/bonifica",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo art. 43; D.Lgs 152/2006 Parte IV (bonifiche)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 43 RE: bonifica obbligatoria per terreni precedentemente inquinati"}
+    },
+    {
+      "codice": "BG_TUTELA_VERDE",
+      "articolo": "RE Bergamo artt. 83-91",
+      "descrizione": "Tutela del verde e delle alberature: obblighi di manutenzione, divieti di abbattimento e compensazioni; autorizzazione per l'abbattimento di alberature tutelate.",
+      "tipo": "adempimento",
+      "parametro_progetto": "tutela_verde_alberature",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 83-91 (tutela del verde)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 83-91 RE: obblighi di manutenzione del verde, divieti di abbattimento, danni compensati"}
+    },
+    {
+      "codice": "BG_SICUREZZA_CANTIERE",
+      "articolo": "RE Bergamo artt. 41, 76; D.Lgs 81/2008",
+      "descrizione": "Sicurezza in cantiere: misure di protezione, prevenzione delle cadute dall'alto; notifica preliminare e PSC quando il cantiere lo richiede.",
+      "tipo": "adempimento",
+      "parametro_progetto": "sicurezza_cantiere",
+      "gravita": "ALTA",
+      "citazione": "RE Bergamo artt. 41 e 76; D.Lgs 81/2008 (Titolo IV cantieri)",
+      "riscontro_re_bergamo": {"esito": "OBBLIGATORIO", "valore": "art. 41 RE (sicurezza cantieri) e art. 76 RE (prevenzione cadute dall'alto)"}
+    },
+    {
+      "codice": "BG_AGIBILITA",
+      "articolo": "RE Bergamo art. 28; DPR 380/2001 art. 24",
+      "descrizione": "A fine lavori: comunicazione di ultimazione e Segnalazione Certificata di Agibilità (SCAgi) con la documentazione prescritta.",
+      "tipo": "adempimento",
+      "parametro_progetto": "segnalazione_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo art. 28; DPR 380/2001 art. 24 (agibilità)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "art. 28 RE: comunicazione di ultimazione lavori al SUE entro 5 giorni + documentazione per l'agibilità"}
+    },
+    {
+      "codice": "BG_SUE_TELEMATICO",
+      "articolo": "RE Bergamo artt. 4, 8",
+      "descrizione": "Presentazione dell'istanza allo Sportello Unico per l'Edilizia in modalità telematica certificata, con documentazione completa a pena di improcedibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "istanza_sue_telematica",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 4 e 8 (SUE/SUEAP, presentazione telematica)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 4 e 8 RE: SUE punto di accesso unico; istanze telematiche con documentazione completa obbligatoria"}
+    },
+    {
+      "codice": "BG_DOTAZIONI_RIFIUTI_RICARICA",
+      "articolo": "RE Bergamo artt. 95, 96",
+      "descrizione": "Dotazioni obbligatorie: locali per la raccolta differenziata dei rifiuti e infrastrutture per la ricarica dei veicoli elettrici per le nuove costruzioni/ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazioni_rifiuti_ricarica",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo artt. 95 (raccolta differenziata) e 96 (ricarica veicoli elettrici)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "artt. 95-96 RE: locali raccolta differenziata e infrastrutture di ricarica veicoli elettrici"}
+    },
+    {
+      "codice": "BG_ALLACCIAMENTI_RETI",
+      "articolo": "RE Bergamo art. 93",
+      "descrizione": "Allacciamenti alle reti tecnologiche (acquedotto, fognatura, energia): conformità alle norme tecniche cogenti e ai regolamenti dei gestori.",
+      "tipo": "adempimento",
+      "parametro_progetto": "allacciamenti_reti",
+      "gravita": "MEDIA",
+      "citazione": "RE Bergamo art. 93 (allacciamenti alle reti)",
+      "riscontro_re_bergamo": {"esito": "PRESCRITTO", "valore": "art. 93 RE: allacciamenti alle reti conformi alle norme tecnologiche cogenti"}
+    }
+  ]
+}
