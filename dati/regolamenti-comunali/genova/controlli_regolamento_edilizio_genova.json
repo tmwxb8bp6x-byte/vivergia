@@ -3,227 +3,31 @@
     "id": "controlli_regolamento_edilizio_genova",
     "comune": "Genova",
     "regione": "Liguria",
-    "titolo": "Controlli edilizi Genova — v1 (quadro regionale Liguria + strumento comunale)",
-    "fonte": "Quadro regionale Liguria: LR Liguria 16/2008, PUC (Piano Urbanistico Comunale), sismica, PAI, paesaggio; Regolamento Edilizio del Comune di Genova (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale reale della Liguria (LR Liguria 16/2008, PUC (Piano Urbanistico Comunale)). Gli articoli specifici dello strumento urbanistico e del Regolamento Edilizio di Genova sono da arricchire dal PDF ufficiale. Il tecnico valida; il software non firma."
+    "titolo": "Controlli edilizi Genova — pieno (Norme Generali PUC reali + LR Liguria 16/2008)",
+    "fonte": "Norme Generali del PUC del Comune di Genova (articoli citati puntualmente); LR Liguria 16/2008; quadro regionale ligure (sismica, PAI/frane, paesaggio).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 18,
+    "nota_copertura": "Controlli estratti dalle Norme Generali del PUC di Genova (articoli reali) + quadro ligure. Liguria: rischio frane/dissesto molto rilevante. Il tecnico valida; il software non firma.",
+    "quadro_regionale": "Liguria: LR 16/2008, PUC, sismica, PAI e vincolo idrogeologico (frane), paesaggio (D.Lgs 42/2004, PTCP)."
   },
   "controlli": [
-    {
-      "codice": "GE_CONFORMITA_STRUMENTO",
-      "articolo": "LR Liguria 16/2008; PUC (Piano Urbanistico Comunale) Genova",
-      "descrizione": "Verifica di conformità dell'intervento allo strumento urbanistico generale (PUC (Piano Urbanistico Comunale)) e alle relative norme di attuazione.",
-      "tipo": "verifica",
-      "parametro_progetto": "conformita_strumento_urbanistico",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Liguria 16/2008; PUC (Piano Urbanistico Comunale) del Comune di Genova",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "conformità al PUC (Piano Urbanistico Comunale) di Genova presupposto di ogni titolo (LR Liguria 16/2008)"
-      }
-    },
-    {
-      "codice": "GE_DESTINAZIONE_USO",
-      "articolo": "PUC (Piano Urbanistico Comunale) Genova; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo lo strumento urbanistico.",
-      "tipo": "verifica",
-      "parametro_progetto": "destinazione_uso_coerente",
-      "gravita": "ALTA",
-      "citazione": "PUC (Piano Urbanistico Comunale) di Genova; DPR 380/2001 art. 23-ter",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
-      }
-    },
-    {
-      "codice": "GE_STRUMENTO_ATTUATIVO",
-      "articolo": "LR Liguria 16/2008",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: PUO (Progetto Urbanistico Operativo) o permesso convenzionato con convenzione urbanistica.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "richiede_strumento_attuativo",
-      "gravita": "BLOCCANTE",
-      "citazione": "LR Liguria 16/2008 (PUO (Progetto Urbanistico Operativo) o permesso convenzionato)",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "PUO (Progetto Urbanistico Operativo) o permesso convenzionato per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "strumento_attuativo_convenzionato",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza piano/convenzione approvati"
-    },
-    {
-      "codice": "GE_CENTRO_STORICO",
-      "articolo": "PUC (Piano Urbanistico Comunale) Genova (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici: categorie di intervento e prescrizioni di tutela dello strumento urbanistico e del Regolamento Edilizio.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "PUC (Piano Urbanistico Comunale) di Genova; disciplina dei centri storici",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti alle categorie di tutela dello strumento urbanistico"
-      }
-    },
-    {
-      "codice": "GE_COMMISSIONE_PAESAGGIO",
-      "articolo": "D.Lgs 42/2004; LR Liguria; Commissione locale per il Paesaggio",
-      "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate/di rilevanza paesaggistica.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_commissione_paesaggio",
-      "gravita": "ALTA",
-      "citazione": "D.Lgs 42/2004; LR Liguria; Commissione locale per il Paesaggio",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "parere della Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"
-      }
-    },
-    {
-      "codice": "GE_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PTCP Liguria",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
-      "tipo": "adempimento",
-      "parametro_progetto": "autorizzazione_paesaggistica",
-      "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PTCP Liguria",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica per aree vincolate"
-      }
-    },
-    {
-      "codice": "GE_SISMICA",
-      "articolo": "NTC 2018; classificazione sismica della Liguria; deposito sismico; DPR 380/2001 Parte II",
-      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica secondo la classificazione regionale; collaudo statico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "deposito_sismico",
-      "gravita": "BLOCCANTE",
-      "citazione": "NTC 2018; classificazione sismica della Liguria; deposito sismico; DPR 380/2001 Parte II",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "deposito/autorizzazione sismica e collaudo statico per le opere strutturali"
-      }
-    },
-    {
-      "codice": "GE_RISCHIO_IDROGEOLOGICO",
-      "articolo": "PAI e vincolo idrogeologico (rischio frane/alluvioni molto rilevante in Liguria); Autorità di Bacino",
-      "descrizione": "Verifica di compatibilità con la pericolosità/rischio idraulico e idrogeologico dell'area (PAI e strumenti di difesa del suolo).",
-      "tipo": "adempimento",
-      "parametro_progetto": "compatibilita_idrogeologica",
-      "gravita": "ALTA",
-      "citazione": "PAI e vincolo idrogeologico (rischio frane/alluvioni molto rilevante in Liguria); Autorità di Bacino",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "compatibilità con la pericolosità idraulica/idrogeologica (PAI) dell'area"
-      }
-    },
-    {
-      "codice": "GE_PARERE_ASL",
-      "articolo": "Regolamento Edilizio del Comune di Genova; T.U. LL.SS. 1265/1934",
-      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ASL quando richiesti dall'intervento.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_ats",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio del Comune di Genova; ASL; T.U. Leggi Sanitarie 1265/1934",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "parere igienico-sanitario ASL per gli interventi che lo richiedono"
-      }
-    },
-    {
-      "codice": "GE_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio del Comune di Genova; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
-      "tipo": "limite_numerico",
-      "parametro_progetto": "altezza_utile_abitabile_m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio del Comune di Genova; DM 05/07/1975",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
-    },
-    {
-      "codice": "GE_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili.",
-      "tipo": "adempimento",
-      "parametro_progetto": "requisiti_energetici_fer",
-      "gravita": "MEDIA",
-      "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Liguria",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "requisiti energetici + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
-      }
-    },
-    {
-      "codice": "GE_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "relazione_accessibilita",
-      "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
-      }
-    },
-    {
-      "codice": "GE_VVF_ANTINCENDIO",
-      "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
-      "tipo": "adempimento_condizionato",
-      "parametro_progetto": "attivita_soggetta_vvf",
-      "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
-      "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
-    },
-    {
-      "codice": "GE_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
-      "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Genova",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto secondo le tabelle comunali"
-      }
-    },
-    {
-      "codice": "GE_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Genova",
-      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico; a fine lavori Segnalazione Certificata di Agibilità.",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Genova",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
-      }
-    },
-    {
-      "codice": "GE_STANDARD_DOTAZIONI",
-      "articolo": "LR Liguria 16/2008 (standard); PUC (Piano Urbanistico Comunale) Genova",
-      "descrizione": "Reperimento o monetizzazione degli standard urbanistici/dotazioni dovuti secondo lo strumento urbanistico.",
-      "tipo": "adempimento",
-      "parametro_progetto": "dotazione_servizi",
-      "gravita": "MEDIA",
-      "citazione": "LR Liguria 16/2008 (standard urbanistici); PUC (Piano Urbanistico Comunale) di Genova",
-      "riscontro_quadro_liguria": {
-        "esito": "PRESCRITTO",
-        "valore": "standard urbanistici (reperimento o monetizzazione) secondo lo strumento"
-      }
-    }
+    {"codice": "GE_CONFORMITA_PUC", "articolo": "Norme Generali PUC Genova artt. 1-3; LR 16/2008", "descrizione": "Verifica di conformità al PUC (livelli Area Vasta/Città/Municipio) e all'ambito/distretto di appartenenza.", "tipo": "verifica", "parametro_progetto": "conformita_strumento_urbanistico", "gravita": "BLOCCANTE", "citazione": "Norme Generali PUC Genova artt. 1-3; LR Liguria 16/2008", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "artt. 1-3: conformità al PUC per ambiti/distretti presupposto di ogni titolo"}},
+    {"codice": "GE_DESTINAZIONE_USO", "articolo": "Norme Generali PUC Genova art. 12", "descrizione": "Funzioni ammesse principali e complementari; le complementari fino al 30% della Superficie Agibile complessiva.", "tipo": "verifica", "parametro_progetto": "destinazione_uso_coerente", "gravita": "ALTA", "citazione": "Norme Generali PUC Genova art. 12; DPR 380/2001 art. 23-ter", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "art. 12: funzioni complementari fino al 30% della S.A. complessiva"}},
+    {"codice": "GE_INDICI_PARAMETRI", "articolo": "Norme Generali PUC Genova art. 11", "descrizione": "Verifica dei parametri urbanistici: Superficie Agibile, Volume virtuale, IUI Base/Massimo, Indice di Massima Densificazione, Rapporto di permeabilità.", "tipo": "verifica", "parametro_progetto": "indici_parametri_verificati", "gravita": "ALTA", "citazione": "Norme Generali PUC Genova art. 11 (SA, IUI, permeabilità)", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "art. 11: SA, IUI Base/Massimo, rapporto di permeabilità"}},
+    {"codice": "GE_CENTRO_STORICO", "articolo": "Norme Generali PUC Genova artt. 3-4 (AC-CS)", "descrizione": "Ambito di Conservazione del Centro Storico Urbano (AC-CS), disciplinato a scala 1:2.000 con vincoli specifici per interventi conservativi.", "tipo": "verifica", "parametro_progetto": "ambito_centro_storico", "gravita": "ALTA", "citazione": "Norme Generali PUC Genova artt. 3-4 (Ambito di Conservazione Centro Storico Urbano)", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "artt. 3-4: AC-CS con vincoli per interventi conservativi (scala 1:2.000)"}},
+    {"codice": "GE_PUO_ATTUATIVO", "articolo": "Norme Generali PUC Genova art. 6", "descrizione": "Per gli interventi indiretti: Progetto Urbanistico Operativo (PUO); intervento diretto con permesso convenzionato ove ammesso.", "tipo": "adempimento_condizionato", "parametro_progetto": "richiede_strumento_attuativo", "adempimento": "puo_convenzionato", "esito_violazione": "Intervento che richiede PUO senza strumento attuativo approvato", "gravita": "BLOCCANTE", "citazione": "Norme Generali PUC Genova art. 6 (PUO / intervento diretto)", "riscontro_puc_genova": {"esito": "OBBLIGATORIO", "valore": "art. 6: PUO obbligatorio nei casi previsti; altrimenti intervento diretto/permesso convenzionato"}},
+    {"codice": "GE_DISTANZE_ALTEZZE", "articolo": "Norme Generali PUC Genova artt. 11, 15", "descrizione": "Verifica di altezze e distanze (distanze minime 5 m dai confini; prescrizioni diverse per singolo Ambito, parametri desunti dalla LR 16/2008).", "tipo": "verifica", "parametro_progetto": "distanze_altezze", "gravita": "ALTA", "citazione": "Norme Generali PUC Genova artt. 11 e 15; LR Liguria 16/2008", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "artt. 11/15: distanze minime 5 m dai confini; altezze per Ambito"}},
+    {"codice": "GE_PARCHEGGI", "articolo": "Norme Generali PUC Genova art. 16; L. 122/1989", "descrizione": "Dotazione minima di parcheggi pari al 35% della Superficie Agibile per le nuove costruzioni; monetizzazione solo se comprovata l'impossibilità.", "tipo": "adempimento", "parametro_progetto": "parcheggi_pertinenziali", "gravita": "MEDIA", "citazione": "Norme Generali PUC Genova art. 16; L. 122/1989", "riscontro_puc_genova": {"esito": "PRESCRITTO", "valore": "art. 16: parcheggi minimo 35% della S.A.; monetizzazione solo se comprovata impossibilità"}},
+    {"codice": "GE_VINCOLO_FRANE", "articolo": "Norme Generali PUC Genova art. 17.8; PAI", "descrizione": "Compatibilità con il dissesto: nei dissesti attivi solo risanamento conservativo; nei dissesti quiescenti al massimo ristrutturazione edilizia (Genova ad alto rischio frane).", "tipo": "adempimento", "parametro_progetto": "compatibilita_idrogeologica", "gravita": "BLOCCANTE", "citazione": "Norme Generali PUC Genova art. 17.8; PAI Autorità di Bacino; vincolo idrogeologico", "riscontro_puc_genova": {"esito": "OBBLIGATORIO", "valore": "art. 17.8: dissesti attivi solo risanamento conservativo; quiescenti max ristrutturazione edilizia"}},
+    {"codice": "GE_SIC_ZPS_INCIDENZA", "articolo": "Norme Generali PUC Genova art. 17.11; DPR 357/1997", "descrizione": "In SIC e ZPS: Studio di Incidenza ambientale (Valutazione di Incidenza) per gli interventi.", "tipo": "adempimento", "parametro_progetto": "valutazione_incidenza", "gravita": "ALTA", "citazione": "Norme Generali PUC Genova art. 17.11; DPR 357/1997 (VIncA); Rete Natura 2000", "riscontro_puc_genova": {"esito": "OBBLIGATORIO", "valore": "art. 17.11: Studio di Incidenza in SIC/ZPS"}},
+    {"codice": "GE_AUTORIZZAZIONE_PAESAGGISTICA", "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017; PTCP Liguria", "descrizione": "Per immobili/aree con vincolo paesaggistico (a Genova estesissimo: costa, versanti): autorizzazione paesaggistica.", "tipo": "adempimento", "parametro_progetto": "autorizzazione_paesaggistica", "gravita": "BLOCCANTE", "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017; PTCP Liguria", "riscontro_puc_genova": {"esito": "OBBLIGATORIO", "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"}},
+    {"codice": "GE_COMMISSIONE_PAESAGGIO", "articolo": "D.Lgs 42/2004; Commissione locale per il Paesaggio", "descrizione": "Parere della Commissione locale per il Paesaggio per gli interventi in aree tutelate.", "tipo": "adempimento", "parametro_progetto": "parere_commissione_paesaggio", "gravita": "ALTA", "citazione": "D.Lgs 42/2004; Commissione locale per il Paesaggio del Comune di Genova", "riscontro_quadro_liguria": {"esito": "OBBLIGATORIO", "valore": "parere Commissione locale per il Paesaggio per interventi con incidenza paesaggistica"}},
+    {"codice": "GE_SISMICA", "articolo": "NTC 2018; classificazione sismica Liguria", "descrizione": "Per le opere strutturali: deposito/adempimenti sismici secondo la classificazione regionale; collaudo statico.", "tipo": "adempimento", "parametro_progetto": "deposito_sismico", "gravita": "BLOCCANTE", "citazione": "NTC 2018; classificazione sismica Liguria; DPR 380/2001 Parte II", "riscontro_quadro_liguria": {"esito": "OBBLIGATORIO", "valore": "deposito sismico e collaudo statico per le opere strutturali"}},
+    {"codice": "GE_PARERE_ASL", "articolo": "Regolamento Edilizio Genova; T.U. LL.SS. 1265/1934", "descrizione": "Parere/accertamenti igienico-sanitari ASL 3 Genovese quando richiesti.", "tipo": "adempimento", "parametro_progetto": "parere_ats", "gravita": "ALTA", "citazione": "Regolamento Edilizio del Comune di Genova; ASL 3 Genovese; T.U. LL.SS. 1265/1934", "riscontro_quadro_liguria": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario ASL ove richiesto"}},
+    {"codice": "GE_REQUISITI_ALTEZZA_IGIENE", "articolo": "Regolamento Edilizio Genova; DM 05/07/1975", "descrizione": "Altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e aeroilluminazione.", "tipo": "limite_numerico", "parametro_progetto": "altezza_utile_abitabile_m", "operatore": ">=", "limite": 2.70, "unita": "m", "gravita": "ALTA", "citazione": "Regolamento Edilizio del Comune di Genova; DM 05/07/1975", "riscontro_quadro_liguria": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili"}},
+    {"codice": "GE_EFFICIENZA_ENERGETICA_FER", "articolo": "D.Lgs 192/2005; D.Lgs 199/2021", "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo FER.", "tipo": "adempimento", "parametro_progetto": "requisiti_energetici_fer", "gravita": "MEDIA", "citazione": "D.Lgs 192/2005; D.Lgs 199/2021; normativa energetica regionale Liguria", "riscontro_quadro_liguria": {"esito": "PRESCRITTO", "valore": "requisiti energetici + obbligo FER"}},
+    {"codice": "GE_BARRIERE_ARCHITETTONICHE", "articolo": "L. 13/1989; DM 236/1989", "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.", "tipo": "adempimento", "parametro_progetto": "relazione_accessibilita", "gravita": "ALTA", "citazione": "L. 13/1989; DM 236/1989", "riscontro_quadro_liguria": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità barriere architettoniche"}},
+    {"codice": "GE_VVF_ANTINCENDIO", "articolo": "DPR 151/2011", "descrizione": "Attività soggette ai controlli VVF: progetto antincendio e SCIA VVF.", "tipo": "adempimento_condizionato", "parametro_progetto": "attivita_soggetta_vvf", "adempimento": "pratica_antincendio_vvf", "esito_violazione": "Attività soggetta VVF senza pratica antincendio", "gravita": "BLOCCANTE", "citazione": "DPR 151/2011", "riscontro_quadro_liguria": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette"}},
+    {"codice": "GE_CONTRIBUTO_E_AGIBILITA", "articolo": "DPR 380/2001 artt. 16-19 e 24; SUE Genova", "descrizione": "Contributo di costruzione ove dovuto; istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori.", "tipo": "adempimento", "parametro_progetto": "contributo_e_agibilita", "gravita": "MEDIA", "citazione": "DPR 380/2001 artt. 16-19 e 24; SUE Comune di Genova", "riscontro_quadro_liguria": {"esito": "PRESCRITTO", "valore": "contributo ove dovuto; SCA a fine lavori; istanze telematiche al SUE"}}
   ]
 }
