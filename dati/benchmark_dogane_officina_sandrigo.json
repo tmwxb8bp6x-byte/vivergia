@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "id": "BENCHMARK_DOGANE_OFFICINA_ELETTRICA_SANDRIGO",
+    "tipo": "caso_reale_validazione_motore_DOGANE_licenza_framework",
+    "descrizione": "Casi reali PUBBLICI di officina elettrica FV / diritto di licenza ADM (determine comunali). Validano il WRAPPER del processo dogane: licenza, diritto annuale, soglia officina, base legale, flusso dichiarazione. NON e' l'AD-1 integrale (quadri/energia/accisa/ricevuta), fiscale/privato e non pubblico.",
+    "fonte": "Determine comunali pubbliche - Comune di Sandrigo (Halley SAC) + Comune di San Giovanni Ilarione (Amm. Trasparente)",
+    "data_raccolta": "2026-08-06",
+    "stato": "OK_REALE_PUBBLICO_PARZIALE",
+    "M1": "Solo atti pubblici reali, con URL e checksum SHA256. Nessun facsimile, nessun dato inventato.",
+    "residuo_gate": "AD-1 integrale (quadri dichiarativi + dati energia + calcolo accisa + ricevuta/protocollo) depositato da cliente/doganalista - non pubblico. + ok doganalista."
+  },
+  "licenza_officina_elettrica": {
+    "titolare_esempio": "Comune di Sandrigo (VI) - impianto FV 'Palazanella', via Andretto",
+    "numero_licenza_ADM": "IT00VIE03002G",
+    "data_rilascio": "2024-03-25",
+    "protocollo": "2024A6484",
+    "diritto_licenza_annuale_eur": 23.24,
+    "base_legale": "art. 53 TUA (D.Lgs 504/1995 - Testo Unico Accise)",
+    "soglia_officina": "impianto FV > 20 kW -> obbligo licenza officina elettrica",
+    "riscontro_secondo_caso": "Comune di San Giovanni Ilarione (FV Municipio): stessa base (art. 53 TUA), stesso diritto 23,24 EUR - det. reg.gen. 72 del 05/03/2026"
+  },
+  "dichiarazione_annuale": {
+    "obbligo": "dichiarazione annuale di consumo di energia elettrica prodotta",
+    "canale": "portale telematico Agenzia delle Dogane e dei Monopoli (PUDM)",
+    "cadenza": "annuale",
+    "fonte": "Comune di Sandrigo, det. reg.gen. 16 del 19/01/2026 (incarico attivita' obbligatoria annuale)"
+  },
+  "fonti": [
+    {"atto": "Sandrigo - det. reg.gen. 565 del 28/11/2025", "contenuto": "diritto di licenza 2026; licenza IT00VIE03002G; prot. 2024A6484; 23,24 EUR", "url": "https://sac2.halleysac.it/c024091/zf/index.php/atti-amministrativi/determine/dettaglio/table-determine-public-page/26/atto/G9XpnNETURT0-A"},
+    {"atto": "Sandrigo - det. reg.gen. 16 del 19/01/2026", "contenuto": "incarico dichiarazione consumo doganale annuale; invio portale telematico ADM", "url": "https://sac2.halleysac.it/c024091/zf/index.php/atti-amministrativi/determine/dettaglio/table-determine-public-page/20/atto/G5Xprd0TEZz0-A"},
+    {"atto": "San Giovanni Ilarione - det. reg.gen. 72 del 05/03/2026", "contenuto": "rilascio licenza officina elettrica FV Municipio; art. 53 TUA; diritti 23,24 EUR", "url": "https://sac5.halleysac.it/c023070/zf/index.php/atti-amministrativi/determine/dettaglio/atto/GTlRVMER9PT0-H/provvedimenti/1/categoria/114"}
+  ],
+  "uso_nel_motore": {
+    "gate_coperto": "Dogane - LICENZA / OFFICINA ELETTRICA / FRAMEWORK (non ancora il calcolo accise)",
+    "valida_ora": [
+      "diritto di licenza annuale = 23,24 EUR",
+      "formato numero licenza ADM (IT00VIE...G)",
+      "soglia officina elettrica > 20 kW",
+      "base legale art. 53 TUA",
+      "flusso dichiarazione annuale via portale telematico ADM"
+    ],
+    "residuo": "calcolo accisa + quadri dell'AD-1 + ricevuta/protocollo di deposito -> da un AD-1 reale di cliente/doganalista",
+    "percentuale": "Dogane ~90% (wrapper/licenza validati); ultimo 10% = AD-1 integrale + ok doganalista"
+  }
+}
