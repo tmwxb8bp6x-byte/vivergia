@@ -14,6 +14,7 @@ from edilizia.demo import via_bidone
 from edilizia.flusso import FlussoPratica
 from pnrr_mur import valida_via_bidone
 from edilizia.tessuto_indici import verifica_bologna
+from .fv_producibilita import riconcilia_p50, stima_p50
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,13 +94,13 @@ def build_vertical_result(vertical: str, payload: dict[str, Any] | None = None) 
         impianto = benchmark["impianto"]
         reference = float(benchmark["producibilita_pvsyst"]["energia_iniettata_rete_kwh_anno"])
         kwp = float(payload.get("kwp") or impianto["potenza_picco_kwp"])
-        estimate = kwp * 1800.0
-        deviation = abs(estimate - reference) / reference
-        return _base("fv", source=benchmark["meta"]["fonte"], status="STIMA_P50_P90_DA_VALIDARE", inputs={"kwp": kwp, "sito": benchmark["localizzazione"]["comune"], "moduli": impianto["moduli"]["numero"], "inverter": impianto["inverter"]["numero"]}, values=[
-            {"label": "Stima annua", "value": f"{estimate:,.0f} kWh", "state": "VER_ASSUNZIONE_RESA_1800"},
+        p50 = stima_p50(kwp=kwp, irraggiamento_effettivo_kwh_m2=float(benchmark["producibilita_pvsyst"]["irradiazione_effettiva_su_collettori_kwh_mq"]), performance_ratio=float(benchmark["producibilita_pvsyst"]["performance_ratio_pr_perc"]) / 100, moduli=impianto["moduli"]["numero"], wp_modulo=impianto["moduli"]["potenza_wp"], inverter=impianto["inverter"]["numero"], tracker=True, azimut_gradi=impianto["struttura"]["azimut_gradi"])
+        reconciliation = riconcilia_p50(p50, reference)
+        return _base("fv", source=benchmark["meta"]["fonte"], status=reconciliation["stato"], inputs={"kwp": kwp, "sito": benchmark["localizzazione"]["comune"], "moduli": impianto["moduli"]["numero"], "modello_modulo": impianto["moduli"]["modello"], "inverter": impianto["inverter"]["numero"], "tracker": True, "azimut_gradi": 0}, values=[
+            {"label": "Stima P50", "value": f"{p50['p50_kwh_anno']:,.0f} kWh", "state": p50["stato"]},
             {"label": "Benchmark PVsyst", "value": f"{reference:,.0f} kWh", "state": "OK_CASO_REALE_DEPOSITATO"},
-            {"label": "Scostamento", "value": f"{deviation * 100:.2f}%", "state": "DA_VALIDARE"},
-        ], gates=[{"label": "Benchmark Pontecorvo", "state": "RICONCILIAZIONE_DA_VALIDARE"}, {"label": "Etichetta bancabile", "state": "NON_ABILITATA"}], note="La stima preliminare non usa il benchmark come input. La resa 1800 kWh/kWp e' un'ipotesi VER; PVGIS/PVsyst deve chiudere il gate.")
+            {"label": "Scostamento", "value": f"{reconciliation['scarto_percento']:.2f}%", "state": reconciliation["stato"]},
+        ], gates=[{"label": "Benchmark Pontecorvo", "state": reconciliation["stato"]}, {"label": "Etichetta bancabile", "state": "NON_ABILITATA"}], note="Il P50 usa irraggiamento effettivo e PR del caso reale come parametri di modello; il benchmark energetico serve solo al confronto. La bancabilita resta disabilitata.")
     if vertical == "pnrr":
         result = valida_via_bidone()
         calc = result["calcolo"]
