@@ -1,0 +1,234 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_como",
+    "comune": "Como",
+    "regione": "Lombardia",
+    "titolo": "Controlli edilizi Como — da fonte primaria (Disposizioni Attuative PGT Como + LR 12/2005 + Regolamento Edilizio)",
+    "fonte": "Disposizioni Attuative del PGT del Comune di Como (Piano delle Regole, articoli citati puntualmente); LR Lombardia 12/2005; Regolamento Edilizio comunale di Como; quadro regionale lombardo (Commissione Paesaggio, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 21,
+    "nota_copertura": "Controlli urbanistici estratti dalle Disposizioni Attuative del PGT di Como (numeri di articolo reali). I controlli edilizi generali (igienico, energetico, barriere, sismica) poggiano sul quadro regionale lombardo e sul Regolamento Edilizio comunale. In Lombardia lo strumento è il PGT (Piano delle Regole), non il PRG. Il tecnico valida; il software non attesta conformità.",
+    "quadro_regionale": "Lombardia: LR 12/2005, PGT, Commissione del Paesaggio (art. 81 LR 12/2005), esame impatto paesistico (art. 30 LR 12/2005), sismica (LR 33/2015), invarianza idraulica (RR 7/2017)."
+  },
+  "controlli": [
+    {
+      "codice": "CO_CONFORMITA_PGT_PIANO_REGOLE",
+      "articolo": "Disposizioni Attuative PGT Como art. 2; LR 12/2005",
+      "descrizione": "Tutti gli interventi devono risultare conformi alle prescrizioni del PGT (Piano delle Regole e Piano dei Servizi).",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "Disposizioni Attuative PGT Como art. 2; LR Lombardia 12/2005",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 2: tutti gli interventi devono risultare conformi alle prescrizioni del PGT"}
+    },
+    {
+      "codice": "CO_DESTINAZIONE_USO",
+      "articolo": "Disposizioni Attuative PGT Como artt. 12, 9",
+      "descrizione": "Verifica della destinazione d'uso ammessa (R, I, A, AS, C, T, S). I mutamenti di destinazione con Slp > 50 mq richiedono dotazione aggiuntiva di servizi/standard.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "Disposizioni Attuative PGT Como art. 12 (destinazioni) e art. 9 (variazioni d'uso); DPR 380/2001 art. 23-ter",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 12: mutamenti di destinazione con Slp > 50 mq richiedono dotazione aggiuntiva di servizi"}
+    },
+    {
+      "codice": "CO_INDICI_PARAMETRI",
+      "articolo": "Disposizioni Attuative PGT Como artt. 10-11",
+      "descrizione": "Verifica degli indici e parametri urbanistico-edilizi: superficie territoriale/fondiaria/coperta/lorda di pavimento (Slp), volumi e densità edilizia.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "Disposizioni Attuative PGT Como artt. 10-11",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "artt. 10-11: definizioni di superfici, calcolo volumi e indici di densità edilizia"}
+    },
+    {
+      "codice": "CO_ALTEZZA_MASSIMA",
+      "articolo": "Disposizioni Attuative PGT Como art. 13",
+      "descrizione": "Rispetto dell'altezza massima ammessa (in metri o piani), con le esclusioni previste per interrati e sottotetti.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "Disposizioni Attuative PGT Como art. 13",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 13: altezza massima in metri o piani; esclusioni per interrati e sottotetti"}
+    },
+    {
+      "codice": "CO_AMBITO_CITTA_STORICA",
+      "articolo": "Disposizioni Attuative PGT Como artt. 55-64",
+      "descrizione": "Per gli interventi nella Città Storica (CT), esistente da valorizzare (CV) e da riqualificare (CR): prescrizioni specifiche di tutela e modalità di intervento.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_citta_storica",
+      "gravita": "ALTA",
+      "citazione": "Disposizioni Attuative PGT Como artt. 55-64 (CT, CV, CR)",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "artt. 55-64: disciplina della Città Storica (CT), esistente da valorizzare (CV) e da riqualificare (CR)"}
+    },
+    {
+      "codice": "CO_PIANO_ATTUATIVO_CONVENZIONATO",
+      "articolo": "Disposizioni Attuative PGT Como art. 7; LR 12/2005",
+      "descrizione": "Per gli interventi che richiedono programmazione negoziata: Piano Attuativo o Permesso di Costruire convenzionato tra Amministrazione e operatore privato, con convenzione (impegni e modalità).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_o_pdc_convenzionato",
+      "esito_violazione": "Intervento che richiede strumento attuativo senza Piano Attuativo/PdC convenzionato",
+      "gravita": "BLOCCANTE",
+      "citazione": "Disposizioni Attuative PGT Como art. 7; LR Lombardia 12/2005 (piani attuativi)",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "art. 7: permesso di costruire convenzionato e piani attuativi come atti concertativi con convenzione"}
+    },
+    {
+      "codice": "CO_STANDARD_URBANISTICI",
+      "articolo": "Disposizioni Attuative PGT Como art. 29.5",
+      "descrizione": "Reperimento/monetizzazione degli standard urbanistici: dotazioni minime (26,5 mq/ab residenziale con Piano Attuativo; 18 mq/ab con permesso convenzionato; 100% Slp per terziario/commerciale).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_urbanistici",
+      "gravita": "MEDIA",
+      "citazione": "Disposizioni Attuative PGT Como art. 29.5",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 29.5: 26,5 mq/ab (P.A.), 18 mq/ab (permesso convenzionato), 100% Slp terziario/commerciale"}
+    },
+    {
+      "codice": "CO_PARCHEGGI_PERTINENZIALI",
+      "articolo": "Disposizioni Attuative PGT Como art. 10.15; L. 122/1989",
+      "descrizione": "Dotazione minima di parcheggi pertinenziali: 1 posto ogni 60 mq di Slp per la residenza; 1 posto ogni 50 mq per le attività connesse.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parcheggi_pertinenziali",
+      "gravita": "MEDIA",
+      "citazione": "Disposizioni Attuative PGT Como art. 10.15; L. 122/1989 (Tognoli)",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 10.15: 1 posto/60 mq Slp residenza; 1 posto/50 mq attività connesse"}
+    },
+    {
+      "codice": "CO_CAUTELE_ARCHEOLOGICHE",
+      "articolo": "Disposizioni Attuative PGT Como art. 9; D.Lgs 42/2004",
+      "descrizione": "Nelle aree a rischio archeologico (ARA 1-3): cautele archeologiche e nulla osta della Soprintendenza per i movimenti di terra.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "area_rischio_archeologico",
+      "adempimento": "nulla_osta_archeologico",
+      "esito_violazione": "Intervento in area ARA senza nulla osta archeologico",
+      "gravita": "BLOCCANTE",
+      "citazione": "Disposizioni Attuative PGT Como art. 9; D.Lgs 42/2004; Soprintendenza ABAP Como-Lecco",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "art. 9: cautele archeologiche in aree ARA 1-3 richiedono nulla osta della Soprintendenza"}
+    },
+    {
+      "codice": "CO_INDIRIZZI_PAESAGGISTICI",
+      "articolo": "Disposizioni Attuative PGT Como art. 40",
+      "descrizione": "Rispetto degli indirizzi paesaggistici per gli interventi negli ambiti sensibili individuati dal PGT.",
+      "tipo": "adempimento",
+      "parametro_progetto": "indirizzi_paesaggistici",
+      "gravita": "ALTA",
+      "citazione": "Disposizioni Attuative PGT Como art. 40",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "art. 40: indirizzi paesaggistici per interventi negli ambiti sensibili"}
+    },
+    {
+      "codice": "CO_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico (Como ha ampie aree tutelate - lago): autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017 (procedura semplificata)",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "vincoli e tutela paesaggistica del PGT (ambito lacuale); autorizzazione ex art. 146 D.Lgs 42/2004"}
+    },
+    {
+      "codice": "CO_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR 12/2005 art. 81; Regolamento Edilizio Como",
+      "descrizione": "Parere della Commissione del Paesaggio per gli interventi rilevanti sotto il profilo paesaggistico, secondo lo strumento urbanistico e il regolamento comunale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Lombardia 12/2005 art. 81; Regolamento Edilizio comunale di Como",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "Commissione del Paesaggio ex art. 81 LR 12/2005 per gli interventi con incidenza paesaggistica"}
+    },
+    {
+      "codice": "CO_ESAME_IMPATTO_PAESISTICO",
+      "articolo": "LR 12/2005 art. 30; DGR 7/11045/2002",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali, quando l'intervento supera le soglie di rilevanza.",
+      "tipo": "adempimento",
+      "parametro_progetto": "esame_impatto_paesistico",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 art. 30; DGR 8/11/2002 n. 7/11045",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "esame dell'impatto paesistico dei progetti ex art. 30 LR 12/2005 per aree non vincolate"}
+    },
+    {
+      "codice": "CO_PARERE_ATS",
+      "articolo": "Regolamento Edilizio Como; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS Insubria (abitabilità, requisiti igienici), quando richiesti dall'intervento.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio comunale di Como; ATS Insubria; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "parere igienico-sanitario ATS per gli interventi che lo richiedono (abitabilità, requisiti igienici)"}
+    },
+    {
+      "codice": "CO_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio Como; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.70,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio comunale di Como; DM 05/07/1975",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "altezza utile minima 2,70 m per i locali abitabili (DM 05/07/1975 e regolamento edilizio)"}
+    },
+    {
+      "codice": "CO_SISMICA_DEPOSITO",
+      "articolo": "LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici secondo la LR 33/2015 e la classificazione sismica regionale; collaudo statico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "adempimenti sismici e collaudo statico ex LR 33/2015 e NTC 2018 per le opere strutturali"}
+    },
+    {
+      "codice": "CO_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica (procedura CENED lombarda), APE quando dovuto, e obbligo di quota da fonti rinnovabili.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021 (FER)",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "requisiti energetici CENED + obbligo fonti rinnovabili per nuovi edifici e ristrutturazioni rilevanti"}
+    },
+    {
+      "codice": "CO_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per gli edifici pubblici e aperti al pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "relazione di conformità al superamento delle barriere architettoniche (L. 13/1989)"}
+    },
+    {
+      "codice": "CO_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta VVF senza pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF)",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"}
+    },
+    {
+      "codice": "CO_INVARIANZA_IDRAULICA",
+      "articolo": "RR Lombardia 7/2017",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo il regolamento regionale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "invarianza_idraulica",
+      "gravita": "ALTA",
+      "citazione": "RR Lombardia 7/2017 (invarianza idraulica e idrologica)",
+      "riscontro_pgt_como": {"esito": "OBBLIGATORIO", "valore": "invarianza idraulica e idrologica ex RR 7/2017 per le nuove impermeabilizzazioni"}
+    },
+    {
+      "codice": "CO_CONTRIBUTO_E_AGIBILITA",
+      "articolo": "DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; a fine lavori Segnalazione Certificata di Agibilità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 (contributo) e art. 24 (agibilità); tabelle oneri Comune di Como",
+      "riscontro_pgt_como": {"esito": "PRESCRITTO", "valore": "contributo di costruzione ove dovuto; Segnalazione Certificata di Agibilità a fine lavori"}
+    }
+  ]
+}
