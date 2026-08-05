@@ -1,0 +1,321 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_cremona",
+    "comune": "Cremona",
+    "regione": "Lombardia",
+    "titolo": "Controlli edilizi Cremona — pieno (Disposizioni attuative del Piano delle Regole del PGT + quadro regionale lombardo)",
+    "fonte": "Disposizioni attuative del Piano delle Regole del PGT del Comune di Cremona, artt. 1-65 (Titolo I Disciplina generale; Titolo II Definizioni artt. 4-13; Titolo III Intervenibilità artt. 14-17; Titolo IV CEV artt. 18-19 Nuclei d'antica formazione; Titolo V CER artt. 20-27 tessuti del Tessuto Urbano Consolidato; Titolo VI CR art. 29; Titolo VII ANT/AC/AA artt. 30-32; Titolo VIII infrastrutture artt. 33-35; Titolo IX commercio artt. 36-41; Titolo X sistema storico-paesaggistico artt. 42-55; Titolo XI limiti territoriali artt. 56-59; Titolo XII rischio incidente rilevante artt. 60-61; Titolo XIII fattibilità geologica e sismica art. 62). Quadro regionale Lombardia: LR 12/2005 (PGT, Commissione Paesaggio art. 81, esame impatto paesistico art. 30), LR 33/2015 (sismica), RR 7/2017 (invarianza idraulica), CENED (energetico).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 23,
+    "nota_copertura": "Pieno sugli articoli reali delle Disposizioni attuative del Piano delle Regole di Cremona (indici IF/IC/IPF, altezza H, distanze Dc/Ds/De, parcheggi Pp, ambiti CEV.1/CEV.2 centro storico, tessuti CER.1-CER.8, ambiti AC/AA, tutele paesaggistiche e fasce di rispetto) integrati con il quadro regionale lombardo (LR 12/2005 Commissione Paesaggio art. 81 ed esame impatto paesistico art. 30, sismica LR 33/2015, invarianza RR 7/2017, energetico CENED). I valori numerici sono ambito-dipendenti: il controllo indica l'articolo reale e il valore per ambito, il tecnico verifica il valore dell'ambito specifico dell'immobile (tav. 3.3 Regime dei suoli). M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Lombardia: LR 12/2005 (PGT), Commissione Paesaggio art. 81, esame impatto paesistico art. 30, sismica LR 33/2015, invarianza idraulica RR 7/2017, energetico CENED."
+  },
+  "controlli": [
+    {
+      "codice": "CR_CONFORMITA_PGT_PIANO_REGOLE",
+      "articolo": "PdR Cremona artt. 1-3 (Finalità, Allegati, Modalità attuative); LR 12/2005",
+      "descrizione": "Verifica di conformità dell'intervento al PGT (Piano delle Regole e Piano dei Servizi). L'art. 1 delle Disposizioni attuative persegue la conservazione, riqualificazione e rivitalizzazione della città storica e consolidata e degli ambiti agricoli. Ex art. 2.3, in caso di contrasto prevalgono le Disposizioni attuative sulla cartografia e, tra le tavole, la Cartografia operativa di maggior dettaglio. Ex art. 3.1 tutte le opere non esplicitamente vietate sono ammesse; gli interventi si attuano (art. 3.2) mediante procedure ordinarie, permessi di costruire convenzionati o piani attuativi/PII. In Lombardia lo strumento urbanistico generale è il PGT, non il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pgt",
+      "gravita": "BLOCCANTE",
+      "citazione": "PdR Cremona art. 1 (finalità), art. 2.3 (prevalenza Disposizioni attuative su cartografia), art. 3 (modalità attuative); LR Lombardia 12/2005",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità al PGT di Cremona presupposto di ogni titolo (artt. 1-3 Disposizioni attuative PdR; LR 12/2005)"
+      }
+    },
+    {
+      "codice": "CR_DESTINAZIONE_USO",
+      "articolo": "PdR Cremona Art. 4 (Destinazioni d'uso); LR 12/2005 art. 51; DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e delle funzioni escluse per l'ambito. L'art. 4 articola le funzioni in principali e complementari secondo i codici: AA (agricole, AA1), AP (produttive: AP1 industria insalubre, AP2 industria, AP3 artigianato, AP4 logistica, AP5 rottamazione), AT (terziarie AT1-AT12, tra cui AT1 vicinato fino a 250 mq, AT2 medie 251-600 mq, AT3 medie 601-2500 mq, AT4 grandi oltre 2.500 mq), R1 residenza, S servizi. Le destinazioni principali coesistono senza limitazioni percentuali (art. 4.3); ex art. 4.4 e art. 51 LR 12/2005 sono individuate le funzioni escluse per ogni ambito perché incompatibili, con reperimento di dotazioni territoriali per i mutamenti che aumentano il carico urbanistico.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 4 (codici AA/AP/AT/R/S e funzioni escluse per ambito); LR 12/2005 art. 51; DPR 380/2001 art. 23-ter",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni d'uso ammesse/escluse per ambito e mutamenti soggetti a dotazioni (art. 4 PdR Cremona; art. 51 LR 12/2005)"
+      }
+    },
+    {
+      "codice": "CR_STRUMENTO_ATTUATIVO_PDC_CONVENZIONATO",
+      "articolo": "PdR Cremona Art. 3 (c. 3.5), Art. 29 (CR), Art. 36 (correlazione commerciale); LR 12/2005 artt. 10, 51",
+      "descrizione": "Verifica dell'assoggettamento a strumento attuativo o permesso di costruire convenzionato. Ex art. 3.5, nelle Aree di trasformazione (tav. 3.1), negli Ambiti delle Cascine Ac e per l'insediamento di Medie Strutture di Vendita con Sv da 601 a 2500 mq (AT3), gli interventi eccedenti la manutenzione o con incremento del carico urbanistico sono assoggettati a Permesso di Costruire Convenzionato ex art. 10 c. 2 e art. 51 LR 12/2005; il ricorso al PdC convenzionato è ammesso in tutti gli ambiti del Tessuto Urbano Consolidato. Ex art. 29 gli ambiti CR di trasformazione si attuano mediante Piani attuativi e Programmi integrati d'intervento (fino alla loro vigenza solo MO/MS senza cambio d'uso). Ex art. 36.2 la grande struttura di vendita AT4 (Sv oltre 2.500 mq) richiede Pianificazione attuativa, la media AT3 il PdC convenzionato. Ex art. 3.3 il titolo è efficace solo dopo la stipula della convenzione.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "piano_attuativo_pii_o_pdc_convenzionato",
+      "esito_violazione": "Intervento in Area di trasformazione/ambito CR, in Ambito delle Cascine Ac, o insediamento AT3/AT4 privo del piano attuativo/PII o del PdC convenzionato con convenzione stipulata",
+      "gravita": "BLOCCANTE",
+      "citazione": "PdR Cremona art. 3.5 (PdC convenzionato per Aree di trasformazione, Ambiti Ac, AT3), art. 29 (CR: piani attuativi/PII), art. 36.2 (AT3 PdC convenzionato, AT4 pianificazione attuativa); LR 12/2005 artt. 10 c. 2, 51",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "piano attuativo/PII o PdC convenzionato per Aree di trasformazione, ambiti CR, Ambiti Ac e medie/grandi strutture di vendita (artt. 3.5, 29, 36 PdR Cremona; art. 10 LR 12/2005)"
+      }
+    },
+    {
+      "codice": "CR_COMMISSIONE_PAESAGGIO",
+      "articolo": "LR 12/2005 art. 81; PdR Cremona Art. 32.7 lett. a) (assoggettamento alla Commissione comunale per il paesaggio)",
+      "descrizione": "Parere obbligatorio della Commissione comunale per il paesaggio per gli interventi rilevanti sotto il profilo paesaggistico, istituita ex art. 81 LR 12/2005. Il PdR di Cremona richiama espressamente la Commissione all'art. 32.7 lett. a): negli Ambiti agricoli AA.2 e AA.3 le eventuali edificazioni, da concentrare presso le aziende agricole esistenti, sono assoggettate alla Commissione comunale per il paesaggio per la verifica dell'inserimento nel contesto agrario e della preservazione della ruralità.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "LR Lombardia 12/2005 art. 81; PdR Cremona art. 32.7 lett. a) (Ambiti AA.2/AA.3 assoggettati alla Commissione per il paesaggio)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere Commissione comunale per il paesaggio ex art. 81 LR 12/2005 per interventi con incidenza paesaggistica (richiamata da art. 32.7 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "PdR Cremona artt. 46, 47, 48 (beni e corsi d'acqua d'interesse paesaggistico, argine Po); D.Lgs 42/2004 artt. 146, 142; DPR 31/2017",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. Ex art. 46 i vincoli discendono dall'art. 136 D.Lgs 42/2004 e dai DM 19 maggio 1964 (zona panoramica lungo Po), DM 30 ottobre 1956 (sponde del fiume Po) e DPGR 13 febbraio 1981 (San Sigismondo). Ex art. 47 i corsi d'acqua pubblici vincolati ex art. 142 D.Lgs 42/2004 (fiume Po, cavo Morbasco, cavo Robecco, cavi Realino/Reale/Fossadone, cavo Cerca) impongono autorizzazione entro una fascia di 150 m da ciascuna sponda. Ex art. 48 l'ambito di tutela paesaggistica del Po si estende fino a 150 m oltre il limite superiore dell'argine maestro. Gli interventi (artt. 15-17) sono sempre soggetti a verifica di compatibilità paesaggistica ex LR 12/2005 e PPR.",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "PdR Cremona art. 46 (beni paesaggistici, DM 1964/1956, DPGR 1981), art. 47 (corsi d'acqua vincolati, fascia 150 m), art. 48 (argine Po); D.Lgs 42/2004 artt. 146, 142; DPR 31/2017",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 D.Lgs 42/2004 per aree vincolate (artt. 46-48 PdR Cremona; fascia 150 m corsi d'acqua e argine Po)"
+      }
+    },
+    {
+      "codice": "CR_ESAME_IMPATTO_PAESISTICO",
+      "articolo": "LR 12/2005 art. 30; PdR Cremona Art. 42 (Principi generali di tutela paesaggistica); PPR",
+      "descrizione": "Per le aree non vincolate: esame dell'impatto paesistico dei progetti secondo le linee guida regionali sopra le soglie di rilevanza. Ex art. 42 delle Disposizioni attuative il PdR individua sulla tav. 3.4 (Sistema storico, architettonico e paesaggistico) i cardini strutturali del paesaggio locale e assume il Piano Paesaggistico Regionale quale riferimento e indirizzo, con specifico richiamo alla Parte I.5 (bassa pianura, paesaggi delle fasce fluviali e della pianura irrigua) e alla Parte IV (riqualificazione e contenimento del degrado).",
+      "tipo": "adempimento",
+      "parametro_progetto": "esame_impatto_paesistico",
+      "gravita": "MEDIA",
+      "citazione": "LR Lombardia 12/2005 art. 30; PdR Cremona art. 42 (assunzione del PPR quale riferimento); DGR 8/11/2002 n. 7/11045",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "esame impatto paesistico dei progetti per aree non vincolate ex art. 30 LR 12/2005 (coerenza col PPR, art. 42 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_SISMICA_DEPOSITO",
+      "articolo": "PdR Cremona Art. 62 (Normativa geologica, idrogeologica e sismica); LR Lombardia 33/2015; NTC 2018",
+      "descrizione": "Per le opere strutturali: deposito/denuncia e adempimenti sismici ex LR 33/2015 e classificazione sismica regionale; collaudo statico. Ex art. 62 delle Disposizioni attuative l'intera disciplina di carattere geologico, idrogeologico e sismico è contenuta nell'allegato A (Norme tecniche geologiche) e fa riferimento alla tav. 3.6 (Carta della fattibilità geologica) e alla tav. 3.7 (Carta di pericolosità sismica locale); la fattibilità geologica dell'area va verificata prima del titolo.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "PdR Cremona art. 62 (allegato A Norme tecniche geologiche; tavv. 3.6 fattibilità geologica e 3.7 pericolosità sismica locale); LR Lombardia 33/2015; NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "verifica di fattibilità geologica (art. 62 PdR) e adempimenti sismici/collaudo statico ex LR 33/2015 e NTC 2018"
+      }
+    },
+    {
+      "codice": "CR_INVARIANZA_IDRAULICA",
+      "articolo": "PdR Cremona Art. 13.20-13.21 (Invarianza idraulica-idrologica; superficie scolante impermeabile); RR Lombardia 7/2017; LR 4/2016 art. 7",
+      "descrizione": "Invarianza idraulica e idrologica per le nuove impermeabilizzazioni: relazione e opere di laminazione ex regolamento regionale. Ex art. 13.20 delle Disposizioni attuative l'invarianza idraulica-idrologica è il principio per cui le portate (ed eventualmente i volumi) di deflusso meteorico scaricate dalle aree urbanizzate non superano quelle preesistenti all'urbanizzazione, con rinvio all'art. 7 della LR 4/2016; ex art. 13.21 la superficie scolante impermeabile dell'intervento è data dal prodotto della superficie per il coefficiente di deflusso medio ponderale, parametro di dimensionamento delle opere ex RR 7/2017.",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 13.20 (invarianza idraulica-idrologica, LR 4/2016 art. 7), art. 13.21 (superficie scolante impermeabile); RR Lombardia 7/2017",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "invarianza idraulica e idrologica ex RR 7/2017 per le nuove impermeabilizzazioni (definita all'art. 13.20 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "DGR Lombardia (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo la procedura regionale CENED, APE quando dovuto e obbligo di copertura di quota dei consumi da fonti energetiche rinnovabili per nuovi edifici e ristrutturazioni rilevanti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "DGR Lombardia 3868/2015 e ss. (CENED); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici CENED + obbligo FER per nuovi edifici e ristrutturazioni rilevanti"
+      }
+    },
+    {
+      "codice": "CR_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità; adeguamento obbligatorio per edifici pubblici e privati aperti al pubblico, dotazione di accessibilità/visitabilità/adattabilità per l'edilizia residenziale.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; LR Lombardia 6/1989",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+      }
+    },
+    {
+      "codice": "CR_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; PdR Cremona Art. 60 (attività a rischio di incidente rilevante)",
+      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF. A Cremona sono presenti stabilimenti a rischio di incidente rilevante soggetti a notifica e rapporto di sicurezza (art. 60: Tamoil Raffinazione, Liquigas, Abibes in soglia superiore; Sol in soglia inferiore), per i quali si aggiungono gli specifici adempimenti di prevenzione incendi.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta a controllo VVF priva di pratica antincendio",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attività soggette a controllo VVF); PdR Cremona art. 60 (stabilimenti RIR)",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attività soggette ex DPR 151/2011"
+      }
+    },
+    {
+      "codice": "CR_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "PdR Cremona Art. 9.4 (Altezza utile); Regolamento locale d'igiene; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili maggiore o uguale a 2,70 m; superfici minime e rapporti aeroilluminanti. Ex art. 9.4 delle Disposizioni attuative l'altezza utile è misurata dal piano di calpestio all'intradosso del solaio sovrastante, senza tener conto degli elementi strutturali emergenti; nei locali con soffitto inclinato o curvo si assume l'altezza media ponderata.",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 9.4 (definizione altezza utile); Regolamento locale d'igiene del Comune di Cremona; DM 05/07/1975",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (altezza utile definita all'art. 9.4 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_STANDARD_DOTAZIONI_SERVIZI",
+      "articolo": "PdR Cremona Art. 8 (Dotazione di servizi) e Art. 38 (Dotazioni territoriali per servizi); LR 12/2005 art. 51",
+      "descrizione": "Reperimento o monetizzazione della dotazione territoriale/standard di servizi dovuta secondo il Piano dei Servizi. Ex art. 8 la dotazione è funzione del carico urbanistico (CU) e delle dotazioni territoriali (DT); ex art. 4.7 e art. 51 LR 12/2005 i nuovi insediamenti, ampliamenti o mutamenti d'uso che comportano reperimento di dotazioni sono individuati nel Piano dei servizi. Per le medie e grandi strutture di vendita (art. 38) le dotazioni territoriali vanno rese disponibili nelle quantità del Piano dei servizi e almeno il 50% va destinato a parcheggi d'uso pubblico.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Cremona art. 8 (CU e DT), art. 38 (dotazioni per servizi commerciali, min 50% a parcheggi d'uso pubblico); LR 12/2005 art. 51; Piano dei Servizi PGT Cremona",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "dotazione territoriale di servizi (reperimento o monetizzazione); per il commercio min 50% a parcheggi d'uso pubblico (artt. 8 e 38 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_CONTRIBUTO_COSTRUZIONE",
+      "articolo": "DPR 380/2001 artt. 16-19; PdR Cremona Art. 3.4 (opere di urbanizzazione primaria)",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto, secondo le tabelle comunali. Ex art. 3.4 delle Disposizioni attuative il rilascio del titolo è subordinato all'esistenza delle opere di urbanizzazione primaria, alla loro previsione da parte del Comune nel triennio, o all'impegno degli interessati a realizzarle contestualmente all'intervento; ex art. 3.8 il PdC convenzionato può prevedere la realizzazione diretta delle opere di urbanizzazione a scomputo degli oneri.",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19; PdR Cremona art. 3.4 (urbanizzazione primaria), art. 3.8 (scomputo oneri); tabelle oneri Comune di Cremona",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione ove dovuto; titolo subordinato alle opere di urbanizzazione primaria (art. 3.4 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 art. 24; SUE Cremona",
+      "descrizione": "Presentazione telematica delle istanze allo Sportello Unico per l'Edilizia; a fine lavori Segnalazione Certificata di Agibilità con attestazione dei requisiti di sicurezza, igiene, salubrità, risparmio energetico degli edifici e degli impianti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "agibilita_sue",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 art. 24; Sportello Unico Edilizia del Comune di Cremona",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Agibilità a fine lavori"
+      }
+    },
+    {
+      "codice": "CR_PARERE_ATS",
+      "articolo": "PdR Cremona Art. 32.4 (Regolamento locale d'igiene) e Art. 57.6 (industrie insalubri di prima classe); T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza ATS quando richiesti dall'intervento (abitabilità, requisiti igienici, allevamenti, attività insalubri). Ex art. 32.4 la realizzazione o l'ampliamento di allevamenti zootecnici è ammessa nel rispetto del Regolamento locale d'igiene. Ex art. 57.6 i nuovi insediamenti che effettuano lavorazioni insalubri di prima classe sono consentiti a una distanza di norma non inferiore a 200 m dai confini degli insediamenti abitativi, valutabile caso per caso con ATS e ARPA; la medesima distanza di salvaguardia (200 m) vale per nuovi interventi residenziali in aree limitrofe a insediamenti insalubri esistenti.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 32.4 (Regolamento locale d'igiene per allevamenti), art. 57.6 (industrie insalubri prima classe: distanza di norma 200 m, valutazione ATS/ARPA); T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_lombardia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "parere/valutazione igienico-sanitaria ATS (e ARPA per insalubri) per gli interventi che lo richiedono (artt. 32.4 e 57.6 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_NAF_CENTRO_STORICO",
+      "articolo": "PdR Cremona Art. 18 (CEV.1 Nuclei d'antica formazione: centro storico) e Art. 19 (CEV.2 centri storici minori)",
+      "descrizione": "Per gli immobili nei Nuclei d'antica formazione (centro storico CEV.1 e centri storici minori CEV.2, tav. 3.3) si applica il regime speciale reale degli artt. 18-19: tali ambiti ricadono nel tessuto urbano consolidato ex art. 10 c. 1 lett. a) LR 12/2005. Limiti tipo-morfologici: IF, H, IC e IPF = mantenimento dell'esistente (in gronda e in colmo); nel recupero dei sottotetti ex art. 63 LR 12/2005 sono ammessi sovralzi della sagoma del tetto per un massimo di 50 cm; manufatti tecnici ed elementi decorativi esclusi dal limite d'altezza fino a 1,50 m; Dc = 5 m, Ds = 5 m, De = 10 m (parete finestrata), Pp = 1 mq ogni 3,33 mq di SL. Sono escluse le destinazioni AA1, AP1, AP2, AP4, AP5, AT4, AT5, AT6, AT10 (in CEV.2 anche AT3). Ex art. 18.4/19.4 vanno salvaguardati fronti interni/esterni, ambienti interni di pregio (volte, soffitti a cassettoni, affreschi), impianto distributivo (androni, blocchi scala, portici, loggiati, ballatoi), spazi liberi (corti, chiostri) e giardini.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 18 (CEV.1: IF/H/IC/IPF mantenimento, Dc 5 m, De 10 m, Pp 1/3,33, tutela elementi di pregio, sovralzo sottotetti max 50 cm) e art. 19 (CEV.2)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Nuclei d'antica formazione CEV.1/CEV.2: parametri a mantenimento dell'esistente, destinazioni escluse, tutela di fronti/ambienti/spazi liberi (artt. 18-19 PdR Cremona; art. 10 LR 12/2005)"
+      }
+    },
+    {
+      "codice": "CR_INDICI_TESSUTI_TUC",
+      "articolo": "PdR Cremona Art. 7 (IT/IF), Art. 10 (IC/IPF) + artt. 20-27 (indici per tessuto del Tessuto Urbano Consolidato)",
+      "descrizione": "Verifica degli indici edificatori reali per il tessuto CER dell'immobile (tav. 3.3). Definizioni: IF = SL max su superficie fondiaria (art. 7.2), IC = SCOP/SF (art. 10.1), IPF = SP/SF (art. 10.3). Valori reali per ambito: CER.1 prima espansione (art. 20) IF il maggiore tra l'esistente e 0,80 mq/mq, IC 80%, IPF 20%; CER.2 seconda espansione (art. 21) IF max(esistente; 0,65), IC 70%, IPF 30%; CER.3 frazioni (art. 22) IF max(esistente; 0,40), IC 65%, IPF 35%; CER.4 produttivi consolidati (art. 23) IF max(esistente; 0,80), IC 80%, IPF 10%; CER.5 misti (art. 24) IF max(esistente; 0,70), IC 85%, IPF 15%; CER.6 commercio strutturato (art. 25) IF max(esistente; 0,65), IC 70%, IPF 5%; CER.7 portuale (art. 26) IF/IC da Piano d'utilizzo del Porto, IPF 10%; CER.8 specialistici (art. 27) e ambiti CEV.1/CEV.2 a mantenimento dell'esistente. Ambiti agricoli AA (art. 32): IF abitazione imprenditore 0,06 mc/mq (0,03 mc/mq su terreni agricoli) in AA.1/AA.2, dimezzato in AA.3; IC attrezzature produttive 10% (20% orto/floro/vivaistiche, 40% serre) in AA.1/AA.2, 5%/10%/20% in AA.3. Distributori carburanti (art. 33.4): IF 0,30 mq/mq, IC 10%.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 7 (IF/IT), art. 10 (IC/IPF); art. 20 (CER.1 IF 0,80/IC 80%), art. 21 (CER.2 IF 0,65/IC 70%), art. 22 (CER.3 IF 0,40/IC 65%), art. 23 (CER.4 IF 0,80/IC 80%), art. 24 (CER.5 IF 0,70/IC 85%), art. 25 (CER.6 IF 0,65/IC 70%), art. 32 (AA IF 0,06/0,03 mc/mq)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "indici IF/IC/IPF per tessuto del TUC e ambiti agricoli (artt. 7, 10, 20-27, 32 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_ALTEZZA_MAX_AMBITI",
+      "articolo": "PdR Cremona Art. 9 (Altezza delle costruzioni, H) + artt. 18-33 (H per ambito)",
+      "descrizione": "Verifica del rispetto dell'altezza massima H reale per l'ambito. Ex art. 9.3 H è l'altezza massima tra quelle dei vari fronti; ex art. 9.5 l'altezza urbanistica convenzionale (AU) è pari a 3 m. Valori reali per ambito: CEV.1/CEV.2 (artt. 18-19) mantenimento dell'esistente in gronda e in colmo (sovralzo sottotetti max 50 cm); CER.1 (art. 20) H = 14 m; CER.2 (art. 21) 14 m; CER.3 frazioni (art. 22) 11 m; CER.4 produttivi (art. 23) da valutarsi in ogni progetto; CER.5 misti (art. 24) 14 m (fatte salve altezze maggiori per attività produttive); CER.6 commercio strutturato (art. 25) 18 m; CER.7 portuale (art. 26) e CER.8 specialistici (art. 27) da valutarsi; distributori carburanti (art. 33.4) 10 m. In tutti gli ambiti i manufatti tecnici (tralicci, serbatoi, comignoli, extracorsa ascensori, impianti a energia rinnovabile) e gli elementi decorativi sono esclusi dal limite d'altezza fino a 1,50 m.",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 9 (H, AU 3 m); art. 20 (CER.1 H 14 m), art. 22 (CER.3 H 11 m), art. 24 (CER.5 H 14 m), art. 25 (CER.6 H 18 m), artt. 18-19 (CEV mantenimento, sovralzo max 50 cm), art. 33.4 (distributori H 10 m)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima H per ambito da mantenimento dell'esistente fino a 18 m (art. 9 + artt. 18-33 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_DISTANZE_AMBITI",
+      "articolo": "PdR Cremona Art. 11 (Distanze: Dc, Ds, De) + artt. 18-33 (distanze per ambito); DM 1444/68 art. 9",
+      "descrizione": "Verifica delle distanze minime reali. Ex art. 11 la distanza è distinta in Dc (dai confini), Ds (da spazi destinati alla pubblica circolazione) e De (tra edifici), con la distanza tra fabbricati misurata ex art. 9 DM 1444/68. Valori reali ricorrenti negli ambiti CEV/CER e AC (artt. 18-31): Dc = 5 m, Ds = 5 m (esclusi i volumi tecnici), De = 10 m tra edificio con parete finestrata e parete antistante. Negli Ambiti agricoli AA (art. 32.5) Ds = 20 m dalle strade provinciali e 10 m dalle altre strade. Sono ammesse distanze inferiori negli interventi di ristrutturazione entro la sagoma esistente e, per Dc, in presenza di accordo registrato e trascritto tra confinanti nel rispetto del De; le costruzioni a confine sono ammesse nei casi tipizzati (accordo, aderenza a corpi preesistenti, pertinenze con fronte inferiore a 3,00 m). Fasce di rispetto stradale ex art. 56 e reticolo idrico ex art. 59 restano prevalenti dove presenti.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PdR Cremona art. 11 (Dc/Ds/De; DM 1444/68 art. 9); artt. 18-31 (Dc 5 m, Ds 5 m, De 10 m), art. 32.5 (AA: Ds 20 m provinciali / 10 m altre strade)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime Dc 5 m, Ds 5 m (20/10 m in ambito agricolo), De 10 m per parete finestrata (art. 11 + artt. 18-32 PdR Cremona; DM 1444/68)"
+      }
+    },
+    {
+      "codice": "CR_PERMEABILITA_VERDE",
+      "articolo": "PdR Cremona Art. 10 (IPF Indice di permeabilità fondiaria; IPT) + artt. 20-25 (IPF per ambito) e prescrizioni di piantumazione",
+      "descrizione": "Reperimento della dotazione di permeabilità e verde reale. Ex art. 10.3 l'IPF è il rapporto tra superficie permeabile (SP) e superficie fondiaria (SF); ex art. 5.4 la SP è priva di pavimentazione o manufatti che impediscano l'infiltrazione in falda. Valori minimi di permeabilità per ambito: CER.1 (art. 20) IPF 20%, CER.2 (art. 21) 30%, CER.3 frazioni (art. 22) 35%, CER.4 produttivi (art. 23) 10%, CER.5 misti (art. 24) 15%, CER.6 commercio strutturato (art. 25) 5%, CER.7 portuale (art. 26) 10%; nei casi di ampliamento l'IPF non già verificato è verificato in rapporto all'ampliamento. Le prescrizioni ambientali (artt. 21.4-27.4) richiedono, nelle aree mantenute permeabili, piantumazione con specie d'alto fusto autoctone e, nelle fasce di confine con ANT/AA, quinte alberate o siepi a foglia persistente per un margine urbano qualificato.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PdR Cremona art. 10.3 (IPF = SP/SF), art. 5.4 (superficie permeabile); art. 20 (IPF 20%), art. 21 (30%), art. 22 (35%), art. 23 (10%), art. 24 (15%), art. 25 (5%); piantumazione specie autoctone (artt. 21.4-27.4)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "indice di permeabilità fondiaria IPF minimo per ambito (5%-35%) e piantumazione con specie autoctone (art. 10 + artt. 20-27 PdR Cremona)"
+      }
+    },
+    {
+      "codice": "CR_PARCHEGGI_PERTINENZIALI",
+      "articolo": "PdR Cremona Art. 12 (Parcheggi pertinenziali, Pp) + artt. 18-31 (dotazione Pp per ambito); LR 12/2005 artt. 64-69; L. 122/1989",
+      "descrizione": "Verifica della dotazione di parcheggi pertinenziali (Pp). Ex art. 12.2 si applica il disposto degli artt. 64, 66, 67, 68 e 69 LR 12/2005 unitamente alla L. 122/1989; ex art. 12.3 la dotazione va prevista anche nella ristrutturazione con demolizione e ricostruzione e, negli ampliamenti, in riferimento alla SL aggiunta quando sufficiente a configurare almeno un posto macchina pari a 15,00 mq. Il valore reale ricorrente negli ambiti CEV/CER e AC (artt. 18-31) è Pp = 1 mq ogni 3,33 mq di SL. Negli ambiti agricoli AA (art. 32.5), nelle aree ANT (art. 30.7) e per i distributori (art. 33.4) non è richiesto il reperimento di parcheggi pertinenziali.",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PdR Cremona art. 12 (Pp; posto auto 15,00 mq; LR 12/2005 artt. 64-69 e L. 122/1989); artt. 18-31 (Pp = 1 mq ogni 3,33 mq di SL)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali Pp = 1 mq ogni 3,33 mq di SL negli ambiti CEV/CER/AC (art. 12 + artt. 18-31 PdR Cremona; LR 12/2005 artt. 64-69)"
+      }
+    },
+    {
+      "codice": "CR_VINCOLI_TUTELE_FASCE_RISPETTO",
+      "articolo": "PdR Cremona artt. 42-59 (tutele paesaggistiche Titolo X e limiti territoriali Titolo XI)",
+      "descrizione": "Verifica dei vincoli, tutele e fasce di rispetto che gravano sull'area (tavv. 3.4 e 3.5). Tutele paesaggistiche/naturalistiche (Titolo X): mura storiche in restauro conservativo (art. 45); aree a rischio archeologico con avviso alla Soprintendenza per scavi oltre 30 cm di profondità e 50 mq di ampiezza (art. 44.3); corsi d'acqua pubblici vincolati, fascia 150 m (art. 47); argine maestro del Po, fascia 150 m (art. 48); sistema geomorfologico, fascia di 10 m per lato dall'orlo delle scarpate e tutela dei geositi ex Ptcp (art. 49); zone umide, intorno di 50 m inedificabile (art. 50); aree boscate e alberi monumentali vincolati ex D.Lgs 34/2018 e art. 142 D.Lgs 42/2004, L. 10/2013 (art. 51); Naviglio civico, fascia 10 m sulle rive e 50 m con divieti ex PPR (art. 52); rete ecologica provinciale, intorno di 20 m (art. 53); infrastrutture storiche e visuali sensibili, studio nella fascia di 50 m per lato (art. 54); aree/edifici a rischio di degrado e siti contaminati ex D.Lgs 152/2006 (art. 55). Limiti territoriali (Titolo XI): fasce di rispetto stradale ex D.Lgs 285/1992 e DPR 495/1992 (art. 56.2); rispetto ferroviario 30 m dalla più vicina rotaia (art. 56.3); rispetto aeroporto Migliaro (art. 56.4); gasdotti/oleodotti e linee elettriche ad alta tensione, obiettivo di qualità 3 microtesla (artt. 56.5-56.6); rispetto impianti (depuratore, termocombustore, stoccaggio RD) e zona di tutela assoluta dei pozzi acquedotto pari a 10 m (art. 57); rispetto cimiteri ex DPR 285/1990 (art. 58); reticolo idrico: fascia di inedificabilità assoluta di 10 m sul fiume Po (RD 523/1904), 10 m (5 m nel centro edificato) sul reticolo minore e 5 m sul reticolo dei consorzi di bonifica ex art. 10 LR 4/2016 (art. 59).",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PdR Cremona art. 44 (rischio archeologico), art. 47 (corsi d'acqua 150 m), art. 48 (argine Po 150 m), art. 49 (scarpate 10 m, geositi), art. 50 (zone umide 50 m), art. 51 (boschi/alberi monumentali), art. 52 (Naviglio 10/50 m), art. 53 (rete ecologica 20 m), art. 56 (rispetto stradale/ferroviario 30 m/aeroporto/elettrodotti), art. 57 (impianti, pozzi 10 m), art. 58 (cimiteri), art. 59 (reticolo idrico: Po 10 m, minore 10/5 m, bonifica 5 m)",
+      "riscontro_quadro_lombardia": {
+        "esito": "PRESCRITTO",
+        "valore": "vincoli, tutele paesaggistico-naturalistiche e fasce di rispetto con distanze reali (150 m corsi d'acqua/Po, 30 m ferrovia, 50 m zone umide, 20 m rete ecologica, 10 m scarpate/Po/reticolo, 10 m pozzi) (artt. 42-59 PdR Cremona)"
+      }
+    }
+  ]
+}

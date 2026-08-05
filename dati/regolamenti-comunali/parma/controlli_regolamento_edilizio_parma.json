@@ -3,226 +3,335 @@
     "id": "controlli_regolamento_edilizio_parma",
     "comune": "Parma",
     "regione": "Emilia-Romagna",
-    "titolo": "Controlli edilizi Parma — v1 (quadro regionale Emilia-Romagna + strumento comunale)",
-    "fonte": "Quadro regionale Emilia-Romagna (LR 24/2017 PUG, LR 19/2008 sismica, CQAP, DGR 967/2015) + RUE/PUG Comune di Parma (da arricchire).",
-    "stato": "OK_PARZIALE_DA_ARRICCHIRE",
-    "numero_controlli": 16,
-    "nota_copertura": "v1 sul quadro regionale emiliano reale (LR 24/2017 PUG / LR 20/2000 RUE, LR 19/2008 sismica, CQAP, DGR 967/2015 energetico). Articoli specifici del RUE/PUG comunale da arricchire dal PDF ufficiale. Il tecnico valida."
+    "titolo": "Controlli edilizi Parma — pieno (PUG PR050 'Indirizzi e Disposizioni Normative' DN + quadro regionale Emilia-Romagna)",
+    "fonte": "Piano Urbanistico Generale (PUG) del Comune di Parma 'PR050', elaborato DN 'Indirizzi e Disposizioni Normative', assunto con Delibera G.C. n. 241 del 12/07/2023 e adottato con Delibera C.C. n. 17 del 31/03/2025 (LR 24/2017). Articoli reali utilizzati: art. 1.1.1 (natura e oggetto), art. 1.1.4 (Tavola dei Vincoli e Regolamento Edilizio), artt. 2.1.3 e 2.2.2 (interventi complessi, Uf>3 mc/mq e/o H>25 m), art. 2.1.9 (limiti consumo di suolo), art. 2.2.1 (destinazioni d'uso), artt. 4.1.1 e 4.1.5-4.1.6 (centro storico R0), artt. 5.1.1-5.2.3 (tessuti R/P, indici, altezze, Rooftop/Piano Extra/RIFO), art. 6.1.5 (parcheggi), artt. 6.4.1-6.4.3 (dotazioni), artt. 6.5.1-6.5.2 e 2.1.8 (ERS), art. 7.1.1 e 2.1.6 (Green Infrastructure e permeabilita), art. 9.2.1 (sismica), art. 9.2.2 (idraulico/PAI), art. 9.3.9 (vincolo paesaggistico). Quadro regionale Emilia-Romagna: LR 24/2017 (PUG/LUR), LR 15/2013 (titoli edilizi e CQAP), LR 19/2008 (rischio sismico, Genio Civile), DGR 967/2015 (energetico), PAI/PGRA Autorita di Bacino Distrettuale del Po.",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali della DN del PUG di Parma (PR050): conformita e natura del PUG (art. 1.1.1, LR 24/2017 artt. 32-36); Tavola dei Vincoli e Regolamento Edilizio (art. 1.1.4); interventi complessi con soglie Uf>3 mc/mq e/o H>25 m attuati con AO/PAIP/AOE e regola 70% QME + 30% QB (artt. 2.1.3, 2.2.2 c.10); destinazioni d'uso e categorie funzionali LR 15/2013 art. 28 (art. 2.2.1); centro storico R0_CS capoluogo e R0_Cm frazioni San Pancrazio/Vigatto/Marano/Panocchia (art. 4.1.1); tessuti R0/R1/R2C/R2F/P1/P2 (art. 5.1.1); indici tessuti P Uf 0,60-0,70 mq/mq e H 16,50/25 m (art. 5.2.3); altezze tessuti R H1-H4 (3-6 piani) e incentivi Rooftop/Piano Extra/RIFO (artt. 5.2.1-5.2.2); parcheggi 3 mq/10 mq SL (art. 6.1.5); dotazioni U1/U2 e monetizzazioni (artt. 6.4.1-6.4.3); ERS e Fondo ERS (artt. 6.5.1-6.5.2, 2.1.8); permeabilita e Green Infrastructure (artt. 7.1.1, 2.1.6); limiti consumo di suolo 3% del TU 2018 (art. 2.1.9); tutele sismica/idraulica/paesaggistica (artt. 9.2.1, 9.2.2, 9.3.9) integrate con il quadro regionale emiliano. Alcuni parametri puntuali (altezze H1-H4, indici, distanze) sono tessuto-dipendenti (Tavole D1/D2 della Disciplina e Regolamento Edilizio): il controllo indica l'articolo e il valore reale, il tecnico verifica sul tessuto specifico. M3: il software produce la BOZZA istruttoria, non firma ne trasmette.",
+    "quadro_regionale": "Emilia-Romagna: LR 24/2017 (PUG/LUR), LR 15/2013 (titoli edilizi e CQAP), sismica LR 19/2008 (Genio Civile), energetico DGR 967/2015, compatibilita idraulica PAI/PGRA Autorita di Bacino Distrettuale del Po."
   },
   "controlli": [
     {
-      "codice": "PR_CONFORMITA_PUG_RUE",
-      "articolo": "LR E-R 24/2017 (PUG) / LR 20/2000 (PSC-RUE)",
-      "descrizione": "Verifica di conformità allo strumento urbanistico: PUG (LR 24/2017) o, in regime transitorio, PSC/RUE (LR 20/2000).",
+      "codice": "PR_CONFORMITA_PUG",
+      "articolo": "PUG Parma DN Art. 1.1.1 (Natura e oggetto del PUG); LR 24/2017 (LUR) artt. 32-36",
+      "descrizione": "Verifica di conformita dell'intervento al PUG di Parma (PR050). Ai sensi dell'art. 1.1.1 il PUG individua il perimetro del Territorio Urbanizzato e detta la disciplina del centro storico, i vincoli e le invarianze strutturali (art. 32 LUR), disciplina il riuso e la rigenerazione del TU (art. 33 LUR), definisce la Strategia per la Qualita Urbana ed Ecologico-Ambientale (art. 34 LUR) e disciplina i nuovi insediamenti esterni al TU (art. 35 LUR) e le trasformazioni non colturali del territorio rurale (art. 36 LUR). In Emilia-Romagna lo strumento e il PUG (LR 24/2017), che sostituisce PSC/RUE/POC.",
       "tipo": "verifica",
-      "parametro_progetto": "conformita_pug_rue",
+      "parametro_progetto": "conformita_pgt",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 24/2017 (PUG); LR 20/2000 (PSC/RUE); strumento di Parma",
+      "citazione": "PUG Parma DN art. 1.1.1; LR Emilia-Romagna 24/2017 artt. 32-36",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "conformità al PUG o PSC/RUE di Parma presupposto di ogni titolo"
+        "valore": "conformita al PUG di Parma presupposto di ogni titolo (art. 1.1.1 DN; LR 24/2017)"
+      }
+    },
+    {
+      "codice": "PR_VERIFICA_VINCOLI",
+      "articolo": "PUG Parma DN Art. 1.1.4 (Rapporto con la Tavola dei Vincoli e il Regolamento Edilizio)",
+      "descrizione": "Verifica dei vincoli gravanti sull'immobile mediante la Tavola dei Vincoli (elaborati TV_1A ambientali, TV_1B idraulici, TV_2 edificato storico, TV_3 rispetti e limiti all'edificabilita, TV_4 paesaggio storico, TV_5 Scheda dei Vincoli). Ai sensi dell'art. 1.1.4 le limitazioni delle norme di tutela della Tavola dei Vincoli e delle disposizioni sovraordinate prevalgono sempre sulle norme di PUG, e in caso di discordanza prevalgono le disposizioni sovraordinate. Il Regolamento Edilizio (art. 4 c.1-sexies DPR 380/2001, art. 2-bis LR 15/2013, DGR 922/2017) integra le DN.",
+      "tipo": "verifica",
+      "parametro_progetto": "verifica_vincoli",
+      "gravita": "ALTA",
+      "citazione": "PUG Parma DN art. 1.1.4 (Tavola dei Vincoli TV_1A/1B/2/3/4/5; Regolamento Edilizio)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "prevalenza della Tavola dei Vincoli e delle norme sovraordinate (art. 1.1.4 DN Parma)"
       }
     },
     {
       "codice": "PR_DESTINAZIONE_USO",
-      "articolo": "RUE Parma; DPR 380/2001 art. 23-ter",
-      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo il RUE/PUG.",
+      "articolo": "PUG Parma DN Art. 2.2.1 (Destinazioni d'uso) e Art. 4.1.6 (mutamento d'uso); LR 15/2013 art. 28",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo le categorie funzionali dell'art. 28, comma 3, della LR 15/2013 (F Rurale, C Produttiva, D Direzionale, E Commerciale, A Residenziale, B Turistico-ricettiva), richiamate all'art. 2.2.1. Il cambio d'uso (CD) e ammesso limitatamente agli usi previsti/ammissibili nei singoli tessuti, fermo il rispetto delle dotazioni di parcheggi pertinenziali e degli standard (art. 28 LR 15/2013). Il mutamento di destinazione d'uso e disciplinato dall'art. 4.1.6 e dall'art. 28 LR 15/2013.",
       "tipo": "verifica",
       "parametro_progetto": "destinazione_uso_coerente",
       "gravita": "ALTA",
-      "citazione": "RUE/PUG di Parma; DPR 380/2001 art. 23-ter",
+      "citazione": "PUG Parma DN artt. 2.2.1 e 4.1.6; LR Emilia-Romagna 15/2013 art. 28",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "destinazioni d'uso e mutamenti soggetti a verifica di compatibilità"
+        "valore": "destinazioni d'uso e mutamenti per categorie funzionali (artt. 2.2.1, 4.1.6 DN Parma; art. 28 LR 15/2013)"
       }
     },
     {
-      "codice": "PR_ACCORDO_OPERATIVO_PUA",
-      "articolo": "LR E-R 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
-      "descrizione": "Per gli interventi in ambiti di trasformazione: Accordo Operativo (LR 24/2017) o PUA/permesso convenzionato con convenzione.",
+      "codice": "PR_STRUMENTO_ATTUATIVO_AO",
+      "articolo": "PUG Parma DN Art. 2.1.3 (Interventi complessi) e Art. 2.2.2 c.10 (parametri edificatori)",
+      "descrizione": "Verifica dello strumento attuativo richiesto. Sono classificati come interventi complessi, da attuarsi con Accordo Operativo (AO), Accordo Operativo Extra (AOE) o Piano Attuativo di Iniziativa Pubblica (PAIP), gli interventi di rigenerazione e/o nuova urbanizzazione che comportino edificazioni con un indice di utilizzazione fondiaria Uf > 3 mc/mq e/o con altezze superiori a 25 m (art. 2.1.3 c.1 lett. d; art. 2.2.2 c.10), oltre agli interventi nelle Aree oggetto di trasformazioni strategiche. Per tali interventi il 70% della capacita edificatoria e Quota Minima Edificabile (QME) e il 30% e Quota Bonus (QB) legata ai target; le aree DO.TE sono cedute nel 20% dei diritti edificatori (interni al TU) o 30% (esterni al TU).",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "accordo_operativo_o_paip",
+      "esito_violazione": "Intervento di rigenerazione/nuova urbanizzazione con Uf > 3 mc/mq e/o altezze > 25 m (o in Aree di trasformazione strategica) attuato senza AO/AOE/PAIP",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 24/2017 (Accordo Operativo); LR 20/2000 (PUA)",
+      "citazione": "PUG Parma DN art. 2.1.3 (Uf>3 mc/mq e/o H>25 m; 70% QME + 30% QB; DO.TE 20%/30%), art. 2.2.2 c.10",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "Accordo Operativo / PUA per gli interventi in ambiti di trasformazione"
-      },
-      "adempimento": "accordo_operativo_o_pua",
-      "esito_violazione": "Intervento che richiede strumento attuativo senza Accordo Operativo/PUA"
-    },
-    {
-      "codice": "PR_CENTRO_STORICO",
-      "articolo": "RUE Parma; LR E-R (centri storici)",
-      "descrizione": "Per gli interventi nei centri storici (forte tutela in Emilia-Romagna): categorie di intervento e prescrizioni del RUE/PUG.",
-      "tipo": "verifica",
-      "parametro_progetto": "ambito_centro_storico",
-      "gravita": "ALTA",
-      "citazione": "RUE/PUG di Parma; disciplina dei centri storici Emilia-Romagna",
-      "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "interventi nei centri storici soggetti alle categorie di tutela del RUE/PUG"
+        "esito": "OBBLIGATORIO",
+        "valore": "AO/AOE/PAIP per interventi complessi oltre soglia Uf>3 mc/mq o H>25 m (artt. 2.1.3, 2.2.2 DN Parma; art. 38 LUR)"
       }
     },
     {
       "codice": "PR_CQAP",
-      "articolo": "LR Emilia-Romagna; Commissione Qualità Architettonica e Paesaggio",
-      "descrizione": "Parere della Commissione per la Qualità Architettonica e il Paesaggio (CQAP) per gli interventi rilevanti sotto il profilo architettonico/paesaggistico.",
+      "articolo": "LR Emilia-Romagna 15/2013 art. 6 (CQAP); PUG Parma DN artt. 4.1.9, 4.1.11, 5.2.1 c.9",
+      "descrizione": "Parere della Commissione per la Qualita Architettonica e il Paesaggio (CQAP) sugli interventi che incidono sull'aspetto esteriore dei luoghi e degli edifici. Il PUG di Parma richiede espressamente la valutazione/parere positivo della CQAP: per gli interventi sugli Edifici di interesse culturale e testimoniale del secondo Novecento che comportino modifiche significative di sedime, altezza, sagoma e prospetti (art. 4.1.9 c.4); per la ricostruzione di Edifici di interesse storico-architettonico con materiali/tipologie diverse dalle originarie (art. 4.1.11 c.2); per gli scostamenti progettuali nei Tessuti Urbani a Impianto Unitario da Tutelare (art. 5.2.1 c.9).",
       "tipo": "adempimento",
       "parametro_progetto": "parere_commissione_paesaggio",
       "gravita": "ALTA",
-      "citazione": "LR Emilia-Romagna; Commissione per la Qualità Architettonica e il Paesaggio (CQAP)",
+      "citazione": "LR Emilia-Romagna 15/2013 art. 6 (CQAP); PUG Parma DN artt. 4.1.9 c.4, 4.1.11 c.2, 5.2.1 c.9",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "parere CQAP per gli interventi con incidenza architettonico-paesaggistica"
+        "esito": "OBBLIGATORIO",
+        "valore": "parere CQAP sugli interventi con incidenza su aspetto dei luoghi ed edifici tutelati (LR 15/2013 art. 6; artt. 4.1.9, 4.1.11 DN Parma)"
       }
     },
     {
       "codice": "PR_AUTORIZZAZIONE_PAESAGGISTICA",
-      "articolo": "D.Lgs 42/2004 art. 146; DPR 31/2017",
-      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata).",
+      "articolo": "D.Lgs 42/2004 artt. 146, 136, 142; DPR 31/2017; PUG Parma DN Art. 9.3.9",
+      "descrizione": "Per immobili/aree con vincolo paesaggistico: autorizzazione paesaggistica (ordinaria o semplificata) preliminare al titolo. Il PUG di Parma individua nella Tavola dei Vincoli TV_2 gli Immobili e le Aree di notevole interesse pubblico tutelati ex art. 136 D.Lgs 42/2004 e le Aree tutelate ex art. 142 (tra cui i corsi d'acqua e relative sponde per una fascia di 150 metri ciascuna, i territori contermini ai laghi per 300 metri, boschi, zone di interesse archeologico) ai sensi dell'art. 9.3.9.",
       "tipo": "adempimento",
       "parametro_progetto": "autorizzazione_paesaggistica",
       "gravita": "BLOCCANTE",
-      "citazione": "D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "citazione": "D.Lgs 42/2004 artt. 146, 136, 142 e 167; DPR 31/2017; PUG Parma DN art. 9.3.9 (TV_2; fasce 150 m corsi d'acqua, 300 m laghi)",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate"
+        "esito": "OBBLIGATORIO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate (art. 9.3.9 DN Parma; D.Lgs 42/2004)"
       }
     },
     {
-      "codice": "PR_SISMICA_AUTORIZZAZIONE",
-      "articolo": "LR E-R 19/2008; NTC 2018",
-      "descrizione": "Emilia-Romagna a rischio sismico rilevante: autorizzazione/deposito sismico ex LR 19/2008 secondo la classificazione; collaudo statico.",
+      "codice": "PR_SISMICA_DEPOSITO",
+      "articolo": "LR Emilia-Romagna 19/2008; PUG Parma DN Art. 9.2.1; NTC 2018 (DM 17/01/2018)",
+      "descrizione": "Per le opere strutturali: deposito/autorizzazione sismica secondo la LR 19/2008 (riduzione del rischio sismico) e la classificazione sismica regionale. Il PUG di Parma (art. 9.2.1) recepisce gli studi di Microzonazione Sismica di II livello (MS2) e la Condizione Limite per l'Emergenza (CLE) sull'intero TU e Urbanizzabile e, per parte, di III livello (MS3), con riferimento alla DGR 1661/2009; in sede di titolo abilitativo e di AO sono richiesti studi geologici, sismici e geotecnici conformi alle NTC 2018 (DM 17/01/2018).",
       "tipo": "adempimento",
       "parametro_progetto": "deposito_sismico",
       "gravita": "BLOCCANTE",
-      "citazione": "LR Emilia-Romagna 19/2008 (riduzione rischio sismico); NTC 2018 (DM 17/01/2018); DPR 380/2001 Parte II",
+      "citazione": "LR Emilia-Romagna 19/2008; PUG Parma DN art. 9.2.1 (MS2/MS3, CLE, DGR 1661/2009); NTC 2018 (DM 17/01/2018)",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "autorizzazione/deposito sismico ex LR 19/2008 e collaudo statico per le opere strutturali"
+        "esito": "OBBLIGATORIO",
+        "valore": "adempimenti sismici ex LR 19/2008, microzonazione MS2/MS3 e NTC 2018 (art. 9.2.1 DN Parma)"
       }
     },
     {
-      "codice": "PR_INVARIANZA_IDRAULICA",
-      "articolo": "Direttive regionali Emilia-Romagna; PTCP",
-      "descrizione": "Invarianza idraulica per le nuove impermeabilizzazioni: relazione e opere di laminazione secondo le direttive regionali/PTCP.",
+      "codice": "PR_COMPATIBILITA_IDRAULICA_PAI",
+      "articolo": "PAI/PGRA Autorita di Bacino Distrettuale del Po; PUG Parma DN Art. 9.2.2",
+      "descrizione": "Per le nuove trasformazioni/impermeabilizzazioni e per gli interventi in aree a rischio: verifica di compatibilita idraulica. Il PUG di Parma (art. 9.2.2, Tavola dei Vincoli TV_1B) recepisce le Fasce fluviali del PAI-Po (Fascia A di deflusso della piena con ambiti A1/A2, Fascia B di esondazione, Fascia C per piena catastrofica, limite di progetto B/C) e le mappe di pericolosita del PGRA (classi P1, P2, P3 per il reticolo principale; P2 e P3 per il reticolo secondario), oltre alla Fascia B* di protezione. Vanno rispettate le distanze da sponde e argini (RD 523/1904) e il Regolamento di gestione del rischio idraulico (RRI, Allegato B3 al Regolamento Edilizio).",
       "tipo": "adempimento",
-      "parametro_progetto": "invarianza_idraulica",
+      "parametro_progetto": "compatibilita_idraulica",
       "gravita": "ALTA",
-      "citazione": "Direttive regionali Emilia-Romagna sull'invarianza idraulica; PTCP provinciale",
+      "citazione": "PAI/PGRA Autorita di Bacino del Po; PUG Parma DN art. 9.2.2 (Fasce A/B/C, PGRA P1/P2/P3, TV_1B, RD 523/1904, RRI Allegato B3)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "invarianza idraulica per le nuove impermeabilizzazioni"
+        "valore": "compatibilita idraulica secondo Fasce PAI-Po e pericolosita PGRA (art. 9.2.2 DN Parma)"
       }
     },
     {
-      "codice": "PR_PARERE_AUSL_ARPAE",
-      "articolo": "Regolamento Edilizio (RUE) del Comune di Parma; AUSL; ARPAE",
-      "descrizione": "Pareri igienico-sanitario (AUSL) e ambientale (ARPAE) quando richiesti dall'intervento.",
-      "tipo": "adempimento",
-      "parametro_progetto": "parere_ats",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio (RUE) del Comune di Parma; AUSL territoriale; ARPAE Emilia-Romagna; T.U. LL.SS. 1265/1934",
-      "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "pareri AUSL (igiene) e ARPAE (ambiente) per gli interventi che li richiedono"
-      }
-    },
-    {
-      "codice": "PR_REQUISITI_ALTEZZA_IGIENE",
-      "articolo": "Regolamento Edilizio (RUE) del Comune di Parma; DM 05/07/1975",
-      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti.",
-      "tipo": "limite_numerico",
-      "parametro_progetto": "altezza_utile_abitabile_m",
-      "gravita": "ALTA",
-      "citazione": "Regolamento Edilizio (RUE) del Comune di Parma; DM 05/07/1975",
-      "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "altezza utile minima 2,70 m per i locali abitabili"
-      },
-      "operatore": ">=",
-      "limite": 2.7,
-      "unita": "m"
-    },
-    {
-      "codice": "PR_EFFICIENZA_ENERGETICA_FER",
-      "articolo": "DGR E-R 967/2015; D.Lgs 192/2005; D.Lgs 199/2021",
-      "descrizione": "Requisiti minimi di prestazione energetica (atto di coordinamento tecnico regionale), APE quando dovuto e obbligo FER.",
+      "codice": "PR_ENERGETICO_FER",
+      "articolo": "DGR Emilia-Romagna 967/2015 e ss.; PUG Parma DN Art. 2.2.2 c.5-6 (RP04); D.Lgs 199/2021",
+      "descrizione": "Requisiti minimi di prestazione energetica secondo l'Atto di coordinamento regionale (DGR 967/2015 e ss.), APE quando dovuto e obbligo di quota da fonti rinnovabili (D.Lgs 199/2021). Il PUG di Parma condiziona lo scomputo dei muri esterni una tantum, negli interventi di ristrutturazione con demolizione/ricostruzione e di nuova costruzione, all'assolvimento del Requisito Prestazionale RP04 'Efficientamento energetico degli edifici' (art. 2.2.2 c.5-6), oltre ai Requisiti Prestazionali della Tabella A (art. 3.1.2).",
       "tipo": "adempimento",
       "parametro_progetto": "requisiti_energetici_fer",
       "gravita": "MEDIA",
-      "citazione": "DGR Emilia-Romagna 967/2015 e ss.; D.Lgs 192/2005; D.Lgs 199/2021",
+      "citazione": "DGR Emilia-Romagna 967/2015 e ss.; PUG Parma DN art. 2.2.2 c.5-6 (RP04); D.Lgs 192/2005; D.Lgs 199/2021",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "requisiti energetici regionali (DGR 967/2015) + obbligo FER"
+        "valore": "requisiti energetici regionali + FER e RP04 efficientamento energetico (DGR 967/2015; art. 2.2.2 DN Parma)"
       }
     },
     {
       "codice": "PR_BARRIERE_ARCHITETTONICHE",
-      "articolo": "L. 13/1989; DM 236/1989",
-      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità.",
+      "articolo": "L. 13/1989; DM 236/1989; PUG Parma DN Art. 2.2.2 c.5 (adeguamento accessibilita)",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformita; adeguamento obbligatorio per edifici pubblici e aperti al pubblico. Il PUG di Parma favorisce l'applicazione della normativa sull'accessibilita riconoscendo, negli interventi di ristrutturazione con demolizione e ricostruzione, lo scomputo una tantum dei muri esterni per innovazioni di adeguamento energetico, sismico e per l'accessibilita (art. 2.2.2 c.5; interventi RER3).",
       "tipo": "adempimento",
       "parametro_progetto": "relazione_accessibilita",
       "gravita": "ALTA",
-      "citazione": "L. 13/1989; DM 236/1989; DGR Emilia-Romagna",
+      "citazione": "L. 13/1989; DM 236/1989; PUG Parma DN art. 2.2.2 c.5",
       "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "relazione di conformità al superamento delle barriere architettoniche"
+        "esito": "OBBLIGATORIO",
+        "valore": "relazione di conformita al superamento delle barriere architettoniche (L. 13/1989; art. 2.2.2 DN Parma)"
       }
     },
     {
       "codice": "PR_VVF_ANTINCENDIO",
       "articolo": "DPR 151/2011",
-      "descrizione": "Per le attività soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF.",
+      "descrizione": "Per le attivita soggette ai controlli dei Vigili del Fuoco: progetto antincendio e SCIA VVF preliminare all'esercizio dell'attivita.",
       "tipo": "adempimento_condizionato",
       "parametro_progetto": "attivita_soggetta_vvf",
-      "gravita": "BLOCCANTE",
-      "citazione": "DPR 151/2011",
-      "riscontro_quadro_emilia": {
-        "esito": "PRESCRITTO",
-        "valore": "pratica antincendio VVF per le attività soggette"
-      },
       "adempimento": "pratica_antincendio_vvf",
-      "esito_violazione": "Attività soggetta VVF senza pratica antincendio"
+      "esito_violazione": "Attivita soggetta VVF senza pratica antincendio ex DPR 151/2011",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011 (attivita soggette a controllo VVF)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "pratica antincendio VVF per le attivita soggette ex DPR 151/2011"
+      }
     },
     {
-      "codice": "PR_STANDARD_DOTAZIONI",
-      "articolo": "LR E-R 24/2017 (dotazioni territoriali); RUE Parma",
-      "descrizione": "Reperimento o monetizzazione delle dotazioni territoriali dovute secondo il PUG/RUE.",
+      "codice": "PR_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio del Comune di Parma (PUG DN art. 1.1.4); DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. In Emilia-Romagna i requisiti sono definiti dal Regolamento Edilizio, che integra le DN del PUG di Parma ai sensi dell'art. 1.1.4 (redatto ex art. 4 c.1-sexies DPR 380/2001, art. 2-bis LR 15/2013 e DGR 922/2017 - Definizioni Tecniche Uniformi).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio del Comune di Parma (PUG DN art. 1.1.4); DM 05/07/1975",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (Regolamento Edilizio di Parma; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "PR_CONTRIBUTO_AGIBILITA_SUE",
+      "articolo": "DPR 380/2001 artt. 16-19, 24; LR 15/2013; SUE Comune di Parma",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto; presentazione telematica delle istanze allo Sportello Unico Edilizia; a fine lavori Segnalazione Certificata di Conformita Edilizia e Agibilita (SCEA, LR 15/2013). Il PUG di Parma prevede possibili riduzioni del contributo di costruzione, se stabilite da Delibera di Consiglio Comunale, per riduzione dell'impronta del fabbricato, diversificazione funzionale al piano terra e cessione di spazi ad uso pubblico (art. 5.2.1 c.14).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_e_agibilita",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 e 24; LR Emilia-Romagna 15/2013 (SCEA); SUE Comune di Parma; PUG Parma DN art. 5.2.1 c.14",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione e SCEA/agibilita; istanze telematiche al SUE (DPR 380/2001; LR 15/2013)"
+      }
+    },
+    {
+      "codice": "PR_PARERE_AUSL",
+      "articolo": "PUG Parma DN Art. 2.2.1 c.2; Regolamento Edilizio del Comune di Parma; T.U. LL.SS. 1265/1934",
+      "descrizione": "Parere/accertamenti igienico-sanitari di competenza AUSL quando richiesti dall'intervento (in Emilia-Romagna sostituiti da autocertificazione nei casi previsti). Il PUG di Parma (art. 2.2.1 c.2) subordina l'insediamento di usi non espressamente previsti, ammessi per analogia funzionale, al parere favorevole degli enti preposti alla tutela ambientale e igienico-sanitaria; verifiche di compatibilita igienico-sanitaria sono richieste anche per specifici usi nei tessuti P (artt. 5.1.3).",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "PUG Parma DN art. 2.2.1 c.2 e art. 5.1.3; Regolamento Edilizio di Parma; T.U. Leggi Sanitarie 1265/1934",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parere/autocertificazione igienico-sanitaria AUSL per gli interventi che lo richiedono (art. 2.2.1 c.2 DN Parma)"
+      }
+    },
+    {
+      "codice": "PR_DOTAZIONI_STANDARD",
+      "articolo": "PUG Parma DN Art. 6.4.1 (dotazioni minime) e Art. 6.4.3 (monetizzazione); LR 24/2017 art. 35 c.3",
+      "descrizione": "Reperimento/cessione gratuita delle dotazioni territoriali minime: infrastrutture per l'urbanizzazione degli insediamenti (U1) e attrezzature e spazi collettivi (U2), secondo la Tabella Dotazioni del Regolamento Edilizio nel rispetto delle quote dell'art. 35 c.3 LUR (art. 6.4.1). Gli interventi di NC e RE assicurano anche spazi per la sosta delle biciclette (1 stallo ogni posto auto per fabbricati con oltre 4 alloggi). La monetizzazione (art. 6.4.3) e ammessa quando l'area da cedere e inferiore a 50 mq nei tessuti R, a 100 mq nei tessuti P e a 200 mq nel territorio rurale, o non idonea alla funzione.",
       "tipo": "adempimento",
       "parametro_progetto": "dotazione_servizi",
       "gravita": "MEDIA",
-      "citazione": "LR Emilia-Romagna 24/2017 (dotazioni territoriali); RUE di Parma",
+      "citazione": "PUG Parma DN art. 6.4.1 (U1/U2, art. 35 c.3 LUR; 1 stallo bici/posto auto >4 alloggi), art. 6.4.3 (monetizzazione <50/100/200 mq)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "dotazioni territoriali (reperimento o monetizzazione) secondo PUG/RUE"
+        "valore": "dotazioni territoriali U1/U2 e casi di monetizzazione (artt. 6.4.1, 6.4.3 DN Parma; art. 35 LUR)"
       }
     },
     {
-      "codice": "PR_CONTRIBUTO_COSTRUZIONE",
-      "articolo": "DPR 380/2001 artt. 16-19",
-      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto.",
-      "tipo": "adempimento",
-      "parametro_progetto": "contributo_costruzione",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 artt. 16-19; tabelle oneri Comune di Parma",
+      "codice": "PR_PUG_CENTRO_STORICO",
+      "articolo": "PUG Parma DN Art. 4.1.1 (sistema insediativo storico) e Art. 4.1.5-4.1.6 (PVC e mutamento d'uso)",
+      "descrizione": "Per gli immobili del sistema insediativo storico si applica la disciplina speciale del Titolo 4. Gli insediamenti storici, corrispondenti alla Zona territoriale omogenea A del DM 1444/1968, si articolano (Tavole D2) in Centro storico R0_CS (capoluogo, soggetto a Disciplina particolareggiata) e Centri storici minori R0_Cm (frazioni di San Pancrazio, Vigatto, Marano, Panocchia, ex art. 17 PTCP), con Edifici suscettibili di valorizzazione, Edifici specialistici per attivita economiche ed Edifici con priorita d'uso residenziale (artt. 4.1.2-4.1.4). Nei Progetti di Valorizzazione Commerciale del centro storico gli esercizi con superficie di vendita 250-800 mq si attuano con titolo abilitativo e oltre 800 mq secondo la normativa di settore (art. 4.1.5). Ai fini del cambio d'uso non sono richieste dotazioni di parcheggio pertinenziale (art. 4.1.6 c.4).",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "PUG Parma DN art. 4.1.1 (R0_CS capoluogo; R0_Cm San Pancrazio/Vigatto/Marano/Panocchia; ZTO A DM 1444/1968), artt. 4.1.5-4.1.6",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "contributo di costruzione ove dovuto"
+        "valore": "regime speciale centro storico R0_CS e centri storici minori R0_Cm (art. 4.1.1 DN Parma)"
       }
     },
     {
-      "codice": "PR_AGIBILITA_SUE",
-      "articolo": "DPR 380/2001 art. 24; SUE Parma",
-      "descrizione": "Presentazione telematica allo Sportello Unico; a fine lavori Segnalazione Certificata di Conformità Edilizia e Agibilità (SCEA).",
-      "tipo": "adempimento",
-      "parametro_progetto": "agibilita_sue",
-      "gravita": "MEDIA",
-      "citazione": "DPR 380/2001 art. 24; SCEA; Sportello Unico Edilizia del Comune di Parma",
+      "codice": "PR_PUG_TESSUTI_P_INDICI",
+      "articolo": "PUG Parma DN Art. 5.2.3 (indici dei tessuti produttivi e misti P) e Art. 5.1.1 (articolazione tessuti)",
+      "descrizione": "Verifica degli indici edificatori reali nei tessuti prevalentemente produttivi e misti P (art. 5.2.3 c.2): indice di utilizzazione fondiaria Uf max = 0,60 mq/mq nei tessuti P1 (produttivi) e Uf max = 0,70 mq/mq nei tessuti P2 (commerciali-direzionali-ricettivi); altezza massima H max = 16,50 m per gli usi commerciali medio-piccoli non alimentari, direzionali, di servizio, sociali, sportivi e per lo spettacolo (Ucd, Ud, Ug, Ui, Un, Uoa, Uob, Uod) e 25 m per i restanti usi. Sono ammessi incrementi una tantum del 15% dei limiti nelle Aree Productive City e del 20% nelle Aree Eco-District (art. 5.2.3 c.7 e c.10). Il TU e articolato nei tessuti R0/R1/R2C/R2F/P1/P2 (art. 5.1.1).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "PUG Parma DN art. 5.2.3 c.2 (P1 Uf max 0,60 mq/mq; P2 Uf max 0,70 mq/mq; H max 16,50 m / 25 m), art. 5.1.1 (tessuti)",
       "riscontro_quadro_emilia": {
         "esito": "PRESCRITTO",
-        "valore": "istanze telematiche al SUE; Segnalazione Certificata di Conformità Edilizia e Agibilità a fine lavori"
+        "valore": "indici Uf 0,60-0,70 mq/mq e altezze 16,50/25 m nei tessuti P (art. 5.2.3 DN Parma)"
+      }
+    },
+    {
+      "codice": "PR_PUG_ALTEZZE_TESSUTI_R",
+      "articolo": "PUG Parma DN Art. 5.2.1 (qualificazione tessuti residenziali R) e Art. 5.1.4",
+      "descrizione": "Verifica delle altezze massime nei tessuti residenziali e misti R (art. 5.2.1 c.4), indicate nelle Tavole D1 della Disciplina con le corrispondenze: H1 = max 3 piani, H2 = max 4 piani, H3 = max 5 piani, H4 = max 6 piani. Negli interventi di qualificazione dei tessuti R1/R2C/R2F sono ammessi incrementi volumetrici una tantum, tra cui un incremento non superiore al 20% del VT esistente e comunque nei limiti di 120 mc per ogni edificio (intervento RER2, art. 5.2.1 c.3). Fermi restando i tipi di intervento sempre ammessi (MO, MS, RS, RRC, D; RE senza incremento di VT) con H max da Tavole D1 o pari alla preesistente se maggiore (art. 5.1.4).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "PUG Parma DN art. 5.2.1 c.4 (H1=3, H2=4, H3=5, H4=6 piani; RER2 20% VT max 120 mc), art. 5.1.4",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "altezze tessuti R H1-H4 (3-6 piani, Tavole D1) e incentivi volumetrici (art. 5.2.1 DN Parma)"
+      }
+    },
+    {
+      "codice": "PR_PUG_INCENTIVI_ROOFTOP_RIFO",
+      "articolo": "PUG Parma DN Art. 5.2.2 (Rooftop, Piano Extra e RIFO)",
+      "descrizione": "Verifica delle condizioni degli incentivi volumetrici di rigenerazione (art. 5.2.2), attuabili nei tessuti R2C/R2F entro i limiti di altezza delle Tavole D1: Rooftop (ampliamento in copertura senza demolizione), incremento una tantum nel limite del 50% della superficie al lordo dei muri dell'ultimo piano per un massimo di 150 mq su un unico livello, mantenendo una terrazza scoperta di almeno 3 metri di profondita su un minimo di due lati; Piano Extra (con demolizione/ricostruzione), volume di un piano aggiuntivo calcolato con altezza teorica convenzionale di 3,20 m e SCO risultante <= a quella originaria; RIFO (Riduzione Footprint), attuabile con Permesso di Costruire Convenzionato e masterplan sui soli lotti con IC esistente <= 50%, con 1 piano aggiuntivo per riduzione dell'IC di almeno il 10%, 2 piani per almeno il 20%, 3 piani per almeno il 30%.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "incentivi_volumetrici_rigenerazione",
+      "adempimento": "rispetto_condizioni_rooftop_piano_extra_rifo",
+      "esito_violazione": "Incentivo Rooftop oltre 50%/150 mq o senza terrazza >=3 m, o RIFO applicato a lotto con IC esistente > 50% senza compressione del rapporto di copertura",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN art. 5.2.2 (Rooftop max 50% ultimo piano e 150 mq, terrazza >=3 m; Piano Extra 3,20 m; RIFO 1/2/3 piani per IC -10/-20/-30%, lotti IC<=50%)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "condizioni degli incentivi Rooftop/Piano Extra/RIFO per la rigenerazione dei tessuti (art. 5.2.2 DN Parma)"
+      }
+    },
+    {
+      "codice": "PR_PUG_PARCHEGGI_PERTINENZIALI",
+      "articolo": "PUG Parma DN Art. 6.1.5 (parcheggi pubblici e privati); L. 122/1989 art. 2",
+      "descrizione": "Verifica della dotazione minima di autorimesse/parcheggi privati connessi a demolizione e ricostruzione, nuova costruzione o ampliamento, pari a quella dell'art. 2 della legge 122/1989 corrispondente a 3 mq ogni 10 mq di Superficie Lorda (SL), da ricavare all'interno del singolo lotto (art. 6.1.5 c.8). Ai fini della verifica della superficie minima, un posto auto scoperto o per autorimesse collettive si considera pari a 25 mq comprensivo degli spazi di manovra (c.11). La dotazione di parcheggi e condizione indispensabile per la realizzazione dell'intervento, fatte salve le monetizzazioni dell'art. 6.4.3 (c.2).",
+      "tipo": "verifica",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN art. 6.1.5 (3 mq/10 mq SL ex art. 2 L. 122/1989; posto auto 25 mq)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi privati 3 mq/10 mq SL e posto auto 25 mq (art. 6.1.5 DN Parma; L. 122/1989)"
+      }
+    },
+    {
+      "codice": "PR_PUG_CONSUMO_SUOLO",
+      "articolo": "PUG Parma DN Art. 2.1.9 (Limiti del consumo di suolo); LR 24/2017 artt. 5-6",
+      "descrizione": "Verifica del contenimento del consumo di suolo. Ai sensi dell'art. 2.1.9, ai fini della determinazione della quota complessiva di consumo di suolo (art. 6 LUR), il Territorio Urbanizzato esistente all'entrata in vigore della LUR (01/01/2018) e pari a 46.472.100 mq (4.647,21 ha) e il suolo consumabile al 2050, pari al 3% del TU 2018, e di 1.394.200 mq (139,42 ha). Gli interventi che concorrono al consumo di suolo massimo (artt. 5-6 LUR) sono condizionati a soluzioni localizzative contigue al Territorio Urbanizzato, funzionali alla riqualificazione dei margini urbani.",
+      "tipo": "verifica",
+      "parametro_progetto": "limite_consumo_suolo",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN art. 2.1.9 (TU 2018 4.647,21 ha; suolo consumabile 2050 = 3% = 139,42 ha); LR 24/2017 artt. 5-6",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "limite consumo di suolo 3% del TU 2018 (139,42 ha) al 2050 (art. 2.1.9 DN Parma; artt. 5-6 LUR)"
+      }
+    },
+    {
+      "codice": "PR_PUG_PERMEABILITA_GREEN",
+      "articolo": "PUG Parma DN Art. 7.1.1 (Green Infrastructure) e Art. 2.1.6 (desigillazione, RP07)",
+      "descrizione": "Verifica del contributo alla permeabilita e alla Green Infrastructure. Il PUG di Parma individua la Infrastruttura Verde (art. 7.1.1, in applicazione dell'art. 29-bis delle NTA del PTCP), quale parte delle dotazioni ecologiche ai sensi dell'art. 21 LUR: tutti gli interventi di trasformazione, diretti o in AO, concorrono alla sua realizzazione, limitando l'edificazione e l'impermeabilizzazione dei suoli. Il PUG promuove la desigillazione delle superfici impermeabilizzate (art. 2.1.6) attraverso il Requisito Prestazionale RP07 'Permeabilita e desigillazione' e l'incentivo RIFO a fronte della riduzione dell'impronta dei fabbricati.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN art. 7.1.1 (Green Infrastructure, art. 29-bis NTA PTCP, art. 21 LUR), art. 2.1.6 (RP07 permeabilita e desigillazione)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo alla Green Infrastructure e permeabilita/desigillazione RP07 (artt. 7.1.1, 2.1.6 DN Parma)"
+      }
+    },
+    {
+      "codice": "PR_PUG_ERS",
+      "articolo": "PUG Parma DN Artt. 6.5.1-6.5.2 (Edilizia Residenziale Sociale) e Art. 2.1.8 (Fondo ERS)",
+      "descrizione": "Per gli interventi che prevedono insediamenti a uso residenziale e richiesta una quota minima di capacita edificatoria da destinare a Edilizia Residenziale Sociale (ERS), secondo la scheda ST.4.4.D.5 dell'Atlante (art. 6.5.2). Sono considerati interventi ERS quelli con alloggi in locazione permanente o di lungo periodo comunque non inferiore a 20 anni, con canoni non superiori al canone concordato locale (art. 6.5.1 c.2). La Superficie fondiaria corrispondente alla quota minima di SL destinata a ERS e ceduta gratuitamente al Comune; qualora la SL complessiva edificabile sia inferiore a 4.500 mq, l'intera quota ERS puo essere realizzata in regime convenzionato dai proprietari/attuatori (art. 6.5.2 c.9). Il ricorso al Fondo ERS, in luogo del reperimento, e ammesso per interventi con SL destinata a ERS inferiore a 450 mq (art. 2.1.8 c.4).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "dotazione_ers",
+      "adempimento": "reperimento_o_monetizzazione_quota_ers",
+      "esito_violazione": "Intervento con insediamenti residenziali senza reperimento della quota minima ERS ne contributo al Fondo ERS dovuto",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN artt. 6.5.1 c.2 (locazione >=20 anni), 6.5.2 c.9 (SL<4.500 mq quota ERS convenzionata), 2.1.8 c.4 (Fondo ERS se SL ERS <450 mq)",
+      "riscontro_quadro_emilia": {
+        "esito": "OBBLIGATORIO",
+        "valore": "quota minima ERS o contributo al Fondo ERS per gli interventi residenziali (artt. 6.5.1-6.5.2, 2.1.8 DN Parma; art. 34 LUR)"
+      }
+    },
+    {
+      "codice": "PR_PUG_DISTANZE",
+      "articolo": "PUG Parma DN Art. 1.1.2 c.3 (DM 1444/1968) e Art. 5.2.2 (distanze e terrazza Rooftop); Regolamento Edilizio",
+      "descrizione": "Verifica delle distanze minime. Il PUG di Parma ha assunto i limiti di densita e di altezza del DM 1444/1968 come indicazioni finalistiche regolatrici (art. 1.1.2 c.3) e demanda al Regolamento Edilizio la disciplina puntuale delle distanze: negli incentivi Rooftop e Piano Extra le distanze restano disciplinate dal Regolamento Edilizio, fermo l'obbligo, per il Rooftop, di mantenere una terrazza scoperta di almeno 3 metri di profondita su un minimo di due lati (art. 5.2.2). Il tecnico verifica le distanze da strade, confini e pareti finestrate sul Regolamento Edilizio di Parma per il tessuto specifico.",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "PUG Parma DN art. 1.1.2 c.3 (DM 1444/1968), art. 5.2.2 (terrazza Rooftop >=3 m; distanze da Regolamento Edilizio)",
+      "riscontro_quadro_emilia": {
+        "esito": "PRESCRITTO",
+        "valore": "distanze minime disciplinate dal Regolamento Edilizio e dal DM 1444/1968 (artt. 1.1.2, 5.2.2 DN Parma)"
       }
     }
   ]

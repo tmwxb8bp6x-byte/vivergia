@@ -1,0 +1,339 @@
+{
+  "manifest": {
+    "id": "controlli_regolamento_edilizio_treviso",
+    "comune": "Treviso",
+    "regione": "Veneto",
+    "titolo": "Controlli edilizi Treviso — pieno (Norme Tecniche Operative del Piano degli Interventi + quadro regionale Veneto)",
+    "fonte": "Norme Tecniche Operative (NTO — elaborato R03) del Piano degli Interventi del Comune di Treviso, aggiornate con Variante n. 20 approvata con DCC n. 42 del 25.06.2026 (artt. 1-46, Titoli I-III). In particolare: art. 11 (parametri urbanistico-edilizi, indici If/It, altezze, distanze), art. 8 (perequazione), art. 4.4-4.6 (crediti edilizi CE/CER, RECRED), artt. 13-16 (PUA, dotazioni servizi, IED, parcheggi pertinenziali), art. 28 (invarianza idraulica), art. 29 (risposta sismica locale), art. 33 (Zona F), art. 34 (destinazioni residenziali), art. 35 (Zona A città storica), art. 36 (Zona B), art. 37 (Zona C), art. 40 (Zona D), artt. 18-20 (beni culturali, contesti figurativi, gradi di protezione). Quadro regionale Veneto: LR 11/2004 (PAT/PI), DGR 2948/2009 (VCI), Genio Civile sismica, LR 50/2012 (standard commercio).",
+    "stato": "OK_DA_FONTE_PRIMARIA",
+    "numero_controlli": 24,
+    "nota_copertura": "Pieno sugli articoli reali dell'NTO del PI di Treviso (indici If primario/perequato e IPF per ZTO B1-B3 e C1 art. 36-37, altezze e distanze art. 11, città storica Zona A art. 35, dotazioni PUA art. 14, parcheggi pertinenziali art. 16, invarianza idraulica art. 28 con volumi 600/700/800 mc/ha, sismica zona 2 art. 29, crediti edilizi CE/CER art. 4.5 e forestazione art. 4.4, gradi di protezione art. 20) integrati con il quadro regionale veneto (LR 11/2004, VCI DGR 2948/2009, Genio Civile sismica, LR 50/2012). I valori sono zona-dipendenti: il controllo indica l'articolo e il valore reale della sottozona, il tecnico verifica il caso specifico. M3: il software produce la BOZZA istruttoria, non firma né trasmette.",
+    "quadro_regionale": "Veneto: LR 11/2004 (PAT/PI), Valutazione di Compatibilità Idraulica DGR 2948/2009, deposito/autorizzazione sismica Genio Civile, standard LR 50/2012."
+  },
+  "controlli": [
+    {
+      "codice": "TV_CONFORMITA_PI_PAT",
+      "articolo": "NTO PI Treviso artt. 1 e 3 (finalità, attuazione ed efficacia); LR Veneto 11/2004",
+      "descrizione": "Verifica di conformità al Piano degli Interventi (PI) e al Piano di Assetto del Territorio (PAT). L'art. 1 stabilisce che il Piano Regolatore Comunale si articola in PAT (adottato con DCC n. 12 del 19.03.2013, approvato in Conferenza dei Servizi il 27.05.2015, pubblicato sul BUR n. 66 del 03.07.2015) e PI (strumento operativo quinquennale ex art. 17 LR 11/2004); il PI è quadro di riferimento per il rilascio dei CDU e per l'accertamento di conformità. L'art. 3 elenca le modalità di attuazione: PUA, IED, Opere Pubbliche, Atti di Programmazione Integrata e Accordi pubblico-privato (artt. 6-7 LR 11/2004). In Veneto lo strumento è PAT+PI, non il PRG.",
+      "tipo": "verifica",
+      "parametro_progetto": "conformita_pi_pat",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Treviso art. 1 (PAT DCC 12/2013 approvato 2015; PI quinquennale art. 17 LR 11/2004) e art. 3 (attuazione: PUA, IED, OOPP, accordi artt. 6-7 LR 11/2004)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "conformità a PAT+PI di Treviso presupposto di ogni titolo (artt. 1, 3 NTO; LR 11/2004)"
+      }
+    },
+    {
+      "codice": "TV_NTO_INDICI_PARAMETRI",
+      "articolo": "NTO PI Treviso art. 11 (parametri urbanistico edilizi e utilizzazione degli indici); artt. 36-37 (indici di zona)",
+      "descrizione": "Verifica degli indici edificatori reali dell'NTO per la zona dell'immobile. L'art. 11.2 distingue l'indice di edificabilità fondiaria in primario (jus aedificandi diretto) e perequato (utilizzabile mediante atterraggio di Crediti Edilizi CE o CER); gli indici It e If riportati nelle NTO sono sempre indici massimi e riguardano il volume/superficie fuori terra (art. 11.2.2). Valori reali per sottozona: ZTO B1 If primario 3,00 mc/mq + perequato 0,60 mc/mq; B2 1,50 + 0,30 mc/mq; B3 1,00 + 0,20 mc/mq (art. 36); C1 1,25 + 0,25 mc/mq (art. 37). È ammesso l'ampliamento una tantum di 150 mc via atterraggio di CE per fabbricati che hanno saturato l'indice primario (artt. 11.2.1, 36.4.2).",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 11.2 (If primario/perequato, indici massimi, ampliamento 150 mc via CE); artt. 36-37 (valori If per ZTO B/C)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "indici If primario/perequato per zona, sempre massimi (art. 11 NTO; artt. 36-37)"
+      }
+    },
+    {
+      "codice": "TV_NTO_ALTEZZE",
+      "articolo": "NTO PI Treviso art. 11.5 (altezza del fabbricato H); artt. 36, 37, 40 (altezze massime per zona)",
+      "descrizione": "Verifica del rispetto dell'altezza massima reale per la zona. L'art. 11.5 definisce H come differenza tra la quota zero di riferimento e l'intersezione dell'intradosso del solaio di copertura con il filo esterno della muratura; non concorrono torrette scala, extracorsa ascensori, camini, impianti tecnologici, abbaini < 2,00x1,50 m. Altezze massime reali: ZTO B1 H max 16 m; B2 10 m; B3 7 m (art. 36); C1 7 m (art. 37); Zona D1 due piani per reparti produttivi e cinque per tecnico-amministrativi (art. 40.1). Nella Zona A l'altezza in sopraelevazione/nuova edificazione è pari alla media delle altezze degli edifici confinanti nel raggio di 20 m (art. 35.6.3).",
+      "tipo": "verifica",
+      "parametro_progetto": "altezza_massima_rispettata",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 11.5 (definizione H); art. 36 (B1 16 m, B2 10 m, B3 7 m), art. 37 (C1 7 m), art. 40 (D), art. 35.6.3 (Zona A media raggio 20 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza massima per zona da 7 m (B3/C1) a 16 m (B1) e a piani per Zona D (artt. 11.5, 36, 37, 40 NTO)"
+      }
+    },
+    {
+      "codice": "TV_NTO_DISTANZE",
+      "articolo": "NTO PI Treviso art. 11 punti 7-11 (distanze tra fabbricati, dai confini, dalle strade e dai confini di ZTO)",
+      "descrizione": "Verifica delle distanze minime reali dell'NTO: distanza tra pareti finestrate (Df) stabilita dall'art. 9 del D.M. 1444/1968, misurata con proiezione orizzontale a terra (art. 11.7); distanza dai confini (Dc) pari alla misura dell'altezza del fabbricato sul fronte prospiciente, derogabile con assenso del confinante tramite atto pubblico registrato e trascritto (art. 11.8); distanza dalle nuove costruzioni verso zone F o attrezzature pubbliche pari a metà dell'altezza del fabbricato con minimo 5,00 m (art. 11.10.2); distanza minima dal confine di ZTO diverse dalle F pari a 1,50 m (art. 11.11). Le costruzioni accessorie staccate devono distare non oltre 10 m dal fabbricato principale e avere H netta interna max 2,60 m (art. 11.3.2-11.3.3).",
+      "tipo": "verifica",
+      "parametro_progetto": "distanze_minime_rispettate",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 11.7 (Df art. 9 DM 1444/1968), art. 11.8 (Dc = H, deroga con atto), art. 11.10.2 (spazi pubblici metà H min 5 m), art. 11.11 (confine ZTO 1,50 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "Df ex art. 9 DM 1444/1968, Dc pari all'altezza, distanza da spazi pubblici metà H (min 5 m), da confine ZTO 1,50 m (art. 11 NTO)"
+      }
+    },
+    {
+      "codice": "TV_DESTINAZIONE_USO",
+      "articolo": "NTO PI Treviso art. 34 (destinazioni d'uso zone residenziali) e art. 11.13 (norme per il controllo delle destinazioni); DPR 380/2001 art. 23-ter",
+      "descrizione": "Verifica della destinazione d'uso ammessa e dei mutamenti d'uso secondo l'NTO. L'art. 34 elenca le destinazioni ammesse nelle zone residenziali (residenza, somministrazione e commercio al dettaglio, terziario/uffici, autorimesse, strutture ricettive, artigianato di servizio, svago), escludendo ospedali, macelli, stalle, allevamenti e attività insalubri di prima classe (RD 1265/1934). L'art. 11.13.2 recepisce l'art. 23-ter DPR 380/2001 e la LR 19/2021: è mutamento rilevante il passaggio tra le categorie funzionali a) residenziale, b) turistico-ricettiva, c) produttiva e direzionale, d) commerciale, e) rurale; nelle zone A/B/C le destinazioni costituiscono limiti insediativi.",
+      "tipo": "verifica",
+      "parametro_progetto": "destinazione_uso_coerente",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 34 (destinazioni residenziali, esclusi insalubri prima classe RD 1265/1934), art. 11.13.2 (categorie funzionali a-e ex art. 23-ter DPR 380/2001, LR 19/2021)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "destinazioni ammesse per zona e categorie funzionali del mutamento d'uso (artt. 34, 11.13 NTO; art. 23-ter DPR 380/2001)"
+      }
+    },
+    {
+      "codice": "TV_PUA_STRUMENTO_ATTUATIVO",
+      "articolo": "NTO PI Treviso artt. 13 (pianificazione attuativa) e 3 (attuazione); LR Veneto 11/2004 artt. 19-20",
+      "descrizione": "Per gli interventi in ambiti di espansione o trasformazione è obbligatorio il Piano Urbanistico Attuativo (PUA) o, per fattispecie particolari, il permesso di costruire convenzionato ex art. 28-bis DPR 380/2001. I PUA sono elencati dall'art. 19 LR 11/2004 e approvati con la procedura dell'art. 20 (art. 13.1). È consentita la modifica della perimetrazione del PUA entro il 10% della superficie territoriale senza costituire variante al PI (art. 13.8); in sede di PUA la capacità edificatoria non può essere inferiore al 75% della potenzialità massima di zona (art. 13.10). Le sottozone B.R e B.C (art. 36) e C2 (art. 37) si attuano tramite PUA.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "richiede_strumento_attuativo",
+      "adempimento": "pua_o_pdc_convenzionato",
+      "esito_violazione": "Intervento in ambito di espansione/trasformazione (es. ZTO C2, sottozone B.R/B.C) senza PUA o permesso di costruire convenzionato approvato",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Treviso art. 13.1 (PUA artt. 19-20 LR 11/2004), art. 13.8 (modifica perimetro entro 10% St), art. 13.10 (capacità min 75%), art. 13.18 (PdC convenzionato art. 28-bis DPR 380/2001)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "PUA / permesso convenzionato per gli ambiti di espansione e trasformazione (art. 13 NTO; artt. 19-20 LR 11/2004)"
+      }
+    },
+    {
+      "codice": "TV_CENTRO_STORICO_ZONA_A",
+      "articolo": "NTO PI Treviso art. 35 (Zona omogenea A — zona a carattere storico, artistico ed ambientale); LR Veneto 11/2004 art. 40",
+      "descrizione": "Per gli interventi nella Zona A si applica la disciplina speciale dell'art. 35: le tavole del PI perimetrano il centro storico ex art. 40 LR 11/2004, classificando di 'notevole importanza' il centro storico di Treviso e di 'medio interesse' quello di Porto di Fiera. Per i PUA con valenza di Piano di Recupero la densità massima delle nuove costruzioni è pari al 50% della densità media dell'isolato e comunque non superiore a 50.000 mc per ettaro; l'altezza non deve superare quella dell'edificio circostante più basso con grado di protezione 1, 2 o 3 (art. 35.3.2). La nuova edificazione è ammessa solo nelle sottozone A.R e negli Ambiti Urbanistici di Riqualificazione (art. 35.4). Per interventi con almeno il 20% di edilizia convenzionata è riconosciuto un credito edilizio pari al volume convenzionato, fino al 40% del volume complessivo e a un massimo di 30.000 mc (art. 35.5). Nelle sottozone A.1 (città di antica formazione) e A.2 (borghi storici) la destinazione è prevalentemente residenziale.",
+      "tipo": "verifica",
+      "parametro_progetto": "ambito_centro_storico",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 35 (Zona A; densità max 50% isolato e 50.000 mc/ha, H = edificio più basso con grado protezione 1/2/3; nuova edificazione solo A.R/A.U.R.; credito edilizio 20% edilizia convenzionata max 40% e 30.000 mc; art. 40 LR 11/2004)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "regime speciale Zona A città storica (art. 35 NTO): densità max 50.000 mc/ha, H vincolata ai gradi di protezione, nuova edificazione solo in A.R/A.U.R."
+      }
+    },
+    {
+      "codice": "TV_ZTO_TESSUTI_INDICI",
+      "articolo": "NTO PI Treviso artt. 36 (Zona B), 37 (Zona C) e 40 (Zona D) — parametri urbanistici di sottozona",
+      "descrizione": "Verifica dei parametri edificatori reali delle ZTO/tessuti. Zona B (art. 36, insediamenti di formazione moderna, IED): B1 If primario 3,00 + perequato 0,60 mc/mq, IPF min 25%, H max 16 m; B2 If 1,50 + 0,30 mc/mq, IPF min 30%, H max 10 m; B3 If 1,00 + 0,20 mc/mq, IPF min 35%, H max 7 m; B.A (salvaguardia) IC max 0,35, H max 2 piani, ampliamento una tantum 20% fino a 300 mc. Zona C (art. 37): C1 (IED) If primario 1,25 + perequato 0,25 mc/mq, IPF min 40%, H max 7 m, Df ≥ H con minimo 10 m; C2 attuata tramite PUA con volumetria da tabella (es. Bachelet 15.360 mc, S. Martino 1 35.990 mc); C2.2per con quota ERP 40%. Zona D (art. 40, produttivo/commerciale/terziario): D1 SLP max 80% SF, Ss min 40%; D2.1 SLP max 100% SF, Ss min 40%; Dc = metà H con minimo 5 m. Per tutte le sottozone Df conforme all'art. 9 del D.M. 1444/1968.",
+      "tipo": "verifica",
+      "parametro_progetto": "indici_parametri_verificati",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 36 (B1 3,00+0,60/IPF25%/H16; B2 1,50+0,30/IPF30%/H10; B3 1,00+0,20/IPF35%/H7; B.A IC 0,35), art. 37 (C1 1,25+0,25/IPF40%/H7), art. 40 (D1 SLP 80%/Ss 40%; D2.1 SLP 100%)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "If/IPF/H reali per sottozona B1-B3, C1, D (artt. 36, 37, 40 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_DOTAZIONE_VERDE_PERMEABILITA",
+      "articolo": "NTO PI Treviso artt. 36-37 (indice IPF di permeabilità fondiaria), 14 (verde nei PUA) e 28 (parcheggi drenanti)",
+      "descrizione": "Reperimento della dotazione di verde e della permeabilità reale dell'NTO. Le sottozone residenziali prescrivono un indice minimo di permeabilità fondiaria (IPF): B1 min 25%, B2 min 30%, B3 min 35% (art. 36), C1 min 40% (art. 37). Nei PUA residenziali va reperito verde attrezzato pubblico o privato ad uso pubblico pari a 5,00 mq/abitante (art. 14.1.1), elevato con dotazione aggiuntiva di 10 mq/ab teorico se il PUA supera i 3 ettari o i 50.000 mc (art. 14.3). Nelle nuove aree scoperte a parcheggio gli spazi di sosta devono essere di tipo drenante e computati come superficie semi-permeabile ai fini dell'invarianza idraulica (art. 28.1.3).",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_verde_permeabilita",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 36 (IPF min 25-35% per B1-B3), art. 37 (IPF min 40% C1), art. 14.1 (verde 5 mq/ab), art. 14.3 (+10 mq/ab oltre 3 ha o 50.000 mc), art. 28.1.3 (parcheggi drenanti)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "IPF minimo 25-40% per zona e verde 5 mq/ab nei PUA (artt. 36, 37, 14 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_CREDITO_EDILIZIO_PEREQUAZIONE",
+      "articolo": "NTO PI Treviso artt. 4.5-4.6 (crediti edilizi CE/CER, RECRED), 4.4 (forestazione), 8 (perequazione), 5 (compensazione); LR 11/2004 artt. 36-37, LR 14/2019",
+      "descrizione": "Negli interventi con perequazione, compensazione o atterraggio di crediti edilizi vanno verificati gli istituti reali dell'NTO. I Crediti Edilizi (CE) e i Crediti Edilizi da Rinaturalizzazione (CER) sono riconosciuti a fronte della demolizione di manufatti incongrui o di determinati interventi incentivati (art. 4.5, LR 11/2004 artt. 36-37, LR 14/2019 art. 4), sono annotati nel Registro Comunale Elettronico dei Crediti Edilizi (RECRED, art. 4.6) e sono liberamente commerciabili. La forestazione riconosce crediti a destinazione residenziale: 1.000 mc/ha per sola cessione di aree (minimo un 'campo trevisano' pari a 5.204,69 mq), 1.500 mc/ha con cessione e forestazione manutenuta 5 anni, 500 mc con vincolo a bosco di durata ≥ 20 anni (art. 4.4). La perequazione ripartisce diritti e oneri in proporzione al plus-valore economico, con contributo perequativo secondo l'allegato F al REC (art. 8). La compensazione urbanistica recupera capacità edificatoria per aree soggette a vincolo espropriativo (art. 5, art. 32 c.2 LR 11/2004).",
+      "tipo": "adempimento",
+      "parametro_progetto": "credito_edilizio_perequazione",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 4.5 (CE/CER, RECRED commerciabili; LR 11/2004 artt. 36-37, LR 14/2019), art. 4.4 (forestazione 1.000-1.500 mc/ha, campo trevisano 5.204,69 mq, vincolo bosco 500 mc/20 anni), art. 8 (perequazione plus-valore, allegato F REC), art. 5 (compensazione)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "crediti edilizi CE/CER iscritti al RECRED, forestazione e contributo perequativo (artt. 4.4-4.6, 8, 5 NTO; LR 11/2004, LR 14/2019)"
+      }
+    },
+    {
+      "codice": "TV_TUTELE_GRADI_PROTEZIONE",
+      "articolo": "NTO PI Treviso artt. 20 (gradi di protezione, ville venete), 19 (contesti figurativi), 18 (beni culturali)",
+      "descrizione": "Per gli edifici e le aree soggetti a tutela vanno rispettate le prescrizioni reali dell'NTO indipendentemente dalla zona omogenea. L'elaborato D07 identifica gli edifici con grado di protezione (art. 20.1): il grado 1 (elevato valore artistico, storico e ambientale) limita l'intervento al restauro scientifico, con soli MO, MS, RS, consolidamento statico, eliminazione delle superfetazioni e restauro degli apparati decorativi, senza modifica della quota d'imposta e del numero dei piani (art. 20.1.2.1). Sono considerati beni culturali anche gli immobili di enti pubblici e senza fine di lucro di autore non più vivente ed eseguiti da oltre 70 anni, previa valutazione della Soprintendenza (art. 18.1.2, art. 12 D.Lgs 42/2004). Nei contesti figurativi (art. 19, art. 40 c.4 LR 11/2004) sono vietate modifiche dei tracciati storici, cartellonistica e recinzioni che compromettano coni ottici e vedute panoramiche.",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "verifica_vincoli",
+      "adempimento": "rispetto_grado_protezione_e_tutele",
+      "esito_violazione": "Intervento su edificio con grado di protezione (es. grado 1 = restauro scientifico) o in contesto figurativo eseguito in difformità dalle categorie ammesse dall'NTO",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 20.1 (gradi protezione 1-4; grado 1 restauro scientifico, elaborato D07), art. 18.1.2 (beni culturali enti pubblici > 70 anni, art. 12 D.Lgs 42/2004), art. 19 (contesti figurativi, art. 40 c.4 LR 11/2004)",
+      "riscontro_quadro_veneto": {
+        "esito": "OBBLIGATORIO",
+        "valore": "rispetto del grado di protezione (grado 1 = restauro scientifico) e delle tutele dei contesti figurativi (artt. 20, 19, 18 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_COMPATIBILITA_IDRAULICA",
+      "articolo": "NTO PI Treviso artt. 28 (invarianza idraulica) e 27 (vincoli PGRA); DGR Veneto 2948/2009 (VCI)",
+      "descrizione": "In tutto il territorio comunale va garantita l'invarianza idraulica degli interventi (art. 28.1). Per interventi con superficie totale (STOT) maggiore di 20 mq e fino a 1.000 mq, fuori dal centro storico, si applica la procedura di calcolo del volume di compenso dell'art. 28.1.10; per interventi oltre 1.000 mq si applica la Valutazione di Compatibilità Idraulica (elaborato R06, redatta ai sensi della DGR 2948/2009) e va acquisito il parere del Consorzio di Bonifica competente (Consorzio Piave o Consorzio Acque Risorgive). La portata massima scaricabile si calcola con coefficiente udometrico pari a 10 l/s·ha (criticità rara), 5 l/s·ha (poco frequente), 3,5 l/s·ha (frequente); il franco di sicurezza imposto è di 20 cm. Vanno inoltre rispettati i vincoli del Piano Gestione Rischio Alluvioni (art. 27).",
+      "tipo": "adempimento",
+      "parametro_progetto": "compatibilita_idraulica",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 28.1 (invarianza idraulica; STOT > 20 mq soglia; > 1.000 mq VCI R06 ex DGR 2948/2009; parere Consorzio Bonifica Piave / Acque Risorgive; coeff. udometrico 10/5/3,5 l/s·ha; franco 20 cm), art. 27 (PGRA)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "invarianza idraulica e VCI ex DGR 2948/2009 con parere del Consorzio di Bonifica (art. 28 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_INVARIANZA_VOLUME_INVASO",
+      "articolo": "NTO PI Treviso art. 28.1.3 (volumi minimi di invaso per l'invarianza idraulica)",
+      "descrizione": "Per le superfici impermeabilizzate superiori a 1.000 mq i valori minimi di volume di invaso per le opere di laminazione non possono risultare inferiori a: 600 mc per ettaro di superficie impermeabilizzata per le nuove aree residenziali; 700 mc/ha per le nuove aree artigianali e produttive; 800 mc/ha per la nuova viabilità, piazzali e parcheggi. Il controllo verifica il volume di invaso reperito per le nuove aree residenziali rispetto al minimo di 600 mc/ha (i volumi possono essere realizzati in bacini naturali, vasche o tubazioni Dn ≥ 50, considerando un riempimento dell'80%).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "volume_invaso_minimo_mc_ha",
+      "operatore": ">=",
+      "limite": 600,
+      "unita": "mc/ha",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 28.1.3 (volume invaso minimo 600 mc/ha residenziale, 700 mc/ha produttivo, 800 mc/ha viabilità/parcheggi, per superfici impermeabilizzate > 1.000 mq)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "volume di invaso minimo 600 mc/ha per le nuove aree residenziali impermeabilizzate (art. 28.1.3 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_SISMICA_GENIO_CIVILE",
+      "articolo": "NTO PI Treviso art. 29 (Disciplina di Risposta Sismica Locale); NTC 2018; Genio Civile Regione Veneto",
+      "descrizione": "Tutti gli interventi di nuova costruzione, modifica strutturale, ampliamento, ristrutturazione e opere infrastrutturali devono adottare i criteri antisismici delle norme tecniche per le costruzioni (art. 29.1). L'intero territorio comunale ricade in zona sismica 2 a seguito della DGRV n. 244 del 09.03.2021; è stato condotto uno studio di microzonazione sismica di Livello 3 esteso a tutto il territorio (DGRV 1572/2013, 899/2019, 1381/2021). In fase di progettazione, tramite le cartografie dello studio di MS, vanno valutate le condizioni di amplificazione/risonanza del sito e determinata la velocità delle onde di taglio Vs; per le aree suscettibili di liquefazione vanno condotte le verifiche del potenziale di liquefazione. Per le opere strutturali è richiesto il deposito/autorizzazione sismica presso il Genio Civile regionale del Veneto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "deposito_sismico",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Treviso art. 29 (zona sismica 2 DGRV 244/2021; microzonazione livello 3; NTC DM 14.01.2008); deposito/autorizzazione sismica Genio Civile Veneto; DPR 380/2001 Parte II",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "territorio in zona sismica 2; deposito/autorizzazione sismica al Genio Civile e verifiche MS/liquefazione (art. 29 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_AUTORIZZAZIONE_PAESAGGISTICA",
+      "articolo": "NTO PI Treviso art. 18 (beni culturali e del paesaggio); D.Lgs 42/2004 artt. 146 e 167",
+      "descrizione": "Per immobili e aree con vincolo paesaggistico è richiesta l'autorizzazione paesaggistica (ordinaria o semplificata ex DPR 31/2017). L'NTO, nella tavola T05 'Vincoli e servitù', riporta: i beni culturali soggetti a vincolo diretto e indiretto ex D.Lgs 42/2004, il cui titolo abilitativo è subordinato alla preventiva autorizzazione della Soprintendenza (art. 18.1.4); le fasce di tutela lungo i corsi d'acqua (Sile, Botteniga, Storga, ecc.) ex art. 142, comma 1, lett. c) D.Lgs 42/2004 (art. 18.2); le aree di notevole interesse pubblico tutelate ex art. 136 D.Lgs 42/2004 (art. 18.3).",
+      "tipo": "adempimento",
+      "parametro_progetto": "autorizzazione_paesaggistica",
+      "gravita": "BLOCCANTE",
+      "citazione": "NTO PI Treviso art. 18.1 (autorizzazione Soprintendenza, beni culturali art. 10), art. 18.2 (corsi d'acqua art. 142), art. 18.3 (aree art. 136); D.Lgs 42/2004 artt. 146 e 167; DPR 31/2017",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "autorizzazione paesaggistica ex art. 146 per aree vincolate e preventiva autorizzazione Soprintendenza per i beni culturali (art. 18 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_COMMISSIONE_PAESAGGIO",
+      "articolo": "NTO PI Treviso artt. 18-19 (beni del paesaggio, contesti figurativi); D.Lgs 42/2004; LR Veneto 11/2004 art. 40",
+      "descrizione": "Parere della Commissione Locale per il Paesaggio per gli interventi in aree tutelate o di rilevanza paesaggistica. L'NTO individua gli ambiti di interesse paesaggistico: le aree di notevole interesse pubblico (art. 18.3, art. 136 D.Lgs 42/2004), i contesti figurativi intesi come ambiti di insieme a interesse paesaggistico ex art. 40 comma 4 LR 11/2004 (art. 19) e le pertinenze delle ville venete (art. 20.2). In tali ambiti gli interventi devono garantire la conservazione dei coni ottici e delle vedute panoramiche, previo parere dell'organo consultivo comunale per il paesaggio.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_commissione_paesaggio",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 18.3 (aree notevole interesse), art. 19 (contesti figurativi art. 40 c.4 LR 11/2004), art. 20.2 (ville venete); D.Lgs 42/2004; Commissione Locale per il Paesaggio",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parere Commissione Locale per il Paesaggio per gli interventi con incidenza paesaggistica (artt. 18-19 NTO; D.Lgs 42/2004)"
+      }
+    },
+    {
+      "codice": "TV_STANDARD_DOTAZIONI_PUA",
+      "articolo": "NTO PI Treviso artt. 14 (dotazioni minime di servizi nei PUA) e 33 (Zona F); LR Veneto 50/2012",
+      "descrizione": "Reperimento degli standard urbanistici e delle dotazioni di servizi. L'art. 14 fissa le dotazioni minime nei PUA (capacità teorica 150 mc/abitante): insediamenti residenziali verde attrezzato 5,00 mq/ab + parcheggi 5,00 mq/ab; insediamenti produttivi verde 10% di St + parcheggi 10% di St; turistico-ricettivi 15 mq/100 mc; commerciali/direzionali aree per servizi pari al 100% della SLP di cui minimo 60% a parcheggio. Per PUA residenziali/ricettivi/direzionali oltre 3 ettari o 50.000 mc sono richieste dotazioni aggiuntive non inferiori a 10 mq/ab teorico (art. 14.3). Il posto auto non può essere inferiore a 12,50 mq (art. 14.10). Le zone F (art. 33) sono destinate ad attrezzature e spazi pubblici (parchi urbani, sport, istruzione, parcheggi, bacino di laminazione). Per il commercio si applicano gli standard della LR 50/2012.",
+      "tipo": "adempimento",
+      "parametro_progetto": "dotazione_servizi",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 14.1 (residenziale 5+5 mq/ab; produttivo 10%+10% St; commerciale/direzionale 100% SLP min 60% parcheggio), art. 14.3 (+10 mq/ab oltre 3 ha o 50.000 mc), art. 14.10 (posto auto 12,50 mq), art. 33 (Zona F); LR 50/2012",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "standard PUA (residenziale 5+5 mq/ab, commerciale 100% SLP) e dotazioni Zona F (artt. 14, 33 NTO; LR 50/2012)"
+      }
+    },
+    {
+      "codice": "TV_PARCHEGGI_PERTINENZIALI",
+      "articolo": "NTO PI Treviso art. 16 (dotazioni parcheggi pertinenziali); L. 1150/1942 art. 41-sexies",
+      "descrizione": "Reperimento dei parcheggi privati pertinenziali secondo l'art. 16. Nelle zone A la superficie a parcheggio non deve essere inferiore a 1 mq per ogni mc (art. 41-sexies L. 1150/1942); nelle zone residenziali B e C ogni nuova unità edilizia deve prevedere un primo posto auto di almeno 15,00 mq e un secondo di almeno 12,50 mq, con il primo posto coperto, e comunque non meno di 1 mq per ogni 10 mc; nelle zone D è richiesta una dotazione pari a 0,2 mq per ogni mq di SLP (art. 16.1). Nelle zone B e C va riservata al parcheggio biciclette una quota aggiuntiva non inferiore al 5% dell'area a parcheggio auto (art. 16.3). I posti auto devono avere dimensioni di almeno 2,50 m x 5,00 m e i locali autorimessa non meno di 15 mq per posto (art. 16.6).",
+      "tipo": "adempimento",
+      "parametro_progetto": "standard_parcheggi",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 16.1 (zone A 1 mq/mc; B e C primo posto 15 mq + secondo 12,50 mq, min 1 mq/10 mc; zone D 0,2 mq/mq SLP), art. 16.3 (bici +5%), art. 16.6 (posto 2,50x5,00 m)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parcheggi pertinenziali per zona (A 1 mq/mc; B-C 15+12,50 mq; D 0,2 mq/mq SLP) e quota bici 5% (art. 16 NTO Treviso)"
+      }
+    },
+    {
+      "codice": "TV_REQUISITI_ALTEZZA_IGIENE",
+      "articolo": "Regolamento Edilizio Comunale (REC) di Treviso; NTO PI Treviso art. 11.1; DM 05/07/1975",
+      "descrizione": "Requisiti igienico-edilizi: altezza interna utile minima dei locali abitabili >= 2,70 m; superfici minime e rapporti aeroilluminanti. L'art. 11.1 dell'NTO rinvia ai parametri e indici definiti nel Regolamento Edilizio Comunale per la parte edilizia; per i locali abitabili si applica l'altezza minima di 2,70 m del DM 05/07/1975 (l'art. 11.3.3 NTO fissa a 2,60 m l'altezza netta interna massima delle costruzioni accessorie/autorimesse, distinte dai locali abitabili).",
+      "tipo": "limite_numerico",
+      "parametro_progetto": "altezza_utile_abitabile_m",
+      "operatore": ">=",
+      "limite": 2.7,
+      "unita": "m",
+      "gravita": "ALTA",
+      "citazione": "Regolamento Edilizio Comunale di Treviso; NTO PI Treviso art. 11.1 (rinvio al REC per la parte edilizia); DM 05/07/1975",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "altezza utile minima 2,70 m per i locali abitabili (REC Treviso; DM 05/07/1975)"
+      }
+    },
+    {
+      "codice": "TV_EFFICIENZA_ENERGETICA_FER",
+      "articolo": "NTO PI Treviso artt. 11.1 e 4.2 (efficientamento energetico); D.Lgs 192/2005; D.Lgs 199/2021; D.Lgs 28/2011 art. 12",
+      "descrizione": "Requisiti minimi di prestazione energetica, APE quando dovuto e obbligo di quota da fonti rinnovabili. L'NTO sostiene l'efficientamento: l'art. 11.1 prevede lo scomputo dal calcolo di volumetrie, rapporti di copertura, altezze e distanze degli spessori per maggiori livelli di coibentazione termo-acustica o inerzia termica previsti da norme statali/regionali; l'art. 4.2.5 esenta dal contributo di costruzione la capacità edificatoria strategica degli interventi di rigenerazione qualificati da efficientamento energetico e messa in sicurezza sismica. La capacità edificatoria va utilizzata prima dei bonus volumetrici degli artt. 6-7 LR 14/2019 e dell'art. 12 D.Lgs 28/2011 (art. 11.2.1).",
+      "tipo": "adempimento",
+      "parametro_progetto": "requisiti_energetici_fer",
+      "gravita": "MEDIA",
+      "citazione": "NTO PI Treviso art. 11.1 (scomputo spessori coibentazione), art. 4.2.5 (esenzione contributo per efficientamento/sicurezza sismica), art. 11.2.1 (bonus art. 12 D.Lgs 28/2011, artt. 6-7 LR 14/2019); D.Lgs 192/2005; D.Lgs 199/2021",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "requisiti energetici + obbligo FER; scomputo spessori coibentazione e incentivi (artt. 11.1, 4.2 NTO; D.Lgs 192/2005, 199/2021)"
+      }
+    },
+    {
+      "codice": "TV_BARRIERE_ARCHITETTONICHE",
+      "articolo": "L. 13/1989; DM 236/1989; NTO PI Treviso art. 35.6.12 (ampliamenti per accessibilità in Zona A)",
+      "descrizione": "Superamento delle barriere architettoniche: relazione e verifica di conformità. L'NTO, anche nella Zona A città storica, ammette per gli edifici con grado di protezione 1, 2, 3 o 4 limitati ampliamenti volumetrici necessari alla creazione di percorsi verticali e orizzontali per disabili e all'installazione di apparecchiature tecniche, quando ne sia dimostrata l'impossibilità di collocazione interna (art. 35.6.12), da inserire architettonicamente nel carattere dell'edificio e del contesto.",
+      "tipo": "adempimento",
+      "parametro_progetto": "relazione_accessibilita",
+      "gravita": "ALTA",
+      "citazione": "L. 13/1989; DM 236/1989; NTO PI Treviso art. 35.6.12 (ampliamenti per percorsi disabili e apparecchiature tecniche in Zona A)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "relazione di conformità al superamento delle barriere architettoniche (L. 13/1989; DM 236/1989; art. 35.6.12 NTO)"
+      }
+    },
+    {
+      "codice": "TV_VVF_ANTINCENDIO",
+      "articolo": "DPR 151/2011; NTO PI Treviso art. 10.10.2 (adeguamento antincendio)",
+      "descrizione": "Per le attività soggette ai controlli di prevenzione incendi dei Vigili del Fuoco: progetto antincendio e SCIA VVF ai sensi del DPR 151/2011. L'NTO richiama la messa a norma sotto il profilo antincendio come intervento ammesso anche per le attività collocate in zona impropria (art. 10.10.2) e subordina l'uso temporaneo del patrimonio immobiliare al rispetto dei requisiti di sicurezza (art. 4.3).",
+      "tipo": "adempimento_condizionato",
+      "parametro_progetto": "attivita_soggetta_vvf",
+      "adempimento": "pratica_antincendio_vvf",
+      "esito_violazione": "Attività soggetta ai controlli VVF (DPR 151/2011) senza pratica antincendio/SCIA VVF",
+      "gravita": "BLOCCANTE",
+      "citazione": "DPR 151/2011; NTO PI Treviso art. 10.10.2 (messa a norma antincendio), art. 4.3 (requisiti di sicurezza uso temporaneo)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "pratica antincendio VVF per le attività soggette (DPR 151/2011)"
+      }
+    },
+    {
+      "codice": "TV_CONTRIBUTO_AGIBILITA",
+      "articolo": "NTO PI Treviso artt. 8 (perequazione), 13.19 (contributo straordinario) e 37.3.1 (agibilità); DPR 380/2001 artt. 16-19 e 24",
+      "descrizione": "Contributo di costruzione (oneri di urbanizzazione + costo di costruzione) ove dovuto e, a fine lavori, Segnalazione Certificata di Agibilità (art. 24 DPR 380/2001) presentata allo Sportello Unico Edilizia. L'NTO prevede il contributo perequativo dovuto quando la trasformazione urbanistica determina un plus-valore rispetto alla disciplina previgente, secondo l'allegato F al Regolamento Edilizio (art. 8.4), e il contributo straordinario di cui all'art. 16 comma 4 lett. d-ter) del DPR 380/2001 per le modifiche urbanistico-convenzionali e per numerosi ambiti (es. sottozone B, C — art. 13.19); la capacità edificatoria strategica di rigenerazione può essere esentata dal contributo (art. 4.2.5). Per la sottozona C1 le opere di urbanizzazione primaria e gli standard, vincolati all'uso pubblico con atto unilaterale d'obbligo, devono essere completati a cura e spese del proponente prima del rilascio del certificato di agibilità (art. 37.3.1).",
+      "tipo": "adempimento",
+      "parametro_progetto": "contributo_costruzione",
+      "gravita": "MEDIA",
+      "citazione": "DPR 380/2001 artt. 16-19 (contributo) e 24 (agibilità); NTO PI Treviso art. 8.4 (contributo perequativo, allegato F REC), art. 13.19 (contributo straordinario art. 16 c.4 d-ter), art. 37.3.1 (opere/standard prima dell'agibilità); SUE del Comune di Treviso",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "contributo di costruzione/perequativo/straordinario e Segnalazione Certificata di Agibilità (artt. 8, 13.19, 37.3.1 NTO; DPR 380/2001 artt. 16-19 e 24)"
+      }
+    },
+    {
+      "codice": "TV_PARERE_AULSS",
+      "articolo": "NTO PI Treviso artt. 10.10.2 e 34.2 (igiene e attività insalubri), 25.1 (rispetto cimiteriale); R.D. 1265/1934",
+      "descrizione": "Parere e accertamenti igienico-sanitari di competenza AULSS quando richiesti dall'intervento. L'NTO esclude dalle zone residenziali gli ospedali e ogni attività definita insalubre di prima classe ai sensi del R.D. 27.7.1934 n. 1265 (art. 34.2); consente in zona impropria l'ampliamento delle sale gioco solo per la messa a norma igienico-sanitaria (art. 10.10.2); all'interno delle fasce cimiteriali ridotte subordina gli interventi al parere favorevole della competente azienda sanitaria locale e alla valutazione degli aspetti igienico-sanitari (art. 25.1.4). Il rispetto cimiteriale è di 200 m riducibile a 50 m ex art. 338 R.D. 1265/1934.",
+      "tipo": "adempimento",
+      "parametro_progetto": "parere_ats",
+      "gravita": "ALTA",
+      "citazione": "NTO PI Treviso art. 34.2 (attività insalubri prima classe RD 1265/1934), art. 10.10.2 (messa a norma igienico-sanitaria), art. 25.1.4 (parere ASL fasce cimiteriali, rispetto 200/50 m art. 338 RD 1265/1934)",
+      "riscontro_quadro_veneto": {
+        "esito": "PRESCRITTO",
+        "valore": "parere igienico-sanitario AULSS per gli interventi che lo richiedono (artt. 34.2, 10.10.2, 25.1 NTO; RD 1265/1934)"
+      }
+    }
+  ]
+}
