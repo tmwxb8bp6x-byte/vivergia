@@ -12,13 +12,13 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
 from .adapters.indogana import (
-    AdmWebServiceS2S,
     DichiarazioneMeta,
     EsitoTrasmissione,
     InDoganaAdapter,
     InvioManualeSPID,
     PacchettoInvio,
 )
+from .adapters.adm_s2s import AdmS2SAdapter, AdmS2SConfig
 
 
 AI_LABEL = "Preparato da AI · DA VALIDARE · supervisione umana"
@@ -103,6 +103,13 @@ class AdmPudmConnettore(Connettore):
         if not self.pdf or not self.xml:
             self._move("CONNETTORE_VALIDAZIONE_FALLITA", "BLOCCATO", motivo="PDF/XML mancanti")
             raise ValueError("PDF e XML sono necessari per validare il pacchetto.")
+        validation = getattr(self.adapter, "validate_xml", None)
+        if validation:
+            result = validation(self.xml, self.meta) if getattr(validation, "__name__", "") == "validate_xml" else validation(self.xml)
+            if not result.get("valido"):
+                self._move("CONNETTORE_VALIDAZIONE_XSD_FALLITA", "BLOCCATO", **result)
+                raise ValueError("XML non valido contro lo schema ADM corrente.")
+            return self._move("CONNETTORE_VALIDA", "VALIDATO", pdf_bytes=len(self.pdf), xml_bytes=len(self.xml), **result)
         return self._move("CONNETTORE_VALIDA", "VALIDATO", pdf_bytes=len(self.pdf), xml_bytes=len(self.xml))
 
     def pacchettizza(self) -> PacchettoInvio | Dict[str, Any]:
@@ -122,6 +129,9 @@ class AdmPudmConnettore(Connettore):
         self.context.conferma_umana = True
         if attore_utente_id is not None:
             self.context.attore_utente_id = attore_utente_id
+        confirm = getattr(self.adapter, "conferma_umana", None)
+        if confirm:
+            confirm()
         return self._move("CONNETTORE_CONFERMA_UMANA", "CONFERMATO", conferma_umana=True)
 
     def invia(self) -> EsitoTrasmissione:
@@ -176,7 +186,7 @@ class PluginConnettore:
 
 _REGISTRO = (
     PluginConnettore("adm_pudm", "ADM/PUDM", "attivo", ()),
-    PluginConnettore("adm_s2s", "ADM/inDogana S2S", "stub", ("endpoint sandbox", "credenziali", "certificato", "firma XAdES-BES", "delega", "ricevute")),
+    PluginConnettore("adm_s2s", "ADM/inDogana S2S", "pronto-per-credenziali", ("service path/WSDL ADM", "credenziali o certificato client", "firma XAdES-BES", "delega", "tracciato ricevute")),
     PluginConnettore("edistribuzione_modello_unico", "E-Distribuzione", "non-configurato", ("API/ambiente di prova", "credenziali", "tracciato Modello Unico",)),
     PluginConnettore("gse", "GSE", "non-configurato", ("API/sandbox", "credenziali", "tracciati e delega")),
     PluginConnettore("catasto_sister", "Catasto/SISTER", "non-configurato", ("credenziale professionista", "accesso SISTER",)),
@@ -188,7 +198,7 @@ def registro_connettori() -> List[Dict[str, Any]]:
     return [{"plugin_id": p.plugin_id, "ente": p.ente, "stato": p.stato, "requisiti_mancanti": list(p.requisiti_mancanti), "ai_label": AI_LABEL} for p in _REGISTRO]
 
 
-def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None) -> Connettore:
+def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None, s2s_config: AdmS2SConfig | None = None, transport: Any = None) -> Connettore:
     if plugin_id == "adm_pudm":
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("ADM/PUDM richiede PDF, XML, metadati e contesto.")
@@ -196,7 +206,7 @@ def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | No
     if plugin_id == "adm_s2s":
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("ADM S2S richiede PDF, XML, metadati e contesto.")
-        return AdmPudmConnettore(AdmWebServiceS2S(), pdf, xml, meta, context)
+        return AdmPudmConnettore(AdmS2SAdapter(config=s2s_config, transport=transport), pdf, xml, meta, context)
     if any(p.plugin_id == plugin_id for p in _REGISTRO):
         return ConnettoreNonConfigurato(plugin_id)
     raise KeyError(f"Plugin connettore non registrato: {plugin_id}")

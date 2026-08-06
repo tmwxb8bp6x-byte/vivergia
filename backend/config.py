@@ -32,3 +32,19 @@ WEBAUTHN_ORIGINS = tuple(
     for origin in os.getenv("VIVERGIA_WEBAUTHN_ORIGINS", "http://localhost:8765").split(",")
     if origin.strip()
 )
+
+# ADM Web Service S2S. Defaults are deliberately non-transmitting. The exact
+# service path and signing/delegation profile are supplied with ADM sandbox
+# documentation, never inferred by the application.
+ADM_S2S_ENDPOINT_PROVA = os.getenv(
+    "VIVERGIA_ADM_S2S_ENDPOINT_PROVA", "https://telematicoprova.adm.gov.it"
+).strip()
+ADM_S2S_ENDPOINT_REALE = os.getenv("VIVERGIA_ADM_S2S_ENDPOINT_REALE", "").strip()
+ADM_S2S_SERVICE_PATH = os.getenv("VIVERGIA_ADM_S2S_SERVICE_PATH", "").strip()
+ADM_S2S_USE_PROVA = os.getenv("VIVERGIA_ADM_S2S_USE_PROVA", "true").lower() == "true"
+ADM_S2S_ENABLED = os.getenv("VIVERGIA_ADM_S2S_ENABLED", "false").lower() == "true"
+ADM_S2S_USERNAME = os.getenv("VIVERGIA_ADM_USERNAME", "").strip()
+ADM_S2S_PASSWORD = os.getenv("VIVERGIA_ADM_PASSWORD", "")
+ADM_S2S_CLIENT_CERT = os.getenv("VIVERGIA_ADM_CLIENT_CERT", "").strip()
+ADM_S2S_CLIENT_KEY = os.getenv("VIVERGIA_ADM_CLIENT_KEY", "").strip()
+ADM_S2S_CA_BUNDLE = os.getenv("VIVERGIA_ADM_CA_BUNDLE", "").strip()

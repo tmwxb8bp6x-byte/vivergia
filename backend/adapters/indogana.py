@@ -111,22 +111,15 @@ class InvioManualeSPID:
 
 
 class AdmWebServiceS2S:
-    """Stub API-first: da abilitare solo dopo documentazione e sandbox inDogana."""
+    """Compatibility facade for the wired ADM S2S adapter."""
 
-    def prepara_pacchetto(self, pdf: bytes, xml: bytes, meta: DichiarazioneMeta) -> PacchettoInvio:
-        raise NotImplementedError(
-            "Pacchetto S2S ADM non implementato: servono credenziali sandbox, "
-            "certificato, firma XAdES-BES, delega e gestione ricevute."
-        )
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        from .adm_s2s import AdmS2SAdapter
 
-    def trasmetti(self, xml: bytes, meta: DichiarazioneMeta) -> EsitoTrasmissione:
-        raise NotImplementedError(
-            "S2S inDogana non implementato: servono endpoint, autenticazione, "
-            "XSD ADM, firma XAdES-BES, gestione delega e ricevute."
-        )
+        self._impl = AdmS2SAdapter(*args, **kwargs)
 
-    def stato(self, id_trasmissione: str) -> StatoTrasmissione:
-        raise NotImplementedError("Polling/webhook inDogana non implementato.")
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._impl, name)
 
 
 InDoganaS2S = AdmWebServiceS2S

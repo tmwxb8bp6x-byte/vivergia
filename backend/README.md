@@ -25,8 +25,11 @@ Funzionante in locale:
 - Adapter inDogana sostituibile:
   - default: `spid_cliente`/`manuale`, nessuna trasmissione automatica;
   - `InvioManualeSPID`: produce ZIP con PDF, XML e istruzioni PUDM/SPID;
-  - `AdmWebServiceS2S`: stub `NotImplementedError` finche' non arrivano
-    credenziali, certificato, firma XAdES-BES, delega e ricevute.
+  - `AdmS2SAdapter`: cablaggio HTTP(S) verso l'ambiente Web Service ADM prova,
+    XSD `EnergiaElettrica_2021.xsd`, certificato client/credenziali da env e
+    transport mock; resta `pronto-per-credenziali` e disattivato di default.
+    Path WSDL/servizio, firma XAdES-BES, delega e tracciato ricevute restano
+    requisiti espliciti da documentazione ADM riservata.
 - Riferimenti ADM Fase 1:
   - cache locale ignorata in `backend/riferimenti-adm/`;
   - XSD pubblico copiato in `backend/schema/`;

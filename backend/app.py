@@ -1514,6 +1514,8 @@ def trasmetti_s2s(
         outcome = adapter.trasmetti(storage.path(record.xml_ref).read_bytes(), transmission_meta(record))
     except NotImplementedError as exc:
         raise HTTPException(status_code=501, detail=str(exc))
+    if not outcome.trasmesso:
+        raise HTTPException(status_code=503, detail=outcome.messaggio)
     record.id_trasmissione = outcome.id_trasmissione
     state_change(session, record, "INVIATA", user, "TRASMETTI_S2S", outcome.__dict__)
     session.commit()

@@ -1,6 +1,7 @@
 import pytest
 
 from backend.adapters.indogana import DichiarazioneMeta
+from backend.adapters.adm_s2s import AdmS2SConfig, MockAdmS2STransport
 from backend.connettori import ContestoConnettore, crea_connettore, registro_connettori
 
 
@@ -11,7 +12,7 @@ def _meta(canale="spid_cliente"):
 def test_registro_plugin_connettori_espone_adm_e_placeholder():
     registry = {item["plugin_id"]: item for item in registro_connettori()}
     assert registry["adm_pudm"]["stato"] == "attivo"
-    assert registry["adm_s2s"]["stato"] == "stub"
+    assert registry["adm_s2s"]["stato"] == "pronto-per-credenziali"
     for plugin in ("edistribuzione_modello_unico", "gse", "catasto_sister", "pagopa_f24"):
         assert registry[plugin]["stato"] == "non-configurato"
         assert registry[plugin]["requisiti_mancanti"]
@@ -42,14 +43,52 @@ def test_adm_manual_cycle_requires_human_confirmation_and_never_sends():
     assert any(event["azione"] == "CONNETTORE_CONFERMA_UMANA" for event in context.audit)
 
 
-def test_adm_s2s_stub_protected_after_human_confirmation():
+def test_adm_s2s_full_cycle_validates_xsd_and_stops_before_network():
+    adm_ns = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
+    xml = f'''<?xml version="1.0" encoding="UTF-8"?>
+<EnergiaElettrica xmlns="{adm_ns}">
+  <Dich><CodDitta>ABC12345D</CodDitta><TipoSogg>L</TipoSogg><CodAtt>02</CodAtt>
+  <ComUffAmm>Torino</ComUffAmm><ProvUffAmm>TO</ProvUffAmm><IndUffAmm>Via Roma 1</IndUffAmm></Dich>
+  <Anno>2026</Anno>
+</EnergiaElettrica>'''.encode()
     context = ContestoConnettore(pratica_id=78)
-    connector = crea_connettore("adm_s2s", pdf=b"%PDF", xml=b"<xml/>", meta=_meta("s2s"), context=context)
+    transport = MockAdmS2STransport()
+    connector = crea_connettore(
+        "adm_s2s", pdf=b"%PDF", xml=xml, meta=_meta("s2s"), context=context,
+        s2s_config=AdmS2SConfig(enabled=False, service_path="/DA/energia"), transport=transport,
+    )
     connector.prepara()
     connector.valida()
-    with pytest.raises(NotImplementedError, match="credenziali sandbox"):
-        connector.pacchettizza()
+    package = connector.pacchettizza()
+    assert package.manifest["schema_xsd"] == "EnergiaElettrica_2021.xsd"
+    assert package.manifest["stato"] == "PRONTO_PER_CREDENZIALI"
+    connector.richiedi_conferma_umana()
+    with pytest.raises(PermissionError, match="M3"):
+        context.conferma_umana = False
+        connector.invia()
+    connector.conferma_umana(attore_utente_id=12)
+    outcome = connector.invia()
+    assert outcome.trasmesso is False
+    assert outcome.stato == "AMBIENTE_PROVA_DISATTIVATO"
+    assert transport.calls == []
+    connector.registra_ricevuta("MOCK-RICEVUTA-001")
+    connector.aggiorna_esito("RICEVUTA_OK", fonte="mock")
+    assert context.stato == "ESITO_AGGIORNATO"
+    assert any(event["azione"] == "CONNETTORE_VALIDA" and event["payload"]["stato"] == "OK_XSD_ADM" for event in context.audit)
+    assert all("stato_prima" in event and "stato_dopo" in event for event in context.audit)
 
-    # Nessun invio può partire: lo stub si ferma prima della trasmissione reale.
-    assert context.stato == "STUB_PROTETTO"
-    assert any(event["azione"] == "CONNETTORE_PACCHETTIZZAZIONE_STUB_PROTETTO" for event in context.audit)
+
+def test_adm_s2s_direct_adapter_cannot_bypass_human_confirmation():
+    from backend.adapters.adm_s2s import AdmS2SAdapter
+
+    adm_ns = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
+    xml = f'''<?xml version="1.0" encoding="UTF-8"?>
+<EnergiaElettrica xmlns="{adm_ns}"><Dich><CodDitta>ABC12345D</CodDitta><TipoSogg>L</TipoSogg>
+<CodAtt>02</CodAtt><ComUffAmm>Torino</ComUffAmm><ProvUffAmm>TO</ProvUffAmm>
+<IndUffAmm>Via Roma 1</IndUffAmm></Dich><Anno>2026</Anno></EnergiaElettrica>'''.encode()
+    transport = MockAdmS2STransport()
+    config = AdmS2SConfig(enabled=True, service_path="/DA/energia", username="u", password="p")
+    adapter = AdmS2SAdapter(config=config, transport=transport)
+    blocked = adapter.trasmetti(xml, _meta("s2s"))
+    assert blocked.stato == "CONFERMA_UMANA_RICHIESTA"
+    assert transport.calls == []
