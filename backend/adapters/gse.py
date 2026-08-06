@@ -7,6 +7,7 @@ from io import BytesIO
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from .indogana import DichiarazioneMeta, EsitoTrasmissione, PacchettoInvio, StatoTrasmissione
+from ..gse_benchmark import reconcile_rid_input
 
 
 GSE_RID = "GSE_RID"
@@ -17,11 +18,13 @@ GSE_SSP = "GSE_SSP"
 class GsePortaleAdapter:
     """Prepares a portal dossier; browser/agent access is intentionally absent."""
 
-    def __init__(self, tipo_pratica: str = GSE_RID, benchmark_ref: str | None = None) -> None:
+    def __init__(self, tipo_pratica: str = GSE_RID, benchmark_ref: str | None = None, benchmark: dict | None = None, input_case: dict | None = None) -> None:
         if tipo_pratica not in {GSE_RID, GSE_CACER, GSE_SSP}:
             raise ValueError(f"Tipo pratica GSE non supportato: {tipo_pratica}")
         self.tipo_pratica = tipo_pratica
         self.benchmark_ref = benchmark_ref
+        self.benchmark = benchmark
+        self.input_case = input_case
 
     def prepara_pacchetto(self, pdf: bytes, xml: bytes, meta: DichiarazioneMeta) -> PacchettoInvio:
         base = f"vivergia-gse-{meta.dichiarazione_id}-{self.tipo_pratica.lower()}"
@@ -41,6 +44,10 @@ class GsePortaleAdapter:
             "creato_il": datetime.now(timezone.utc).isoformat(),
             "files": [pdf_name, data_name, "ISTRUZIONI_AREA_CLIENTI_GSE.txt"],
         }
+        if self.benchmark and self.input_case:
+            manifest["riconciliazione_benchmark"] = reconcile_rid_input(self.input_case, self.benchmark)
+        else:
+            manifest["riconciliazione_benchmark"] = {"stato": "DA_VALIDARE", "nota": "Benchmark/input reale non forniti al connettore."}
         data = {
             "tipo_pratica": self.tipo_pratica,
             "stato": "BOZZA_DA_VALIDARE",

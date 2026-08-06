@@ -281,7 +281,7 @@ def tipi_pratica_gse() -> List[Dict[str, Any]]:
     ]
 
 
-def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None, s2s_config: AdmS2SConfig | None = None, transport: Any = None, gse_benchmark_ref: str | None = None) -> Connettore:
+def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None, s2s_config: AdmS2SConfig | None = None, transport: Any = None, gse_benchmark_ref: str | None = None, gse_benchmark: dict[str, Any] | None = None, gse_input: dict[str, Any] | None = None) -> Connettore:
     if plugin_id == "adm_pudm":
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("ADM/PUDM richiede PDF, XML, metadati e contesto.")
@@ -294,7 +294,7 @@ def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | No
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("GSE richiede PDF, dati pratica, metadati e contesto.")
         tipo_pratica = context.tipo_pratica if context.tipo_pratica in {GSE_RID, GSE_CACER, GSE_SSP} else GSE_RID
-        return GsePortaleConnettore(GsePortaleAdapter(tipo_pratica, benchmark_ref=gse_benchmark_ref), pdf, xml, meta, context)
+        return GsePortaleConnettore(GsePortaleAdapter(tipo_pratica, benchmark_ref=gse_benchmark_ref, benchmark=gse_benchmark, input_case=gse_input), pdf, xml, meta, context)
     if any(p.plugin_id == plugin_id for p in _REGISTRO):
         return ConnettoreNonConfigurato(plugin_id)
     raise KeyError(f"Plugin connettore non registrato: {plugin_id}")
