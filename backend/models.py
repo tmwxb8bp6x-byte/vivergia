@@ -289,3 +289,25 @@ class AuditEvent(Base):
     attore_utente_id = Column(Integer, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
     payload_json = Column(Text, nullable=False)
+
+
+class Delega(Base):
+    """Mandato per operare per conto del cliente; il documento non e' firmato dal software."""
+
+    __tablename__ = "deleghe_mandati"
+
+    id = Column(String, primary_key=True)
+    delegante_id = Column(String, nullable=False, index=True)
+    delegato_id = Column(String, nullable=False, index=True)
+    ente = Column(String, nullable=False, index=True)
+    tipi_pratica_json = Column(Text, nullable=False)
+    valida_da = Column(DateTime, nullable=False)
+    valida_a = Column(DateTime, nullable=False)
+    fonte = Column(String, nullable=False)
+    stato = Column(String, nullable=False, default="attiva", index=True)
+    documento_ref = Column(String, nullable=True)
+    riferimento = Column(String, nullable=True)
+    verificata_umanamente = Column(Boolean, nullable=False, default=False)
+    created_by = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)

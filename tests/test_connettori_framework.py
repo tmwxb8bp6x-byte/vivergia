@@ -1,8 +1,11 @@
+from datetime import datetime, timedelta, timezone
+
 import pytest
 
 from backend.adapters.indogana import DichiarazioneMeta
 from backend.adapters.adm_s2s import AdmS2SConfig, MockAdmS2STransport
 from backend.connettori import ContestoConnettore, crea_connettore, registro_connettori
+from backend.deleghe import DelegaStore, delega_adm_energia
 
 
 def _meta(canale="spid_cliente"):
@@ -51,7 +54,17 @@ def test_adm_s2s_full_cycle_validates_xsd_and_stops_before_network():
   <ComUffAmm>Torino</ComUffAmm><ProvUffAmm>TO</ProvUffAmm><IndUffAmm>Via Roma 1</IndUffAmm></Dich>
   <Anno>2026</Anno>
 </EnergiaElettrica>'''.encode()
-    context = ContestoConnettore(pratica_id=78)
+    store = DelegaStore()
+    delega = delega_adm_energia(
+        delegante_id="cliente-77", delegato_id="professionista-12", documento_ref="storage/procura-adm.pdf",
+        riferimento="PROCURA-ADM-2026-001", valida_da=datetime.now(timezone.utc) - timedelta(days=1),
+        valida_a=datetime.now(timezone.utc) + timedelta(days=30),
+    )
+    store.aggiungi(delega, actor="12")
+    delega.verifica_umana(actor="12")
+    context = ContestoConnettore(
+        pratica_id=78, delegante_id="cliente-77", delegato_id="professionista-12", delega_verifier=store,
+    )
     transport = MockAdmS2STransport()
     connector = crea_connettore(
         "adm_s2s", pdf=b"%PDF", xml=xml, meta=_meta("s2s"), context=context,
@@ -76,6 +89,45 @@ def test_adm_s2s_full_cycle_validates_xsd_and_stops_before_network():
     assert context.stato == "ESITO_AGGIORNATO"
     assert any(event["azione"] == "CONNETTORE_VALIDA" and event["payload"]["stato"] == "OK_XSD_ADM" for event in context.audit)
     assert all("stato_prima" in event and "stato_dopo" in event for event in context.audit)
+    assert any(event["azione"] == "DELEGA_VERIFICATA" for event in context.audit)
+    assert any(event["azione"] == "DELEGA_USATA_PER_INVIO" for event in delega.audit)
+
+
+def test_adm_s2s_blocks_before_confirmation_without_delegation():
+    context = ContestoConnettore(pratica_id=79)
+    connector = crea_connettore("adm_s2s", pdf=b"%PDF", xml=b"<xml/>", meta=_meta("s2s"), context=context)
+    connector.prepara()
+    with pytest.raises(PermissionError, match="delega"):
+        connector.richiedi_conferma_umana()
+    assert context.stato == "BLOCCATO_DELEGA"
+    assert any(event["azione"] == "DELEGA_MANCANTE" for event in context.audit)
+
+
+def test_adm_s2s_revoked_delegation_blocks_at_send():
+    adm_ns = "http://energiaelettrica.jaxb.types.controlliEEGN.accise.adm.finanze.it"
+    xml = f'''<?xml version="1.0" encoding="UTF-8"?>
+<EnergiaElettrica xmlns="{adm_ns}"><Dich><CodDitta>ABC12345D</CodDitta><TipoSogg>L</TipoSogg>
+<CodAtt>02</CodAtt><ComUffAmm>Torino</ComUffAmm><ProvUffAmm>TO</ProvUffAmm>
+<IndUffAmm>Via Roma 1</IndUffAmm></Dich><Anno>2026</Anno></EnergiaElettrica>'''.encode()
+    store = DelegaStore()
+    delega = delega_adm_energia(
+        delegante_id="cliente-80", delegato_id="professionista-12", documento_ref="storage/procura-adm.pdf",
+        riferimento="PROCURA-ADM-2026-002", valida_da=datetime.now(timezone.utc) - timedelta(days=1),
+        valida_a=datetime.now(timezone.utc) + timedelta(days=30),
+    )
+    store.aggiungi(delega)
+    delega.verifica_umana("12")
+    context = ContestoConnettore(pratica_id=80, delegante_id="cliente-80", delegato_id="professionista-12", delega_verifier=store)
+    connector = crea_connettore(
+        "adm_s2s", pdf=b"%PDF", xml=xml, meta=_meta("s2s"), context=context,
+        s2s_config=AdmS2SConfig(enabled=False, service_path="/DA/energia"), transport=MockAdmS2STransport(),
+    )
+    connector.prepara(); connector.valida(); connector.pacchettizza(); connector.richiedi_conferma_umana()
+    store.revoca(delega.id, actor="12", motivo="Test revoca")
+    connector.conferma_umana(12)
+    with pytest.raises(PermissionError, match="revocata"):
+        connector.invia()
+    assert any(event["azione"] == "DELEGA_REVOCA" for event in delega.audit)
 
 
 def test_adm_s2s_direct_adapter_cannot_bypass_human_confirmation():

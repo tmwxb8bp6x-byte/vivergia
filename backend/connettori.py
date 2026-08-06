@@ -19,6 +19,7 @@ from .adapters.indogana import (
     PacchettoInvio,
 )
 from .adapters.adm_s2s import AdmS2SAdapter, AdmS2SConfig
+from .deleghe import DelegaMandato, DelegaVerifier
 
 
 AI_LABEL = "Preparato da AI · DA VALIDARE · supervisione umana"
@@ -34,6 +35,12 @@ class ContestoConnettore:
     pacchetto: PacchettoInvio | None = None
     esito: Any = None
     audit_sink: Callable[[Dict[str, Any]], None] | None = None
+    delegante_id: str | None = None
+    delegato_id: str | None = None
+    ente: str = "ADM"
+    tipo_pratica: str = "ADM_ENERGIA_ELETTRICA"
+    delega_verifier: DelegaVerifier | None = None
+    delega: DelegaMandato | None = None
 
     def registra(self, azione: str, stato_prima: str, stato_dopo: str, **payload: Any) -> None:
         event = {
@@ -96,6 +103,55 @@ class AdmPudmConnettore(Connettore):
         self.context.registra(action, before, state, **payload)
         return {"stato": state, "plugin": self.plugin_id, "ai_label": AI_LABEL}
 
+    def _delega_richiesta(self) -> bool:
+        return self.meta.canale_invio == "s2s" or self.context.delegato_id is not None or self.context.delega_verifier is not None
+
+    def _verifica_delega(self) -> DelegaMandato | None:
+        if not self._delega_richiesta():
+            return None
+        verifier = self.context.delega_verifier
+        if not verifier or not self.context.delegante_id or not self.context.delegato_id:
+            before = self.context.stato
+            self.context.stato = "BLOCCATO_DELEGA"
+            self.context.registra(
+                "DELEGA_MANCANTE",
+                before,
+                self.context.stato,
+                ente=self.context.ente,
+                tipo_pratica=self.context.tipo_pratica,
+                motivo="Delegante, delegato o verificatore non configurati.",
+            )
+            raise PermissionError("M3: delega attiva obbligatoria per operare per conto del cliente.")
+        delega = verifier.verifica(
+            delegante_id=self.context.delegante_id,
+            delegato_id=self.context.delegato_id,
+            ente=self.context.ente,
+            tipo_pratica=self.context.tipo_pratica,
+        )
+        if not delega:
+            before = self.context.stato
+            self.context.stato = "BLOCCATO_DELEGA"
+            self.context.registra(
+                "DELEGA_NON_VALIDA",
+                before,
+                self.context.stato,
+                ente=self.context.ente,
+                tipo_pratica=self.context.tipo_pratica,
+                motivo="Nessuna delega attiva, verificata e valida per questa pratica.",
+            )
+            raise PermissionError("M3: delega assente, revocata, scaduta o non valida per ente/tipo pratica.")
+        self.context.delega = delega
+        self.context.registra(
+            "DELEGA_VERIFICATA",
+            self.context.stato,
+            self.context.stato,
+            delega_id=delega.id,
+            fonte=delega.fonte,
+            ente=delega.ente,
+            tipo_pratica=self.context.tipo_pratica,
+        )
+        return delega
+
     def prepara(self) -> Dict[str, Any]:
         return self._move("CONNETTORE_PREPARA", "PREPARATO", canale=self.meta.canale_invio)
 
@@ -123,6 +179,7 @@ class AdmPudmConnettore(Connettore):
         return package
 
     def richiedi_conferma_umana(self) -> Dict[str, Any]:
+        self._verifica_delega()
         return self._move("CONNETTORE_RICHIEDE_CONFERMA_UMANA", "IN_ATTESA_CONFERMA_UMANA")
 
     def conferma_umana(self, attore_utente_id: int | None = None) -> Dict[str, Any]:
@@ -135,6 +192,7 @@ class AdmPudmConnettore(Connettore):
         return self._move("CONNETTORE_CONFERMA_UMANA", "CONFERMATO", conferma_umana=True)
 
     def invia(self) -> EsitoTrasmissione:
+        delega = self._verifica_delega()
         if not self.context.conferma_umana:
             self.context.registra("CONNETTORE_INVIO_BLOCCATO_M3", self.context.stato, self.context.stato, motivo="Conferma umana esplicita mancante")
             raise PermissionError("M3: invio bloccato senza conferma umana esplicita.")
@@ -147,6 +205,8 @@ class AdmPudmConnettore(Connettore):
         next_state = "IN_ATTESA_INVIO_CLIENTE" if not outcome.trasmesso else "INVIATO"
         self._move("CONNETTORE_INVIA", next_state, trasmesso=outcome.trasmesso, stato_adapter=outcome.stato)
         self.context.esito = outcome
+        if delega and hasattr(self.context.delega_verifier, "usa"):
+            self.context.delega_verifier.usa(delega, actor=str(self.context.attore_utente_id) if self.context.attore_utente_id is not None else None, pratica_id=self.context.pratica_id)
         return outcome
 
     def registra_ricevuta(self, ricevuta: str) -> Dict[str, Any]:
