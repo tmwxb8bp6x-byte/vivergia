@@ -19,6 +19,7 @@ from .adapters.indogana import (
     PacchettoInvio,
 )
 from .adapters.adm_s2s import AdmS2SAdapter, AdmS2SConfig
+from .adapters.gse import GSE_CACER, GSE_RID, GSE_SSP, GsePortaleAdapter
 from .deleghe import DelegaMandato, DelegaVerifier
 
 
@@ -218,6 +219,20 @@ class AdmPudmConnettore(Connettore):
         return self._move("CONNETTORE_AGGIORNA_ESITO", "ESITO_AGGIORNATO", esito=esito, **dati)
 
 
+class GsePortaleConnettore(AdmPudmConnettore):
+    """GSE portal/agent plugin reusing the common audited connector cycle."""
+
+    plugin_id = "gse"
+
+    def __init__(self, adapter: GsePortaleAdapter, pdf: bytes, xml: bytes, meta: DichiarazioneMeta, context: ContestoConnettore):
+        context.ente = "GSE"
+        context.tipo_pratica = adapter.tipo_pratica
+        super().__init__(adapter, pdf, xml, meta, context)
+
+    def prepara(self) -> Dict[str, Any]:
+        return self._move("GSE_PREPARA_PRATICA", "PREPARATO", canale="portale/agente", tipo_pratica=self.context.tipo_pratica)
+
+
 class ConnettoreNonConfigurato(Connettore):
     """Placeholder per un ente senza credenziali/sandbox/tracciato attivi."""
 
@@ -248,7 +263,7 @@ _REGISTRO = (
     PluginConnettore("adm_pudm", "ADM/PUDM", "attivo", ()),
     PluginConnettore("adm_s2s", "ADM/inDogana S2S", "pronto-per-credenziali", ("service path/WSDL ADM", "credenziali o certificato client", "firma XAdES-BES", "delega", "tracciato ricevute")),
     PluginConnettore("edistribuzione_modello_unico", "E-Distribuzione", "non-configurato", ("API/ambiente di prova", "credenziali", "tracciato Modello Unico",)),
-    PluginConnettore("gse", "GSE", "non-configurato", ("API/sandbox", "credenziali", "tracciati e delega")),
+    PluginConnettore("gse", "GSE Area Clienti (portale/agente)", "non-configurato", ("accesso Area Clienti GSE", "mandato GSE attivo", "procedura agente/sandbox",)),
     PluginConnettore("catasto_sister", "Catasto/SISTER", "non-configurato", ("credenziale professionista", "accesso SISTER",)),
     PluginConnettore("pagopa_f24", "PagoPA/F24", "non-configurato", ("ente creditore", "sandbox", "credenziali", "tracciato")),
 )
@@ -258,7 +273,15 @@ def registro_connettori() -> List[Dict[str, Any]]:
     return [{"plugin_id": p.plugin_id, "ente": p.ente, "stato": p.stato, "requisiti_mancanti": list(p.requisiti_mancanti), "ai_label": AI_LABEL} for p in _REGISTRO]
 
 
-def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None, s2s_config: AdmS2SConfig | None = None, transport: Any = None) -> Connettore:
+def tipi_pratica_gse() -> List[Dict[str, Any]]:
+    return [
+        {"tipo": GSE_RID, "stato": "PREDISPOSTO", "nota": "Primo caso: Ritiro Dedicato; invio portale non configurato."},
+        {"tipo": GSE_CACER, "stato": "NON_IMPLEMENTATO", "nota": "Interfaccia futura CER/CACER."},
+        {"tipo": GSE_SSP, "stato": "NON_IMPLEMENTATO", "nota": "Interfaccia futura Scambio sul Posto."},
+    ]
+
+
+def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | None = None, meta: DichiarazioneMeta | None = None, context: ContestoConnettore | None = None, s2s_config: AdmS2SConfig | None = None, transport: Any = None, gse_benchmark_ref: str | None = None) -> Connettore:
     if plugin_id == "adm_pudm":
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("ADM/PUDM richiede PDF, XML, metadati e contesto.")
@@ -267,6 +290,11 @@ def crea_connettore(plugin_id: str, *, pdf: bytes | None = None, xml: bytes | No
         if pdf is None or xml is None or meta is None or context is None:
             raise ValueError("ADM S2S richiede PDF, XML, metadati e contesto.")
         return AdmPudmConnettore(AdmS2SAdapter(config=s2s_config, transport=transport), pdf, xml, meta, context)
+    if plugin_id == "gse":
+        if pdf is None or xml is None or meta is None or context is None:
+            raise ValueError("GSE richiede PDF, dati pratica, metadati e contesto.")
+        tipo_pratica = context.tipo_pratica if context.tipo_pratica in {GSE_RID, GSE_CACER, GSE_SSP} else GSE_RID
+        return GsePortaleConnettore(GsePortaleAdapter(tipo_pratica, benchmark_ref=gse_benchmark_ref), pdf, xml, meta, context)
     if any(p.plugin_id == plugin_id for p in _REGISTRO):
         return ConnettoreNonConfigurato(plugin_id)
     raise KeyError(f"Plugin connettore non registrato: {plugin_id}")

@@ -5,7 +5,8 @@ import pytest
 from backend.adapters.indogana import DichiarazioneMeta
 from backend.adapters.adm_s2s import AdmS2SConfig, MockAdmS2STransport
 from backend.connettori import ContestoConnettore, crea_connettore, registro_connettori
-from backend.deleghe import DelegaStore, delega_adm_energia
+from backend.deleghe import DelegaStore, ProcuraDocumentaleProvider, delega_adm_energia
+from backend.connettori import tipi_pratica_gse
 
 
 def _meta(canale="spid_cliente"):
@@ -19,6 +20,46 @@ def test_registro_plugin_connettori_espone_adm_e_placeholder():
     for plugin in ("edistribuzione_modello_unico", "gse", "catasto_sister", "pagopa_f24"):
         assert registry[plugin]["stato"] == "non-configurato"
         assert registry[plugin]["requisiti_mancanti"]
+
+
+def test_gse_registry_exposes_rid_and_future_types():
+    tipi = {item["tipo"]: item for item in tipi_pratica_gse()}
+    assert tipi["GSE_RID"]["stato"] == "PREDISPOSTO"
+    assert tipi["GSE_CACER"]["stato"] == "NON_IMPLEMENTATO"
+    assert tipi["GSE_SSP"]["stato"] == "NON_IMPLEMENTATO"
+
+
+def test_gse_rid_portal_cycle_requires_active_gse_mandate_and_stays_stubbed():
+    store = DelegaStore()
+    provider = ProcuraDocumentaleProvider()
+    delega = provider.crea(
+        delegante_id="cliente-gse", delegato_id="professionista-12", ente="GSE", tipi_pratica=("GSE_RID",),
+        documento_ref="storage/mandato-gse-rid.pdf", riferimento="MANDATO-GSE-001",
+        valida_da=datetime.now(timezone.utc) - timedelta(days=1), valida_a=datetime.now(timezone.utc) + timedelta(days=30),
+    )
+    store.aggiungi(delega, actor="12")
+    delega.verifica_umana(actor="12")
+    context = ContestoConnettore(
+        pratica_id=81, delegante_id="cliente-gse", delegato_id="professionista-12", delega_verifier=store,
+    )
+    connector = crea_connettore(
+        "gse", pdf=b"%PDF-rid", xml=b'{"tipo_pratica":"GSE_RID"}',
+        meta=_meta("gse_portale"), context=context,
+        gse_benchmark_ref="Sogliano Ca'Vacchetti · riferimento reale da verificare",
+    )
+    connector.prepara(); connector.valida()
+    package = connector.pacchettizza()
+    assert package.manifest["tipo_pratica"] == "GSE_RID"
+    assert package.manifest["accesso_portale"] == "NON_CONFIGURATO"
+    connector.richiedi_conferma_umana(); connector.conferma_umana(12)
+    outcome = connector.invia()
+    assert outcome.trasmesso is False
+    assert outcome.stato == "GSE_PORTALE_STUB_NON_CONFIGURATO"
+    assert context.stato == "IN_ATTESA_INVIO_CLIENTE"
+    assert any(event["azione"] == "DELEGA_VERIFICATA" for event in context.audit)
+    assert any(event["azione"] == "DELEGA_USATA_PER_INVIO" for event in delega.audit)
+    connector.registra_ricevuta("GSE-MOCK-RICEVUTA")
+    connector.aggiorna_esito("DA_VALIDARE", fonte="mock")
 
 
 def test_adm_manual_cycle_requires_human_confirmation_and_never_sends():
