@@ -18,6 +18,8 @@ class Utente(Base):
     hash_pw = Column(String, nullable=True)
     titolare_id = Column(Integer, ForeignKey("titolari.id"), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    regime_fiscale_dichiarato = Column(String, nullable=True)
+    forma_soggetto_dichiarata = Column(String, nullable=True)
 
 
 class SessionToken(Base):

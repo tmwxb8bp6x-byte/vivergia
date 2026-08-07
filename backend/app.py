@@ -24,6 +24,7 @@ from .abbonamenti import (
 from .commesse import commessa_payload, create_commessa, parse_import
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
+from .market_overlap import build_overlap_report
 from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, PORTAL_ORIGINS, SEED_MODE
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
@@ -528,7 +529,13 @@ def register_professionista(payload: schemas.ProfessionistaRegistration, session
         raise HTTPException(status_code=409, detail="Email gia' registrata.")
     selected = plan(payload.piano_codice)
     fixed_price(selected, payload.periodo)
-    user = models.Utente(email=payload.email, ruolo="operatore", hash_pw=hash_password(payload.password))
+    user = models.Utente(
+        email=payload.email,
+        ruolo="operatore",
+        hash_pw=hash_password(payload.password),
+        regime_fiscale_dichiarato=payload.regime_fiscale_dichiarato,
+        forma_soggetto_dichiarata=payload.forma_soggetto_dichiarata,
+    )
     session.add(user)
     session.flush()
     subscription = models.Abbonamento(
@@ -544,6 +551,15 @@ def register_professionista(payload: schemas.ProfessionistaRegistration, session
     audit_event(session, "Abbonamento", subscription.id, "REGISTRA_PROFESSIONISTA", user.id, {"piano": selected["codice"], "periodo": payload.periodo, "canone_fisso": True})
     session.commit()
     return {"user": {"id": user.id, "email": user.email, "ruolo": user.ruolo}, "abbonamento": subscription_payload(subscription)}
+
+
+@app.get("/admin/market/forfettari-overlap")
+def forfettari_overlap_report(
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    require_role(user, {"operatore"})
+    return build_overlap_report(session)
 
 
 @app.get("/abbonamento/me")
@@ -610,6 +626,8 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         ruolo="cliente",
         hash_pw=hash_password(payload.password),
         titolare_id=titolare.id,
+        regime_fiscale_dichiarato=payload.regime_fiscale_dichiarato,
+        forma_soggetto_dichiarata=payload.forma_soggetto_dichiarata,
     )
     session.add(user)
     session.flush()

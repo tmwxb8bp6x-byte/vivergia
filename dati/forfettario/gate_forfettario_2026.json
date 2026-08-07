@@ -1,0 +1,66 @@
+{
+  "manifest": {
+    "id": "gate_forfettario_2026",
+    "versione": "2026.1",
+    "data_versione": "2026-01-01",
+    "stato": "OK_CONFIGURAZIONE_DA_VALIDARE_COMMERCIALISTA",
+    "nota": "Configurazione di gate, non prodotto fiscale completo. Nessuna regola qui autorizza firma, invio o visto."
+  },
+  "forma_giuridica": {
+    "persona_fisica_libero_professionista": {"forfettario_ammesse": true},
+    "ditta_individuale": {"forfettario_ammesse": true},
+    "societa_persone": {"forfettario_ammesse": false, "motivo": "regime forfettario non ammesso per societa"},
+    "societa_capitali": {"forfettario_ammesse": false, "motivo": "regime forfettario non ammesso per societa"},
+    "altro": {"forfettario_ammesse": false, "motivo": "forma non classificata: serve verifica del commercialista"}
+  },
+  "zone": {
+    "VERDE": {
+      "stato_output": "BOZZA_DA_VALIDARE",
+      "human_gate": "DA_VALIDARE_COMMERCIALISTA_DOVE_TOCCA_IMPOSTE_O_DICHIARAZIONE",
+      "firma_invio": "CLIENTE_O_PROFESSIONISTA_SCELTO_DAL_CLIENTE",
+      "moduli": [
+        "fattura_elettronica_forfettario",
+        "calcolo_imposta_sostitutiva_parametrico",
+        "bozza_redditi_pf_quadro_lm",
+        "bozza_f24",
+        "registro_incassi",
+        "scadenzario",
+        "calcolo_contributi_parametrico_per_cassa"
+      ],
+      "fattura": {"iva": false, "natura_iva": "N2.2", "bollo_eur": 2.0, "bollo_sopra_importo_eur": 77.47},
+      "imposta_sostitutiva_percento": {"ordinaria": 15, "start_up": 5},
+      "fonte": "Legge 190/2014 art. 1 commi 54-89; Agenzia Entrate bollo fatture elettroniche; Redditi PF quadro LM"
+    },
+    "GIALLO": {
+      "stato_output": "BLOCCATO",
+      "messaggio": "serve il commercialista",
+      "human_gate": "COMMERCIALISTA_OBBLIGATORIO",
+      "condizioni": {
+        "ricavi_soglia_uscita_anno_successivo_eur": 85000,
+        "ricavi_soglia_uscita_immediata_eur": 100000,
+        "spese_personale_soglia_eur": 20000,
+        "reddito_lavoro_dipendente_pensione_soglia_eur": 35000,
+        "dipendenti": true,
+        "partecipazioni_societa_persone": true,
+        "controllo_srl_affine": true,
+        "operazioni_estere": true,
+        "regimi_speciali_iva": true,
+        "cessioni_prevalenti_immobili_mezzi": true,
+        "non_residenza": true
+      },
+      "operazioni_estere_note": ["VIES", "soglia 10000", "reverse charge", "autofattura TD17-TD19"],
+      "fonte": "Legge 190/2014 art. 1 commi 54, 57, 71; soglie 2026 da verificare annualmente con commercialista"
+    },
+    "ROSSO": {
+      "stato_output": "NON_DISPONIBILE",
+      "human_gate": "NON_APPLICABILE",
+      "condizioni": [
+        "trasmissione_dichiarazione_per_conto_terzi",
+        "visto_di_conformita",
+        "consulenza_di_convenienza",
+        "contenzioso_o_accertamenti"
+      ],
+      "fonte": "DPR 322/1998 art. 3; perimetro legale Vivergia"
+    }
+  }
+}
