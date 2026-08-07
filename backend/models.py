@@ -289,6 +289,8 @@ class AuditEvent(Base):
     attore_utente_id = Column(Integer, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
     payload_json = Column(Text, nullable=False)
+    hash_prev = Column(String, nullable=True)
+    hash_self = Column(String, nullable=False, index=True)
 
 
 class Delega(Base):

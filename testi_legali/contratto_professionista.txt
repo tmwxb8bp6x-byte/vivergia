@@ -1,0 +1,63 @@
+### BOZZA precompilata con i dati di IUVANO S.R.L.S. (piattaforma «Vivergia») - 06/08/2026
+### DA FAR VALIDARE ALL'AVV. ROGNONI PRIMA DELL'USO. I campi <DA DEFINIRE> sono scelte commerciali (importi) da fissare alla fine; i campi del professionista restano dinamici.
+--------------------------------------------------------------------------------
+
+﻿CONTRATTO ADESIONE PROFESSIONISTA A PIATTAFORMA
+
+ACCORDO DI ADESIONE ALLA PIATTAFORMA E DI PARTNERSHIP PROFESSIONALE.
+TRA:
+    1. IUVANO S.R.L.S. - societa' esercente la piattaforma «Vivergia», con sede legale in Corso Sebastopoli 219, 10137 Torino (TO), C.F./P.IVA 13491190016, REA TO-1366894, pec: iuvanosrls@pec.it, d'ora in avanti denominata semplicemente "Piattaforma", nella persona del suo legale rappresentante pro tempore;
+E
+    2. Il/La Dott./Avv. [Nome e Cognome], con studio in [Indirizzo], P.IVA [Numero], iscritto/a all'Ordine dei [Commercialisti / Avvocati] di [Città] al n. [Numero], pec: [Indirizzo PEC], d'ora in avanti denominato/a semplicemente "Professionista".
+La Piattaforma e il Professionista sono denominati congiuntamente le "Parti".
+PREMESSO CHE:
+    • La Piattaforma gestisce un portale web finalizzato a favorire l'incontro tra la domanda di servizi professionali (da parte degli utenti web) e l'offerta degli stessi da parte di professionisti abilitati;
+    • La Piattaforma non eroga in alcun modo servizi di consulenza professionale, fiscale o legale, limitandosi a fornire un'infrastruttura tecnologica e informatica e di informazione;
+    • Il Professionista è regolarmente iscritto all'Albo professionale di riferimento, possiede le abilitazioni necessarie (incluso, ove applicabile, l'accesso a Entratel/Fisconline) e dichiara sotto la propria responsabilità che non sussistono provvedimenti disciplinari o di sospensione a suo carico;
+    • Il Professionista intende aderire liberamente alla Piattaforma accettando le modalità operative e i pacchetti tariffari di seguito indicati.
+TUTTO CIÒ PREMESSO, SI CONVIENE E SI STIPULA QUANTO SEGUE:
+Art. 1 - Oggetto del Contratto e natura del rapporto.
+   Servizio Tecnologico: La Società fornisce al Professionista un servizio tecnologico di visibilità, indicizzazione (directory), lead generation e fornitura di strumenti software.
+   Nessuna Intermediazione vietata: le Parti danno atto che la Piattaforma agisce come mero canale tecnologico di contatto. La Società non interviene nella determinazione del parere professionale, non impone scadenze processuali e non partecipa alla difesa del Cliente. Il mandato professionale si instaura esclusivamente e direttamente tra il Cliente e il Professionista.
+Il presente contratto disciplina i termini e le condizioni di utilizzo della Piattaforma da parte del Professionista al fine di ricevere richieste di contatto da parte degli Utenti del sito web e gestire l'eventuale successivo rapporto professionale nel rispetto delle regole deontologiche e di legge.
+Art. 2 - Garanzie del Professionista e Mandato Diretto.
+Il Professionista, sotto la propria esclusiva responsabilità penale e civile, garantisce all'atto dell'iscrizione e per tutta la durata del rapporto:
+-di essere regolarmente iscritto al proprio Albo Professionale di appartenenza e di non essere sottoposto a sanzioni disciplinari di sospensione o radiazione.
+-di essere in possesso di una valida polizza assicurativa per responsabilità civile professionale a copertura dei rischi derivanti dall'attività svolta verso i clienti contrattualizzati tramite la Piattaforma.
+-di mantenere aggiornate, veritiere e complete le informazioni inserite nel proprio profilo pubblico sulla Piattaforma (titoli, specializzazioni, sedi, recapiti).
+     Il Professionista opera in piena autonomia tecnica, scientifica e organizzativa. La Piattaforma non esercita alcun potere di direzione, controllo o coordinamento sull'attività intellettuale del Professionista.
+     Il rapporto professionale (mandato) si instaura esclusivamente e direttamente tra l'Utente e il Professionista. Il Professionista si impegna a far sottoscrivere all'Utente un formale mandato professionale (lettera di incarico) prima dell'inizio di qualsiasi attività, sollevando integralmente la Piattaforma da ogni responsabilità civile o penale per le prestazioni eseguite.
+
+Art. 3 - Autonomia, Equo Compenso e Rispetto della Deontologia.
+    Indipendenza del Professionista: Il Professionista mantiene la più totale indipendenza nell'accettare o rifiutare i contatti generati dalla Piattaforma, in conformità con i propri doveri deontologici (es. verifica di potenziali conflitti di interesse).
+    Equo Compenso: Qualora la Piattaforma proponga dei tariffari indicativi o dei tetti massimi di spesa per determinati servizi standardizzati, il Professionista dichiara che tali importi rispettano il principio dell'Equo Compenso (Legge 49/2023) per le prestazioni richieste e si impegna a validare la tariffa finale direttamente con il Cliente prima dell'avvio della prestazione.
+Divieto di Accaparramento: Il corrispettivo versato alla Società non costituisce in nessun caso una percentuale sul fatturato del singolo mandato giudiziale né un patto di quota lite, bensì il pagamento del canone software o del servizio tecnologico di lead generation regolato dall'Articolo 5.
+Art. 4 Adesione alla Tariffa Standard e Fatturazione.
+     Il Professionista accetta, su base strettamente volontaria, di applicare agli Utenti provenienti dalla Piattaforma le tariffe fisse/standardizzate pubblicate sul portale web e indicate nell'Allegato A del presente accordo.
+     Il Professionista dichiara che tale tariffa è considerata congrua, dignitosa e proporzionata all'opera richiesta, nel rispetto del decoro della professione e delle norme sulla concorrenza.
+     Il pagamento della prestazione avverrà direttamente dall'Utente a favore del Professionista, tramite i canali di pagamento tracciabili indicati da quest'ultimo. Il Professionista emetterà regolare fattura elettronica direttamente nei confronti dell'Utente. La Piattaforma non incasserà alcuna somma per conto del Professionista, né tratterrà percentuali o commissioni sulla parcella professionale.
+Art. 5 - Canone del Servizio per il Professionista e Assenza di Intermediazione.
+5.1 A fronte dell'adesione alla Piattaforma Online, dell'inserimento del proprio profilo professionale nella vetrina/elenco informatico e dell'accesso ai relativi servizi tecnologici, il Professionista si impegna a corrispondere alla Società un canone periodico fisso pari a Euro <DA DEFINIRE: canone>,00 (oltre IVA e accessori di legge se dovuti), da corrispondersi con cadenza <DA DEFINIRE: periodicità> anticipata.
+5.2 Indipendenza del Corrispettivo.
+Le Parti si danno reciprocamente atto e dichiarano che il canone di cui al punto 5.1 costituisce esclusivamente il corrispettivo per la fornitura dei servizi tecnologici, di visibilità e di pubblicità informativa erogati dalla Piattaforma. Tale importo è predeterminato, fisso e del tutto indipendente dal numero di contatti ricevuti, dal numero di utenti che visualizzano il profilo, nonché dal conferimento o dall'esito di eventuali incarichi professionali.
+5.3. Divieto di Percentuali e Success Fee.
+È fatto assoluto divieto alla Società di richiedere, e al Professionista di corrispondere, alcuna percentuale, provvigione, quota-lite o compenso legato al risultato economico delle prestazioni professionali svolte dal Professionista in favore degli Utenti della Piattaforma. Il rapporto economico tra il Professionista e il proprio cliente resta del tutto estraneo alla Società.
+5.4. Autonomia nel Rapporto Professionista-Cliente.
+Il Professionista gestirà in totale autonomia la determinazione delle proprie competenze professionali, la fatturazione e l'incasso dei compensi per le consulenze o le assistenze prestate agli Utenti. Il pagamento delle prestazioni professionali avverrà direttamente dall'Utente al Professionista, senza alcuna intermediazione finanziaria, transito di denaro o trattenuta da parte della Piattaforma.
+5.5. Decorrenza e Sospensione.
+Il primo canone sarà dovuto a partire dalla data di attivazione e pubblicazione online del profilo del Professionista. In caso di mancato o ritardato pagamento del canone periodico superiore a <DA DEFINIRE: n.> giorni rispetto alla scadenza pattuita, la Società si riserva il diritto di sospendere la visibilità del profilo sulla Piattaforma, previa diffida scritta a mezzo email, sino all'integrale saldo del dovuto.
+5.6 Le Parti si danno reciprocamente atto che il presente modello esclude qualsiasi forma di accaparramento di clientela a pagamento o di intermediazione vietata dai rispettivi codici deontologici. 
+Art. 6 -  Limitazione di Responsabilità e Manleva.
+    Esonero della Società: La Società non risponde in alcun modo dei danni subiti dal Professionista o da terzi derivanti da: errori professionali, negligenze, violazioni deontologiche, mancato rispetto dei termini processuali o inadempimenti del Professionista verso il Cliente.
+Clausola di Manleva: Il Professionista si impegna a manlevare e tenere totalmente indenne la Società da qualsiasi pretesa risarcitoria, sanzione amministrativa, azione legale o contestazione mossa da Clienti, Ordini Professionali o terze parti in conseguenza dell'attività professionale svolta dal Professionista stesso.
+Art.7 Trattamento dei Dati Personali (GDPR)
+La Piattaforma trasmetterà al Professionista i dati personali e i documenti inseriti dall'Utente solo previa acquisizione del consenso esplicito di quest'ultimo. Il Professionista, ricevuti i dati, opererà in qualità di Titolare Autonomo del trattamento per la gestione della pratica professionale, impegnandosi al rispetto rigoroso del Regolamento UE 2016/679 (GDPR) e del segreto professionale.
+Art. 8 - Durata, Recesso e Risoluzione
+     Il presente accordo ha validità di <DA DEFINIRE: durata> mesi dalla data della firma e si rinnoverà tacitamente salvo disdetta inviata tramite PEC almeno 30 giorni prima della scadenza.
+     Ciascuna delle parti potrà recedere liberamente dal contratto in qualsiasi momento con preavviso di 15 giorni tramite PEC. Il Professionista sarà comunque tenuto a portare a termine i mandati già avviati con gli Utenti.
+     Il presente contratto si risolverà di diritto, ai sensi dell'art. 1456 c.c., in caso di radiazione o sospensione del Professionista dall'Albo di appartenenza. 
+Art. 9 - Foro Competente
+Per qualsiasi controversia derivante dall'interpretazione o esecuzione del presente contratto sarà esclusivamente competente il Foro di Torino.
+Luogo e Data, _______________
+La Piattaforma _______________________
+Il Professionista _____________________

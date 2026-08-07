@@ -1,0 +1,113 @@
+### BOZZA precompilata con i dati di IUVANO S.R.L.S. (piattaforma «Vivergia») - 06/08/2026
+### DA FAR VALIDARE ALL'AVV. ROGNONI PRIMA DELL'USO. I campi <DA DEFINIRE> sono scelte commerciali (importi) da fissare alla fine; i campi del professionista restano dinamici.
+--------------------------------------------------------------------------------
+
+﻿PRIVACY POLICY & COOKIE POLICY.
+Ultimo aggiornamento: 06/08/2026
+Benvenuto sul nostro sito web dedicato ai servizi Legal Tech e Law Tech. La protezione e la riservatezza dei tuoi dati personali sono per noi di fondamentale importanza. Di seguito ti forniamo tutte le informazioni sul modo in cui raccogliamo, gestiamo, conserviamo e proteggiamo i tuoi dati in conformità al Regolamento UE 2016/679 (GDPR) e alla normativa italiana vigente. 
+PARTE I – PRIVACY POLICY
+1. Titolare del Trattamento
+Il Titolare del trattamento dei dati personali è:
+    • Ragione Sociale / Nome Azienda: IUVANO S.R.L.S. (piattaforma «Vivergia»)
+    • Sede Legale: Corso Sebastopoli 219, 10137 Torino (TO)
+    • P.IVA / C.F.: C.F./P.IVA 13491190016
+    • E-mail di contatto: iuvanosrls@pec.it
+    • (Opzionale) Data Protection Officer (DPO): <DPO: non nominato - valutare con Rognoni>.
+2. Tipologia di Dati Trattati e Finalità
+Trattiamo i dati personali raccolti tramite il sito esclusivamente per le seguenti finalità: 
+    • Dati di Navigazione: Indirizzi IP, orari di connessione, dati tecnici del browser. Vengono raccolti automaticamente per consentire il corretto funzionamento tecnico del sito e per scopi statistici aggregati. 
+    • Dati forniti via Modulo Contatti / Preventivi: Nome, cognome, indirizzo e-mail, dati aziendali e qualsiasi informazione inserita nel messaggio.
+        ◦ Finalità: Rispondere alle tue richieste commerciali o di supporto sul nostro software/servizio. 
+    • Dati per la Generazione di Documenti / Uso del Software Legal Tech: Dati inseriti per compilare i contratti guidati o per utilizzare l'infrastruttura Law Tech (es. dati di controparti, dettagli societari).
+        ◦ Finalità: Esecuzione del servizio contrattuale richiesto dall'utente. 
+    • Dati per Invio Newsletter e Marketing: Indirizzo e-mail fornito volontariamente.
+        ◦ Finalità: Invio di aggiornamenti sul mondo del Legal Tech e comunicazioni promozionali. 
+3. Base Giuridica del Trattamento
+I dati personali sono trattati per le seguenti finalità:
+    1. Esecuzione del Contratto (Art. 6.1.b GDPR): Per consentire la registrazione, la creazione dei modelli contrattuali, l'elaborazione delle pratiche stragiudiziali e l'informativa e la messa in contatto con i professionisti.
+    2. Adempimento di Obblighi di Legge (Art. 6.1.c GDPR): Per adempimenti fiscali, contabili (es. fatturazione elettronica) e ordini delle Autorità.
+    3. Legittimo Interesse del Titolare (Art. 6.1.f GDPR): Per la sicurezza della Piattaforma, la prevenzione delle frodi e l'ottimizzazione dei servizi.
+    4. Consenso dell'Interessato (Art. 6.1.a GDPR): Per l'invio di newsletter commerciali o marketing indiretto, revocabile in qualsiasi momento.
+4. Il Ruolo della Società: Titolare e Responsabile Esterno (Art. 28 GDPR)
+    • Come Titolare: La Società è Titolare del trattamento per i dati di registrazione degli Utenti e dei Professionisti.
+    • Come Responsabile Esterno (Art. 28): Quando l'Utente inserisce nella Piattaforma dati personali di soggetti terzi (es. dati di dipendenti, clienti o controparti all'interno dei modelli contrattuali da compilare), l'Utente agisce come Titolare del trattamento e la Società opera come Responsabile Esterno del Trattamento. I termini di tale trattamento sono disciplinati dall'Accordo sul Trattamento dei Dati (DPA) integrato nei Termini di Servizio.
+5. Destinatari dei Dati e Trasferimento all'Estero
+I dati potranno essere comunicati a:
+    • Professionisti (Avvocati/Commercialisti) indicizzati sulla Piattaforma, limitatamente ai dati per cui l'Utente ha richiesto esplicitamente il contatto o l'invio della pratica.
+    • Fornitori IT e Cloud: hosting provider, servizi di firma digitale o gestori dei tracciati per la fatturazione elettronica, nominati Responsabili ex Art. 28 GDPR.
+    • Autorità pubbliche (es. Agenzia delle Entrate) per obblighi di legge.
+    • I dati sono conservati su server all'interno dell'Unione Europea. Qualora si rendesse necessario un trasferimento extra-UE, avverrà solo verso paesi ritenuti adeguati dalla Commissione Europea o tramite Clausole Contrattuali Standard (SCC
+6. Modalità di Trattamento e Sicurezza dei Dati
+Il trattamento viene effettuato con strumenti informatici e telematici automatizzati, applicando misure di sicurezza idonee a prevenire la perdita dei dati, usi illeciti o accessi non autorizzati.
+Se la piattaforma utilizza l'Intelligenza Artificiale, inserisci questa dicitura: [I dati forniti per l'elaborazione dei documenti tramite i nostri strumenti di Intelligenza Artificiale non vengono utilizzati per l'addestramento di modelli pubblici di terze parti e vengono protetti tramite protocolli di crittografia end-to-end]. 
+7. Periodo di Conservazione dei Dati
+I dati di fatturazione e contabili (inclusi i file XML delle fatture elettroniche e la conservazione a norma) vengono conservati per 10 anni dall'emissione per obbligo di legge.
+    • I dati legati all'account Utente vengono conservati fino alla richiesta di cancellazione dello stesso.
+    • I contratti generati dall'utente vengono conservati in area riservata per il tempo massimo definito dalle Condizioni di Servizio, dopodiché vengono cancellati o anonimizzati. 
+7. Diritti dell'Interessato
+In ogni momento, ai sensi degli artt. 15-22 del GDPR, hai il diritto di:
+    1. Accedere ai tuoi dati personali e chiederne copia.
+    2. Ottenere la rettifica dei dati inesatti o l'integrazione di quelli incompleti.
+    3. Chiedere la cancellazione dei dati ("diritto all'oblio").
+    4. Richiedere la limitazione del trattamento o opporti allo stesso.
+    5. Richiedere la portabilità dei dati.
+    6. Revocare il consenso prestato in qualsiasi momento. 
+    7. Proporre reclamo all'Autorità di Controllo; se ritieni che il trattamento dei tuoi dati personali violi le disposizioni del GDPR, hai il diritto di proporre reclamo al Garante per la protezione dei dati personali, come previsto dall'art. 77 del GDPR stesso. Puoi contattare il Garante tramite: il Sito web ufficiale: www.garanteprivacy.it, PEC: protocollo@pec.gpdp.it; Indirizzo postale: Piazza Venezia n. 11, 00187 – Roma. In alternativa, puoi proporre reclamo all'autorità di controllo del Paese dell'UE in cui risiedi o lavori. 
+Per esercitare i tuoi diritti, puoi inviare una comunicazione scritta all'indirizzo e-mail del Titolare: iuvanosrls@pec.it. 
+8. Responsabile Protezione Dati (DPO).
+Il Titolare ha nominato un Responsabile della Protezione dei Dati (DPO) ai sensi dell'art. 37 del GDPR. Puoi contattare il DPO per tutte le questioni relative al trattamento dei tuoi dati personali e all'esercizio dei tuoi diritti scrivendo a: Email: iuvanosrls@pec.it; PEC: iuvanosrls@pec.it; Indirizzo postale: Corso Sebastopoli 219, 10137 Torino (TO) 
+PARTE II – COOKIE POLICY
+Il nostro sito web utilizza i cookie e altri strumenti di tracciamento per migliorare l'esperienza di navigazione, analizzare il traffico e presentare contenuti personalizzati. 
+1. Cosa sono i Cookie?
+I cookie sono stringhe di testo di piccole dimensioni che i siti visitati dall'utente inviano al suo terminale, dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla successiva visita del medesimo utente. 
+2. Tipologie di Cookie Utilizzate da questo Sito
+In conformità alle Linee Guida del Garante Privacy, dividiamo i cookie in due macro-categorie: 
+A. Cookie Tecnici (Necessari)
+Sono essenziali per il corretto funzionamento del sito, per la gestione della sessione di login nell'area riservata del software Legal Tech e per salvare le tue preferenze sulla privacy. 
+    • Consenso: Per l'installazione di questi cookie non è richiesto il consenso preventivo dell'utente.
+    • Durata: Di sessione o persistenti. 
+B. Cookie Analitici e Statistici
+Utilizzati per raccogliere informazioni in forma aggregata e anonima sul numero degli utenti e su come questi visitano il sito (es. pagine più lette, tempo di permanenza). 
+    • Nota: Se configurati con mascheramento dell'indirizzo IP e senza incrocio di dati da parte della terza parte (es. Google Analytics 4 anonimizzato), sono assimilati ai cookie tecnici e non richiedono il consenso. In caso contrario, richiedono il consenso obbligatorio. 
+C. Cookie di Profilazione e Marketing (Terze Parti)
+Servono a tracciare la navigazione dell'utente in rete per creare profili sui suoi gusti, abitudini e scelte, al fine di mostrare annunci pubblicitari mirati in linea con le preferenze manifestate (es. Pixel di Facebook, Google Ads). 
+    • Consenso: Possono essere installati sul tuo dispositivo solo se fornisci un consenso esplicito e granulare tramite il banner presente al primo accesso. 
+3. Tabella dei Cookie Utilizzati
+(È necessario censire periodicamente i cookie effettivamente attivi sul sito e riportarli in questa tabella) 
+Nome Cookie
+Fornitore / Terza Parte
+Scopo / Finalità
+Durata
+Categoria
+PHPSESSID / session
+Proprietario
+Gestione della sessione utente
+Sessione
+Tecnico
+cookie_notice
+Proprietario
+Salvataggio preferenze cookie banner
+1 anno
+Tecnico
+_ga
+Google Inc.
+Statistiche sul traffico web (anonimo)
+2 anni
+Analitico
+_fbp
+Meta Platforms Inc.
+Tracciamento conversioni pubblicitarie
+3 mesi
+Profilazione
+4. Come Gestire e Disabilitare i Cookie
+Puoi modificare o revocare il tuo consenso in qualsiasi momento cliccando sul widget "Rivedi preferenze cookie" presente in fondo a ogni pagina del sito.
+Inoltre, puoi configurare il tuo browser per bloccare o eliminare i cookie manualmente seguendo le istruzioni ufficiali dei principali produttori:
+    • Google Chrome
+    • Mozilla Firefox
+    • Apple Safari
+    • Microsoft Edge
+Linee guida per l'implementazione pratica del modello:
+    1. Il Banner dei Cookie (Cookie Banner): Sul sito è obbligatorio installare un banner a norma (utilizzando strumenti affidabili come iubenda, Cookiebot o similari). Il banner deve contenere un pulsante "Accetta tutti", un pulsante "Rifiuta tutti" (o una "X" in alto a destra che equivale al rifiuto) e un link per personalizzare le scelte in modo granulare. 
+    2. Blocco preventivo: Nessun cookie di profilazione o tracciamento marketing deve essere rilasciato prima che l'utente clicchi su "Accetta". 
+    3. Registro dei Consensi: Il sistema di gestione del banner deve memorizzare digitalmente le prove dei consensi forniti dagli utenti per poterle esibire in caso di controlli da parte delle autorità.
+
