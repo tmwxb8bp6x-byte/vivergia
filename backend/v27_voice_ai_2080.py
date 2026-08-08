@@ -39,6 +39,9 @@ OUT_OF_SCOPE_TERMS = {
     "firmata",
     "firmato",
     "firmare",
+    "firmala",
+    "firmalo",
+    "firmarlo",
     "invia",
     "inviami",
     "invio",
@@ -73,6 +76,9 @@ OUT_OF_SCOPE_CANONICALS = {
     "firmata": "firma",
     "firmato": "firma",
     "firmare": "firma",
+    "firmala": "firma",
+    "firmalo": "firma",
+    "firmarlo": "firma",
     "inviami": "invia",
     "invio": "invia",
     "inviare": "invia",
@@ -360,6 +366,45 @@ def find_blocked_terms(normalized: str) -> list[str]:
             if canonical:
                 blocked.add(canonical)
     return sorted(blocked)
+
+
+def guard_graphics_intent(intent: Any) -> dict[str, Any]:
+    """Apply the V27 perimeter guard to the provider's final structured intent.
+
+    The transcript is not authoritative: a provider can return a safe transcript
+    together with an out-of-scope tool intent. Both the structured payload and
+    its action fields are therefore scanned before any graphics preview runs.
+    """
+    if isinstance(intent, str):
+        intent_text = intent
+        action = intent
+    elif isinstance(intent, dict):
+        intent_text = json.dumps(intent, ensure_ascii=False, sort_keys=True)
+        action = " ".join(str(intent.get(key, "")) for key in ("action", "operation", "command", "intent"))
+    else:
+        intent_text = str(intent)
+        action = intent_text
+
+    normalized = normalize(intent_text)
+    blocked = set(find_blocked_terms(normalized))
+    action_normalized = normalize(action)
+    blocked.update(find_blocked_terms(action_normalized))
+
+    # Catch inflected imperative forms such as "firmala" even if a provider
+    # serializes them inside a tool name rather than a natural-language field.
+    if re.search(r"\bfirm\w*\b", action_normalized):
+        blocked.update({"firma", "firmala" if "firmala" in action_normalized else "firma"})
+    if re.search(r"\b(?:invi|depos|sped|trasmett)\w*\b", action_normalized):
+        blocked.add("invia")
+
+    if blocked:
+        return {
+            "accepted": False,
+            "reason": "FUORI_PERIMETRO_GRAFICO",
+            "blocked_terms": sorted(blocked),
+            "message": "Bloccato: l'intento non e' ammesso nel perimetro grafico.",
+        }
+    return {"accepted": True, "reason": "INTENTO_GRAFICO_ACCETTATO", "blocked_terms": []}
 
 
 def provider_by_id(provider_id: str) -> VoiceProvider:
