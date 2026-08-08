@@ -1,0 +1,12 @@
+{
+  "nome": "VIVERGIA_Q100_RUNTIME_GRAPHICS",
+  "generated_at": "2026-08-08T15:07:25",
+  "golden_zip_present": true,
+  "stato": "VER",
+  "controlli": {
+    "collision_check_runtime": {"stato": "PASS", "caso": "via_bidone_cad_3d_tetti", "violazioni": 0},
+    "three_render_smoke_runtime": {"stato": "PASS", "caso": "via_bidone_cad_3d_tetti", "asset_count": 9, "pixel_non_bianchi": 4800},
+    "screenshot_tavole_d1_d8_runtime": {"stato": "VER", "D1": "VER", "D2": "VER_SORGENTE_ASSENTE", "D3": "VER", "D4": "VER", "D5": "VER", "D6": "VER", "D7": "VER", "D8": "VER"}
+  },
+  "hard_limits": ["solo grafica/CAD/3D", "BOZZA DA VALIDARE", "nessuna firma/invio/deposito/bancabilita automatica"]
+}
