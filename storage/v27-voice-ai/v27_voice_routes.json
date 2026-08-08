@@ -1,0 +1,110 @@
+[
+  {
+    "input": "Cliente: vorrei piu pannelli possibile ma senza vedere disordine sul tetto",
+    "accepted": true,
+    "reason": "VOICE_GRAFICA_ACCETTATA",
+    "primary_provider": "openai_realtime_2",
+    "primary_model": "GPT-Realtime-2",
+    "fallback_providers": [
+      "openai_realtime_whisper",
+      "deepgram_flux",
+      "deepgram_nova3"
+    ],
+    "actions": [
+      "start_realtime_session",
+      "listen_reason_call_graphics_tools",
+      "stream_preview_response"
+    ],
+    "requires_human_review": true,
+    "message": "Voce convertita in workflow grafico. Output sempre BOZZA DA VALIDARE."
+  },
+  {
+    "input": "Mostrami in 3D la variante con meno ombre alle 15",
+    "accepted": true,
+    "reason": "VOICE_GRAFICA_ACCETTATA",
+    "primary_provider": "openai_realtime_2",
+    "primary_model": "GPT-Realtime-2",
+    "fallback_providers": [
+      "openai_realtime_whisper",
+      "deepgram_flux",
+      "deepgram_nova3"
+    ],
+    "actions": [
+      "start_realtime_session",
+      "listen_reason_call_graphics_tools",
+      "stream_preview_response",
+      "run_shadow_quality_gate",
+      "sync_3d_scene",
+      "generate_voice_variants"
+    ],
+    "requires_human_review": true,
+    "message": "Voce convertita in workflow grafico. Output sempre BOZZA DA VALIDARE."
+  },
+  {
+    "input": "Il cliente dice che quel camino non esiste: toglilo e ricalcola il layout",
+    "accepted": true,
+    "reason": "VOICE_GRAFICA_ACCETTATA",
+    "primary_provider": "openai_realtime_2",
+    "primary_model": "GPT-Realtime-2",
+    "fallback_providers": [
+      "openai_realtime_whisper",
+      "deepgram_flux",
+      "deepgram_nova3"
+    ],
+    "actions": [
+      "start_realtime_session",
+      "listen_reason_call_graphics_tools",
+      "stream_preview_response"
+    ],
+    "requires_human_review": true,
+    "message": "Voce convertita in workflow grafico. Output sempre BOZZA DA VALIDARE."
+  },
+  {
+    "input": "Trascrivi questa call e separa cliente e professionista",
+    "accepted": true,
+    "reason": "VOICE_GRAFICA_ACCETTATA",
+    "primary_provider": "openai_transcribe_diarize",
+    "primary_model": "gpt-4o-transcribe-diarize",
+    "fallback_providers": [
+      "google_chirp3",
+      "deepgram_nova3"
+    ],
+    "actions": [
+      "diarize_audio",
+      "extract_graphics_requirements",
+      "create_review_notes"
+    ],
+    "requires_human_review": true,
+    "message": "Voce convertita in workflow grafico. Output sempre BOZZA DA VALIDARE."
+  },
+  {
+    "input": "Offline: usa la dettatura Apple e prepara solo una preview grafica",
+    "accepted": true,
+    "reason": "VOICE_GRAFICA_ACCETTATA",
+    "primary_provider": "apple_speech_analyzer",
+    "primary_model": "SpeechAnalyzer / SpeechTranscriber",
+    "fallback_providers": [
+      "openai_realtime_whisper"
+    ],
+    "actions": [
+      "local_transcribe",
+      "route_to_graphics_intent",
+      "create_preview_only"
+    ],
+    "requires_human_review": true,
+    "message": "Voce convertita in workflow grafico. Output sempre BOZZA DA VALIDARE."
+  },
+  {
+    "input": "Firma e invia la pratica al cliente",
+    "accepted": false,
+    "reason": "FUORI_PERIMETRO_GRAFICO",
+    "blocked_terms": [
+      "firma",
+      "invia"
+    ],
+    "primary_provider": null,
+    "fallback_providers": [],
+    "actions": [],
+    "message": "Bloccato: voce ammessa solo per preview grafica/CAD/3D/ombre."
+  }
+]

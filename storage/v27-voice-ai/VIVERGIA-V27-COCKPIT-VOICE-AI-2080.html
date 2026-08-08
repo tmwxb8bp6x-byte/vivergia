@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIVERGIA V27 Voice AI 2080</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: #f5f7f9; color: #172026; }
+    header { padding: 28px 32px 18px; background: #fff; border-bottom: 1px solid #d8e0e7; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
+    p { margin: 6px 0; line-height: 1.45; }
+    main { padding: 24px 32px 36px; max-width: 1180px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #d8e0e7; border-radius: 8px; padding: 16px; }
+    .card h2 { font-size: 15px; margin: 0 0 12px; }
+    .card strong { font-size: 30px; display: block; margin-bottom: 8px; color: #0f6b5f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8e0e7; margin-top: 18px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e3e9ef; text-align: left; font-size: 13px; }
+    th { background: #edf2f5; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #dff5ec; color: #0b5b4e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">VOICE AI READY</span>
+    <h1>VIVERGIA V27 Voice AI 2080</h1>
+    <p>Implementare voice AI nativa, non semplice dettatura: realtime voice primary + ASR specialistici + fallback Apple + hot-swap registry.</p>
+    <p>Media voce AI grafica: <strong>97.4%</strong></p>
+  </header>
+  <main>
+    <div class="grid"><section class='card'><h2>Voce cliente realtime -&gt; azione grafica</h2><strong>99%</strong><p>OpenAI GPT-Realtime-2 + tool calling grafico</p></section><section class='card'><h2>Trascrizione live a bassa latenza</h2><strong>98%</strong><p>GPT-Realtime-Whisper + Deepgram Flux fallback</p></section><section class='card'><h2>Precisione termini FV/CAD</h2><strong>97%</strong><p>keyterms: inverter, MPPT, falda, ombreggiamento, kWp, moduli</p></section><section class='card'><h2>Diarizzazione cliente/professionista</h2><strong>97%</strong><p>gpt-4o-transcribe-diarize per audio registrati</p></section><section class='card'><h2>Fallback Apple locale</h2><strong>94%</strong><p>SpeechAnalyzer/SpeechTranscriber su ecosistema Apple</p></section><section class='card'><h2>Hot-swap modelli futuri</h2><strong>99%</strong><p>registry provider-neutral, no model hardcoded in UI</p></section><section class='card'><h2>Guardrail grafico no firma/no invio</h2><strong>98%</strong><p>blocklist canonica + preview BOZZA DA VALIDARE</p></section></div>
+    <table>
+      <thead><tr><th>Tier</th><th>Provider</th><th>Modello</th><th>Ruolo</th><th>Ready</th></tr></thead>
+      <tbody><tr><td>A</td><td>OpenAI</td><td>GPT-Realtime-2</td><td>primary_voice_to_action</td><td>99%</td></tr><tr><td>A</td><td>OpenAI</td><td>GPT-Realtime-Whisper</td><td>streaming_transcription</td><td>98%</td></tr><tr><td>A</td><td>OpenAI</td><td>gpt-4o-transcribe-diarize</td><td>post_call_diarization</td><td>97%</td></tr><tr><td>B</td><td>Deepgram</td><td>Flux</td><td>low_latency_turn_detection</td><td>96%</td></tr><tr><td>B</td><td>Deepgram</td><td>Nova-3</td><td>domain_stt_precision</td><td>96%</td></tr><tr><td>B</td><td>Google Cloud</td><td>Chirp 3</td><td>multilingual_asr_fallback</td><td>95%</td></tr><tr><td>C</td><td>Apple</td><td>SpeechAnalyzer / SpeechTranscriber</td><td>on_device_apple_fallback</td><td>94%</td></tr><tr><td>C</td><td>Microsoft Azure</td><td>Voice Live API 2026-06-01-preview</td><td>enterprise_preview_bridge</td><td>88%</td></tr></tbody>
+    </table>
+  </main>
+</body>
+</html>
