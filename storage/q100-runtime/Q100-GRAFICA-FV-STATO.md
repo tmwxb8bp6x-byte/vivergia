@@ -1,52 +1,35 @@
 # Q100 Grafica FV - Stato runtime
 
-Generato: 2026-08-08T15:07:25
+## Metodo
 
-Golden usato: `/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-GRAFICA-FV-20260808-CLEAN.zip`
+- Check eseguito sugli output prodotti dai generatori reali, non su mockup del check.
+- Screenshot esclusivamente con Playwright Chromium; il PNG e' l'evidenza dello screenshot Playwright.
+- PASS bbox richiede count > 0, bbox validi e nessuna sovrapposizione parziale; contenimento ammesso.
+- Output: BOZZA DA VALIDARE; nessuna firma, trasmissione, deposito o bancabilita' automatica.
 
-## Esito onesto
+Golden referenziato: `/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-GRAFICA-FV-20260808-CLEAN.zip`
 
-Il runtime è stato eseguito senza usare il golden dataset pesante come fixture di test. Il golden resta solo riferimento e tracciabilità.
+## Controlli
 
-| Controllo | Stato | Evidenza |
-|---|---|---|
-| Collisione moduli/ostacoli/bordi falda | **PASS** | Via Bidone fixture runtime; 8 moduli, 0 violazioni |
-| Screenshot tavole D1-D8 | **VER** | Pixel non vuoti verificati; D2 sorgente runtime assente; bbox semantici assenti nelle tavole legacy |
-| 3D render smoke | **PASS** | Via Bidone fixture runtime; 9 asset, pixel non vuoti, camera renderizzata |
+- Collision runtime: **PASS** (fixture Via Bidone; violazioni: 0)
+- 3D render smoke Playwright: **PASS** (output reale `disegni.three_production.build_three_production_demo`)
+- Screenshot tavole complessivo: **VER** (VER onesto: non tutte le tavole espongono bbox semantici)
 
-## Matrice casi golden
+## Tavole
 
-| Caso | Collisione | Screenshot D1-D8 | 3D smoke | Nota |
-|---|---|---|---|---|
-| Via Bidone CAD/3D/tetti | PASS | VER_NON_APPLICABILE | PASS | Input minimo runtime eseguito |
-| Bondeno/Gavello | VER | VER | VER | Evidenze documentali, input runtime non associato |
-| Podenzano 5MW | VER | VER | VER | Evidenze documentali, input runtime non associato |
-| Pontecorvo VIA064 | VER | VER | VER | Evidenze documentali, input runtime non associato |
-| Dossena D1-D8 | VER | VER | VER | D1/D3/D4/D5/D6/D7 non vuoti; D2 assente; D8 pixel verificati via `pdftoppm` |
-| Teatro layout | VER | VER | VER | Input runtime non associato |
-| Zoagli GSE | VER | VER | VER | Input runtime non associato |
-| V13 Q97 curato | VER | VER | VER | Gate evidenze, non input CAD runtime |
-| Computo/distinta FV | VER | VER | VER | Fuori dal controllo geometrico |
-| Voice AI preview | VER | VER | VER | Solo preview, non tavola CAD |
+| Tavola | Stato | BBox | Generatore | Funzione | Evidenza |
+|---|---|---|---|---|---|
+| D1 | PASS | PASS | disegni/unifilare_generatore.py | graph_to_svg | `storage/q100-runtime/tavole/D1.png` |
+| D2 | VER | VER | non presente | VER | `nessuna` |
+| D3 | PASS | PASS | disegni/schemi_quadri.py | quadri_to_svg | `storage/q100-runtime/tavole/D3.png` |
+| D4 | PASS | PASS | disegni/layout_moduli.py | layout_to_svg | `storage/q100-runtime/tavole/D4.png` |
+| D5 | PASS | PASS | disegni/planimetria_elettrica.py | planimetria_elettrica_svg | `storage/q100-runtime/tavole/D5.png` |
+| D6 | VER | VER_NO_BBOX_METADATA | non richiesto in questa versione | VER | `storage/q100-runtime/tavole/D6.png` |
+| D7 | VER | VER_NO_BBOX_METADATA | disegni/three_production.py | _production_html | `storage/q100-runtime/tavole/D7.png` |
+| D8 | VER | VER_PDF_NON_HTML_SVG | disegni/fascicolo_d8.py | VER_PDF | `nessuna` |
 
-## Dettaglio tavole
+## Lettura
 
-| Tavola | Pixel | Bbox | Stato |
-|---|---:|---|---|
-| D1 | 439 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D2 | sorgente assente | VER | VER |
-| D3 | 697 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D4 | 2532 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D5 | 1959 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D6 | 245 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D7 | 4800 non bianchi | VER_NO_BBOX_METADATA | VER |
-| D8 | 742 non bianchi | VER_PDF_BBOX_NON_DISPONIBILE | VER |
-
-Le immagini di evidenza sono in `storage/q100-runtime/evidence/`. I risultati sono tracciati dal modulo `backend/q100_runtime_checks.py`; il test è `tests/test_q100_runtime_graphics.py`.
-
-## Limiti
-
-- Output: `BOZZA DA VALIDARE`.
-- Nessuna firma, trasmissione o deposito.
-- Nessuna resa bancabile e nessuna modifica silenziosa del layout.
-- Il controllo bbox diventerà `PASS` solo dopo che il renderer produrrà metadati semantici per gli elementi grafici.
+- D1, D3, D4 e D5 sono PASS su SVG generati dalle rispettive funzioni reali e verificati con Playwright.
+- D7 è VER: la scena reale è renderizzata in canvas; il generatore espone il canvas ma non coordinate DOM per singoli oggetti, quindi non viene promosso artificialmente a PASS.
+- D2 è VER per sorgente assente; D6 è VER perché non ha un generatore bbox richiesto; D8 è VER perché PDF e non SVG/HTML per questo check stretto.

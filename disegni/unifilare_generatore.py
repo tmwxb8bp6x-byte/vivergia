@@ -220,7 +220,7 @@ def graph_to_svg(graph: Dict[str, Any], width: int | None = None, height: int | 
         x, y = positions[node["id"]]
         symbol = SYMBOL_FOR_TYPE.get(node["tipo"])
         if symbol:
-            out.append(f'<use href="#{symbol}" x="{x - 25:.1f}" y="{y - 20:.1f}" width="50" height="40"/>')
+            out.append(f'<use data-q100-type="symbol:{node["tipo"]}" data-q100-bbox="{x - 25:.1f},{y - 20:.1f},50,40" href="#{symbol}" x="{x - 25:.1f}" y="{y - 20:.1f}" width="50" height="40"/>')
             if symbol in SYMBOL_CATALOG:
                 if node["tipo"] in {"mppt", "sezionatore_dc", "spd_dc", "stringa", "terra"}:
                     # Keep IEC annotation beside the symbol: the detail line below

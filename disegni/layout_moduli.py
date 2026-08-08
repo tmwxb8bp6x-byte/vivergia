@@ -148,7 +148,7 @@ def build_layout(project: dict[str, Any], roof_segments: list[dict[str, Any]], m
         "module_count_requested": target,
         "module_count_placed": sum(len(item["modules"]) for item in layouts),
         "segments": layouts,
-        "warnings": ["Pendenza, azimut, ostacoli e match edificio: VER da Google Solar/DSM e perito.", "Validare distanze, ombreggiamenti, vincoli e fissaggi con il perito."],
+        "warnings": ["Pendenza, azimut e match edificio: VER da Google Solar/DSM e perito.", "Ostacoli, distanze, ombreggiamenti, vincoli e fissaggi: validare con il perito."],
     }
 
 
@@ -177,19 +177,35 @@ def _layout_svg(layout: dict[str, Any], title: str) -> str:
             points = " ".join(f"{x_cursor + (point[0] - origin_x) * scale:.1f},{y_cursor + (point[1] - origin_y) * scale:.1f}" for point in polygon)
             clip_id = f"clip-{segment['id']}"
             out.append(f'<defs><clipPath id="{clip_id}"><polygon points="{points}"/></clipPath></defs>')
-            out.append(f'<polygon points="{points}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
+            bbox_x = x_cursor + (min(point[0] for point in polygon) - origin_x) * scale
+            bbox_y = y_cursor + (min(point[1] for point in polygon) - origin_y) * scale
+            bbox_w = (max(point[0] for point in polygon) - min(point[0] for point in polygon)) * scale
+            bbox_h = (max(point[1] for point in polygon) - min(point[1] for point in polygon)) * scale
+            out.append(f'<polygon data-q100-type="roof:{segment["id"]}" data-q100-bbox="{bbox_x:.1f},{bbox_y:.1f},{bbox_w:.1f},{bbox_h:.1f}" points="{points}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
         else:
             clip_id = ""
-            out.append(f'<rect x="{x_cursor:.1f}" y="{y_cursor:.1f}" width="{roof_w:.1f}" height="{roof_h:.1f}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
+            out.append(f'<rect data-q100-type="roof:{segment["id"]}" data-q100-bbox="{x_cursor:.1f},{y_cursor:.1f},{roof_w:.1f},{roof_h:.1f}" x="{x_cursor:.1f}" y="{y_cursor:.1f}" width="{roof_w:.1f}" height="{roof_h:.1f}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
         out.append(f'<text x="{x_cursor:.1f}" y="{y_cursor - 10:.1f}" font-size="11" font-weight="700">{escape(segment["id"])} · {segment["area_m2"]} m² · az {segment.get("azimuth_degrees", "VER")}° · pendenza {segment.get("pitch_degrees", "VER")}°</text>')
         if clip_id:
             out.append(f'<g clip-path="url(#{clip_id})">')
+        for obstacle in segment.get("obstacles_m", []):
+            clearance = obstacle.get("clearance_m", 0.0)
+            ox = x_cursor + (obstacle["x_m"] - origin_x) * scale
+            oy = y_cursor + (obstacle["y_m"] - origin_y) * scale
+            ow = obstacle["width_m"] * scale
+            oh = obstacle["length_m"] * scale
+            cx = x_cursor + (obstacle["x_m"] - clearance - origin_x) * scale
+            cy = y_cursor + (obstacle["y_m"] - clearance - origin_y) * scale
+            cw = (obstacle["width_m"] + clearance * 2) * scale
+            ch = (obstacle["length_m"] + clearance * 2) * scale
+            out.append(f'<rect data-q100-type="obstacle-clearance:{obstacle["id"]}" data-q100-bbox="{cx:.1f},{cy:.1f},{cw:.1f},{ch:.1f}" x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="#fff1d6" stroke="#c56a1d" stroke-width="1" stroke-dasharray="4 3"/>')
+            out.append(f'<rect data-q100-type="obstacle:{obstacle["id"]}" data-q100-bbox="{ox:.1f},{oy:.1f},{ow:.1f},{oh:.1f}" x="{ox:.1f}" y="{oy:.1f}" width="{ow:.1f}" height="{oh:.1f}" fill="#e8702a" fill-opacity="0.55" stroke="#8c3b14" stroke-width="1"/>')
         for module in segment["modules"]:
             mx = x_cursor + (module["x_m"] - origin_x) * scale
             my = y_cursor + (module["y_m"] - origin_y) * scale
             mw = module["width_m"] * scale
             mh = module["length_m"] * scale
-            out.append(f'<rect x="{mx:.1f}" y="{my:.1f}" width="{mw:.1f}" height="{mh:.1f}" fill="#1e78a8" stroke="#0d3851" stroke-width="1"/>')
+            out.append(f'<rect data-q100-type="module:{module["id"]}" data-q100-bbox="{mx:.1f},{my:.1f},{mw:.1f},{mh:.1f}" x="{mx:.1f}" y="{my:.1f}" width="{mw:.1f}" height="{mh:.1f}" fill="#1e78a8" stroke="#0d3851" stroke-width="1"/>')
         if clip_id:
             out.append('</g>')
     out.append(f'<text x="30" y="{height - 42}" font-size="10" fill="#555">Moduli posati: {layout["module_count_placed"]}/{layout["module_count_requested"]} · dimensioni da DB prodotti</text>')

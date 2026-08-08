@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import math
-import subprocess
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -74,10 +73,36 @@ def _pixel_check(path: Path) -> dict[str, Any]:
     return {"pixel_non_bianchi": non_white, "varianza_media": round(spread, 2), "non_vuota": non_white > 20 and spread > 2}
 
 
-def screenshot_check(sources: dict[str, str | Path], output_dir: str | Path) -> dict[str, Any]:
-    """Renderizza sorgenti locali con Playwright e verifica pixel; il controllo
-    bbox resta VER se l'artefatto non espone metadati grafici per elementi.
+def _playwright_bbox_check(page: Any) -> dict[str, Any]:
+    """Valida i bbox dichiarati dal DOM prodotto dal generatore reale.
+
+    I contenitori possono contenere elementi figli (falda/moduli e
+    clearance/ostacolo); le sovrapposizioni parziali tra elementi non contenuti
+    sono invece un errore grafico.
     """
+    return page.evaluate(
+        """() => {
+          const nodes = [...document.querySelectorAll('[data-q100-bbox]')];
+          const boxes = nodes.map((el, index) => {
+            const values = (el.getAttribute('data-q100-bbox') || '').split(',').map(Number);
+            const bad = values.length !== 4 || values.some(n => !Number.isFinite(n) || n < 0 || (n === 0 && (values[2] === 0 || values[3] === 0)));
+            return {index, type: el.getAttribute('data-q100-type') || '', values, bad};
+          });
+          const contains = (a, b) => b[0] >= a[0] && b[1] >= a[1] && b[0] + b[2] <= a[0] + a[2] && b[1] + b[3] <= a[1] + a[3];
+          const intersects = (a, b) => a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+          const partial = [];
+          for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+            if (boxes[i].bad || boxes[j].bad) continue;
+            const a = boxes[i].values, b = boxes[j].values;
+            if (intersects(a, b) && !contains(a, b) && !contains(b, a)) partial.push({a: boxes[i], b: boxes[j]});
+          }
+          return {count: boxes.length, malformed: boxes.filter(x => x.bad), partial_overlaps: partial};
+        }"""
+    )
+
+
+def screenshot_check(sources: dict[str, dict[str, Any] | str | Path], output_dir: str | Path) -> dict[str, Any]:
+    """Renderizza gli output SVG/HTML reali con Playwright e valida i bbox DOM."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     results = {}
@@ -86,27 +111,29 @@ def screenshot_check(sources: dict[str, str | Path], output_dir: str | Path) -> 
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1400, "height": 900}, device_scale_factor=1)
         for name, raw in sources.items():
-            source = Path(raw)
+            metadata = raw if isinstance(raw, dict) else {"path": raw}
+            source = Path(metadata["path"])
+            provenance = {key: metadata[key] for key in ("generator", "function") if key in metadata}
             if not source.exists():
-                results[name] = {"stato": "VER", "motivo": "sorgente runtime assente", "source": str(source)}
+                results[name] = {"stato": "VER", "motivo": "sorgente runtime assente", "source": str(source), **provenance}
                 continue
             try:
                 if source.suffix.lower() == ".pdf":
-                    target = out / f"{name}.png"
-                    prefix = target.with_suffix("")
-                    command = ["pdftoppm", "-png", "-f", "1", "-singlefile", str(source), str(prefix)]
-                    subprocess.run(command, check=True, capture_output=True, text=True, timeout=30)
-                    pixels = _pixel_check(target)
-                    results[name] = {"stato": "VER", "pixel_check": pixels, "bbox_check": "VER_PDF_BBOX_NON_DISPONIBILE", "source": str(source), "evidence": str(target), "nota": "Prima pagina renderizzata con pdftoppm; bounding-box semantici non presenti nel PDF."}
+                    results[name] = {"stato": "VER", "bbox_check": "VER_PDF_NON_HTML_SVG", "source": str(source), "nota": "Il controllo screenshot stretto usa solo output SVG/HTML aperti da Playwright.", **provenance}
                     continue
                 page.goto(source.resolve().as_uri(), wait_until="load", timeout=20000)
                 page.wait_for_timeout(300)
                 target = out / f"{name}.png"
                 page.screenshot(path=str(target), full_page=False)
                 pixels = _pixel_check(target)
-                bbox_count = page.locator("[data-q100-bbox]").count()
-                bbox_status = "PASS" if bbox_count else "VER_NO_BBOX_METADATA"
-                results[name] = {"stato": "PASS" if pixels["non_vuota"] and bbox_status == "PASS" else "VER", "pixel_check": pixels, "bbox_check": bbox_status, "source": str(source), "evidence": str(target)}
+                bbox = _playwright_bbox_check(page)
+                if not bbox["count"]:
+                    bbox_status = "VER_NO_BBOX_METADATA"
+                elif bbox["malformed"] or bbox["partial_overlaps"]:
+                    bbox_status = "FAIL"
+                else:
+                    bbox_status = "PASS"
+                results[name] = {"stato": "PASS" if pixels["non_vuota"] and bbox_status == "PASS" else ("FAIL" if bbox_status == "FAIL" else "VER"), "pixel_check": pixels, "bbox_check": bbox_status, "bbox": bbox, "source": str(source), "evidence": str(target), **provenance}
             except Exception as exc:
                 results[name] = {"stato": "FAIL", "source": str(source), "errore": f"{type(exc).__name__}: {exc}"}
         browser.close()
@@ -139,29 +166,51 @@ def three_render_smoke(html_path: str | Path, scene_path: str | Path, output_pat
 
 
 def run_q100_runtime(golden_zip: str | Path = DEFAULT_GOLDEN_ZIP, output_dir: str | Path = "/tmp/vivergia-q100-runtime") -> dict[str, Any]:
-    """Esegue i tre controlli sui runtime disponibili e registra VER quando
-    il golden contiene solo evidenza documentale, non input eseguibile.
-    """
-    from disegni.layout_moduli import build_layout
+    """Esegue i controlli su output prodotti dalle funzioni grafiche reali."""
+    from types import SimpleNamespace
+    from disegni.layout_moduli import build_layout, layout_to_svg
+    from disegni.planimetria_elettrica import planimetria_elettrica_svg
+    from disegni.schemi_quadri import build_quadri_graph, quadri_to_svg
     from disegni.three_production import build_three_production_demo
+    from disegni.unifilare_generatore import build_graph, graph_to_svg
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     fixture = json.loads((FIXTURE_ROOT / "q100_via_bidone_expected.json").read_text(encoding="utf-8"))
     layout = build_layout(fixture["project"], fixture["segments"], fixture["module"], source="Q100 fixture Via Bidone")
     collision = collision_check(layout)
+    commessa = SimpleNamespace(
+        potenza_kwp_dc=7.44, potenza_kw_ac=6.0,
+        moduli_json=json.dumps({"sottocampi": [{"id": "S1", "moduli": 6, "potenza_wp": 7440}]}),
+        inverter_json=json.dumps({"mppt": 1}),
+        connessione_json=json.dumps({"fasi": "trifase"}),
+        fonte_json="{}", accumulo_json="{}",
+    )
+    slots = {"stringhe": [{"id": "S1", "moduli": 6, "potenza_wp": 7440}], "uscite_inverter": [{"id": "INV1", "cavo_tipo": "FG7(O)R", "sezione_mm2": 6}], "unifilare_slots": {"DG_In_A": 32}}
+    generated = out / "generated-tavole"
+    generated.mkdir(parents=True, exist_ok=True)
+    real_outputs = {
+        "D1": generated / "D1-unifilare.svg",
+        "D3": generated / "D3-schema-quadri.svg",
+        "D4": generated / "D4-layout-moduli.svg",
+        "D5": generated / "D5-planimetria-elettrica.svg",
+    }
+    real_outputs["D1"].write_text(graph_to_svg(build_graph(commessa, slots)), encoding="utf-8")
+    real_outputs["D3"].write_text(quadri_to_svg(build_quadri_graph(commessa, slots)), encoding="utf-8")
+    real_outputs["D4"].write_text(layout_to_svg(layout), encoding="utf-8")
+    real_outputs["D5"].write_text(planimetria_elettrica_svg(layout, {"stringhe": slots["stringhe"], "uscite_inverter": slots["uscite_inverter"]}), encoding="utf-8")
     three_dir = out / "via_bidone_three"
     three = build_three_production_demo(layout, three_dir, 45.07, 7.68)
     three_check = three_render_smoke(three["html"], three_dir / "three-scene.json", out / "via_bidone_three.png")
     tavole = {
-        "D1": Path("storage/fascicoli/dossena/pdf-elaborati/D1-unifilare.svg"),
-        "D2": Path("tests/fixtures/q100_d2_missing.svg"),
-        "D3": Path("storage/fascicoli/dossena/pdf-elaborati/D3-schema-quadri.svg"),
-        "D4": Path("storage/fascicoli/dossena/pdf-elaborati/D4-layout-moduli.svg"),
-        "D5": Path("storage/fascicoli/dossena/pdf-elaborati/D5-planimetria-elettrica.svg"),
-        "D6": Path("storage/fascicoli/dossena/pdf-elaborati/D6-strutturale.svg"),
-        "D7": Path("storage/fascicoli/dossena/pdf-elaborati/modello-3d-teatro.html"),
-        "D8": Path("storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf"),
+        "D1": {"path": real_outputs["D1"], "generator": "disegni/unifilare_generatore.py", "function": "graph_to_svg"},
+        "D2": {"path": Path("tests/fixtures/q100_d2_missing.svg"), "generator": "non presente", "function": "VER"},
+        "D3": {"path": real_outputs["D3"], "generator": "disegni/schemi_quadri.py", "function": "quadri_to_svg"},
+        "D4": {"path": real_outputs["D4"], "generator": "disegni/layout_moduli.py", "function": "layout_to_svg"},
+        "D5": {"path": real_outputs["D5"], "generator": "disegni/planimetria_elettrica.py", "function": "planimetria_elettrica_svg"},
+        "D6": {"path": Path("storage/fascicoli/dossena/pdf-elaborati/D6-strutturale.svg"), "generator": "non richiesto in questa versione", "function": "VER"},
+        "D7": {"path": three["html"], "generator": "disegni/three_production.py", "function": "_production_html"},
+        "D8": {"path": Path("storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf"), "generator": "disegni/fascicolo_d8.py", "function": "VER_PDF"},
     }
     screenshots = screenshot_check(tavole, out / "tavole")
     cases = {
