@@ -1,0 +1,216 @@
+{
+  "manifest": {
+    "titolo": "Specifiche di ricerca per moduli stragiudiziali 2026",
+    "data_riferimento": "2026-08-08",
+    "stato": "RICERCA_DA_VALIDARE",
+    "perimetro": "Il software prepara una bozza e un dossier. La parte agisce in proprio; non vi e' invio, rappresentanza, incasso per terzi o success fee.",
+    "metodo": "DATI con fonte ufficiale separati da STIME/prassi e da VER. Le fonti sono da ricontrollare prima di qualunque uso operativo."
+  },
+  "confini_operativi": {
+    "verde_in_proprio": {
+      "stato": "IN_SCOPE_DA_VALIDARE",
+      "azioni": [
+        "Preparazione di diffida, reclamo, disdetta o ricorso come bozza per la parte interessata.",
+        "Preparazione di un dossier documentale per il professionista scelto dalla parte.",
+        "La parte firma, invia e gestisce la propria posizione direttamente con il destinatario."
+      ],
+      "human_gate": "La parte o il professionista scelto verifica, firma e invia.",
+      "base_giuridica_atto": "Da indicare per ogni modulo con il riferimento normativo specifico; il software non presta consulenza."
+    },
+    "giallo_avvocato": {
+      "stato": "FUORI_DALLA_GENERAZIONE_AUTONOMA",
+      "azioni": [
+        "Giudiziale, rappresentanza, deposito telematico, decreto ingiuntivo e valutazione processuale.",
+        "Visto, parere o consulenza personalizzata su convenienza, strategia o probabilita' di esito."
+      ],
+      "human_gate": "Avvocato o altro professionista competente scelto dalla parte.",
+      "nota": "Il software puo' ordinare i documenti e proporre una bozza non firmata; non deposita e non rappresenta."
+    },
+    "rosso_vietato": {
+      "stato": "OUT_OF_SCOPE",
+      "azioni": [
+        "Recupero crediti per conto di terzi con incasso, mandato all'incasso o success fee.",
+        "Trasmissione o firma per conto del cliente presso enti o autorita'."
+      ],
+      "riferimento": "Art. 115 TULPS per l'attivita' di recupero crediti per conto terzi, da verificare sul testo vigente e sulla fattispecie concreta.",
+      "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1931-06-18;773~art115=",
+      "human_gate": "Non attivabile dal prodotto."
+    }
+  },
+  "moduli": {
+    "fatture_non_pagate": {
+      "stato": "SPECIFICA_DA_VALIDARE",
+      "atto_in_proprio": {
+        "nome": "Costituzione in mora / diffida ad adempiere",
+        "riferimenti": [
+          {"atto": "Codice civile art. 1219", "dato": "La mora puo' essere costituita con intimazione o richiesta scritta, salvo i casi previsti dalla norma.", "stato": "OK_FONTE", "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1219="},
+          {"atto": "Codice civile art. 1454", "dato": "La diffida ad adempiere deve essere scritta e assegnare un termine congruo, con dichiarazione che, decorso inutilmente il termine, il contratto si intendera' risoluto.", "stato": "OK_FONTE_DA_RILEGGERE_SUL_TESTO_VIGENTE", "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1454="}
+        ],
+        "contenuto_minimo_operativo": {
+          "stato": "STIMA_PRASSI_VER",
+          "voci": [
+            "identita' e recapiti di creditore e debitore",
+            "contratto/ordine/fattura e descrizione della prestazione",
+            "importo richiesto, scadenza e coordinate per il pagamento",
+            "intimazione chiara ad adempiere e avviso delle conseguenze",
+            "termine assegnato e prova della comunicazione"
+          ],
+          "nota": "La legge non fornisce un elenco universale di campi per ogni modello; il contenuto deve essere verificato sul caso concreto."
+        },
+        "forma": {
+          "dato": "La richiesta deve essere scritta; PEC o raccomandata A/R sono canali probatori comunemente utilizzati.",
+          "stato": "PARZIALMENTE_UFFICIALE_VER",
+          "nota": "La scelta del canale, indirizzo valido e prova di consegna vanno verificati per il caso concreto."
+        },
+        "termine_tipico": {
+          "valore": null,
+          "stato": "VER",
+          "nota": "15 giorni e' una prassi frequente per la diffida, ma non va presentato come termine universale; art. 1454 parla di termine congruo e contempla eccezioni.",
+          "fonte_da_verificare": "Testo vigente art. 1454 c.c. e contratto applicabile."
+        },
+        "prescrizione": {
+          "dato": "Gli atti idonei a costituire in mora possono interrompere la prescrizione; l'effetto e la durata dipendono dall'atto e dal credito.",
+          "stato": "OK_FONTE_DA_APPLICARE_AL_CASO",
+          "riferimenti": ["Codice civile art. 2943", "Codice civile art. 2945"],
+          "termine_generale_anni": 10,
+          "stato_termine_generale": "OK_FONTE_MA_NON_UNIVERSALE",
+          "nota": "Il termine decennale dell'art. 2946 c.c. e' generale: fatture e rapporti specifici possono avere termini diversi.",
+          "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2943=",
+          "fonte_termine": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2946="
+        }
+      },
+      "interessi_mora_commerciali": {
+        "norma": "D.Lgs. 231/2002",
+        "maggiorazione_punti_percentuali": 8,
+        "stato_maggiorazione": "OK_FONTE",
+        "semestri_2026": [
+          {"periodo": "2026-01-01/2026-06-30", "tasso_riferimento_percento": 2.15, "tasso_legale_d_lgs_231_percento": 10.15, "stato": "OK_FONTE", "fonte": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.codiceRedazionale=26A00172&atto.dataPubblicazioneGazzetta=2026-01-20&tipoSerie=serie_generale&tipoVigenza=originario"},
+          {"periodo": "2026-07-01/2026-12-31", "tasso_riferimento_percento": 2.40, "tasso_legale_d_lgs_231_percento": 10.40, "stato": "OK_FONTE", "fonte": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A03514&atto.dataPubblicazioneGazzetta=2026-07-16&atto.tipoProvvedimento=COMUNICATO"}
+        ],
+        "decorrenza": {"dato": "Il D.Lgs. 231/2002 disciplina la decorrenza e il saggio per semestre; il giorno iniziale dipende da scadenza, consegna e pattuizioni.", "stato": "OK_FONTE_DA_APPLICARE_AL_CASO", "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2002-10-09;231~art5="},
+        "compenso_costi_recupero_euro": 40,
+        "stato_40_euro": "OK_FONTE_DA_RILEGGERE_SUL_TESTO_VIGENTE",
+        "fonte_40_euro": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2002-10-09;231~art6=",
+        "nota": "Non calcolare interessi o costi senza verificare natura B2B, scadenza, esigibilita' e pattuizioni."
+      },
+      "dossier_decreto_ingiuntivo": {
+        "stato": "SOLO_DOSSIER_PER_AVVOCATO",
+        "base": "Art. 633 c.p.c.: credito liquido/esigibile e prova scritta del diritto.",
+        "documenti_da_raccogliere": [
+          "contratto, ordine o accettazione",
+          "fattura/e e prova della consegna o della prestazione",
+          "DDT, verbale di accettazione o comunicazioni di contestazione",
+          "estratto conto/documentazione contabile quando pertinente",
+          "diffida e prova di consegna",
+          "calcolo separato di capitale, interessi e costi"
+        ],
+        "stato_elenco": "STIMA_OPERATIVA_DA_VALIDARE_DAL_LEGALE",
+        "divieto": "Vivergia non deposita il ricorso e non svolge rappresentanza.",
+        "fonte": "https://tribunale-palermo.giustizia.it/giustizia/it/mg_3_6_4.page"
+      }
+    },
+    "ricorso_verbale_cds": {
+      "stato": "BOZZA_DA_VALIDARE",
+      "prefetto": {
+        "termine_giorni": 60,
+        "stato": "OK_FONTE",
+        "destinatario": "Prefetto del luogo della violazione; presentazione all'ufficio/comando dell'organo accertatore o invio diretto nei canali previsti.",
+        "canali": ["raccomandata A/R", "PEC o recapito elettronico certificato qualificato secondo art. 203"],
+        "effetti": "Il ricorso apre l'istruttoria prefettizia; se non viene proposto ricorso ne' pagato in misura ridotta, il verbale produce gli effetti esecutivi previsti dall'art. 203.",
+        "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto:1992-04-30;285~art203!vig="
+      },
+      "giudice_di_pace": {
+        "termine_giorni": 30,
+        "stato_termine": "OK_FONTE_DA_VERIFICARE_SU_ART_7_D_LGS_150_2011",
+        "base": "Opposizione alternativa al ricorso al Prefetto, regolata dall'art. 7 D.Lgs. 150/2011 tramite art. 204-bis CdS.",
+        "contributo_unificato": {
+          "stato": "OK_FONTE_ISTITUZIONALE_DA_RICONCILIARE_CON_VALORE_E_TABELLA_VIGENTE",
+          "scaglioni_euro": [
+            {"valore": "fino a 1.033", "contributo": 43, "nota": "Per i casi indicati dalle tabelle dell'ufficio; verificare eventuale marca diritti."},
+            {"valore": "oltre 1.033 e fino a 1.100", "contributo": 43, "diritti_notifica": 27},
+            {"valore": "oltre 1.100 e fino a 5.200", "contributo": 98, "diritti_notifica": 27},
+            {"valore": "oltre 5.200/fuori competenza ordinaria o indeterminabile", "contributo": 237, "diritti_notifica": 27}
+          ],
+          "fonte": "https://tribunale-palermo.giustizia.it/it/dettaglio_comefareper.page?contentId=PRC7787&modelId=32"
+        },
+        "pagamento_misura_ridotta": {
+          "termine_giorni": 5,
+          "riduzione_percento": 30,
+          "stato": "OK_FONTE_DA_VERIFICARE_APPLICABILITA_AL_VERBALE",
+          "fonte_da_verificare": "Art. 202 CdS, testo vigente su Normattiva."
+        },
+        "motivi_tipici": {
+          "stato": "ESEMPI_OPERATIVI_NON_ELENCO_NORMATIVO",
+          "voci": ["notifica o contestazione irregolare", "errore su targa, persona o fatto", "carenza degli elementi essenziali", "segnaletica o autorizzazione non coerente", "prescrizione/decadenza quando applicabile", "contestazione tecnica su rilevazione o prova"],
+          "nota": "Ogni motivo richiede verifica documentale e giuridica; non e' una valutazione automatica di fondatezza."
+        }
+      }
+    },
+    "disdetta_recesso": {
+      "stato": "BOZZA_DA_VALIDARE",
+      "consumatore_online": {
+        "termine_generale_giorni": 14,
+        "stato": "OK_FONTE",
+        "base": "Art. 52 Codice del consumo per contratti a distanza/fuori locali, salve eccezioni art. 59.",
+        "forma": "Dichiarazione esplicita; usare i canali e le modalita' indicate dal professionista e conservare prova.",
+        "fonte": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art52!vig="
+      },
+      "funzione_recesso_online": {
+        "stato": "OK_FONTE_2026",
+        "dato": "L'art. 54-bis, introdotto dal D.Lgs. 209/2025, prevede una funzione online ben visibile e continuamente accessibile durante il periodo utile, con conferma e comunicazione al consumatore.",
+        "fonte": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=26G00002&atto.dataPubblicazioneGazzetta=2026-01-08&bloccoAggiornamentoBreadCrumb=true&classica=true&dataVigenza=&generaTabId=true&qId=&tabID=&tipoDettaglio=multivigenza&title=lbl.dettaglioAtto"
+      },
+      "telefonia": {
+        "stato": "OK_FONTE_AGCOM",
+        "preavviso_giorni": 30,
+        "riferimento": "Delibera AGCOM 307/23/CONS e pagina AGCOM su recesso, migrazione e portabilita'.",
+        "dato": "Dopo eventuale proroga automatica, l'utente puo' recedere con preavviso di 30 giorni senza penali/costi di disattivazione, salvo il servizio del periodo di preavviso; le rate residue seguono le regole AGCOM e la scelta dell'utente.",
+        "fonte": "https://www.agcom.it/agcom-per-te/i-miei-diritti/recesso-dal-contratto-migrazione-e-portabilita-del-numero",
+        "delibera": "https://www.agcom.it/provvedimenti/delibera-307-23-cons"
+      },
+      "utenze_e_abbonamenti": {
+        "preavviso_tipico": null,
+        "stato": "VER",
+        "nota": "Non esiste un unico preavviso valido per telefonia, energia, gas e ogni abbonamento: verificare contratto, settore e disciplina speciale."
+      }
+    },
+    "reclamo_utility_conciliazione": {
+      "stato": "BOZZA_DA_VALIDARE",
+      "arera": {
+        "reclamo_scritto_energia": {
+          "risposta_giorni": 30,
+          "stato": "OK_FONTE_ARERA",
+          "fonte": "https://www.arera.it/single-digital-gateway-elettricita"
+        },
+        "servizio_conciliazione": {
+          "gratuito": true,
+          "stato": "OK_FONTE_ARERA",
+          "condizione": "Per i settori regolati ARERA e' normalmente necessario aver presentato prima un reclamo scritto; per energia/gas, acqua e teleriscaldamento la conciliazione e' condizione di procedibilita' giudiziale secondo la disciplina TICO, con le eccezioni indicate da ARERA.",
+          "nessuna_risposta_dopo_giorni": {"energia_gas": 40, "acqua": 50, "rifiuti": 60},
+          "primo_incontro_giorni": 40,
+          "durata_massima_giorni": 90,
+          "estensione_massima_giorni": 60,
+          "nota": "I termini sono quelli illustrati da ARERA per l'accesso al Servizio; verificare settore, procedura e versione TICO al momento dell'uso.",
+          "fonte": "https://www.arera.it/consumatori/conciliazione/servizio-conciliazione-domande-e-risposte",
+          "fonte_tico": "https://www.arera.it/en/schede-tecniche/dettaglio/it/schedetecniche/16/209-16st"
+        }
+      },
+      "agcom_corecom": {
+        "stato": "OK_FONTE_AGCOM",
+        "gratuito": true,
+        "procedura": "Tentativo di conciliazione tramite ConciliaWeb/Co.Re.Com. competente; in caso di mancato accordo possono seguire definizione o altri rimedi previsti.",
+        "obbligatorieta": "Il tentativo e' normalmente obbligatorio prima della definizione giudiziale della controversia tra utente e operatore, salvo eccezioni/procedure urgenti.",
+        "fonte": "https://www.agcom.it/competenze/consumatori/controversie-tra-utenti-finali-e-fornitori-di-servizi-di-comunicazioni-2023/risoluzione-controversie-utenti-operatori",
+        "accesso": "https://conciliaweb.agcom.it/conciliaweb/cliente/index.htm?lang=it"
+      }
+    }
+  },
+  "fonti_da_ricontrollare_prima_di_build": [
+    "Testi vigenti degli artt. 1219, 1454, 2943, 2945 e 2946 c.c. applicati al credito concreto.",
+    "Art. 202 CdS e applicabilita' della riduzione del 30% al verbale concreto.",
+    "Tabella contributo unificato vigente e diritti di notifica per il Giudice di Pace competente.",
+    "Termini contrattuali di disdetta per il singolo servizio energia/gas/abbonamento.",
+    "Regole speciali e aggiornamenti TICO/ConciliaWeb alla data di apertura della pratica.",
+    "Qualificazione concreta di eventuali attivita' di recupero crediti per terzi ai sensi dell'art. 115 TULPS."
+  ]
+}
