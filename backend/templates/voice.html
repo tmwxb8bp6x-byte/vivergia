@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Voice AI · Preview grafica{% endblock %}
+{% block content %}
+<section class="wizard-head"><div><div class="eyebrow green">V27 VOICE AI</div><h2>Parla alla preview grafica.</h2><p class="muted">Il microfono invia l'audio solo al server. Il server prepara una preview CAD/3D; nessuna firma, trasmissione o deposito è disponibile.</p></div></section>
+<section class="voice-grid" id="voice-app" data-websocket-path="/portal/voice/ws">
+  <div class="form-card voice-control-card">
+    <div class="card-title">Controllo voce <span>SOLO GRAFICA</span></div>
+    <p class="ai-disclosure" id="ai-disclosure">Stai per attivare un sistema di intelligenza artificiale. Le azioni vocali modificano solo una preview grafica e richiedono validazione umana.</p>
+    <label class="checkbox-row"><input id="voice-consent" type="checkbox"><span>Acconsento all'uso del microfono e all'elaborazione vocale AI per creare preview grafiche.</span></label>
+    <div class="voice-status" id="voice-status" data-state="idle"><span class="voice-dot"></span><b>Microfono non attivo</b></div>
+    <button class="primary voice-button" id="voice-toggle" type="button" disabled>Avvia ascolto</button>
+    <p class="param-note">Output: <b>BOZZA DA VALIDARE</b>. Il browser non riceve né conosce la chiave del provider.</p>
+    <p class="voice-error" id="voice-error" role="alert"></p>
+  </div>
+  <div class="form-card voice-result-card">
+    <div class="card-title">Esito <span>PREVIEW</span></div>
+    <div class="voice-transcript-label">Trascrizione</div>
+    <div class="voice-transcript" id="voice-transcript">In attesa di una sessione.</div>
+    <div class="preview-stage" id="preview-stage"><div class="preview-roof"></div><div class="preview-label">PREVIEW CAD/3D<br><small>BOZZA DA VALIDARE</small></div></div>
+    <div class="voice-result" id="voice-result">Nessuna azione definitiva disponibile.</div>
+  </div>
+</section>
+<section class="notice-strip"><b>Guardrail M3/M7</b><span>La logica e il controllo dell'intento restano sul server. Comandi di firma, invio e deposito vengono bloccati.</span></section>
+<script src="/portal-static/v27-voice.js"></script>
+{% endblock %}

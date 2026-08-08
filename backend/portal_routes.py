@@ -9,9 +9,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from . import models
@@ -30,6 +31,7 @@ from .webauthn_auth import (
 )
 from .portal_verticals import VERTICALS, build_vertical_result
 from .copilot import AI_LABEL, StubCopilotProvider, extract_document_bytes, parse_unified_intake
+from .v27_voice_realtime import OpenAIRealtimeAdapter
 
 
 router = APIRouter(prefix="/portal")
@@ -166,6 +168,75 @@ def portal_home(request: Request, session: Session = Depends(get_session)):
     elif user.ruolo == "operatore":
         declarations = session.query(models.Dichiarazione).order_by(models.Dichiarazione.id.desc()).limit(12).all()
     return templates.TemplateResponse(request, "dashboard.html", _page_context(request, user, subscription=subscription_payload(subscription), declarations=declarations, verticals=VERTICALS))
+
+
+@router.get("/voice", response_class=HTMLResponse, include_in_schema=False)
+def portal_voice(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    return templates.TemplateResponse(request, "voice.html", _page_context(request, user, vertical_key="voice"))
+
+
+@router.post("/voice/consent")
+def portal_voice_consent(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    event = audit_event(
+        session, "voice_ai", user.id, "CONSENSO_MICROFONO_ELABORAZIONE_AI", user.id,
+        {"consenso": True, "versione": "voice-ai-consent-v1", "scopo": "microfono e trasformazione voce in preview grafica", "stato_output": "BOZZA_DA_VALIDARE"},
+    )
+    session.commit()
+    return {"ok": True, "audit_id": event.id, "versione": "voice-ai-consent-v1"}
+
+
+@router.websocket("/voice/ws")
+async def portal_voice_socket(websocket: WebSocket, session: Session = Depends(get_session)):
+    raw = websocket.cookies.get("vivergia_session")
+    try:
+        user = user_from_bearer(session, f"Bearer {raw}" if raw else websocket.headers.get("Authorization"))
+    except HTTPException:
+        user = None
+    if not user:
+        await websocket.close(code=1008, reason="Sessione portale richiesta")
+        return
+    await websocket.accept()
+    audio = bytearray()
+    consent_audit_id = None
+    adapter = OpenAIRealtimeAdapter()
+    try:
+        while True:
+            message = await websocket.receive()
+            if message.get("type") == "websocket.disconnect":
+                break
+            if message.get("bytes") is not None:
+                audio.extend(message["bytes"])
+                await websocket.send_json({"type": "listening", "stato": "IN_ASCOLTO"})
+                continue
+            if not message.get("text"):
+                continue
+            payload = json.loads(message["text"])
+            if payload.get("type") == "start":
+                consent_audit_id = int(payload.get("consent_audit_id") or 0) or None
+                valid = bool(consent_audit_id and session.query(models.AuditEvent).filter(
+                    models.AuditEvent.id == consent_audit_id,
+                    models.AuditEvent.entita == "voice_ai",
+                    models.AuditEvent.entita_id == user.id,
+                    models.AuditEvent.attore_utente_id == user.id,
+                    models.AuditEvent.azione == "CONSENSO_MICROFONO_ELABORAZIONE_AI",
+                ).first())
+                if not valid:
+                    await websocket.send_json({"type": "error", "message": "Consenso microfono/AI mancante."})
+                    continue
+                await websocket.send_json({"type": "ready", "stato": "IN_ASCOLTO", "ai_disclosure": "Stai interagendo con un sistema di intelligenza artificiale. Le azioni vocali modificano solo una preview grafica e richiedono validazione umana."})
+            elif payload.get("type") == "stop":
+                if not consent_audit_id:
+                    await websocket.send_json({"type": "error", "message": "Consenso microfono/AI mancante."})
+                    continue
+                result = await run_in_threadpool(adapter.process, bytes(audio), context={"user_id": user.id, "voice_consent_audit_id": consent_audit_id})
+                await websocket.send_json({"type": "result", **result})
+                audio.clear()
+    except (WebSocketDisconnect, json.JSONDecodeError):
+        pass
+    finally:
+        session.close()
 
 
 @router.get("/dogane", response_class=HTMLResponse, include_in_schema=False)
