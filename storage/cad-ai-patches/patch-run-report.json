@@ -1,0 +1,36 @@
+{
+  "stato": "BOZZA_DA_VALIDARE",
+  "source_scene": "D4 layout generator runtime",
+  "chain": [
+    "intent",
+    "PATCH_PROPOSTA",
+    "PREVIEW_DIFF",
+    "PATCH_CONFERMATA_UMANO",
+    "PATCH_APPLICATA",
+    "PATCH_UNDO",
+    "PATCH_REDO"
+  ],
+  "patch_id": "73673924-31a9-4905-862b-3f39b9ce5729",
+  "preview_applied": false,
+  "applied_center_xy": [
+    -1.15,
+    -2.2682
+  ],
+  "undo_center_xy": [
+    -1.55,
+    -2.4682
+  ],
+  "redo_center_xy": [
+    -1.15,
+    -2.2682
+  ],
+  "audit_actions": [
+    "PATCH_PROPOSTA",
+    "PATCH_CONFERMATA_UMANO",
+    "PATCH_APPLICATA",
+    "PATCH_UNDO",
+    "PATCH_REDO"
+  ],
+  "human_gate": "CONFERMA_UMANA_OBBLIGATORIA",
+  "real_send": false
+}

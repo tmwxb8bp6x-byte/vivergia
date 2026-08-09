@@ -190,7 +190,7 @@ class OpenAIRealtimeAdapter:
 
 
 def apply_graphics_preview(scene: dict[str, Any] | None, intent: Any) -> dict[str, Any]:
-    """Apply only a reversible, serializable graphics patch to a scene copy."""
+    """Create a tracked preview through the mandatory CAD patch pipeline."""
     guard = guard_graphics_intent(intent)
     if not guard["accepted"]:
         return {
@@ -200,51 +200,29 @@ def apply_graphics_preview(scene: dict[str, Any] | None, intent: Any) -> dict[st
             "stato_output": BOZZA_STATUS,
         }
 
+    from .cad_ai_patches import PatchError, PatchPipeline
+
     payload = dict(intent) if isinstance(intent, dict) else {"action": str(intent)}
-    action = str(payload.get("action") or payload.get("operation") or "graphics_request").lower()
-    patches: dict[str, Any] = {
-        "highlight_roof_plane": {
-            "operation": "highlight_roof_plane",
-            "target": payload.get("target") or payload.get("falda") or "falda",
-        },
-        "evidenzia_falda": {
-            "operation": "highlight_roof_plane",
-            "target": payload.get("target") or payload.get("falda") or "falda",
-        },
-        "move_module": {
-            "operation": "move_module",
-            "module_id": payload.get("module_id"),
-            "delta": payload.get("delta") or {},
-        },
-        "sposta_modulo": {
-            "operation": "move_module",
-            "module_id": payload.get("module_id"),
-            "delta": payload.get("delta") or {},
-        },
-        "generate_variants": {
-            "operation": "generate_variants",
-            "variants": payload.get("variants") or ["A", "B", "C"],
-        },
-        "variante": {
-            "operation": "generate_variants",
-            "variants": payload.get("variants") or ["A", "B", "C"],
-        },
-    }
-    patch = patches.get(action, {"operation": "graphics_request", "details": payload})
-    preview_scene = copy.deepcopy(scene) if scene is not None else {"modules": [], "obstacles": []}
-    preview_scene["preview_patch"] = patch
-    preview_scene["preview_only"] = True
-    preview_scene["status"] = BOZZA_STATUS
-    return {
-        "stato": BOZZA_STATUS,
-        "preview_only": True,
-        "final": False,
-        "human_gate": "DA_VALIDARE",
-        "intent": payload,
-        "patch": patch,
-        "scene": preview_scene,
-        "ai_disclosure": AI_DISCLOSURE,
-    }
+    pipeline = PatchPipeline(scene or {"modules": [], "obstacles": []})
+    try:
+        proposal = pipeline.propose(payload, source="V27_voice_or_text")
+    except PatchError:
+        # Unmapped but in-scope intents remain a non-mutating generic preview.
+        preview_scene = copy.deepcopy(scene) if scene is not None else {"modules": [], "obstacles": []}
+        preview_scene["preview_patch"] = {"operation": "graphics_request", "details": payload}
+        preview_scene["preview_only"] = True
+        preview_scene["status"] = BOZZA_STATUS
+        return {"stato": BOZZA_STATUS, "preview_only": True, "final": False, "human_gate": "DA_VALIDARE", "intent": payload, "patch": preview_scene["preview_patch"], "scene": preview_scene, "ai_disclosure": AI_DISCLOSURE}
+    preview = pipeline.preview(proposal)
+    preview["stato"] = BOZZA_STATUS
+    preview["preview_only"] = True
+    preview["final"] = False
+    preview["human_gate"] = "DA_VALIDARE"
+    preview["intent"] = payload
+    preview["patch"] = proposal.patch
+    preview["scene"] = proposal.after | {"preview_only": True, "status": BOZZA_STATUS}
+    preview["ai_disclosure"] = AI_DISCLOSURE
+    return preview
 
 
 __all__ = [
