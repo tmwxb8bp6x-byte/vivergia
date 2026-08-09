@@ -1,0 +1,20 @@
+{
+  "id": "modulo-ostacolo-clearance-v1",
+  "version": "1.0.0",
+  "azioni": "Alias dichiarativo di un'azione grafica gia registrata; nessun codice viene eseguito dal JSON.",
+  "actions": [
+    {"name": "proponi_spostamento_clearance", "base_action": "move_module"}
+  ],
+  "detections": [
+    {
+      "id": "modulo_vicino_ostacolo",
+      "type": "module_near_obstacle",
+      "min_clearance_m": 12.0,
+      "action": "proponi_spostamento_clearance",
+      "delta": {"x": 1.0},
+      "why": "Il modulo e' vicino a un ostacolo e richiede una verifica della fascia di rispetto.",
+      "impact": "Propone uno spostamento grafico di 1 m; ombre, distanze e conformita restano da validare.",
+      "intent": {"source": "capability-pack"}
+    }
+  ]
+}

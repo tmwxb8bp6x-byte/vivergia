@@ -49,7 +49,7 @@ def test_voice_or_text_patch_chain_preview_confirm_apply_undo_redo_and_audit(tmp
 
     with pytest.raises(PatchError, match="conferma umana"):
         pipeline.apply(proposal)
-    pipeline.confirm(proposal, actor="tecnico-demo")
+    pipeline.confirm(proposal, actor="tecnico-demo", confirmation_token=proposal.confirmation_token)
     applied = pipeline.apply(proposal)
     assert applied["scene"]["modules"][0]["x_m"] == 3
     assert any(event["azione"] == "PATCH_APPLICATA" for event in audit)
@@ -74,7 +74,7 @@ def test_registry_extensibility_still_forces_same_pipeline():
     assert pipeline.preview(proposal)["applied"] is False
     with pytest.raises(PatchError):
         pipeline.apply(proposal)
-    pipeline.confirm(proposal, actor="utente")
+    pipeline.confirm(proposal, actor="utente", confirmation_token=proposal.confirmation_token)
     assert pipeline.apply(proposal)["scene"]["roof"]["preview_marker"] == "azione-registrata"
 
 

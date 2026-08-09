@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
@@ -33,6 +33,7 @@ from .portal_verticals import VERTICALS, build_vertical_result
 from .copilot import AI_LABEL, StubCopilotProvider, extract_document_bytes, parse_unified_intake
 from .v27_voice_realtime import OpenAIRealtimeAdapter
 from .cad_editor import CadEditorSession
+from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb
 
 
 router = APIRouter(prefix="/portal")
@@ -192,7 +193,7 @@ def portal_voice(request: Request, session: Session = Depends(get_session)):
 def cad_editor_page(request: Request, session: Session = Depends(get_session)):
     user = _session_user(request, session)
     editor = _cad_editor_session(user)
-    return templates.TemplateResponse(request, "cad_editor.html", _page_context(request, user, vertical_key="cad-editor", asset=editor.asset))
+    return templates.TemplateResponse(request, "cad_editor.html", _page_context(request, user, vertical_key="cad-editor", asset=editor.asset, assets=editor.assets, capabilities=editor.capability_summary()))
 
 
 @router.post("/cad-editor/propose")
@@ -210,10 +211,31 @@ def cad_editor_propose(payload: dict[str, Any] = Body(...), request: Request = N
     return {**result, "asset": editor.asset, "scene_status": editor.scene.get("status")}
 
 
+@router.post("/cad-editor/proactive")
+def cad_editor_proactive(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    result = editor.proactive_proposals()
+    _record_cad_audit(session, user, editor)
+    return {"proposte": result, "capabilities": editor.capability_summary(), "stato_output": "BOZZA_DA_VALIDARE"}
+
+
 @router.get("/cad-editor/scene", response_class=HTMLResponse, include_in_schema=False)
 def cad_editor_scene(request: Request, session: Session = Depends(get_session)):
     user = _session_user(request, session)
     return HTMLResponse(_cad_editor_session(user).scene_html())
+
+
+@router.get("/cad-editor/assets/{site}.glb", include_in_schema=False)
+def cad_editor_asset(site: str, request: Request, session: Session = Depends(get_session)):
+    _session_user(request, session)
+    resolver = {"podenzano": resolve_podenzano_glb, "pontecorvo": resolve_pontecorvo_glb}.get(site.lower())
+    if resolver is None:
+        raise HTTPException(status_code=404, detail="Asset 3D non censito.")
+    asset = resolver()
+    if asset["stato"] != "REALE_DISPONIBILE":
+        raise HTTPException(status_code=404, detail={"stato": asset["stato"], "source": asset["source"]})
+    return FileResponse(asset["path"], media_type="model/gltf-binary", filename=asset["filename"])
 
 
 @router.post("/cad-editor/apply")
@@ -221,8 +243,11 @@ def cad_editor_apply(payload: dict[str, Any] = Body(...), request: Request = Non
     user = _session_user(request, session)
     editor = _cad_editor_session(user)
     patch_id = str(payload.get("patch_id") or "")
+    confirmation_token = str(payload.get("confirmation_token") or "")
+    if not confirmation_token:
+        raise HTTPException(status_code=422, detail="Token di conferma della preview obbligatorio.")
     try:
-        result = editor.confirm_apply(patch_id, actor=f"utente-{user.id}")
+        result = editor.confirm_apply(patch_id, actor=f"utente-{user.id}", confirmation_token=confirmation_token)
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     _record_cad_audit(session, user, editor)

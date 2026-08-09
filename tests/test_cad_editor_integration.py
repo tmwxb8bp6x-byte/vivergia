@@ -14,6 +14,7 @@ def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
         assert page.status_code == 200
         assert "BOZZA DA VALIDARE" in page.text
         assert resolve_podenzano_glb()["stato"] == "VER_ASSET_NON_DISPONIBILE"
+        assert client.get("/portal/cad-editor/assets/podenzano.glb").status_code == 404
         scene = client.get("/portal/cad-editor/scene")
         assert scene.status_code == 200
         assert 'canvas id="view"' in scene.text
@@ -28,8 +29,31 @@ def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
         assert proposed["stato"] == "PROPOSTA_DA_CONFERMA"
         assert proposed["asset"]["stato"] == "VER_ASSET_NON_DISPONIBILE"
 
-        applied = client.post("/portal/cad-editor/apply", json={"patch_id": proposed["patch_id"]})
+        missing_token = client.post("/portal/cad-editor/apply", json={"patch_id": proposed["patch_id"]})
+        assert missing_token.status_code == 422
+        bad_token = client.post("/portal/cad-editor/apply", json={"patch_id": proposed["patch_id"], "confirmation_token": "wrong"})
+        assert bad_token.status_code == 422
+        applied = client.post("/portal/cad-editor/apply", json={"patch_id": proposed["patch_id"], "confirmation_token": proposed["confirmation_token"]})
         assert applied.status_code == 200
         assert applied.json()["stato"] == "APPLICATA_IN_SCENA"
         assert client.post("/portal/cad-editor/undo").json()["stato"] == "UNDO_APPLICATO"
         assert client.post("/portal/cad-editor/redo").json()["stato"] == "REDO_APPLICATO"
+
+
+def test_capability_pack_proposes_without_auto_apply_and_requires_preview_token():
+    with TestClient(app) as client:
+        login = client.post("/portal/login", data={"email": "operatore@vivergia.local", "password": "demo-operatore"})
+        assert login.status_code in {200, 303}
+        result = client.post("/portal/cad-editor/proactive")
+        assert result.status_code == 200
+        payload = result.json()
+        assert payload["capabilities"][0]["id"] == "modulo-ostacolo-clearance-v1"
+        assert payload["proposte"]
+        proposal = payload["proposte"][0]["proposal"]
+        assert proposal["stato"] == "PROPOSTA_DA_CONFERMA"
+        assert proposal["applied"] is False
+        assert payload["proposte"][0]["perche"]
+        assert payload["proposte"][0]["impatto"]
+        applied = client.post("/portal/cad-editor/apply", json={"patch_id": proposal["patch_id"], "confirmation_token": proposal["confirmation_token"]})
+        assert applied.status_code == 200
+        assert client.post("/portal/cad-editor/undo").json()["stato"] == "UNDO_APPLICATO"

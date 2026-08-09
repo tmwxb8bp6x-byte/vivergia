@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import secrets
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -39,6 +40,7 @@ class PatchProposal:
     diff: dict[str, Any]
     stato: str = "PROPOSTA_DA_CONFERMA"
     label: str = AI_LABEL
+    confirmation_token: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -53,6 +55,7 @@ class PatchProposal:
             "label": self.label,
             "stato_output": BOZZA,
             "human_gate": "CONFERMA_UMANA_OBBLIGATORIA",
+            "confirmation_token": self.confirmation_token,
         }
 
 
@@ -236,7 +239,7 @@ class PatchPipeline:
         before = copy.deepcopy(self.scene)
         after = copy.deepcopy(self.scene)
         patch = handler(after, payload)
-        proposal = PatchProposal(str(uuid.uuid4()), action, source, patch, before, after, _scene_diff(before, after))
+        proposal = PatchProposal(str(uuid.uuid4()), action, source, patch, before, after, _scene_diff(before, after), confirmation_token=secrets.token_urlsafe(24))
         self.proposals[proposal.patch_id] = proposal
         self._audit("PATCH_PROPOSTA", {"patch_id": proposal.patch_id, "action": action, "source": source, "diff": proposal.diff})
         return proposal
@@ -245,10 +248,10 @@ class PatchPipeline:
         item = self.proposals[proposal] if isinstance(proposal, str) else proposal
         return item.as_dict() | {"preview": True, "applied": False}
 
-    def confirm(self, proposal: PatchProposal | str, *, actor: str, confirmation: str = "CONFERMO_PREVIEW_GRAFICA") -> dict[str, Any]:
+    def confirm(self, proposal: PatchProposal | str, *, actor: str, confirmation_token: str, confirmation: str = "CONFERMO_PREVIEW_GRAFICA") -> dict[str, Any]:
         item = self.proposals[proposal] if isinstance(proposal, str) else proposal
-        if not actor.strip() or confirmation != "CONFERMO_PREVIEW_GRAFICA":
-            raise PatchError("Conferma umana esplicita richiesta")
+        if not actor.strip() or confirmation != "CONFERMO_PREVIEW_GRAFICA" or not secrets.compare_digest(confirmation_token, item.confirmation_token):
+            raise PatchError("Conferma umana esplicita o token preview non valido")
         self.confirmed.add(item.patch_id)
         self._audit("PATCH_CONFERMATA_UMANO", {"patch_id": item.patch_id, "actor": actor, "confirmation": confirmation})
         return {"patch_id": item.patch_id, "stato": "CONFERMATA_DA_UMANO", "human_gate": "OK", "label": AI_LABEL, "stato_output": BOZZA}

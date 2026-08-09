@@ -2,13 +2,15 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 from typing import Any
 
 from disegni.modello_3d import _frame_scene, build_scene
 from disegni.three_production import _production_html
 
 from .cad_ai_patches import PatchPipeline, PatchProposal
-from .cad_scene_assets import resolve_podenzano_glb
+from .cad_capabilities import CapabilityPackLoader
+from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb
 
 
 def _editor_scene() -> dict[str, Any]:
@@ -31,8 +33,11 @@ def _editor_scene() -> dict[str, Any]:
 
 class CadEditorSession:
     def __init__(self) -> None:
-        self.asset = resolve_podenzano_glb()
+        self.assets = {"podenzano": resolve_podenzano_glb(), "pontecorvo": resolve_pontecorvo_glb()}
+        self.asset = self.assets["podenzano"]
         self.pipeline = PatchPipeline(_editor_scene())
+        self.capability_loader = CapabilityPackLoader(self.pipeline.registry)
+        self.capability_loader.load_directory(Path(__file__).resolve().parents[1] / "dati" / "capability-packs")
         self._audited = 0
 
     @property
@@ -42,9 +47,15 @@ class CadEditorSession:
     def propose(self, intent: dict[str, Any], source: str = "testo") -> dict[str, Any]:
         return self.pipeline.preview(self.pipeline.propose(intent, source=source))
 
-    def confirm_apply(self, patch_id: str, actor: str) -> dict[str, Any]:
-        self.pipeline.confirm(patch_id, actor=actor)
+    def confirm_apply(self, patch_id: str, actor: str, confirmation_token: str) -> dict[str, Any]:
+        self.pipeline.confirm(patch_id, actor=actor, confirmation_token=confirmation_token)
         return self.pipeline.apply(patch_id)
+
+    def proactive_proposals(self) -> list[dict[str, Any]]:
+        return self.capability_loader.detect_and_propose(self.pipeline, self.pipeline.scene)
+
+    def capability_summary(self) -> list[dict[str, Any]]:
+        return self.capability_loader.summary()
 
     def undo(self) -> dict[str, Any]:
         return self.pipeline.undo()

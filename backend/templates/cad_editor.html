@@ -3,14 +3,15 @@
 {% block content %}
 <style>#cad-3d-view{width:100%;height:620px;border:1px solid #d9e0e4;border-radius:6px;background:#09131a}</style>
 <section class="wizard-head"><div><div class="eyebrow green">EDITOR CAD/3D</div><h2>Modifica la scena con controllo umano.</h2><p class="muted">Ogni proposta passa da preview, diff, conferma, apply e audit. Output: BOZZA DA VALIDARE.</p></div></section>
-<section id="cad-editor-app" data-site="Podenzano" data-asset-status="{{ asset.stato }}">
-  <div class="notice-strip"><b>3D asset: {{ asset.stato }}</b><span>{{ asset.source }}</span></div>
+<section id="cad-editor-app" data-site="Podenzano" data-asset-status="{{ asset.stato }}" data-glb-url="{% if asset.stato == 'REALE_DISPONIBILE' %}/portal/cad-editor/assets/podenzano.glb{% endif %}">
+  <div class="notice-strip"><b>3D asset: {{ asset.stato }}</b><span>{{ asset.source }}</span><span>{% if asset.stato == 'REALE_DISPONIBILE' %}3D reale — DTM RER 0.5 m / Tinitaly 10 m · ostacoli VER{% else %}VER · asset 3D reale non disponibile; fallback M5 sintetico{% endif %}</span></div>
   <div class="editor-grid">
     <div class="form-card"><div class="card-title">Intento grafico <span>SERVER-SIDE</span></div><label for="cad-intent">Descrivi una modifica</label><input id="cad-intent" value="sposta POD-M1 di 0.4 m a destra"><button class="primary" id="cad-propose" type="button">Prepara preview</button><p id="cad-error" class="voice-error"></p><p class="ai-disclosure">Preparato da AI - DA VALIDARE · l'applicazione richiede conferma umana.</p></div>
-    <div class="form-card"><div class="card-title">Preview / diff <span>BOZZA</span></div><div id="cad-diff">Nessuna patch proposta.</div><button class="primary" id="cad-confirm" type="button" disabled>Conferma e applica</button><button id="cad-undo" type="button" disabled>Undo</button><button id="cad-redo" type="button" disabled>Redo</button></div>
+    <div class="form-card"><div class="card-title">Preview / diff <span>BOZZA</span></div><div id="cad-diff">Nessuna patch proposta.</div><button class="primary" id="cad-confirm" type="button" disabled>Conferma e applica</button><button id="cad-proactive" type="button">Rileva capacita</button><button id="cad-undo" type="button" disabled>Undo</button><button id="cad-redo" type="button" disabled>Redo</button></div>
   </div>
   <section class="form-card"><div class="card-title">Scena 3D <span>{{ asset.stato }}</span></div><iframe id="cad-3d-view" title="Preview 3D CAD" src="/portal/cad-editor/scene"></iframe></section>
   <pre id="cad-audit" class="form-card">Audit: in attesa</pre>
+  <div id="cad-capabilities" class="form-card">Capability pack: {{ capabilities|length }} caricato/i · rilevamento solo propositivo.</div>
 </section>
 <script src="/portal-static/cad-editor.js"></script>
 {% endblock %}
