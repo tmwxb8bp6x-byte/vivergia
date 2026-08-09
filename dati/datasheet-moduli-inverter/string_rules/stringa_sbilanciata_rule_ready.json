@@ -1,0 +1,23 @@
+{
+  "guardrail": "BOZZA DA VALIDARE PROFESSIONISTA",
+  "id": "stringa_sbilanciata_rule_ready",
+  "remaining_VER": [
+    "temperatura minima cella sito per chiusura freddo Podenzano",
+    "assegnazione esatta stringhe su MPPT per verificare sbilanciamento reale e correnti parallele",
+    "PDF standalone ufficiale Seraphim, se richiesto come fonte primaria separata dal progetto"
+  ],
+  "rules_included": [
+    "pontecorvo_cs7n660_huawei215",
+    "podenzano_srp620_huawei330",
+    "podenzano_srp620_huawei215"
+  ],
+  "stato": "READY_PARAMETRI_ELETTRICI_REALI_CON_VER_RESIDUI_DI_PROGETTO",
+  "what_is_closed": [
+    "parametri modulo Canadian Solar CS7N-660MS",
+    "parametri modulo Seraphim SRP-620-BTZ-BG dal PDF progetto Podenzano",
+    "parametri inverter Huawei SUN2000-215KTL-H0",
+    "parametri inverter Huawei SUN2000-330KTL-H1",
+    "formula min/max moduli per stringa MPPT e Voc",
+    "controllo preliminare 24 moduli/stringa sui due casi reali"
+  ]
+}

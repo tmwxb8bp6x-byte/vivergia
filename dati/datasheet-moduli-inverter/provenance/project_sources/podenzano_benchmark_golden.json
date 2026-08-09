@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "id": "BENCHMARK_FV_MT_CABINA_PODENZANO_PAS_2024",
+    "tipo": "caso_reale_validazione_motore_FV_MT_CABINA_CONNESSIONE",
+    "descrizione": "Impianto FV a terra reale, autorizzato con PAS, ~5,75 MWp con connessione in Media Tensione (15 kV) e cabina di consegna MT/BT. Verita' di riferimento per validare il gate FV MT/CABINA/CONNESSIONE del motore Vivergia (cabina di consegna a 3 locali, trasformatore MT/BT, CEI 0-16, standard e-distribuzione, framework PAS art.6 D.Lgs 28/2011). COMPLEMENTARE ai benchmark FV Pontecorvo (producibilita' P50) e Dogane Sandrigo (licenza).",
+    "fonte": "Progetto depositato - Comune di Podenzano (PC), PAS impianto FV ex Cava C.na del Custode. Determinazione dirigenziale N. 346 del 31/07/2024 (approvazione PAS).",
+    "url_fonte_pubblica": "https://www.comune.podenzano.pc.it/home/info/Urbanistica/PAS-Impianto-fotovoltaico-ex-Cava-C.na-del-Custode.html",
+    "codice_elaborato_progetto": "RT-PODENZANO-5MW (Relazione Tecnica generale del progetto elettrico)",
+    "data_raccolta": "2026-08-06",
+    "stato": "OK_CASO_REALE_DEPOSITATO_PUBBLICO",
+    "M1": "Tutti i valori sono estratti dagli atti reali depositati (Determinazione 346/2024, Istanza PAS, Relazione tecnica progetto elettrico, Relazione calcolo locali tecnici cabine). Elaborati originali firmati .p7m + estratti PDF + testi. Nessun dato inventato. I valori non presenti negli atti sono marcati VER.",
+    "integrita": "Materiale con CHECKSUMS_SHA256 verificati (match) in fase di controllo del 06/08/2026.",
+    "residuo_gate": "Ultimo miglio connessione MT - 3 documenti d'utenza NON pubblici (da cliente reale): TICA/preventivo e-distribuzione (STMG/STMD), regolamento di esercizio, collaudo/verifica DG. + marca/modello moduli (datasheet privato). Numero trasformatori GIA' CHIUSO (3x2000 kVA da schema elettrico, 06/08/2026)."
+  },
+  "localizzazione": {
+    "comune": "Podenzano",
+    "provincia": "PC",
+    "regione": "Emilia-Romagna",
+    "cap": "29027",
+    "localita": "Cascina del Custode (loc. Morra di San Rocco)",
+    "riferimento_catastale": "Foglio 39, mappale 49",
+    "tipo_area": "terreno agricolo (ex cava)",
+    "vincolo": "area vincolata ai sensi art. 142 D.Lgs 42/2004 (fascia 150 m); Autorizzazione Paesaggistica rilasciata dal Comune il 07/06/2024 prot. 6201, previo parere Soprintendenza"
+  },
+  "iter_autorizzativo": {
+    "titolo": "PAS - Procedura Abilitativa Semplificata",
+    "base_legale": "art. 6 D.Lgs 28/2011 e s.m.i.",
+    "atto_approvazione": "Determinazione dirigenziale N. 346 del 31/07/2024, Comune di Podenzano",
+    "protocolli_reali": [
+      "istanza PAS prot. n. 3891 del 13/04/2024",
+      "comunicazione ex art. 10bis L.241/90 prot. n. 4092 del 17/04/2024",
+      "parere prot. gen. n. 4402",
+      "Autorizzazione Paesaggistica prot. n. 6201 del 07/06/2024"
+    ],
+    "potenza_dichiarata_atto": "5,8 MWp (ridotta a 5,75 MWp nel provvedimento)"
+  },
+  "impianto": {
+    "tipologia": "fotovoltaico a terra su tracker",
+    "potenza_picco_kwp": 5758.56,
+    "potenza_picco_MWp": 5.758,
+    "verifica_potenza": "9.288 moduli x 620 Wp = 5.758.560 Wp = 5,758 MWp",
+    "moduli": {
+      "numero": 9288,
+      "potenza_wp": 620,
+      "tecnologia": "silicio - modulo bifacciale",
+      "marca_modello": "VER - NON nominato negli atti pubblici (indicato solo come 'noto marchio di moduli bi-facciali', 620 Wp). Verificato: non presente nei testi estratti. Servirebbe il datasheet/catalogo tecnico privato.",
+      "nota_variante_progetto": "gli atti riportano anche una variante a 9.360 moduli (5.803 MWp) pre-riduzione; il valore approvato/finale e' 9.288 moduli = 5,758 MWp (Determinazione 346 ha ridotto a 5,75 MWp)."
+    },
+    "strutture_tracker": {
+      "tipo": "inseguitori monoassiali (tracker), palo infisso nel terreno",
+      "asse": "Nord-Sud (inseguimento Est-Ovest)",
+      "angolo_massimo_inseguimento_gradi": 55,
+      "configurazione": "N. 370 strutture Tipo 1 x 24 moduli + N. 34 strutture Tipo 2 x 12 moduli",
+      "verifica_strutture": "370x24 + 34x12 = 8.880 + 408 = 9.288 moduli"
+    },
+    "inverter": {
+      "descrizione": "16 x Huawei SUN2000-330KTL-H1 (fino a 300 kW cad.) + 1 x Huawei SUN2000-215KTL-H0 (fino a 200 kW)",
+      "numero_totale": 17,
+      "marca": "HUAWEI",
+      "potenza_ac_stimata_kw": 5000,
+      "nota_potenza_ac": "16x300 + 200 = 5.000 kW (targa/limitazione - VER esatto valore di immissione)",
+      "stringatura": "24 moduli in serie per stringa"
+    }
+  },
+  "connessione_MT_e_cabine": {
+    "punto_di_allaccio": "Media Tensione 15 kV, rete e-distribuzione",
+    "regola_tecnica_connessione": "CEI 0-16 (utenti attivi/passivi reti AT/MT); CEI 0-21 (BT)",
+    "standard_cabine_edistribuzione": [
+      "e-distribuzione DG 2092 Rev. 03 del 15-09-2016 (cabine secondarie MT/BT fuori standard)",
+      "e-distribuzione DG 2061 Rev. 09 del Settembre 2021 (cabina in c.a.)"
+    ],
+    "cabina_di_consegna": {
+      "tipo": "cabina di consegna MT di nuova realizzazione, prefabbricata, <30 mq",
+      "locali": "3 locali distinti con accesso esclusivo: consegna/misura (e-distribuzione), locale Utente/produttore, trasformazione",
+      "dispositivo_generale": "DG all'origine della rete del produttore (protezione, sezionamento, misura in cabina Utente)"
+    },
+    "trasformazione": {
+      "trasformatore_kVA": 2000,
+      "numero_trasformatori": 3,
+      "tipo": "3 x trasformatore MT/BT da 2000 kVA (TR1 / TR2 / TR3)",
+      "potenza_totale_trasformazione_kVA": 6000,
+      "sezioni_impianto": "impianto suddiviso in 3 sezioni (~1800 kW nominali di inverter per sezione), una trasformazione per sezione",
+      "nota": "CONFERMATO dallo schema elettrico (Schema_impianto_fotovoltaico + Progetto_Elettrico): TR1/TR2/TR3, An = 2000 kVA ciascuno. Non piu' VER."
+    },
+    "linea_mt_di_consegna": "linea MT di consegna interrata in progetto + tratto MT in cavo aereo esistente",
+    "verifica_fattibilita": "allacciamento subordinato a verifica di fattibilita' tecnica e-distribuzione su documentazione del Cliente Produttore"
+  },
+  "uso_nel_motore": {
+    "gate_coperto": "FV - MT / CABINA / CONNESSIONE (non la producibilita', coperta da Pontecorvo)",
+    "valida_ora": [
+      "framework PAS: art. 6 D.Lgs 28/2011 -> determinazione comunale di approvazione",
+      "endo-procedimento paesaggistico art. 142 D.Lgs 42/2004 quando area vincolata",
+      "connessione MT: punto di allaccio 15 kV, CEI 0-16, dispositivo generale",
+      "cabina di consegna MT a 3 locali su standard e-distribuzione DG 2092 / DG 2061",
+      "3 trasformatori MT/BT da 2000 kVA (TR1/TR2/TR3, tot. 6000 kVA) su 3 sezioni, e linea MT di consegna",
+      "coerenza di dimensionamento: 9.288 x 620 Wp = 5.758 kWp; inverter ~5 MW AC; rapporto DC/AC ~1,15",
+      "coerenza numero strutture/moduli (370x24 + 34x12 = 9.288)"
+    ],
+    "criterio_pass": "Dato l'input (potenza ~5,75 MWp a terra, connessione MT), il motore deve richiedere/prevedere: PAS art.6 D.Lgs 28/2011, eventuale autorizzazione paesaggistica se vincolo 150m, cabina di consegna MT su standard e-distribuzione (DG 2092/2061), rispetto CEI 0-16 con dispositivo generale, trasformatore MT/BT e linea MT. Se il motore produce questa checklist coerente con l'atto reale, il gate MT/cabina passa.",
+    "residuo": "3 documenti d'utenza/rete NON pubblici (da cliente reale): TICA/preventivo di connessione (STMG/STMD) e-distribuzione, regolamento di esercizio, collaudo/verifica del Dispositivo Generale. + marca/modello moduli (da datasheet privato, non negli atti pubblici). NOTA: numero trasformatori NON e' piu' residuo -> confermato 3x2000 kVA dallo schema elettrico.",
+    "percentuale": "FV MT/cabina ~90% (framework + cabina + connessione validati sul caso reale); ultimo 10% = TICA/regolamento di esercizio/collaudo da caso d'utenza"
+  },
+  "fonti": [
+    {"atto": "Comune di Podenzano - Determinazione dirigenziale N. 346 del 31/07/2024", "contenuto": "approvazione PAS impianto FV a terra 5,8->5,75 MWp, Foglio 39, autorizzazione paesaggistica, D.Lgs 28/2011 art.6", "url": "https://www.comune.podenzano.pc.it/home/info/Urbanistica/PAS-Impianto-fotovoltaico-ex-Cava-C.na-del-Custode.html"},
+    {"atto": "Istanza PAS (elaborato progetto)", "contenuto": "5,8 MWp, Foglio 39 mappale 49, loc. C.na del Custode, art.6 D.Lgs 28/2011, vincolo art.142 D.Lgs 42/2004", "url": "vedi pagina fonte Podenzano PAS"},
+    {"atto": "Relazione Tecnica generale del progetto elettrico (RT-PODENZANO-5MW)", "contenuto": "9.288 moduli bifacciali 620Wp, tracker monoassiali E-O +/-55, 16x Huawei 330KTL-H1 + 1x 215KTL-H0, MT 15kV, CEI 0-16, cabine, trasformatore 2000 kVA", "url": "vedi pagina fonte Podenzano PAS"},
+    {"atto": "Relazione di calcolo locali tecnici cabine", "contenuto": "cabina di consegna <30mq, standard e-distribuzione DG 2092 / DG 2061", "url": "vedi pagina fonte Podenzano PAS"}
+  ]
+}

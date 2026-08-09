@@ -1,0 +1,35 @@
+{
+  "access_date": "2026-08-09",
+  "guardrail": "fonti reali; nessun numero inventato; BOZZA DA VALIDARE",
+  "pdf_sources": [
+    {
+      "id": "canadian_solar_cs7n_ms",
+      "package_path": "datasheets/pdf/canadian_solar_hiku7_cs7n_ms_v1_7_au.pdf",
+      "sha256": "49b1cdd2980546dfbe2e125c090fa982bc62c24b36a103b32105e4375da0fa8f",
+      "status": "REALE_PDF_DATASHEET",
+      "url": "https://www.solarproof.com.au/datasheets/panel_datasheet_CS-Datasheet-HiKu7_CS7N-MS_v1.7_AU.pdf"
+    },
+    {
+      "id": "huawei_sun2000_215ktl_h0",
+      "package_path": "datasheets/pdf/huawei_sun2000_215ktl_h0_datasheet.pdf",
+      "sha256": "03d3754f675da02d8b53339a4571fdcd5dac859a2c4bacffe8ea3dbd76a8dd0b",
+      "status": "REALE_PDF_UFFICIALE_HUAWEI",
+      "url": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolarV4%2Fsolar-version2%2Fcommon%2Fprofessionals%2Fall-products%2Futility-smart-pv%2Fsmart-pv-controller%2Fsun2000-215ktl-h0%2Fdatasheet%2Fsun2000-215ktl-h0.pdf"
+    },
+    {
+      "id": "huawei_sun2000_330ktl_h1",
+      "package_path": "datasheets/pdf/huawei_sun2000_330ktl_h1_datasheet.pdf",
+      "sha256": "fdf5880d085635a6b5d0a5948fbd3e5bef1c7f1461c6e034bcb08d6281afaa51",
+      "status": "REALE_PDF_UFFICIALE_HUAWEI",
+      "url": "https://solar.huawei.com/admin/asset/v1/pro/view/946d92f29a424b6d8db331c9ac9718e9.pdf"
+    },
+    {
+      "id": "seraphim_srp_620_btz_bg",
+      "package_path": "datasheets/pdf/seraphim_srp_620_btz_bg_from_podenzano_relation.pdf",
+      "sha256": "54bb6ea688179742623a4f5303c3d45021ef0cbe16812144ab7059e30c9850f9",
+      "status": "REALE_DA_PDF_PROGETTO; VER_DATASHEET_STANDALONE_UFFICIALE",
+      "supporting_public_url": "https://www.scribd.com/document/642543751/SRP-615-630-BTZ-BG-182-EN-2023V1-0-min",
+      "url": "provenance/project_sources/podenzano_relazione_generale_rer_vinca.txt + PDF locale progetto Podenzano"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "estrazione": "parametri numerici estratti da PDF datasheet inverter reali",
+  "inverters": [
+    {
+      "id": "huawei_sun2000_215ktl_h0",
+      "manufacturer": "Huawei",
+      "max_current_per_mppt_a": 30,
+      "max_dc_voltage_v": 1500,
+      "max_short_circuit_current_per_mppt_a": 50,
+      "model": "SUN2000-215KTL-H0",
+      "mppt_voltage_max_v": 1500,
+      "mppt_voltage_min_v": 500,
+      "nominal_input_voltage_v": 1080,
+      "nominal_inputs_per_mppt": 2,
+      "num_inputs": 18,
+      "num_mppt": 9,
+      "project_use": "Pontecorvo; Podenzano inverter ausiliario finale",
+      "source_pdf": "datasheets/pdf/huawei_sun2000_215ktl_h0_datasheet.pdf",
+      "source_status": "REALE_PDF_UFFICIALE_HUAWEI",
+      "source_url": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolarV4%2Fsolar-version2%2Fcommon%2Fprofessionals%2Fall-products%2Futility-smart-pv%2Fsmart-pv-controller%2Fsun2000-215ktl-h0%2Fdatasheet%2Fsun2000-215ktl-h0.pdf",
+      "start_voltage_v": 550
+    },
+    {
+      "id": "huawei_sun2000_330ktl_h1",
+      "manufacturer": "Huawei",
+      "max_current_per_mppt_a": 65,
+      "max_dc_voltage_v": 1500,
+      "max_pv_inputs_per_mppt": [
+        4,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "max_short_circuit_current_per_mppt_a": 115,
+      "model": "SUN2000-330KTL-H1",
+      "mppt_voltage_max_v": 1500,
+      "mppt_voltage_min_v": 500,
+      "nominal_input_voltage_v": 1080,
+      "num_inputs": 28,
+      "num_mppt": 6,
+      "project_use": "Podenzano - 16 inverter principali",
+      "source_pdf": "datasheets/pdf/huawei_sun2000_330ktl_h1_datasheet.pdf",
+      "source_status": "REALE_PDF_UFFICIALE_HUAWEI",
+      "source_url": "https://solar.huawei.com/admin/asset/v1/pro/view/946d92f29a424b6d8db331c9ac9718e9.pdf",
+      "start_voltage_v": 550
+    }
+  ],
+  "stato": "BOZZA_DA_VALIDARE_PROFESSIONISTA"
+}

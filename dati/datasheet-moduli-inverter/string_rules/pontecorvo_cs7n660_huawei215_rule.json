@@ -1,0 +1,50 @@
+{
+  "actual_project_check": {
+    "cold_voltage_status": "PASS_CONSERVATIVE_DATASHEET_MIN_TEMP",
+    "exact_string_to_mppt_assignment": "VER - progetto benchmark indica 214 stringhe e max 14 stringhe/inverter, non assegna stringa a MPPT",
+    "one_string_per_mppt_current_status": "PASS",
+    "parallel_assignment_status": "VER_DISTRIBUZIONE_STRINGHE_MPPT_DA_VALIDARE_SU_SCHEMA_ESECUTIVO",
+    "site_specific_min_cell_temperature_status": "VER_SITO_TMIN_CELLA_MANCANTE",
+    "string_vmp_stc_v": 919.2,
+    "string_voc_at_datasheet_min_temp_v": 1273.742,
+    "string_voc_stc_v": 1089.6,
+    "voltage_stc_status": "PASS_STC"
+  },
+  "calculated_limits": {
+    "datasheet_min_temp_c": -40,
+    "max_parallel_strings_by_imp": 1,
+    "max_parallel_strings_by_isc": 2,
+    "n_max_mppt_vmp_stc": 39,
+    "n_max_voc_at_datasheet_min_temp": 28,
+    "n_max_voc_stc": 33,
+    "n_min_mppt": 14,
+    "voc_at_datasheet_min_temp_v": 53.073
+  },
+  "formula": {
+    "n_max_mppt_vmp_stc": "floor(mppt_voltage_max_v / module_vmp_v)",
+    "n_max_voc_cold": "floor(inverter_max_dc_voltage_v / voc_at_Tmin)",
+    "n_max_voc_stc": "floor(inverter_max_dc_voltage_v / module_voc_v)",
+    "n_min_mppt": "ceil(mppt_voltage_min_v / module_vmp_v)",
+    "parallel_string_limit_imp": "floor(inverter_max_current_per_mppt_a / module_imp_a)",
+    "parallel_string_limit_isc": "floor(inverter_max_short_circuit_current_per_mppt_a / module_isc_a)",
+    "voc_at_T": "Voc_STC * (1 + abs(beta_voc_per_C) * (25 - T_cell_C))"
+  },
+  "guardrail": "BOZZA DA VALIDARE PROFESSIONISTA - nessuna resa bancabile, firma, invio o deposito",
+  "id": "pontecorvo_cs7n660_huawei215",
+  "inverter_id": "huawei_sun2000_215ktl_h0",
+  "module_id": "canadian_solar_cs7n_660ms",
+  "project": "Pontecorvo agrivoltaico tracker",
+  "project_modules_per_string": 24,
+  "project_notes": [
+    "24 moduli/stringa dal benchmark Pontecorvo.",
+    "Con 2 stringhe parallele su un MPPT, Imp supera 30 A (2*17.24 = 34.48 A) mentre Isc resta sotto 50 A: serve validazione professionista/Huawei sullo schema."
+  ],
+  "stringa_sbilanciata_detection": {
+    "input_required_to_remove_VER": [
+      "assegnazione stringa -> MPPT dal layout esecutivo",
+      "temperatura minima cella o criterio progettuale del professionista",
+      "eventuali condizioni di bifaccialita'/corrente lato rear se applicate in progetto"
+    ],
+    "rule": "Segnala SBILANCIAMENTO se due o piu' stringhe sullo stesso MPPT hanno numero moduli diverso, modulo diverso, orientamento/falda diverso non dichiarato, oppure se superano i limiti n_min/n_max o i limiti di corrente parallela."
+  }
+}

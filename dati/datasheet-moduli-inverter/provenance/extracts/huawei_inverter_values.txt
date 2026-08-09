@@ -1,0 +1,2 @@
+Huawei SUN2000-215KTL-H0: max input voltage 1500 V; MPPT range 500-1500 V; start 550 V; nominal 1080 V; 9 MPPT; 18 inputs; max current per MPPT 30 A; max short-circuit current per MPPT 50 A.
+Huawei SUN2000-330KTL-H1: max input voltage 1500 V; MPPT range 500-1500 V; start 550 V; nominal 1080 V; 6 MPPT; max PV inputs per MPPT 4/5/5/4/5/5; max current per MPPT 65 A; max short-circuit current per MPPT 115 A.
