@@ -65,7 +65,10 @@ class CadEditorSession:
 
     def scene_html(self) -> str:
         frames = [_frame_scene(self.pipeline.scene, "2026-06-21", hour) for hour in (9, 12, 15)]
-        return _production_html(self.pipeline.scene, frames)
+        asset = dict(self.asset)
+        if asset.get("stato") == "REALE_DISPONIBILE":
+            asset["url"] = "/portal/cad-editor/assets/podenzano.glb"
+        return _production_html(self.pipeline.scene, frames, real_asset=asset)
 
     def new_audit_records(self) -> list[dict[str, Any]]:
         records = self.pipeline.audit_log[self._audited:]

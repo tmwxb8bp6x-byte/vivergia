@@ -13,12 +13,20 @@ def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
         page = client.get("/portal/cad-editor")
         assert page.status_code == 200
         assert "BOZZA DA VALIDARE" in page.text
-        assert resolve_podenzano_glb()["stato"] == "VER_ASSET_NON_DISPONIBILE"
-        assert client.get("/portal/cad-editor/assets/podenzano.glb").status_code == 404
+        asset = resolve_podenzano_glb()
+        if asset["stato"] == "REALE_DISPONIBILE":
+            assert client.get("/portal/cad-editor/assets/podenzano.glb").status_code == 200
+        else:
+            assert asset["stato"] == "VER_ASSET_NON_DISPONIBILE"
+            assert client.get("/portal/cad-editor/assets/podenzano.glb").status_code == 404
         scene = client.get("/portal/cad-editor/scene")
         assert scene.status_code == 200
         assert 'canvas id="view"' in scene.text
-        assert "M5 sintetico" in scene.text
+        if asset["stato"] == "REALE_DISPONIBILE":
+            assert "3D reale — DTM" in scene.text
+            assert "GLTFLoader" in scene.text
+        else:
+            assert "M5 sintetico/VER" in scene.text
 
         proposal = client.post("/portal/cad-editor/propose", json={
             "source": "editor_testo",
@@ -27,7 +35,7 @@ def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
         assert proposal.status_code == 200
         proposed = proposal.json()
         assert proposed["stato"] == "PROPOSTA_DA_CONFERMA"
-        assert proposed["asset"]["stato"] == "VER_ASSET_NON_DISPONIBILE"
+        assert proposed["asset"]["stato"] == asset["stato"]
 
         missing_token = client.post("/portal/cad-editor/apply", json={"patch_id": proposed["patch_id"]})
         assert missing_token.status_code == 422
