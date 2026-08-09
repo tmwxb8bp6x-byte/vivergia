@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-08-09T14:56:16+00:00",
+  "podenzano": {
+    "native_dwg_dxf": "VER_NO_DWG_DXF_IN_ARCHIVIO",
+    "technical_pdf_height_sources": "REALE_DOC",
+    "documents_used": [
+      "Tav_06_FV_5MW_Podenzano_-_cabine.pdf",
+      "Relazione_di_calcolo_locali_tecnici_cabine.pdf"
+    ],
+    "reason": "Nessun DWG/DXF nativo con termine Podenzano trovato nello sweep; quote edificio ricavate da tavola PDF estratta da p7m."
+  },
+  "pontecorvo": {
+    "native_dwg_dxf": "VER_NO_DWG_DXF_IN_ARCHIVIO",
+    "technical_pdf_height_sources": "REALE_DOC",
+    "documents_used": [
+      "01_Relazione_Tecnica_Generale.pdf",
+      "05_Planimetria_di_progetto.pdf",
+      "07_Schema_elettrico_unifilare.pdf"
+    ],
+    "reason": "Nessun DWG/DXF nativo con termine Pontecorvo trovato nello sweep; PDF generati da AutoCAD/Word presenti e usati per quote reali."
+  },
+  "via_bidone_transfer": {
+    "state": "NON_USATO",
+    "reason": "Via Bidone ha CAD utili come metodo, ma nessuna altezza e' trasferita a Podenzano/Pontecorvo."
+  },
+  "access_limitations": [
+    {
+      "root": "/Users/lorisflorio/mnt",
+      "label": "mnt",
+      "error": "NO_SUCH_DIRECTORY"
+    },
+    {
+      "path": "/Users/lorisflorio/Downloads/VIVERGIA-CODEX-SNAPSHOT.zip",
+      "error": "ZIP_READ_FAILED: BadZipFile('File is not a zip file')"
+    },
+    {
+      "root": "/Users/lorisflorio/Documents/AGENTS.md/storage/edilizia",
+      "label": "storage_edilizia",
+      "error": "NO_SUCH_DIRECTORY"
+    },
+    {
+      "root": "/Users/lorisflorio/Documents/AGENTS.md/storage",
+      "label": "storage",
+      "error": "NO_SUCH_DIRECTORY"
+    },
+    {
+      "path": "/Users/lorisflorio/Documents",
+      "error": "PermissionError(1, 'Operation not permitted')"
+    }
+  ]
+}
