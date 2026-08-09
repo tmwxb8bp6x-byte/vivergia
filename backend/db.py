@@ -37,6 +37,8 @@ def init_db() -> None:
     )
     _ensure_sqlite_column("utenti", "regime_fiscale_dichiarato", "VARCHAR")
     _ensure_sqlite_column("utenti", "forma_soggetto_dichiarata", "VARCHAR")
+    _ensure_sqlite_column("audit_events", "hash_prev", "VARCHAR")
+    _ensure_sqlite_column("audit_events", "hash_self", "VARCHAR")
 
 
 def get_session():

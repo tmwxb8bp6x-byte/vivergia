@@ -1,0 +1,60 @@
+"""Sessione editor CAD collegata alla pipeline patch obbligatoria."""
+from __future__ import annotations
+
+import copy
+from typing import Any
+
+from disegni.modello_3d import build_scene
+
+from .cad_ai_patches import PatchPipeline, PatchProposal
+from .cad_scene_assets import resolve_podenzano_glb
+
+
+def _editor_scene() -> dict[str, Any]:
+    layout = {
+        "source": "D4 layout generator runtime",
+        "segments": [{
+            "id": "PODENZANO-R1", "pitch_degrees": 20, "azimuth_degrees": 180,
+            "roof_width_m": 24, "roof_length_m": 16,
+            "modules": [
+                {"id": "POD-M1", "x_m": 1, "y_m": 1, "width_m": 1.1, "length_m": 1.7},
+                {"id": "POD-M2", "x_m": 3, "y_m": 1, "width_m": 1.1, "length_m": 1.7},
+            ],
+            "obstacles_m": [{"id": "POD-OSTACOLO-1", "x_m": 10, "y_m": 7, "width_m": 1, "length_m": 1, "height_m": .45}],
+        }],
+    }
+    scene = build_scene(layout, 44.95, 9.68)
+    scene["site"] = "Podenzano"
+    return scene
+
+
+class CadEditorSession:
+    def __init__(self) -> None:
+        self.asset = resolve_podenzano_glb()
+        self.pipeline = PatchPipeline(_editor_scene())
+        self._audited = 0
+
+    @property
+    def scene(self) -> dict[str, Any]:
+        return copy.deepcopy(self.pipeline.scene)
+
+    def propose(self, intent: dict[str, Any], source: str = "testo") -> dict[str, Any]:
+        return self.pipeline.preview(self.pipeline.propose(intent, source=source))
+
+    def confirm_apply(self, patch_id: str, actor: str) -> dict[str, Any]:
+        self.pipeline.confirm(patch_id, actor=actor)
+        return self.pipeline.apply(patch_id)
+
+    def undo(self) -> dict[str, Any]:
+        return self.pipeline.undo()
+
+    def redo(self) -> dict[str, Any]:
+        return self.pipeline.redo()
+
+    def new_audit_records(self) -> list[dict[str, Any]]:
+        records = self.pipeline.audit_log[self._audited:]
+        self._audited = len(self.pipeline.audit_log)
+        return copy.deepcopy(records)
+
+
+__all__ = ["CadEditorSession"]

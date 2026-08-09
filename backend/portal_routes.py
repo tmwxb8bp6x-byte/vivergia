@@ -32,10 +32,22 @@ from .webauthn_auth import (
 from .portal_verticals import VERTICALS, build_vertical_result
 from .copilot import AI_LABEL, StubCopilotProvider, extract_document_bytes, parse_unified_intake
 from .v27_voice_realtime import OpenAIRealtimeAdapter
+from .cad_editor import CadEditorSession
 
 
 router = APIRouter(prefix="/portal")
 templates = Jinja2Templates(directory=str(BASE_DIR / "backend" / "templates"))
+_CAD_EDITOR_SESSIONS: dict[int, CadEditorSession] = {}
+
+
+def _cad_editor_session(user: models.Utente) -> CadEditorSession:
+    return _CAD_EDITOR_SESSIONS.setdefault(user.id, CadEditorSession())
+
+
+def _record_cad_audit(session: Session, user: models.Utente, editor: CadEditorSession) -> None:
+    for record in editor.new_audit_records():
+        audit_event(session, "CadPatch", user.id, record["azione"], user.id, record)
+    session.commit()
 
 
 def _session_user(request: Request, session: Session) -> models.Utente:
@@ -176,6 +188,65 @@ def portal_voice(request: Request, session: Session = Depends(get_session)):
     return templates.TemplateResponse(request, "voice.html", _page_context(request, user, vertical_key="voice"))
 
 
+@router.get("/cad-editor", response_class=HTMLResponse, include_in_schema=False)
+def cad_editor_page(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    return templates.TemplateResponse(request, "cad_editor.html", _page_context(request, user, vertical_key="cad-editor", asset=editor.asset))
+
+
+@router.post("/cad-editor/propose")
+def cad_editor_propose(payload: dict[str, Any] = Body(...), request: Request = None, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    intent = payload.get("intent") or {}
+    if not isinstance(intent, dict):
+        raise HTTPException(status_code=422, detail="Intent strutturato richiesto.")
+    try:
+        result = editor.propose(intent, source=str(payload.get("source") or "editor"))
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _record_cad_audit(session, user, editor)
+    return {**result, "asset": editor.asset, "scene_status": editor.scene.get("status")}
+
+
+@router.post("/cad-editor/apply")
+def cad_editor_apply(payload: dict[str, Any] = Body(...), request: Request = None, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    patch_id = str(payload.get("patch_id") or "")
+    try:
+        result = editor.confirm_apply(patch_id, actor=f"utente-{user.id}")
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _record_cad_audit(session, user, editor)
+    return {**result, "asset": editor.asset}
+
+
+@router.post("/cad-editor/undo")
+def cad_editor_undo(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    try:
+        result = editor.undo()
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _record_cad_audit(session, user, editor)
+    return result
+
+
+@router.post("/cad-editor/redo")
+def cad_editor_redo(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    editor = _cad_editor_session(user)
+    try:
+        result = editor.redo()
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _record_cad_audit(session, user, editor)
+    return result
+
+
 @router.post("/voice/consent")
 def portal_voice_consent(request: Request, session: Session = Depends(get_session)):
     user = _session_user(request, session)
@@ -231,6 +302,13 @@ async def portal_voice_socket(websocket: WebSocket, session: Session = Depends(g
                     await websocket.send_json({"type": "error", "message": "Consenso microfono/AI mancante."})
                     continue
                 result = await run_in_threadpool(adapter.process, bytes(audio), context={"user_id": user.id, "voice_consent_audit_id": consent_audit_id})
+                if result.get("accepted") and result.get("intent"):
+                    editor = _cad_editor_session(user)
+                    try:
+                        result["editor_preview"] = editor.propose(result["intent"], source="V27_voice")
+                        _record_cad_audit(session, user, editor)
+                    except Exception as exc:
+                        result["editor_preview_error"] = str(exc)
                 await websocket.send_json({"type": "result", **result})
                 audio.clear()
     except (WebSocketDisconnect, json.JSONDecodeError):

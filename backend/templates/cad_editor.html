@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Editor CAD · 3D{% endblock %}
+{% block content %}
+<section class="wizard-head"><div><div class="eyebrow green">EDITOR CAD/3D</div><h2>Modifica la scena con controllo umano.</h2><p class="muted">Ogni proposta passa da preview, diff, conferma, apply e audit. Output: BOZZA DA VALIDARE.</p></div></section>
+<section id="cad-editor-app" data-site="Podenzano" data-asset-status="{{ asset.stato }}">
+  <div class="notice-strip"><b>3D asset: {{ asset.stato }}</b><span>{{ asset.source }}</span></div>
+  <div class="editor-grid">
+    <div class="form-card"><div class="card-title">Intento grafico <span>SERVER-SIDE</span></div><label for="cad-intent">Descrivi una modifica</label><input id="cad-intent" value="sposta POD-M1 di 0.4 m a destra"><button class="primary" id="cad-propose" type="button">Prepara preview</button><p id="cad-error" class="voice-error"></p><p class="ai-disclosure">Preparato da AI - DA VALIDARE · l'applicazione richiede conferma umana.</p></div>
+    <div class="form-card"><div class="card-title">Preview / diff <span>BOZZA</span></div><div id="cad-diff">Nessuna patch proposta.</div><button class="primary" id="cad-confirm" type="button" disabled>Conferma e applica</button><button id="cad-undo" type="button" disabled>Undo</button><button id="cad-redo" type="button" disabled>Redo</button></div>
+  </div>
+  <pre id="cad-audit" class="form-card">Audit: in attesa</pre>
+</section>
+<script src="/portal-static/cad-editor.js"></script>
+{% endblock %}
