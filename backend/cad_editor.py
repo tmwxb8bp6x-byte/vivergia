@@ -28,6 +28,14 @@ def _editor_scene() -> dict[str, Any]:
     }
     scene = build_scene(layout, 44.95, 9.68)
     scene["site"] = "Podenzano"
+    scene.update({
+        "module_id": "seraphim_srp_620_btz_bg",
+        "inverter_id": "huawei_sun2000_330ktl_h1",
+        "strings": [
+            {"id": "POD-S1", "module_count": 24, "mppt_id": "MPPT-1"},
+            {"id": "POD-S2", "module_count": 18, "mppt_id": "MPPT-1"},
+        ],
+    })
     return scene
 
 
@@ -37,7 +45,9 @@ class CadEditorSession:
         self.asset = self.assets["podenzano"]
         self.pipeline = PatchPipeline(_editor_scene())
         self.capability_loader = CapabilityPackLoader(self.pipeline.registry)
-        self.capability_loader.load_directory(Path(__file__).resolve().parents[1] / "dati" / "capability-packs")
+        capability_root = Path(__file__).resolve().parents[1] / "dati" / "capability-packs"
+        self.capability_loader.load_directory(capability_root)
+        self.capability_loader.load_directory(capability_root / "2080")
         self._audited = 0
 
     @property

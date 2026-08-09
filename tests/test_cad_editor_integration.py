@@ -65,3 +65,27 @@ def test_capability_pack_proposes_without_auto_apply_and_requires_preview_token(
         applied = client.post("/portal/cad-editor/apply", json={"patch_id": proposal["patch_id"], "confirmation_token": proposal["confirmation_token"]})
         assert applied.status_code == 200
         assert client.post("/portal/cad-editor/undo").json()["stato"] == "UNDO_APPLICATO"
+
+
+def test_portal_proactive_loads_2080_and_reports_real_string_limits():
+    with TestClient(app) as client:
+        login = client.post("/portal/login", data={"email": "operatore@vivergia.local", "password": "demo-operatore"})
+        assert login.status_code in {200, 303}
+
+        response = client.post("/portal/cad-editor/proactive")
+
+        assert response.status_code == 200
+        payload = response.json()
+        capability_ids = {item["id"] for item in payload["capabilities"]}
+        assert {"modulo_su_ostacolo", "clearance_sotto_soglia", "stringa_sbilanciata"} <= capability_ids
+        detections = [item for item in payload["proposte"] if item["capability_id"] == "stringa_sbilanciata"]
+        assert detections
+        detection = detections[-1]
+        assert detection["evidenza"]["datasheet_rule"] == "podenzano_srp620_huawei330"
+        assert detection["evidenza"]["n_min"] == 11
+        assert detection["evidenza"]["n_max"] == 32
+        assert detection["evidenza"]["max_parallel_imp"] == 4
+        assert detection["evidenza"]["max_parallel_isc"] == 8
+        assert detection["evidenza"]["tmin_cella_status"] == "VER_SITE_TMIN_CELLA_MANCANTE"
+        assert detection["proposal"]["applied"] is False
+        assert payload["stato_output"] == "BOZZA_DA_VALIDARE"
