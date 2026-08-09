@@ -24,11 +24,10 @@ def test_q100_runtime_regression_has_no_runtime_failures(tmp_path):
     assert result["controlli"]["three_render_smoke"]["stato"] == "PASS"
     assert result["controlli"]["screenshot_tavole"]["stato"] in {"PASS", "VER"}
     tavole = result["controlli"]["screenshot_tavole"]["tavole"]
-    for name in ("D1", "D3", "D4", "D5"):
+    for name in ("D1", "D3", "D4", "D5", "D6", "D7"):
         assert tavole[name]["stato"] == "PASS"
         assert tavole[name]["bbox_check"] == "PASS"
         assert tavole[name]["bbox"]["count"] > 0
         assert tavole[name]["bbox"]["partial_overlaps"] == []
-    assert tavole["D7"]["stato"] == "VER"
-    assert tavole["D7"]["bbox_check"] == "VER_NO_BBOX_METADATA"
+    assert result["controlli"]["d8_via_sorgente"]["stato"] == "PASS_VIA_SORGENTE"
     assert result["hard_limits"]

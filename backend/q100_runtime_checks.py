@@ -173,6 +173,7 @@ def run_q100_runtime(golden_zip: str | Path = DEFAULT_GOLDEN_ZIP, output_dir: st
     from disegni.schemi_quadri import build_quadri_graph, quadri_to_svg
     from disegni.three_production import build_three_production_demo
     from disegni.unifilare_generatore import build_graph, graph_to_svg
+    from strutturale.motore import calculate_structural_case, report_svg
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -194,11 +195,14 @@ def run_q100_runtime(golden_zip: str | Path = DEFAULT_GOLDEN_ZIP, output_dir: st
         "D3": generated / "D3-schema-quadri.svg",
         "D4": generated / "D4-layout-moduli.svg",
         "D5": generated / "D5-planimetria-elettrica.svg",
+        "D6": generated / "D6-strutturale.svg",
     }
     real_outputs["D1"].write_text(graph_to_svg(build_graph(commessa, slots)), encoding="utf-8")
     real_outputs["D3"].write_text(quadri_to_svg(build_quadri_graph(commessa, slots)), encoding="utf-8")
     real_outputs["D4"].write_text(layout_to_svg(layout), encoding="utf-8")
     real_outputs["D5"].write_text(planimetria_elettrica_svg(layout, {"stringhe": slots["stringhe"], "uscite_inverter": slots["uscite_inverter"]}), encoding="utf-8")
+    structural = calculate_structural_case({"id": "q100-via-bidone", "site": {"vb0_m_s": 28, "a0_m": 1000, "ks": .54, "altitude_m": 30, "exposure_category": "III", "qsk_kN_m2": 1.0, "latitude": 45.07, "longitude": 7.68, "seismic_nodes": []}, "geometry": {"height_m": 6, "inclination_deg": 30, "cp": 1.2, "cd": 1}, "mounting": {"system": "DA VERIFICARE", "capacity_source": "DA INSERIRE DAL CONFIGURATORE"}, "module_weight_kg": 21.5, "structure_weight_kg": 8, "module_area_m2": 1.95})
+    real_outputs["D6"].write_text(report_svg(structural), encoding="utf-8")
     three_dir = out / "via_bidone_three"
     three = build_three_production_demo(layout, three_dir, 45.07, 7.68)
     three_check = three_render_smoke(three["html"], three_dir / "three-scene.json", out / "via_bidone_three.png")
@@ -208,13 +212,16 @@ def run_q100_runtime(golden_zip: str | Path = DEFAULT_GOLDEN_ZIP, output_dir: st
         "D3": {"path": real_outputs["D3"], "generator": "disegni/schemi_quadri.py", "function": "quadri_to_svg"},
         "D4": {"path": real_outputs["D4"], "generator": "disegni/layout_moduli.py", "function": "layout_to_svg"},
         "D5": {"path": real_outputs["D5"], "generator": "disegni/planimetria_elettrica.py", "function": "planimetria_elettrica_svg"},
-        "D6": {"path": Path("storage/fascicoli/dossena/pdf-elaborati/D6-strutturale.svg"), "generator": "non richiesto in questa versione", "function": "VER"},
+        "D6": {"path": real_outputs["D6"], "generator": "strutturale/motore.py", "function": "report_svg"},
         "D7": {"path": three["html"], "generator": "disegni/three_production.py", "function": "_production_html"},
         "D8": {"path": Path("storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf"), "generator": "disegni/fascicolo_d8.py", "function": "VER_PDF"},
     }
     screenshots = screenshot_check(tavole, out / "tavole")
+    source_names = ("D1", "D3", "D4", "D5", "D6", "D7")
+    source_states = {name: screenshots["tavole"][name]["stato"] for name in source_names}
+    d8_via_sorgente = {"controllo": "d8_via_sorgente", "stato": "PASS_VIA_SORGENTE" if all(state == "PASS" for state in source_states.values()) else "VER", "sorgenti": source_states, "pdf": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf", "nota": "Il PDF non viene analizzato nel DOM: D8 eredita solo dalla validazione Playwright delle sorgenti SVG/HTML reali.", "cartiglio": BOZZA}
     cases = {
         "via_bidone_cad_3d_tetti": {"collision_check": collision, "three_render_smoke": three_check, "screenshot_tavole": {"stato": "VER_NON_APPLICABILE", "motivo": "caso golden contiene output grafici ma non input tavole completo eseguibile"}},
-        "dossena_regressione_d1_d8": {"collision_check": {"stato": "VER_INPUT_LAYOUT_NON_ASSOCIATO"}, "three_render_smoke": {"stato": "VER_INPUT_SCENA_NON_ASSOCIATO"}, "screenshot_tavole": screenshots},
+        "dossena_regressione_d1_d8": {"collision_check": {"stato": "VER_INPUT_LAYOUT_NON_ASSOCIATO"}, "three_render_smoke": {"stato": "VER_INPUT_SCENA_NON_ASSOCIATO"}, "screenshot_tavole": screenshots, "d8_via_sorgente": d8_via_sorgente},
     }
-    return {"nome": "VIVERGIA_Q100_RUNTIME_GRAPHICS", "generated_at": datetime.now().isoformat(timespec="seconds"), "golden_zip": str(Path(golden_zip)), "golden_zip_present": Path(golden_zip).exists(), "stato": "FAIL" if any(item.get("stato") == "FAIL" for case in cases.values() for check in case.values() if isinstance(check, dict) for item in [check]) else "VER", "controlli": {"collision_check": collision, "screenshot_tavole": screenshots, "three_render_smoke": three_check}, "casi": cases, "hard_limits": ["Solo grafica/CAD/3D", "Output BOZZA DA VALIDARE", "Nessuna firma, trasmissione, deposito o bancabilita' automatica"], "cartiglio": BOZZA}
+    return {"nome": "VIVERGIA_Q100_RUNTIME_GRAPHICS", "generated_at": datetime.now().isoformat(timespec="seconds"), "golden_zip": str(Path(golden_zip)), "golden_zip_present": Path(golden_zip).exists(), "stato": "FAIL" if any(item.get("stato") == "FAIL" for case in cases.values() for check in case.values() if isinstance(check, dict) for item in [check]) else "VER", "controlli": {"collision_check": collision, "screenshot_tavole": screenshots, "three_render_smoke": three_check, "d8_via_sorgente": d8_via_sorgente}, "casi": cases, "hard_limits": ["Solo grafica/CAD/3D", "Output BOZZA DA VALIDARE", "Nessuna firma, trasmissione, deposito o bancabilita' automatica"], "cartiglio": BOZZA}

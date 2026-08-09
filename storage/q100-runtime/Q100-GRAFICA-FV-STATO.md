@@ -2,18 +2,20 @@
 
 ## Metodo
 
-- Check eseguito sugli output prodotti dai generatori reali, non su mockup del check.
-- Screenshot esclusivamente con Playwright Chromium; il PNG e' l'evidenza dello screenshot Playwright.
-- PASS bbox richiede count > 0, bbox validi e nessuna sovrapposizione parziale; contenimento ammesso.
-- Output: BOZZA DA VALIDARE; nessuna firma, trasmissione, deposito o bancabilita' automatica.
+- D6/D7/D8 sono verificati sul codice e sugli output dei generatori reali.
+- Screenshot esclusivamente Playwright Chromium; i PNG sono screenshot Playwright.
+- D7: overlay SVG con bbox 2D proiettati dai vertici della geometria Three.js mediante `camera.project`.
+- PASS bbox: count > 0, valori validi, nessun overlap parziale; contenimento ammesso.
+- D8 non riceve bbox: eredita solo dalla validazione delle sorgenti prima dell impaginazione.
+- Output: BOZZA DA VALIDARE; nessuna firma, trasmissione, deposito o bancabilita automatica.
 
 Golden referenziato: `/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-GRAFICA-FV-20260808-CLEAN.zip`
 
-## Controlli
+## Esiti
 
-- Collision runtime: **PASS** (fixture Via Bidone; violazioni: 0)
-- 3D render smoke Playwright: **PASS** (output reale `disegni.three_production.build_three_production_demo`)
-- Screenshot tavole complessivo: **VER** (VER onesto: non tutte le tavole espongono bbox semantici)
+- Collision runtime: **PASS**
+- 3D render smoke: **PASS**
+- D8 via sorgente: **PASS_VIA_SORGENTE**
 
 ## Tavole
 
@@ -24,12 +26,19 @@ Golden referenziato: `/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-
 | D3 | PASS | PASS | disegni/schemi_quadri.py | quadri_to_svg | `storage/q100-runtime/tavole/D3.png` |
 | D4 | PASS | PASS | disegni/layout_moduli.py | layout_to_svg | `storage/q100-runtime/tavole/D4.png` |
 | D5 | PASS | PASS | disegni/planimetria_elettrica.py | planimetria_elettrica_svg | `storage/q100-runtime/tavole/D5.png` |
-| D6 | VER | VER_NO_BBOX_METADATA | non richiesto in questa versione | VER | `storage/q100-runtime/tavole/D6.png` |
-| D7 | VER | VER_NO_BBOX_METADATA | disegni/three_production.py | _production_html | `storage/q100-runtime/tavole/D7.png` |
+| D6 | PASS | PASS | strutturale/motore.py | report_svg | `storage/q100-runtime/tavole/D6.png` |
+| D7 | PASS | PASS | disegni/three_production.py | _production_html | `storage/q100-runtime/tavole/D7.png` |
 | D8 | VER | VER_PDF_NON_HTML_SVG | disegni/fascicolo_d8.py | VER_PDF | `nessuna` |
 
-## Lettura
+## D8 - sorgenti validate
 
-- D1, D3, D4 e D5 sono PASS su SVG generati dalle rispettive funzioni reali e verificati con Playwright.
-- D7 è VER: la scena reale è renderizzata in canvas; il generatore espone il canvas ma non coordinate DOM per singoli oggetti, quindi non viene promosso artificialmente a PASS.
-- D2 è VER per sorgente assente; D6 è VER perché non ha un generatore bbox richiesto; D8 è VER perché PDF e non SVG/HTML per questo check stretto.
+| Sorgente | Stato |
+|---|---|
+| D1 | PASS |
+| D3 | PASS |
+| D4 | PASS |
+| D5 | PASS |
+| D6 | PASS |
+| D7 | PASS |
+
+Il PDF D8 non viene analizzato come DOM: `PASS_VIA_SORGENTE` significa che le sorgenti SVG/HTML reali richieste hanno superato il run Playwright.

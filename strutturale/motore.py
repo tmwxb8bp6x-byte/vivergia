@@ -111,6 +111,7 @@ def report_svg(result: dict[str, Any]) -> str:
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="Arial,Helvetica,sans-serif"><rect width="100%" height="100%" fill="white"/>', f'<text x="30" y="35" font-size="20" font-weight="700">D6 · Relazione strutturale · {escape(STATO)}</text>', f'<text x="30" y="60" font-size="12">Caso {escape(str(result["case_id"]))}</text>']
     for index, (label, value) in enumerate(rows):
         y = 105 + index * 42
+        out.append(f'<rect data-q100-type="structural-row:{escape(label)}" data-q100-bbox="30,{y - 24},840,28" x="30" y="{y - 24}" width="840" height="28" fill="#f7fafb" stroke="#d7e0e4" stroke-width="1"/>')
         out.append(f'<text x="40" y="{y}" font-size="13" font-weight="700">{escape(label)}</text><text x="230" y="{y}" font-size="13">{escape(str(value))}</text>')
     out.append(f'<text x="30" y="440" font-size="11" fill="#8a4b08">cp = VER · capacità sistema = input configuratore · {escape(STATO)}</text><text x="30" y="462" font-size="11" fill="#555">Il software non firma.</text></svg>')
     return "".join(out)

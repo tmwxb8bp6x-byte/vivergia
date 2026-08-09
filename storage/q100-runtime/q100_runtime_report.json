@@ -1,6 +1,6 @@
 {
   "nome": "VIVERGIA_Q100_RUNTIME_GRAPHICS",
-  "generated_at": "2026-08-08T16:32:09",
+  "generated_at": "2026-08-09T09:13:24",
   "golden_zip": "/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-GRAFICA-FV-20260808-CLEAN.zip",
   "golden_zip_present": true,
   "stato": "VER",
@@ -95,33 +95,33 @@
           "function": "planimetria_elettrica_svg"
         },
         "D6": {
-          "stato": "VER",
+          "stato": "PASS",
           "pixel_check": {
-            "pixel_non_bianchi": 245,
-            "varianza_media": 19.36,
+            "pixel_non_bianchi": 325,
+            "varianza_media": 20.68,
             "non_vuota": true
           },
-          "bbox_check": "VER_NO_BBOX_METADATA",
+          "bbox_check": "PASS",
           "bbox": {
-            "count": 0,
+            "count": 8,
             "malformed": [],
             "partial_overlaps": []
           },
-          "source": "storage/fascicoli/dossena/pdf-elaborati/D6-strutturale.svg",
+          "source": "storage/q100-runtime/generated-tavole/D6-strutturale.svg",
           "evidence": "storage/q100-runtime/tavole/D6.png",
-          "generator": "non richiesto in questa versione",
-          "function": "VER"
+          "generator": "strutturale/motore.py",
+          "function": "report_svg"
         },
         "D7": {
-          "stato": "VER",
+          "stato": "PASS",
           "pixel_check": {
             "pixel_non_bianchi": 4800,
-            "varianza_media": 37.77,
+            "varianza_media": 27.31,
             "non_vuota": true
           },
-          "bbox_check": "VER_NO_BBOX_METADATA",
+          "bbox_check": "PASS",
           "bbox": {
-            "count": 0,
+            "count": 9,
             "malformed": [],
             "partial_overlaps": []
           },
@@ -148,11 +148,26 @@
       "camera": "runtime pagina locale",
       "pixel_check": {
         "pixel_non_bianchi": 4800,
-        "varianza_media": 37.77,
+        "varianza_media": 27.31,
         "non_vuota": true
       },
       "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
       "evidence": "storage/q100-runtime/via_bidone_three.png",
+      "cartiglio": "BOZZA DA VALIDARE"
+    },
+    "d8_via_sorgente": {
+      "controllo": "d8_via_sorgente",
+      "stato": "PASS_VIA_SORGENTE",
+      "sorgenti": {
+        "D1": "PASS",
+        "D3": "PASS",
+        "D4": "PASS",
+        "D5": "PASS",
+        "D6": "PASS",
+        "D7": "PASS"
+      },
+      "pdf": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+      "nota": "Il PDF non viene analizzato nel DOM: D8 eredita solo dalla validazione Playwright delle sorgenti SVG/HTML reali.",
       "cartiglio": "BOZZA DA VALIDARE"
     }
   },
@@ -171,7 +186,7 @@
         "camera": "runtime pagina locale",
         "pixel_check": {
           "pixel_non_bianchi": 4800,
-          "varianza_media": 37.77,
+          "varianza_media": 27.31,
           "non_vuota": true
         },
         "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
@@ -274,33 +289,33 @@
             "function": "planimetria_elettrica_svg"
           },
           "D6": {
-            "stato": "VER",
+            "stato": "PASS",
             "pixel_check": {
-              "pixel_non_bianchi": 245,
-              "varianza_media": 19.36,
+              "pixel_non_bianchi": 325,
+              "varianza_media": 20.68,
               "non_vuota": true
             },
-            "bbox_check": "VER_NO_BBOX_METADATA",
+            "bbox_check": "PASS",
             "bbox": {
-              "count": 0,
+              "count": 8,
               "malformed": [],
               "partial_overlaps": []
             },
-            "source": "storage/fascicoli/dossena/pdf-elaborati/D6-strutturale.svg",
+            "source": "storage/q100-runtime/generated-tavole/D6-strutturale.svg",
             "evidence": "storage/q100-runtime/tavole/D6.png",
-            "generator": "non richiesto in questa versione",
-            "function": "VER"
+            "generator": "strutturale/motore.py",
+            "function": "report_svg"
           },
           "D7": {
-            "stato": "VER",
+            "stato": "PASS",
             "pixel_check": {
               "pixel_non_bianchi": 4800,
-              "varianza_media": 37.77,
+              "varianza_media": 27.31,
               "non_vuota": true
             },
-            "bbox_check": "VER_NO_BBOX_METADATA",
+            "bbox_check": "PASS",
             "bbox": {
-              "count": 0,
+              "count": 9,
               "malformed": [],
               "partial_overlaps": []
             },
@@ -318,6 +333,21 @@
             "function": "VER_PDF"
           }
         },
+        "cartiglio": "BOZZA DA VALIDARE"
+      },
+      "d8_via_sorgente": {
+        "controllo": "d8_via_sorgente",
+        "stato": "PASS_VIA_SORGENTE",
+        "sorgenti": {
+          "D1": "PASS",
+          "D3": "PASS",
+          "D4": "PASS",
+          "D5": "PASS",
+          "D6": "PASS",
+          "D7": "PASS"
+        },
+        "pdf": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+        "nota": "Il PDF non viene analizzato nel DOM: D8 eredita solo dalla validazione Playwright delle sorgenti SVG/HTML reali.",
         "cartiglio": "BOZZA DA VALIDARE"
       }
     }
