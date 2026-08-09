@@ -10,7 +10,7 @@ from disegni.three_production import _production_html
 
 from .cad_ai_patches import PatchPipeline, PatchProposal
 from .cad_capabilities import CapabilityPackLoader
-from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb
+from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb, resolve_via_bidone_gltf
 
 
 def _editor_scene() -> dict[str, Any]:
@@ -41,7 +41,7 @@ def _editor_scene() -> dict[str, Any]:
 
 class CadEditorSession:
     def __init__(self) -> None:
-        self.assets = {"podenzano": resolve_podenzano_glb(), "pontecorvo": resolve_pontecorvo_glb()}
+        self.assets = {"podenzano": resolve_podenzano_glb(), "pontecorvo": resolve_pontecorvo_glb(), "via-bidone": resolve_via_bidone_gltf()}
         self.asset = self.assets["podenzano"]
         self.pipeline = PatchPipeline(_editor_scene())
         self.capability_loader = CapabilityPackLoader(self.pipeline.registry)
@@ -73,11 +73,13 @@ class CadEditorSession:
     def redo(self) -> dict[str, Any]:
         return self.pipeline.redo()
 
-    def scene_html(self) -> str:
+    def scene_html(self, site: str = "podenzano") -> str:
         frames = [_frame_scene(self.pipeline.scene, "2026-06-21", hour) for hour in (9, 12, 15)]
-        asset = dict(self.asset)
+        asset = dict(self.assets.get(site.lower(), self.asset))
+        asset["site"] = site.lower() if site.lower() in self.assets else "podenzano"
         if asset.get("stato") == "REALE_DISPONIBILE":
-            asset["url"] = "/portal/cad-editor/assets/podenzano.glb"
+            extension = "gltf" if asset["site"] == "via-bidone" else "glb"
+            asset["url"] = f"/portal/cad-editor/assets/{asset['site']}.{extension}"
         return _production_html(self.pipeline.scene, frames, real_asset=asset)
 
     def new_audit_records(self) -> list[dict[str, Any]]:

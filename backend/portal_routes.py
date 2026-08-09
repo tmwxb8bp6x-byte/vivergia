@@ -33,7 +33,7 @@ from .portal_verticals import VERTICALS, build_vertical_result
 from .copilot import AI_LABEL, StubCopilotProvider, extract_document_bytes, parse_unified_intake
 from .v27_voice_realtime import OpenAIRealtimeAdapter
 from .cad_editor import CadEditorSession
-from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb
+from .cad_scene_assets import resolve_podenzano_glb, resolve_pontecorvo_glb, resolve_via_bidone_gltf
 
 
 router = APIRouter(prefix="/portal")
@@ -221,9 +221,9 @@ def cad_editor_proactive(request: Request, session: Session = Depends(get_sessio
 
 
 @router.get("/cad-editor/scene", response_class=HTMLResponse, include_in_schema=False)
-def cad_editor_scene(request: Request, session: Session = Depends(get_session)):
+def cad_editor_scene(request: Request, site: str = "podenzano", session: Session = Depends(get_session)):
     user = _session_user(request, session)
-    return HTMLResponse(_cad_editor_session(user).scene_html())
+    return HTMLResponse(_cad_editor_session(user).scene_html(site))
 
 
 @router.get("/cad-editor/assets/{site}.glb", include_in_schema=False)
@@ -236,6 +236,18 @@ def cad_editor_asset(site: str, request: Request, session: Session = Depends(get
     if asset["stato"] != "REALE_DISPONIBILE":
         raise HTTPException(status_code=404, detail={"stato": asset["stato"], "source": asset["source"]})
     return FileResponse(asset["path"], media_type="model/gltf-binary", filename=asset["filename"])
+
+
+@router.get("/cad-editor/assets/{site}.gltf", include_in_schema=False)
+def cad_editor_gltf_asset(site: str, request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    resolver = {"via-bidone": resolve_via_bidone_gltf}.get(site.lower())
+    if resolver is None:
+        raise HTTPException(status_code=404, detail="Asset GLTF non censito.")
+    asset = resolver()
+    if asset["stato"] != "REALE_DISPONIBILE":
+        raise HTTPException(status_code=404, detail={"stato": asset["stato"], "source": asset["source"]})
+    return FileResponse(asset["path"], media_type="model/gltf+json", filename=asset["filename"])
 
 
 @router.post("/cad-editor/apply")

@@ -3,7 +3,7 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 from backend.app import app
-from backend.cad_scene_assets import resolve_podenzano_glb
+from backend.cad_scene_assets import resolve_podenzano_glb, resolve_via_bidone_gltf
 
 
 def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
@@ -89,3 +89,19 @@ def test_portal_proactive_loads_2080_and_reports_real_string_limits():
         assert detection["evidenza"]["tmin_cella_status"] == "VER_SITE_TMIN_CELLA_MANCANTE"
         assert detection["proposal"]["applied"] is False
         assert payload["stato_output"] == "BOZZA_DA_VALIDARE"
+
+
+def test_portal_viewer_selects_via_bidone_real_gltf_with_fallback_contract():
+    asset = resolve_via_bidone_gltf()
+    assert asset["stato"] == "REALE_DISPONIBILE"
+    with TestClient(app) as client:
+        login = client.post("/portal/login", data={"email": "operatore@vivergia.local", "password": "demo-operatore"})
+        assert login.status_code in {200, 303}
+        scene = client.get("/portal/cad-editor/scene?site=via-bidone")
+        assert scene.status_code == 200
+        assert "/portal/cad-editor/assets/via-bidone.gltf" in scene.text
+        assert "Via Bidone · edificio" in scene.text
+        assert "3D reale da DWG" in scene.text
+        assert "BOZZA DA VALIDARE" in scene.text
+        assert "fitToBounds(realBounds)" in scene.text
+        assert client.get("/portal/cad-editor/assets/via-bidone.gltf").status_code == 200
