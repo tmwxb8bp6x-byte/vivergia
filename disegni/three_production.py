@@ -61,7 +61,7 @@ def _production_html(scene: dict[str, Any], frames: list[dict[str, Any]], real_a
     app = r'''
 const THREE=await import('__MODULE_URL__');
 const {GLTFLoader}=await import('__LOADER_URL__');
-const {WebGLRenderer,Scene,Color,Fog,PerspectiveCamera,HemisphereLight,DirectionalLight,BoxGeometry,MeshStandardMaterial,Mesh,Group,Box3,DoubleSide,Raycaster,Vector2,Vector3,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap}=THREE;
+const {WebGLRenderer,Scene,Color,Fog,PerspectiveCamera,HemisphereLight,DirectionalLight,BoxGeometry,MeshStandardMaterial,Mesh,Group,Box3,DoubleSide,Raycaster,Vector2,Vector3,Matrix4,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap}=THREE;
 const DATA=__DATA__;
 const ASSET=__ASSET__;
 const canvas=document.getElementById('view'), overlay=document.getElementById('q100-overlay');
@@ -70,10 +70,12 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled
 renderer.shadowMap.autoUpdate=false;
 renderer.outputColorSpace=SRGBColorSpace; renderer.toneMapping=ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 const scene3d=new Scene(); scene3d.background=new Color(0x09131a); scene3d.fog=new Fog(0x09131a,80,180);
-const camera=new PerspectiveCamera(48,1,.1,300); let yaw=-.72,pitch=.62,distance=34,walking=false,drag=null;
+const camera=new PerspectiveCamera(48,1,.01,1000); let yaw=-.72,pitch=.62,distance=34,walking=false,drag=null;
 const target=new Vector3(0,0,2.5); camera.position.set(22,-22,18); camera.lookAt(target);
 const ambient=new HemisphereLight(0xc6e4ff,0x183323,1.5); scene3d.add(ambient);
 const sunLight=new DirectionalLight(0xfff1cf,2.4); sunLight.castShadow=true; sunLight.shadow.mapSize.set(1024,1024); sunLight.shadow.camera.left=-50;sunLight.shadow.camera.right=50;sunLight.shadow.camera.top=50;sunLight.shadow.camera.bottom=-50; sunLight.shadow.bias=-.0003; scene3d.add(sunLight); scene3d.add(sunLight.target);
+const glbFill=new HemisphereLight(0xffffff,0x526b5a,2.2); glbFill.name='GLB_FILL_LIGHT'; scene3d.add(glbFill);
+const glbKey=new DirectionalLight(0xffffff,3.2); glbKey.name='GLB_KEY_LIGHT'; glbKey.position.set(40,80,30); glbKey.target.position.set(0,0,0); scene3d.add(glbKey); scene3d.add(glbKey.target);
 const ground=new Mesh(new BoxGeometry(64,.15,64),new MeshStandardMaterial({color:0x315c45,roughness:1}));ground.position.y=-.15;ground.receiveShadow=true;scene3d.add(ground);
 const R=DATA.scene.roof,w=R.width_m,l=R.length_m,h=DATA.scene.building.height_m,pitchRad=R.pitch_degrees*Math.PI/180,azimuthRad=R.azimuth_degrees*Math.PI/180;
 const modelGroup=new Group(); modelGroup.name='FV_MODEL_D4'; modelGroup.rotation.y=azimuthRad; scene3d.add(modelGroup);
@@ -92,15 +94,37 @@ function resize(){const width=innerWidth,height=innerHeight;renderer.setSize(wid
 function orbit(){const e=Math.cos(pitch)*distance;camera.position.set(Math.cos(yaw)*e,target.y+Math.sin(pitch)*distance,Math.sin(yaw)*e);camera.lookAt(target);updateOverlay()}
 function projectedBounds(object,type,id){object.updateWorldMatrix(true,false);const geometry=object.geometry;geometry.computeBoundingBox();const box=geometry.boundingBox;const corners=[new Vector3(box.min.x,box.min.y,box.min.z),new Vector3(box.min.x,box.min.y,box.max.z),new Vector3(box.min.x,box.max.y,box.min.z),new Vector3(box.min.x,box.max.y,box.max.z),new Vector3(box.max.x,box.min.y,box.min.z),new Vector3(box.max.x,box.min.y,box.max.z),new Vector3(box.max.x,box.max.y,box.min.z),new Vector3(box.max.x,box.max.y,box.max.z)];const points=corners.map(point=>point.applyMatrix4(object.matrixWorld).project(camera));const xs=points.map(point=>(point.x+1)*innerWidth/2),ys=points.map(point=>(1-point.y)*innerHeight/2);const minX=Math.max(0,Math.min(...xs)),maxX=Math.min(innerWidth,Math.max(...xs)),minY=Math.max(0,Math.min(...ys)),maxY=Math.min(innerHeight,Math.max(...ys));if(maxX<=minX||maxY<=minY)return;const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('data-q100-type',type+':'+id);rect.setAttribute('data-q100-bbox',`${minX.toFixed(2)},${minY.toFixed(2)},${(maxX-minX).toFixed(2)},${(maxY-minY).toFixed(2)}`);rect.setAttribute('x',minX.toFixed(2));rect.setAttribute('y',minY.toFixed(2));rect.setAttribute('width',(maxX-minX).toFixed(2));rect.setAttribute('height',(maxY-minY).toFixed(2));rect.setAttribute('fill','none');rect.setAttribute('stroke','transparent');overlay.appendChild(rect)}
 function updateOverlay(){if(!overlay)return;overlay.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`);overlay.setAttribute('width',innerWidth);overlay.setAttribute('height',innerHeight);overlay.replaceChildren();moduleMeshes.forEach(mesh=>projectedBounds(mesh,'module',mesh.userData.moduleId));obstacleGroup.children.forEach(mesh=>projectedBounds(mesh,'obstacle',mesh.userData.obstacleId))}
-function fitToView(){const bounds=new Box3().setFromObject(modelGroup);const center=bounds.getCenter(new Vector3());const size=bounds.getSize(new Vector3());const maxDim=Math.max(size.x,size.y,size.z);target.copy(center);distance=Math.max(100,maxDim/(2*Math.tan(camera.fov*Math.PI/360))*1.7);camera.near=Math.max(.05,distance/100);camera.far=Math.max(300,distance*8);camera.updateProjectionMatrix();yaw=1.57;pitch=1.52;orbit()}
+function fitToBounds(bounds){if(bounds.isEmpty())throw new Error('GLB_EMPTY_BOUNDS');const center=bounds.getCenter(new Vector3());const size=bounds.getSize(new Vector3());const maxDim=Math.max(size.x,size.y,size.z,.1);const aspect=Math.max(innerWidth/Math.max(innerHeight,1),.1);const vFov=camera.fov*Math.PI/180;const hFov=2*Math.atan(Math.tan(vFov/2)*aspect);const fitHeight=maxDim/(2*Math.tan(vFov/2));const fitWidth=maxDim/(2*Math.tan(hFov/2));target.copy(center);distance=Math.max(fitHeight,fitWidth)*1.35;camera.near=Math.max(maxDim/1000,.01);camera.far=Math.max(maxDim*10,camera.near*100);scene3d.fog.near=Math.max(maxDim*1.5,distance*.2);scene3d.fog.far=Math.max(maxDim*8,distance*2.5);camera.updateProjectionMatrix();yaw=.78;pitch=.78;orbit()}
+function fitToView(){fitToBounds(new Box3().setFromObject(modelGroup))}
 function animate(now){requestAnimationFrame(animate);if(walking){camera.lookAt(new Vector3(camera.position.x+Math.cos(yaw),camera.position.y,camera.position.z+Math.sin(yaw)))}renderer.render(scene3d,camera);updateOverlay();document.getElementById('fps').textContent=Math.round(1000/Math.max(1,now-(animate.last||now)))+' FPS';animate.last=now}
 document.getElementById('month').oninput=updateSun;document.getElementById('hour').oninput=updateSun;document.getElementById('shadow').onclick=()=>{showShadows=!showShadows;document.getElementById('shadow').textContent='Ombre: '+(showShadows?'ON':'OFF');updateSun()};document.getElementById('walk').onclick=()=>{walking=!walking;document.getElementById('walk').textContent=walking?'Modalita orbit':'Modalita camminata';pitch=walking?.2:.62;distance=walking?16:34;orbit()};document.getElementById('reset').onclick=()=>{walking=false;document.getElementById('walk').textContent='Modalita camminata';fitToView()};
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(.12,Math.min(1.35,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];orbit()});canvas.addEventListener('wheel',e=>{distance=Math.max(7,Math.min(100,distance+e.deltaY*.04));orbit()},{passive:true});canvas.addEventListener('pointerdown',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(moduleMeshes)[0];if(selected)selected.material.emissive?.setHex(0);if(hit){selected=hit.object;selected.material.emissive?.setHex(0x153d52);document.getElementById('selected').textContent='Modulo: '+selected.userData.moduleId}else document.getElementById('selected').textContent='Nessun modulo selezionato'});
 const realGroup=new Group(); realGroup.name='GLB_REAL_ASSET'; modelGroup.add(realGroup);
 async function loadRealAsset(){
   if(ASSET.stato!=='REALE_DISPONIBILE' || !ASSET.url) return false;
-  try{const gltf=await new GLTFLoader().loadAsync(ASSET.url);realGroup.add(gltf.scene);syntheticGroup.visible=false;overlay.style.display='none';document.getElementById('status').textContent='Three.js __THREE_VERSION__ · 3D reale — DTM';fitToView();return true;}
-  catch(error){document.getElementById('status').textContent='Three.js __THREE_VERSION__ · M5 sintetico/VER · GLB non caricabile';return false;}
+  try{
+    const gltf=await new GLTFLoader().loadAsync(ASSET.url);
+    gltf.scene.rotation.x=-Math.PI/2;
+    realGroup.add(gltf.scene);
+    realGroup.updateMatrixWorld(true);
+    const rawBounds=new Box3().setFromObject(realGroup);
+    if(rawBounds.isEmpty())throw new Error('GLB_EMPTY_BOUNDS');
+    const worldCenter=rawBounds.getCenter(new Vector3());
+    const parentInverse=new Matrix4().copy(modelGroup.matrixWorld).invert();
+    const localCenter=worldCenter.clone().applyMatrix4(parentInverse);
+    gltf.scene.position.sub(localCenter);
+    gltf.scene.updateMatrixWorld(true);
+    const realBounds=new Box3().setFromObject(realGroup);
+    if(realBounds.isEmpty())throw new Error('GLB_EMPTY_BOUNDS_AFTER_RECENTER');
+    gltf.scene.traverse(object=>{if(!object.isMesh)return;object.frustumCulled=false;object.castShadow=true;object.receiveShadow=true;const source=Array.isArray(object.material)?object.material[0]:object.material;object.material=new THREE.MeshBasicMaterial({map:source?.map||null,color:source?.map?0xffffff:0x6f9f73,side:DoubleSide});});
+    syntheticGroup.visible=false; ground.visible=false; overlay.style.display='none';
+    document.getElementById('status').textContent='Three.js __THREE_VERSION__ · 3D reale — DTM';
+    fitToBounds(realBounds); return true;
+  }catch(error){
+    realGroup.clear(); syntheticGroup.visible=true; ground.visible=true;
+    document.getElementById('status').textContent='Three.js __THREE_VERSION__ · M5 sintetico/VER · GLB non caricabile';
+    fitToView(); return false;
+  }
 }
 const query=new URLSearchParams(location.search);if(query.has('month'))document.getElementById('month').value=query.get('month');if(query.has('hour'))document.getElementById('hour').value=query.get('hour');addEventListener('resize',()=>{resize();orbit()});resize();updateSun();fitToView();loadRealAsset();requestAnimationFrame(animate);
 '''.replace('__DATA__', data).replace('__ASSET__', asset_data).replace('__MODULE_URL__', module_url).replace('__LOADER_URL__', loader_url).replace('__THREE_VERSION__', THREE_VERSION)
