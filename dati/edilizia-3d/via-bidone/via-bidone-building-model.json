@@ -1,0 +1,596 @@
+{
+  "model_id": "via_bidone_building_model_v1",
+  "source_case": "via_bidone",
+  "status": "floor_registration_v1_created",
+  "source_vdm": "models/via-bidone-vdm-v1.json",
+  "canonical_footprint": {
+    "source": "classified VDM architectural/structural objects",
+    "bbox_source_units": {
+      "x": -5323.667460080356,
+      "y": -4894.789024023454,
+      "width": 5413.66751507868,
+      "height": 5044.788975668499
+    },
+    "object_count_used": 679,
+    "alignment_status": "cad_to_image_alignment_pending"
+  },
+  "levels": [
+    {
+      "level_id": "B1_CANTINE",
+      "name": "Cantine",
+      "z_m": -3.0,
+      "height_m": 3.0,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/CANTINE_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 10000,
+        "height": 9000
+      },
+      "role": "basement_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 437.5,
+          "y": 1131.25,
+          "width": 8187.5,
+          "height": 5625.0
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 437.5) * 0.6612112995515944",
+            "cad_y": "149.99995164504526 - (px_y - 1131.25) * 0.8968513734521776",
+            "scale_x": 0.6612112995515944,
+            "scale_y": 0.8968513734521776,
+            "image_origin_px": {
+              "x": 437.5,
+              "y": 1131.25
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "437.5 + (cad_x - -5323.667460080356) / 0.6612112995515944",
+            "px_y": "1131.25 + (149.99995164504526 - cad_y) / 0.8968513734521776",
+            "scale_x": 1.512375848201865,
+            "scale_y": 1.1150119513680186,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 437.5,
+              "y": 1131.25
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 0.7372585013796067,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.68,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/B1_CANTINE-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    },
+    {
+      "level_id": "P1",
+      "name": "Piano 1",
+      "z_m": 0.0,
+      "height_m": 3.2,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/P1_PIANTA_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 11001,
+        "height": 9001
+      },
+      "role": "floor_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 1127.602,
+          "y": 763.194,
+          "width": 6820.62,
+          "height": 7295.038
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 1127.602) * 0.7937207343436051",
+            "cad_y": "149.99995164504526 - (px_y - 763.194) * 0.691537038692396",
+            "scale_x": 0.7937207343436051,
+            "scale_y": 0.691537038692396,
+            "image_origin_px": {
+              "x": 1127.602,
+              "y": 763.194
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "1127.602 + (cad_x - -5323.667460080356) / 0.7937207343436051",
+            "px_y": "763.194 + (149.99995164504526 - cad_y) / 0.691537038692396",
+            "scale_x": 1.2598889719404704,
+            "scale_y": 1.4460541432326837,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 1127.602,
+              "y": 763.194
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 1.1477631564672586,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.82,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/P1-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    },
+    {
+      "level_id": "P2",
+      "name": "Piano 2",
+      "z_m": 3.2,
+      "height_m": 3.2,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/PIANO_SECONDO_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 10000,
+        "height": 7000
+      },
+      "role": "floor_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 1162.5,
+          "y": 1537.5,
+          "width": 6625.0,
+          "height": 4512.5
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 1162.5) * 0.8171573607665932",
+            "cad_y": "149.99995164504526 - (px_y - 1537.5) * 1.1179587757714124",
+            "scale_x": 0.8171573607665932,
+            "scale_y": 1.1179587757714124,
+            "image_origin_px": {
+              "x": 1162.5,
+              "y": 1537.5
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "1162.5 + (cad_x - -5323.667460080356) / 0.8171573607665932",
+            "px_y": "1537.5 + (149.99995164504526 - cad_y) / 1.1179587757714124",
+            "scale_x": 1.223754503125173,
+            "scale_y": 0.8944873654307882,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 1162.5,
+              "y": 1537.5
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 0.7309369347744861,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.68,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/P2-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    },
+    {
+      "level_id": "P3",
+      "name": "Piano 3",
+      "z_m": 6.4,
+      "height_m": 3.2,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/PIANO_TERZO_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 11000,
+        "height": 12000
+      },
+      "role": "floor_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 1155.0,
+          "y": 637.5,
+          "width": 8670.0,
+          "height": 10357.5
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 1155.0) * 0.6244137848995017",
+            "cad_y": "149.99995164504526 - (px_y - 637.5) * 0.4870662781239198",
+            "scale_x": 0.6244137848995017,
+            "scale_y": 0.4870662781239198,
+            "image_origin_px": {
+              "x": 1155.0,
+              "y": 637.5
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "1155.0 + (cad_x - -5323.667460080356) / 0.6244137848995017",
+            "px_y": "637.5 + (149.99995164504526 - cad_y) / 0.4870662781239198",
+            "scale_x": 1.601502119561547,
+            "scale_y": 2.053108673118978,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 1155.0,
+              "y": 637.5
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 1.2819893573922148,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.66,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/P3-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    },
+    {
+      "level_id": "PST",
+      "name": "Sottotetto",
+      "z_m": 9.6,
+      "height_m": 2.7,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/PIANO_SOTTOTETTO_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 14000,
+        "height": 13000
+      },
+      "role": "attic_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 1697.5,
+          "y": 901.25,
+          "width": 11348.75,
+          "height": 10543.75
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 1697.5) * 0.47702764754520804",
+            "cad_y": "149.99995164504526 - (px_y - 901.25) * 0.47846249917425004",
+            "scale_x": 0.47702764754520804,
+            "scale_y": 0.47846249917425004,
+            "image_origin_px": {
+              "x": 1697.5,
+              "y": 901.25
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "1697.5 + (cad_x - -5323.667460080356) / 0.47702764754520804",
+            "px_y": "901.25 + (149.99995164504526 - cad_y) / 0.47846249917425004",
+            "scale_x": 2.0963145535610277,
+            "scale_y": 2.0900279577309413,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 1697.5,
+              "y": 901.25
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 0.9970011199801064,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.82,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/PST-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    },
+    {
+      "level_id": "ROOF",
+      "name": "Tetto",
+      "z_m": 12.3,
+      "height_m": 1.2,
+      "source_image": "raw_sources/via_bidone/file_immagine_laser_scanner/TETTO_Merger_0_layout.jpg",
+      "source_image_exists": true,
+      "source_image_size_px": {
+        "width": 9000,
+        "height": 6000
+      },
+      "role": "roof_plan",
+      "plan_alignment_status": "auto_registered_v1_review_required",
+      "approx_footprint_bbox": {
+        "x": -5323.667460080356,
+        "y": -4894.789024023454,
+        "width": 5413.66751507868,
+        "height": 5044.788975668499
+      },
+      "quality_flags": [
+        "auto_bbox_control_points_created",
+        "auto_floor_registration_v1",
+        "human_review_required_before_q95",
+        "image_to_cad_transform_pending",
+        "level_height_estimated"
+      ],
+      "image_registration": {
+        "registration_model": "models/via-bidone-floor-registration-v1.json",
+        "detected_bbox_px": {
+          "x": 1338.75,
+          "y": 365.625,
+          "width": 6575.625,
+          "height": 4651.875
+        },
+        "transform": {
+          "type": "axis_aligned_bbox_fit",
+          "image_to_cad": {
+            "cad_x": "-5323.667460080356 + (px_x - 1338.75) * 0.8232932253707715",
+            "cad_y": "149.99995164504526 - (px_y - 365.625) * 1.0844635712843744",
+            "scale_x": 0.8232932253707715,
+            "scale_y": 1.0844635712843744,
+            "image_origin_px": {
+              "x": 1338.75,
+              "y": 365.625
+            },
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            }
+          },
+          "cad_to_image": {
+            "px_x": "1338.75 + (cad_x - -5323.667460080356) / 0.8232932253707715",
+            "px_y": "365.625 + (149.99995164504526 - cad_y) / 1.0844635712843744",
+            "scale_x": 1.2146340686207495,
+            "scale_y": 0.9221148837813512,
+            "cad_origin_source_units": {
+              "x": -5323.667460080356,
+              "y": 149.99995164504526
+            },
+            "image_origin_px": {
+              "x": 1338.75,
+              "y": 365.625
+            }
+          },
+          "quality": {
+            "anisotropy_ratio": 0.7591709368307428,
+            "status": "auto_registered_review_required"
+          }
+        },
+        "confidence": 0.68,
+        "overlay_svg": "processed/via_bidone/renders/floor-registration/ROOF-registration-overlay.svg",
+        "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv"
+      }
+    }
+  ],
+  "reference_views": [
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/profilo_pt_Merger_0_layout.png",
+      "exists": true,
+      "image_size_px": {
+        "width": 14000,
+        "height": 13000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/profilo_p1_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 13522,
+        "height": 9705
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/profilo_p2_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 21361,
+        "height": 15556
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/profilo_p3_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 14000,
+        "height": 13000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/SEZIONE_AA_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 14287,
+        "height": 6518
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/SEZ_BB_Merger_0_layout.png",
+      "exists": true,
+      "image_size_px": {
+        "width": 13000,
+        "height": 7000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/SEZ_CC_Merger_0_layout.png",
+      "exists": true,
+      "image_size_px": {
+        "width": 5000,
+        "height": 6000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/SEZ D-D_layout.png",
+      "exists": true,
+      "image_size_px": {
+        "width": 6000,
+        "height": 6000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/PROSPETTO_1_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 14000,
+        "height": 6000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/PROSPETTO_2_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 11001,
+        "height": 6000
+      },
+      "use_for": "section_elevation_profile_reference"
+    },
+    {
+      "path": "raw_sources/via_bidone/file_immagine_laser_scanner/PROSPETTO_4_Merger_0_layout.jpg",
+      "exists": true,
+      "image_size_px": {
+        "width": 12000,
+        "height": 5000
+      },
+      "use_for": "section_elevation_profile_reference"
+    }
+  ],
+  "vdm_object_counts": {
+    "Opening": 112,
+    "StructuralElement": 13,
+    "ArchitecturalContext": 298,
+    "Wall": 198,
+    "Dimension": 46,
+    "TextLabel": 11,
+    "RoofPlane": 1
+  },
+  "exports": {
+    "preview_svg": "processed/via_bidone/renders/via-bidone-building-stack-preview.svg",
+    "gltf": "models/via-bidone-building-3d-v1.gltf"
+  },
+  "quality_flags": [
+    "first_building_seed",
+    "floor_heights_estimated",
+    "floor_image_registration_pending",
+    "dwg_oda_roundtrip_required_for_q95"
+  ],
+  "next_steps": [
+    "Register each floor image to CAD coordinates.",
+    "Cluster walls/openings per level.",
+    "Extrude walls into a real 3D shell.",
+    "Attach MEP plans from SCIA PDFs.",
+    "Run visual diff against laser-scanner image ground truth."
+  ],
+  "floor_registration": {
+    "model": "models/via-bidone-floor-registration-v1.json",
+    "csv": "data/via-bidone-floor-registration-v1.csv",
+    "auto_control_points_csv": "data/via-bidone-floor-control-points-auto-v1.csv",
+    "status": "auto_registered_v1_review_required"
+  }
+}
