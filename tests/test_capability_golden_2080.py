@@ -75,3 +75,37 @@ def test_capability_2080_loader_and_thresholds_cover_all_golden_scenes():
         assert all(item["proposal"]["applied"] is False for item in detections), path.name
         assert all(item["stato_output"] == "BOZZA_DA_VALIDARE" for item in detections), path.name
         assert json.dumps(run.scene, sort_keys=True) == before, path.name
+
+
+def test_stringa_sbilanciata_usa_datasheet_reali_sullo_stesso_mppt():
+    fixture = json.loads((GOLDEN / "GS05_stringa_sbilanciata_podenzano.json").read_text(encoding="utf-8"))
+    scene = CapabilityPackLoader.scene_from_fixture(fixture)
+    scene.update({
+        "module_id": "seraphim_srp_620_btz_bg",
+        "inverter_id": "huawei_sun2000_330ktl_h1",
+        "strings": [
+            {"id": "S_A", "module_count": 24, "mppt_id": "MPPT-1"},
+            {"id": "S_B", "module_count": 18, "mppt_id": "MPPT-1"},
+        ],
+        "site": {},
+    })
+    loader = CapabilityPackLoader(PatchPipeline({}).registry)
+    loader.load_directory(PACKS)
+    run = PatchPipeline(scene, registry=loader.registry)
+    before = json.dumps(run.scene, sort_keys=True)
+
+    detections = loader.detect_and_propose(run, run.scene)
+
+    assert len(detections) == 1
+    detection = detections[0]
+    assert detection["capability_id"] == "stringa_sbilanciata"
+    assert detection["evidenza"]["motivo"] == "MODULI_DIVERSI_SULLO_STESSO_MPPT"
+    assert detection["evidenza"]["datasheet_rule"] == "podenzano_srp620_huawei330"
+    assert detection["evidenza"]["n_min"] == 11
+    assert detection["evidenza"]["n_max"] == 32
+    assert detection["evidenza"]["max_parallel_imp"] == 4
+    assert detection["evidenza"]["max_parallel_isc"] == 8
+    assert detection["evidenza"]["tmin_cella_status"] == "VER_SITE_TMIN_CELLA_MANCANTE"
+    assert detection["proposal"]["applied"] is False
+    assert detection["stato_output"] == "BOZZA_DA_VALIDARE"
+    assert json.dumps(run.scene, sort_keys=True) == before

@@ -40,11 +40,13 @@ class CapabilityPackLoader:
         "request_professional_review": "change_roof",
     }
 
-    def __init__(self, registry: GraphicsActionRegistry | None = None, threshold_directory: str | Path | None = None) -> None:
+    def __init__(self, registry: GraphicsActionRegistry | None = None, threshold_directory: str | Path | None = None, datasheet_directory: str | Path | None = None) -> None:
         self.registry = registry or GraphicsActionRegistry()
         self._packs: list[dict[str, Any]] = []
         self.threshold_directory = Path(threshold_directory) if threshold_directory else Path(__file__).resolve().parents[1] / "dati" / "soglie-normative"
         self._thresholds = self._load_thresholds()
+        self.datasheet_directory = Path(datasheet_directory) if datasheet_directory else Path(__file__).resolve().parents[1] / "dati" / "datasheet-moduli-inverter"
+        self._modules, self._inverters, self._string_rules = self._load_datasheets()
 
     def _load_thresholds(self) -> dict[str, list[dict[str, Any]]]:
         by_capability: dict[str, list[dict[str, Any]]] = {}
@@ -58,6 +60,29 @@ class CapabilityPackLoader:
                 if capability_id:
                     by_capability.setdefault(str(capability_id), []).append(entry)
         return by_capability
+
+    def _load_datasheets(self) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[tuple[str, str], dict[str, Any]]]:
+        modules: dict[str, dict[str, Any]] = {}
+        inverters: dict[str, dict[str, Any]] = {}
+        rules: dict[tuple[str, str], dict[str, Any]] = {}
+        extracted = self.datasheet_directory / "extracted_parameters"
+        for filename, target in (("modules.json", modules), ("inverters.json", inverters)):
+            path = extracted / filename
+            if not path.exists():
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            key = "modules" if filename == "modules.json" else "inverters"
+            for item in data.get(key, []):
+                if item.get("id"):
+                    target[str(item["id"])] = item
+        rules_dir = self.datasheet_directory / "string_rules"
+        if rules_dir.exists():
+            for path in sorted(rules_dir.glob("*.json")):
+                data = json.loads(path.read_text(encoding="utf-8"))
+                module_id, inverter_id = data.get("module_id"), data.get("inverter_id")
+                if module_id and inverter_id:
+                    rules[(str(module_id), str(inverter_id))] = data
+        return modules, inverters, rules
 
     def load_directory(self, directory: str | Path) -> list[dict[str, Any]]:
         root = Path(directory)
@@ -251,6 +276,9 @@ class CapabilityPackLoader:
             return found[:1]
         if kind == "stringa_sbilanciata":
             strings = list(scene.get("strings", []))
+            electrical = self._electrical_string_context(scene, strings)
+            if electrical:
+                return self._detect_electrical_string_imbalance(rule, scene, strings, electrical)
             counts = [int(item.get("module_count", len(item.get("module_ids", item.get("modules", []))))) for item in strings]
             threshold = int((scene.get("thresholds") or {}).get("max_string_module_delta", 0))
             if strings and max(counts) - min(counts) > threshold:
@@ -260,6 +288,85 @@ class CapabilityPackLoader:
                 intent.update({"string_id": target["id"], "delta": rule.get("delta", {"x": 0.0, "y": 0.0})})
                 return [(intent, {"stringhe": [{"id": item["id"], "moduli": count} for item, count in zip(strings, counts)], "stringa_sbilanciata": source["id"], "stringa_riferimento": target["id"]})]
             return []
+        return []
+
+    def _electrical_string_context(self, scene: Mapping[str, Any], strings: list[Mapping[str, Any]]) -> dict[str, Any] | None:
+        metadata = scene.get("datasheet") if isinstance(scene.get("datasheet"), Mapping) else {}
+        module_id = scene.get("module_id") or metadata.get("module_id")
+        inverter_id = scene.get("inverter_id") or metadata.get("inverter_id")
+        if not module_id or not inverter_id:
+            for item in strings:
+                module_id = module_id or item.get("module_id")
+                inverter_id = inverter_id or item.get("inverter_id")
+        module = self._modules.get(str(module_id)) if module_id else None
+        inverter = self._inverters.get(str(inverter_id)) if inverter_id else None
+        if not module or not inverter:
+            return None
+        rule = self._string_rules.get((str(module_id), str(inverter_id)))
+        if not rule:
+            return None
+        return {"module_id": str(module_id), "inverter_id": str(inverter_id), "module": module, "inverter": inverter, "rule": rule}
+
+    @staticmethod
+    def _site_tmin(scene: Mapping[str, Any]) -> float | None:
+        site = scene.get("site") if isinstance(scene.get("site"), Mapping) else {}
+        for key in ("tmin_cella_c", "temperatura_minima_cella_c", "tmin_cell_c"):
+            if site.get(key) is not None:
+                return float(site[key])
+        return None
+
+    def _detect_electrical_string_imbalance(self, rule: Mapping[str, Any], scene: Mapping[str, Any], strings: list[Mapping[str, Any]], context: Mapping[str, Any]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        module, inverter = context["module"], context["inverter"]
+        module_vmp = float(module["vmp_v"])
+        module_imp = float(module["imp_a"])
+        module_isc = float(module["isc_a"])
+        n_min = math.ceil(float(inverter["mppt_voltage_min_v"]) / module_vmp)
+        n_max = math.floor(float(inverter["mppt_voltage_max_v"]) / module_vmp)
+        max_parallel_imp = math.floor(float(inverter["max_current_per_mppt_a"]) / module_imp)
+        max_parallel_isc = math.floor(float(inverter["max_short_circuit_current_per_mppt_a"]) / module_isc)
+        site_tmin = self._site_tmin(scene)
+        groups: dict[str, list[Mapping[str, Any]]] = {}
+        unassigned = False
+        for item in strings:
+            mppt = item.get("mppt_id") or item.get("mppt")
+            if mppt is None:
+                unassigned = True
+            else:
+                groups.setdefault(str(mppt), []).append(item)
+
+        def result(subject: Mapping[str, Any], target: Mapping[str, Any] | None, reason: str, values: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+            intent = dict(rule.get("intent") or {})
+            intent.update({"string_id": subject["id"], "delta": rule.get("delta", {"x": 0.0, "y": 0.0})})
+            evidence = {
+                "stringa_sbilanciata": subject["id"],
+                "motivo": reason,
+                "datasheet_rule": context["rule"].get("id"),
+                "module_id": context["module_id"],
+                "inverter_id": context["inverter_id"],
+                "n_min": n_min,
+                "n_max": n_max,
+                "max_parallel_imp": max_parallel_imp,
+                "max_parallel_isc": max_parallel_isc,
+                "tmin_cella_status": "OK_DICHIARATA" if site_tmin is not None else "VER_SITE_TMIN_CELLA_MANCANTE",
+                "mppt_assignment_status": "VER_STRINGA_MPPT_MANCANTE" if unassigned else "OK_DICHIARATA",
+                "values": values,
+            }
+            if target is not None:
+                evidence["stringa_riferimento"] = target["id"]
+            return intent, evidence
+
+        for item in strings:
+            count = int(item.get("module_count", len(item.get("module_ids", item.get("modules", [])))))
+            if count < n_min or count > n_max:
+                return [result(item, None, "NUMERO_MODULI_FUORI_LIMITI_MPPT", {"module_count": count})]
+        for mppt_id, group in groups.items():
+            counts = [int(item.get("module_count", len(item.get("module_ids", item.get("modules", []))))) for item in group]
+            if len(group) >= 2 and len(set(counts)) > 1:
+                source = max(group, key=lambda item: int(item.get("module_count", 0)))
+                target = min(group, key=lambda item: int(item.get("module_count", 0)))
+                return [result(source, target, "MODULI_DIVERSI_SULLO_STESSO_MPPT", {"mppt_id": mppt_id, "module_counts": counts})]
+            if len(group) > max_parallel_imp or len(group) > max_parallel_isc:
+                return [result(group[0], None, "LIMITE_CORRENTE_PARALLELA_MPPT", {"mppt_id": mppt_id, "parallel_strings": len(group), "imp_totale_a": round(len(group) * module_imp, 3), "isc_totale_a": round(len(group) * module_isc, 3)})]
         return []
 
     @staticmethod
