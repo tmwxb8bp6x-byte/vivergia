@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "VIVERGIA_real_site_anchors_no_invented_polygons",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.717548403478428,
+          44.95199421052734
+        ]
+      },
+      "properties": {
+        "site": "Podenzano",
+        "status": "REALE_CON_VER_CRS_UTM32N",
+        "local_glb_x_m": 0.00027403297837041854,
+        "local_glb_y_m": 5.8702819165387095e-05,
+        "source": "Relazione generale RER/VINCA, coordinate UTM baricentriche; Foglio 39 mappale 49 in Tavola 2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.60691095,
+          41.49743788
+        ]
+      },
+      "properties": {
+        "site": "Pontecorvo",
+        "status": "REALE_PUNTO_ALLACCIO_VER_NON_BARICENTRO",
+        "local_glb_x_m": 0.000374373747035861,
+        "local_glb_y_m": -0.0004948005080223083,
+        "source": "Planimetria di progetto, punto di allaccio connessione aerea"
+      }
+    }
+  ]
+}

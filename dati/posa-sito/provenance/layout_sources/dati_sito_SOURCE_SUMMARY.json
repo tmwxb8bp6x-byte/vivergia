@@ -1,0 +1,31 @@
+{
+  "ready_for_terminal_taratura": true,
+  "bankable_yield_declared": false,
+  "files_curated_excluding_manifest": 35,
+  "unique_sha256": 35,
+  "duplicate_groups": 0,
+  "coverage": {
+    "podenzano": {
+      "coordinate": "VER_DATUM_WGS84_UTM32N",
+      "pvgis_tmy_8760": "OK",
+      "pvgis_seriescalc_2020": "OK",
+      "pvgis_horizon_dem": "OK",
+      "ortofoto_wms": "OK",
+      "dtm_lidar_wcs": "OK",
+      "dsm_lidar_surface": "VER_NON_SCARICATO_RAW_DSM_LAS",
+      "near_shading_da_dsm": "VER_DA_DERIVARE_DAL_TERMINALE"
+    },
+    "pontecorvo": {
+      "coordinate": "VER_PUNTO_ALLACCIO_NON_BARICENTRO",
+      "pvgis_tmy_8760": "OK_SU_PUNTO_ALLACCIO",
+      "pvgis_seriescalc_2020": "OK_SU_PUNTO_ALLACCIO",
+      "pvgis_horizon_dem": "OK_SU_PUNTO_ALLACCIO",
+      "ortofoto_wms": "OK",
+      "dtm_lidar_wms": "OK_IMMAGINE_WMS_NON_GEOTIFF_RAW",
+      "dsm_lidar_last_wms": "OK_IMMAGINE_WMS_NON_GEOTIFF_RAW",
+      "dsm_lidar_first_wms": "VER_NO_DATA_WMS_TRASPARENTE",
+      "baricentro_impianto": "VER_MANCANTE_NEGLI_ESTRATTI_USATI"
+    }
+  },
+  "missing_VER_count": 5
+}

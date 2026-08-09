@@ -1,0 +1,45 @@
+{
+  "width": 400,
+  "height": 400,
+  "vertices": 160000,
+  "triangles": 318402,
+  "elevation_min_m": 108.25599670410156,
+  "elevation_max_m": 113.0270004272461,
+  "elevation_mean_m": 110.70697784423828,
+  "source_crs": "EPSG:4326",
+  "geotiff_tags": {
+    "ModelPixelScale": [
+      1.2499999999993072e-05,
+      9.999999999994458e-06,
+      0.0
+    ],
+    "ModelTiepoint": [
+      0.0,
+      0.0,
+      0.0,
+      9.715,
+      44.954,
+      0.0
+    ],
+    "GeoAsciiParams": "GCS Name = GCS_WGS_1984|Datum = D_WGS_1984|Ellipsoid = WGS_1984|Primem = Greenwich||ESRI PE String = GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]|"
+  },
+  "origin": {
+    "lat": 44.95199421,
+    "lon": 9.7175484,
+    "mesh_units": "x east m, y north m, z elevation m a.s.l."
+  },
+  "wgs84_bbox_pixel_centers": {
+    "lon_min": 9.71500625,
+    "lon_max": 9.719993749999997,
+    "lat_min": 44.950005000000004,
+    "lat_max": 44.953995
+  },
+  "local_bbox_m": {
+    "x_min": -200.60792541503906,
+    "x_max": 192.96917724609375,
+    "y_min": -221.06251525878906,
+    "y_max": 222.3494110107422,
+    "z_min": 108.25599670410156,
+    "z_max": 113.0270004272461
+  }
+}

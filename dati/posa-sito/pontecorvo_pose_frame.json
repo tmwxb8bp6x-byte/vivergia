@@ -1,0 +1,131 @@
+{
+  "id": "pontecorvo_posa_tetto_moduli_su_terreno_reale",
+  "data_accesso": "2026-08-09",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "claims": {
+    "resa_bancabile": false,
+    "firma_invio_deposito": false,
+    "geometrie_inventate": false
+  },
+  "site": {
+    "nome": "Pontecorvo VIA-064-2024 - via Fontana di Legge",
+    "comune": "Pontecorvo",
+    "provincia": "FR",
+    "regione": "Lazio",
+    "riferimento_catastale": "VER - indicato in relazione tecnica non riportato come poligono vettoriale nel pack",
+    "fonte_planimetria": "provenance/planimetrie/pontecorvo_05_planimetria_di_progetto_golden.pdf"
+  },
+  "terrain_glb": {
+    "path": "assets/terrain/pontecorvo/pontecorvo.glb",
+    "meta": "assets/terrain/pontecorvo/pontecorvo.meta.json",
+    "source_crs": "EPSG:32632",
+    "mesh_units": "x est metri, y nord metri rispetto origine UTM; z quota DTM in metri",
+    "origin_epsg32632": {
+      "e": 884571.751,
+      "n": 4604235.766
+    },
+    "dem_transform": [
+      10.0,
+      0.0,
+      0.0,
+      884070.0,
+      0.0,
+      -10.0,
+      0.0,
+      4604740.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "local_bbox_m": {
+      "x_min": -496.7513732910156,
+      "x_max": 493.2486267089844,
+      "y_min": -490.7655029296875,
+      "y_max": 499.2344970703125,
+      "z_min": 75.6094970703125,
+      "z_max": 113.21549987792969
+    },
+    "source": "TINITALY/1.1 DTM 10m + Regione Lazio AGEA 2023 ortofoto; vedi provenance/terrain_sources"
+  },
+  "real_anchor": {
+    "status": "REALE_PUNTO_ALLACCIO__VER_NON_BARICENTRO_IMPIANTO",
+    "source_value": {
+      "lat": 41.49743788,
+      "lon": 13.60691095,
+      "label_in_pdf": "coordinate (WGS84 - UTM 32N)"
+    },
+    "converted_epsg32632": {
+      "e": 884571.7513743738,
+      "n": 4604235.765505199
+    },
+    "local_glb_m": {
+      "x": 0.000374373747035861,
+      "y": -0.0004948005080223083,
+      "z": "sample terrain elevation by engine at placement time"
+    },
+    "source": {
+      "documento": "Planimetria di progetto Pontecorvo",
+      "estratto": "provenance/extracts/pontecorvo_planimetria_coordinate.txt",
+      "righe": "35-36"
+    },
+    "limite": "Il punto e il punto di allaccio/connessione aerea, non necessariamente il baricentro del campo FV."
+  },
+  "roof_or_building_footprint": {
+    "status": "VER_NON_DISPONIBILE",
+    "geometry": null,
+    "reason": "Il caso Pontecorvo e agrivoltaico a terra su tracker. La planimetria PDF mostra il layout, ma nel pack accessibile non contiene poligoni georeferenziati estraibili per tetto/falda/edificio nello stesso CRS del GLB.",
+    "evidence_checked": [
+      "PDF AutoCAD LT 2024 con misura/viewport ma senza GeoPDF GPTS/LPTS/EPSG completo",
+      "Nessun DWG/DXF/GeoJSON/KML/GPKG Pontecorvo trovato nei percorsi accessibili",
+      "DSM/ostacoli numerici non disponibili nel pack Pontecorvo: ostacoli VER"
+    ],
+    "required_to_upgrade_to_REALE": [
+      "DWG/DXF originale della planimetria ART_180_23_GE_PL_001",
+      "SHP/GPKG/GeoJSON del layout tracker",
+      "catasto vettoriale con CRS dichiarato"
+    ]
+  },
+  "module_layout_real": {
+    "status": "REALE_DATI_DI_PROGETTO__VER_POSIZIONI_PUNTUALI",
+    "geometry": null,
+    "modules_total": 5136,
+    "module": {
+      "numero": 5136,
+      "marca": "Canadian Solar",
+      "modello": "CS7N-60MS 1500V",
+      "potenza_wp": 660,
+      "tecnologia": "silicio monocristallino bifacciale",
+      "superficie_totale_moduli_mq": 15922,
+      "verifica_potenza": "5136 x 660 Wp = 3.389.760 Wp = 3,390 MWp"
+    },
+    "inverters": {
+      "numero": 16,
+      "marca": "HUAWEI",
+      "modello": "SUN2000-215KTL-H0",
+      "tipo": "inverter di stringa"
+    },
+    "stringing": {
+      "moduli_per_stringa": 24,
+      "max_stringhe_per_inverter": 14,
+      "stringhe_totali_stimate": 214,
+      "moduli_per_inverter_medi": 321
+    },
+    "tracker_structure": {
+      "tipo": "tracker ad inseguimento solare (N-S)",
+      "azimut_gradi": 0,
+      "orientamento_file": "Nord-Sud",
+      "altezza_dal_suolo_m": 2.2,
+      "distanza_minima_file_m": 1.3
+    },
+    "source": [
+      "provenance/layout_sources/pontecorvo_benchmark_golden.json",
+      "provenance/planimetrie/pontecorvo_05_planimetria_di_progetto_golden.pdf"
+    ],
+    "reason_positions_VER": "Dati reali di modulo/tracker presenti, ma coordinate per ogni riga/modulo non esportate come vettoriale georeferenziato."
+  }
+}

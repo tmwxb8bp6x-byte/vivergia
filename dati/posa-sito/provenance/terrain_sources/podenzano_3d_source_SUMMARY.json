@@ -1,0 +1,12 @@
+{
+  "package": "VIVERGIA-3D-REALE-SITO-PODENZANO-PONTECORVO-Q100-20260809",
+  "files_total": 22,
+  "podenzano_glb": "podenzano/podenzano_terrain_real_dtm_ortofoto.glb",
+  "podenzano_obj": "podenzano/podenzano_terrain_real_dtm_ortofoto.obj",
+  "podenzano_vertices": 160000,
+  "podenzano_triangles": 318402,
+  "pontecorvo_status": "VER_NO_3D_METRICO_DA_SOLO_WMS",
+  "bankable_yield_declared": false,
+  "podenzano_status": "OK_REAL_3D_TERRAIN_TEXTURE_CON_VER",
+  "podenzano_resolution_note": "Fonte DTM RER 0.5 m; estratto locale EPSG:4326 circa 1 m."
+}
