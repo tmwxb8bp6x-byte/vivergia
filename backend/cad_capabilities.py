@@ -19,9 +19,45 @@ class CapabilityPackError(ValueError):
 
 
 class CapabilityPackLoader:
-    def __init__(self, registry: GraphicsActionRegistry | None = None) -> None:
+    _ENGINE_TYPES = {
+        "aabb_module_obstacle_overlap": "module_obstacle_overlap",
+        "module_obstacle_clearance_below_threshold": "module_near_obstacle",
+        "interrow_shadow_pitch_below_threshold": "ombra_inter_fila",
+        "module_outside_roof_bounds": "sconfinamento_bordo_falda",
+        "string_module_count_imbalance": "stringa_sbilanciata",
+    }
+    _ACTION_BASES = {
+        "add_keepout_zone": "move_module",
+        "move_module_to_nearest_safe_cell": "move_module",
+        "set_module_clearance": "move_module",
+        "increase_row_pitch": "change_roof",
+        "trim_to_roof_boundary": "move_module",
+        "rebalance_string_modules": "move_string",
+        "split_string": "move_string",
+        "assign_module_to_mppt": "move_string",
+        "add_preview_annotation": "change_roof",
+        "mark_ver_review_required": "change_roof",
+        "request_professional_review": "change_roof",
+    }
+
+    def __init__(self, registry: GraphicsActionRegistry | None = None, threshold_directory: str | Path | None = None) -> None:
         self.registry = registry or GraphicsActionRegistry()
         self._packs: list[dict[str, Any]] = []
+        self.threshold_directory = Path(threshold_directory) if threshold_directory else Path(__file__).resolve().parents[1] / "dati" / "soglie-normative"
+        self._thresholds = self._load_thresholds()
+
+    def _load_thresholds(self) -> dict[str, list[dict[str, Any]]]:
+        by_capability: dict[str, list[dict[str, Any]]] = {}
+        if not self.threshold_directory.exists():
+            return by_capability
+        for path in sorted(self.threshold_directory.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            entries = data.get("thresholds") if isinstance(data.get("thresholds"), list) else [data]
+            for entry in entries:
+                capability_id = entry.get("capability_id")
+                if capability_id:
+                    by_capability.setdefault(str(capability_id), []).append(entry)
+        return by_capability
 
     def load_directory(self, directory: str | Path) -> list[dict[str, Any]]:
         root = Path(directory)
@@ -29,7 +65,10 @@ class CapabilityPackLoader:
             return []
         loaded = []
         for path in sorted(root.glob("*.json")):
-            loaded.append(self.load(path))
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("actions_supported") and not data.get("version"):
+                continue
+            loaded.append(self.load(data))
         return loaded
 
     def load(self, source: str | Path | Mapping[str, Any]) -> dict[str, Any]:
@@ -38,7 +77,8 @@ class CapabilityPackLoader:
         else:
             pack = json.loads(Path(source).read_text(encoding="utf-8"))
         pack_id = str(pack.get("id") or "").strip()
-        if not pack_id or not pack.get("version"):
+        version = pack.get("version") or pack.get("versione")
+        if not pack_id or not version:
             raise CapabilityPackError("Capability pack senza id/versione")
         for action in pack.get("actions", []):
             alias = str(action.get("name") or "").strip()
@@ -47,11 +87,20 @@ class CapabilityPackLoader:
             if not alias or not handler:
                 raise CapabilityPackError(f"Azione capability non installabile: {alias or base}")
             self.registry.register(alias, handler)
+        if pack.get("regola_rilevamento"):
+            for patch in pack.get("patch_set", []):
+                action = str(patch.get("action") or "").strip()
+                base = self._ACTION_BASES.get(action)
+                handler = self.registry.get(base) if base else None
+                if action and handler:
+                    self.registry.register(action, handler)
         self._packs.append(pack)
-        return {"id": pack_id, "version": str(pack["version"]), "azioni": [a["name"] for a in pack.get("actions", [])]}
+        actions = [a["name"] for a in pack.get("actions", [])]
+        actions.extend(p.get("action") for p in pack.get("patch_set", []) if p.get("action") in self.registry.names())
+        return {"id": pack_id, "version": str(version), "azioni": actions}
 
     def summary(self) -> list[dict[str, Any]]:
-        return [{"id": p["id"], "version": p["version"], "azioni": [a["name"] for a in p.get("actions", [])]} for p in self._packs]
+        return [{"id": p["id"], "version": str(p.get("version") or p.get("versione")), "azioni": [a["name"] for a in p.get("actions", [])]} for p in self._packs]
 
     @staticmethod
     def _xy(item: Mapping[str, Any]) -> tuple[float, float]:
@@ -60,38 +109,98 @@ class CapabilityPackLoader:
             return float(center[0]), float(center[1])
         return float(item.get("x_m", 0)) + float(item.get("width_m", 0)) / 2, float(item.get("y_m", 0)) + float(item.get("length_m", 0)) / 2
 
+    @staticmethod
+    def scene_from_fixture(fixture: Mapping[str, Any]) -> dict[str, Any]:
+        if "layout_reale" in fixture:
+            layout = fixture["layout_reale"]
+            strings = layout.get("stringhe") or {}
+            result = {"roof": {}, "modules": [], "obstacles": [], "rows": [], "strings": [], "thresholds": {}, "_fixture_id": fixture.get("id")}
+            if "moduli_per_stringa" not in strings and "distanza_minima_file_m" in strings:
+                result["_real_interrow_ver"] = {"pitch_m": strings["distanza_minima_file_m"], "altezza_tracker_m": strings.get("altezza_dal_suolo_m")}
+            elif "moduli_per_stringa" not in strings and "distanza_minima_file_m" in layout.get("struttura_tracker", {}):
+                tracker = layout["struttura_tracker"]
+                result["_real_interrow_ver"] = {"pitch_m": tracker["distanza_minima_file_m"], "altezza_tracker_m": tracker.get("altezza_dal_suolo_m")}
+            elif "moduli_per_stringa" not in strings and "distanza_minima_file_m" in layout:
+                result["_real_interrow_ver"] = {"pitch_m": layout["distanza_minima_file_m"], "altezza_tracker_m": layout.get("altezza_dal_suolo_m")}
+            if "moduli_per_stringa" in strings:
+                result["strings"] = [{"id": "REAL_STRING", "module_count": strings["moduli_per_stringa"]}]
+            return result
+        roof = fixture.get("roof_bounds") or {}
+        scene: dict[str, Any] = {
+            "roof": {"width_m": float(roof.get("x_max", 0)) - float(roof.get("x_min", 0)), "length_m": float(roof.get("y_max", 0)) - float(roof.get("y_min", 0))},
+            "modules": [], "obstacles": [], "rows": list(fixture.get("rows", [])), "strings": list(fixture.get("strings", [])), "thresholds": dict(fixture.get("thresholds") or {}), "_fixture_id": fixture.get("id"),
+        }
+        for source, target in ((fixture.get("modules", []), scene["modules"]), (fixture.get("obstacles", []), scene["obstacles"])):
+            for item in source:
+                item = dict(item)
+                bbox = item.pop("bbox", None)
+                if bbox:
+                    item.update({"center": [float(bbox["x"]) + float(bbox["w"]) / 2, float(bbox["y"]) + float(bbox["h"]) / 2], "width_m": float(bbox["w"]), "length_m": float(bbox["h"])})
+                target.append(item)
+        return scene
+
     def detect_and_propose(self, pipeline: PatchPipeline, scene: Mapping[str, Any]) -> list[dict[str, Any]]:
         results = []
         for pack in self._packs:
-            for rule in pack.get("detections", []):
+            rules = list(pack.get("detections", []))
+            if not rules and pack.get("regola_rilevamento"):
+                declaration = pack["regola_rilevamento"]
+                kind = self._ENGINE_TYPES.get(declaration.get("engine"))
+                action = next((p.get("action") for p in pack.get("patch_set", []) if p.get("action") in self.registry.names()), None)
+                if kind and action:
+                    explanation = pack.get("spiegazione") or {}
+                    rules = [{"id": pack["id"], "type": kind, "action": action, "why": explanation.get("perche"), "impact": explanation.get("impatto"), "intent": {"source": "capability-pack-2080"}}]
+            for rule in rules:
                 for intent, evidence in self._detect_rule(rule, scene):
                     intent["action"] = rule["action"]
+                    if rule["action"] in {"increase_row_pitch", "add_preview_annotation", "mark_ver_review_required", "request_professional_review"} and "module_id" not in intent and "string_id" not in intent:
+                        intent["changes"] = {"review_required": True}
                     proposal = pipeline.preview(pipeline.propose(intent, source=f"capability:{pack['id']}"))
+                    status = evidence.pop("status", None)
                     results.append({
                         "capability": pack["id"],
+                        "capability_id": pack["id"],
                         "rule": rule["id"],
                         "proposal": proposal,
                         "perche": rule.get("why", "Rilevata una condizione grafica da verificare."),
                         "impatto": rule.get("impact", "Modifica proposta in preview; verificare il progetto."),
                         "evidenza": evidence,
+                        **({"status": status} if status else {}),
                         "stato_output": "BOZZA_DA_VALIDARE",
                     })
         return results
 
     def _detect_rule(self, rule: Mapping[str, Any], scene: Mapping[str, Any]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
         kind = rule.get("type")
+        if kind == "module_obstacle_overlap":
+            found = []
+            for module in scene.get("modules", []):
+                mb = self._bounds(module)
+                for obstacle in scene.get("obstacles", []):
+                    ob = self._bounds(obstacle)
+                    overlap_x = min(mb[2], ob[2]) - max(mb[0], ob[0])
+                    overlap_y = min(mb[3], ob[3]) - max(mb[1], ob[1])
+                    if overlap_x > 0 and overlap_y > 0:
+                        intent = dict(rule.get("intent") or {})
+                        intent.update({"module_id": module["id"], "delta": rule.get("delta", {"x": 0.0, "y": 0.0})})
+                        found.append((intent, {"modulo": module["id"], "ostacolo": obstacle["id"], "overlap_area_m2": round(overlap_x * overlap_y, 3)}))
+            return found
         if kind == "module_near_obstacle":
-            threshold = float(rule.get("min_clearance_m", 0))
             found = []
             for module in scene.get("modules", []):
                 for obstacle in scene.get("obstacles", []):
-                    mx, my = self._xy(module)
-                    ox, oy = self._xy(obstacle)
-                    distance = math.hypot(mx - ox, my - oy)
-                    if distance <= threshold:
+                    mb, ob = self._bounds(module), self._bounds(obstacle)
+                    overlap_x = min(mb[2], ob[2]) - max(mb[0], ob[0])
+                    overlap_y = min(mb[3], ob[3]) - max(mb[1], ob[1])
+                    if overlap_x > 0 and overlap_y > 0:
+                        continue
+                    gap_x, gap_y = max(mb[0] - ob[2], ob[0] - mb[2], 0), max(mb[1] - ob[3], ob[1] - mb[3], 0)
+                    distance = math.hypot(gap_x, gap_y)
+                    threshold, threshold_status = self._clearance_threshold(obstacle, scene, rule)
+                    if threshold is not None and distance <= threshold:
                         intent = dict(rule.get("intent") or {})
                         intent.update({"module_id": module["id"], "delta": rule.get("delta", {"x": 1.0})})
-                        found.append((intent, {"modulo": module["id"], "ostacolo": obstacle["id"], "distanza_centri_m": round(distance, 3), "soglia_m": threshold}))
+                        found.append((intent, {"modulo": module["id"], "ostacolo": obstacle["id"], "distanza_m": round(distance, 3), "soglia_m": threshold, "soglia_status": threshold_status}))
             return found
         if kind == "sconfinamento_bordo_falda":
             roof = scene.get("roof") or {}
@@ -111,8 +220,21 @@ class CapabilityPackLoader:
                     found.append((intent, {"modulo": module["id"], "bordi_superati": violations, "falda_m": {"width": width, "length": length}}))
             return found
         if kind == "ombra_inter_fila":
+            real = scene.get("_real_interrow_ver")
+            if real:
+                intent = dict(rule.get("intent") or {})
+                intent.update({"delta": rule.get("delta", {"x": 0.0, "y": 0.0})})
+                return [(intent, {"status": "VER_NO_SOGLIA_NORMATIVA_UNICA", "pitch_reale_m": real.get("pitch_m"), "altezza_tracker_m": real.get("altezza_tracker_m")})]
             max_gap = float(rule.get("max_row_gap_m", 2.0))
             found = []
+            rows = list(scene.get("rows", []))
+            for row in rows:
+                if float(row.get("pitch_to_next_m", 0)) < float(row.get("min_pitch_m", 0)):
+                    intent = dict(rule.get("intent") or {})
+                    intent.update({"row_id": row["id"], "delta": rule.get("delta", {"x": 0.0, "y": 1.0})})
+                    found.append((intent, {"row_id": row["id"], "pitch_m": row.get("pitch_to_next_m"), "min_pitch_m": row.get("min_pitch_m"), "pitch_deficit_m": round(float(row.get("min_pitch_m", 0)) - float(row.get("pitch_to_next_m", 0)), 3)}))
+            if found:
+                return found[:1]
             modules = list(scene.get("modules", []))
             for first in modules:
                 fx, fy = self._xy(first)
@@ -129,14 +251,40 @@ class CapabilityPackLoader:
             return found[:1]
         if kind == "stringa_sbilanciata":
             strings = list(scene.get("strings", []))
-            counts = [len(item.get("module_ids", item.get("modules", []))) for item in strings]
-            if len(set(counts)) > 1 and strings:
-                target = next(item for item, count in zip(strings, counts) if count != max(counts))
+            counts = [int(item.get("module_count", len(item.get("module_ids", item.get("modules", []))))) for item in strings]
+            threshold = int((scene.get("thresholds") or {}).get("max_string_module_delta", 0))
+            if strings and max(counts) - min(counts) > threshold:
+                target = next(item for item, count in zip(strings, counts) if count == min(counts))
+                source = next(item for item, count in zip(strings, counts) if count == max(counts))
                 intent = dict(rule.get("intent") or {})
                 intent.update({"string_id": target["id"], "delta": rule.get("delta", {"x": 0.0, "y": 0.0})})
-                return [(intent, {"stringhe": [{"id": item["id"], "moduli": count} for item, count in zip(strings, counts)], "stringa_sbilanciata": target["id"]})]
+                return [(intent, {"stringhe": [{"id": item["id"], "moduli": count} for item, count in zip(strings, counts)], "stringa_sbilanciata": source["id"], "stringa_riferimento": target["id"]})]
             return []
         return []
+
+    @staticmethod
+    def _bounds(item: Mapping[str, Any]) -> tuple[float, float, float, float]:
+        if isinstance(item.get("bbox"), Mapping):
+            bbox = item["bbox"]
+            return float(bbox["x"]), float(bbox["y"]), float(bbox["x"]) + float(bbox["w"]), float(bbox["y"]) + float(bbox["h"])
+        cx, cy = CapabilityPackLoader._xy(item)
+        width, length = float(item.get("width_m", item.get("w_m", 0))), float(item.get("length_m", item.get("h_m", 0)))
+        return cx - width / 2, cy - length / 2, cx + width / 2, cy + length / 2
+
+    def _clearance_threshold(self, obstacle: Mapping[str, Any], scene: Mapping[str, Any], rule: Mapping[str, Any] | None = None) -> tuple[float | None, str]:
+        label = str(obstacle.get("id", "")).lower()
+        special = any(token in label for token in ("efc", "lucern", "apertura", "impianto", "tecnico"))
+        if special:
+            entries = [e for e in self._thresholds.get("clearance_sotto_soglia", []) if e.get("soglia", {}).get("valore_numerico") is not None]
+            if entries:
+                return float(entries[0]["soglia"]["valore_numerico"]), str(entries[0].get("status", "REALE_NORMATIVO"))
+        value = (scene.get("thresholds") or {}).get("min_clearance_m")
+        if value is not None:
+            return float(value), "VER_SOGLIA_SCENA_NON_NORMATIVA"
+        legacy_value = (rule or {}).get("min_clearance_m")
+        if legacy_value is not None:
+            return float(legacy_value), "VER_SOGLIA_PACK_LEGACY"
+        return None, "VER_SOGLIA_ASSENTE"
 
 
 __all__ = ["CapabilityPackError", "CapabilityPackLoader"]
