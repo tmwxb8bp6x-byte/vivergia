@@ -1,0 +1,37 @@
+{
+  "id": "ombra_interfila_VER_formula_progettuale",
+  "capability_id": "ombra_interfila_VER",
+  "regola_copilota": "ombra inter-fila / passo file",
+  "soglia": {
+    "valore_numerico": null,
+    "unita": "m",
+    "tipo": "formula_progettuale_non_soglia_normativa_unica"
+  },
+  "status": "VER_NO_SOGLIA_NORMATIVA_UNICA",
+  "fonte": [
+    {
+      "documento": "CEI 82-25/2:2024-12 - Guida alla realizzazione di sistemi di generazione fotovoltaica; Parte 2: Sistemi agrivoltaici",
+      "url": "https://mycatalogo.ceinorme.it/cei/item/0010011555?sso=y",
+      "data_accesso": "2026-08-09",
+      "nota": "Fonte catalografica CEI. Testo normativo completo non incluso per licenza; usato solo per bibliografia/VER, non per inventare soglie numeriche."
+    },
+    {
+      "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+      "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+      "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+      "data_accesso": "2026-08-09",
+      "sezione": "riferimenti normativi e operativita antincendio, non soglia inter-fila",
+      "pagina_pdf": "25-26",
+      "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+    }
+  ],
+  "applicabilita": "Il motore puo calcolare in scena una soglia tecnica da latitudine, tilt, altezza e criterio di ombreggiamento, ma il risultato resta illustrativo/VER senza validazione.",
+  "limiti": "Nessun valore fisso nazionale gratuito trovato per passo minimo inter-fila. Vietato forzare numeri di resa.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "paletti": [
+    "M1_solo_dati_reali",
+    "VER_dove_incerto",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito"
+  ]
+}

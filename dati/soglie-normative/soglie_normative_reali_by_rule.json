@@ -1,0 +1,400 @@
+{
+  "package": "VIVERGIA-COPILOTA-SOGLIE-REALI-20260809",
+  "generated_at": "2026-08-09",
+  "scope": "Soglie normative reali/VER per regole copilota grafico FV. Solo preview grafica, nessuna resa bancabile.",
+  "threshold_count": 10,
+  "thresholds": [
+    {
+      "id": "modulo_su_ostacolo_overlap_zero_m2_VER_normativo",
+      "capability_id": "modulo_su_ostacolo",
+      "regola_copilota": "modulo-su-ostacolo",
+      "soglia": {
+        "valore_numerico": 0.0,
+        "unita": "m2",
+        "tipo": "geometrica_collisione_scene"
+      },
+      "status": "REALE_GEOMETRICA_NON_NORMATIVA__NORMATIVA_VER",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1 e criteri di accessibilita/operativita antincendio",
+          "pagina_pdf": "16-17",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "La collisione fisica modulo/ostacolo usa soglia geometrica 0 m2. Se l ostacolo e EFC/apertura/impianto tecnico in copertura si applica anche la regola VVF da 1 m.",
+      "limiti": "Non esiste in questo pack una fonte normativa generale che dica semplicemente modulo su qualunque ostacolo = soglia X: si usa il dato geometrico reale della scena piu le regole speciali VVF.",
+      "non_usare_per": [
+        "firma",
+        "deposito",
+        "resa_bancabile"
+      ],
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "clearance_efc_aperture_impianti_tecnici_vvf_1m",
+      "capability_id": "clearance_sotto_soglia",
+      "regola_copilota": "clearance da ostacolo per manutenzione/sicurezza su EFC, aperture, impianti tecnici in copertura",
+      "soglia": {
+        "valore_numerico": 1.0,
+        "unita": "m",
+        "tipo": "raggio_distanza_minima"
+      },
+      "status": "REALE_NORMATIVO_VVF",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1 Accessibilita e distanze per i pannelli applicati (BAPV)",
+          "pagina_pdf": "17; coordinato storico p.29",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "BAPV/coperture: moduli, condutture, inverter, quadri e apparati non entro 1 m da EFC, aperture e impianti tecnici di copertura, secondo contesto VVF.",
+      "limiti": "Non e una clearance universale per ogni ostacolo generico; per camini/volumi non classificati serve classificazione progettuale.",
+      "patch_actions_ammesse": [
+        "set_module_clearance",
+        "move_module_to_nearest_safe_cell",
+        "add_preview_annotation"
+      ],
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "clearance_ostacolo_generico_manutenzione_VER",
+      "capability_id": "clearance_sotto_soglia",
+      "regola_copilota": "clearance da ostacolo generico per manutenzione",
+      "soglia": {
+        "valore_numerico": null,
+        "unita": "m",
+        "tipo": "VER"
+      },
+      "status": "VER_SOGLIA_VARIABILE_DA_PROGETTO_E_PROFESSIONISTA",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1 accessibilita/manutenzione e richiamo D.Lgs 81/2008 nel coordinato",
+          "pagina_pdf": "4, 16, 28",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        },
+        {
+          "documento": "CEI EN 62446-1 / CEI EN 62446-2 - prescrizioni per prove, documentazione, manutenzione e verifica dei sistemi FV",
+          "url": "citata nel documento VVF 2025 alle pagine 25-26; testo CEI non incluso per licenza",
+          "data_accesso": "2026-08-09",
+          "nota": "Riferimento tecnico citato da VVF; non fornisce nel pack una soglia pubblica unica per sbilanciamento stringhe."
+        }
+      ],
+      "applicabilita": "Il sistema puo segnalare la vicinanza a ostacoli reali, ma senza una soglia generale unica deve restare in preview VER.",
+      "limiti": "Valore da scheda produttore, piano manutenzione, layout di sicurezza e validazione professionista. Non inventare soglia predefinita.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "distanza_compartimentazione_verticale_vvf_1m",
+      "capability_id": "clearance_sotto_soglia",
+      "regola_copilota": "distanza da proiezione elementi verticali di compartimentazione antincendio",
+      "soglia": {
+        "valore_numerico": 1.0,
+        "unita": "m",
+        "tipo": "distanza_minima"
+      },
+      "status": "REALE_NORMATIVO_VVF",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "criterio per elementi verticali di compartimentazione antincendio",
+          "pagina_pdf": "16, 18, 29",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Generatore FV su piano di appoggio sopra attivita con elementi verticali di compartimentazione, salvo copertura REI idonea come da testo VVF.",
+      "limiti": "Richiede dato progettuale sulla compartimentazione sottostante; senza quel layer la detection resta VER.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "fascia_limite_copertura_vvf_1m",
+      "capability_id": "sconfinamento_bordo_falda",
+      "regola_copilota": "distanza minima da bordo falda / limite copertura per operativita antincendio",
+      "soglia": {
+        "valore_numerico": 1.0,
+        "unita": "m",
+        "tipo": "fascia_libera_minima"
+      },
+      "status": "REALE_NORMATIVO_VVF_BAPV",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1 Accessibilita e distanze per pannelli BAPV",
+          "pagina_pdf": "16, 18",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Coperture/BAPV: lasciare libera una fascia minima 1 m vicino al limite copertura, salvo eccezioni/condizioni del documento.",
+      "limiti": "Non trasforma automaticamente ogni colmo/gronda in divieto 1 m; serve tipo copertura e strategia antincendio.",
+      "patch_actions_ammesse": [
+        "trim_to_roof_boundary",
+        "move_module_to_nearest_safe_cell",
+        "add_preview_annotation"
+      ],
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "colmo_gronda_bordo_generico_VER",
+      "capability_id": "sconfinamento_bordo_falda",
+      "regola_copilota": "distanza da colmo, gronda e bordo falda generico",
+      "soglia": {
+        "valore_numerico": null,
+        "unita": "m",
+        "tipo": "VER"
+      },
+      "status": "VER_VARIABILE_PER_COPERTURA_COMUNE_VVF_PROGETTO",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1 fornisce 1 m sul limite copertura, non una regola universale per colmo/gronda",
+          "pagina_pdf": "16-19",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Per tetti complessi il copilota puo applicare il vincolo geometrico di contenimento e marcare VER dove serve soglia locale/comunale o dettaglio antincendio.",
+      "limiti": "Regolamenti edilizi locali, prescrizioni comunali e soluzioni progettuali possono variare.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "corridoio_accesso_antincendio_vvf_1m_e_shed_2m_VER_condizionato",
+      "capability_id": "sconfinamento_bordo_falda",
+      "regola_copilota": "corridoio di accesso e sicurezza antincendio VVF",
+      "soglia": {
+        "valore_numerico": 1.0,
+        "unita": "m",
+        "tipo": "fascia_minima_limite_copertura"
+      },
+      "soglie_condizionate": [
+        {
+          "valore_numerico": 2.0,
+          "unita": "m",
+          "tipo": "zone libere su copertura shed, non generale",
+          "status": "VER_CONDIZIONATA_SHED"
+        }
+      ],
+      "status": "REALE_NORMATIVO_VVF_PER_1M__VER_PER_GEOMETRIE_SPECIALI",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "3.3.5.1, operativita antincendio; esempi coperture shed",
+          "pagina_pdf": "16, 18, 19",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        },
+        {
+          "documento": "CFPA-Europe Guideline No. 37:2025 F - Photovoltaic Systems: Recommendations on loss prevention",
+          "url": "https://cfpa-e.eu/category/publications/guidelines/fire-prevention-and-protection/",
+          "copia_locale": "../provenance/pdf/CFPA_E_Guideline_No_37_2025_F.pdf",
+          "data_accesso": "2026-08-09",
+          "uso": "supporto comparativo non sostitutivo della fonte italiana VVF",
+          "sezione": "5.2.5 roof arrangements, access/fire-fighting corridors",
+          "pagina_pdf": "15",
+          "estratto": "../provenance/extracts/CFPA_37_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Il valore 1 m e usabile come fascia libera al limite copertura in contesto VVF BAPV; il 2 m e solo per il caso shed descritto, non headline generale.",
+      "limiti": "Le dimensioni interne dei percorsi tra sottoinsiemi non sono una costante unica nel testo: marcare VER se non ricadono nel caso esplicito.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "ombra_interfila_VER_formula_progettuale",
+      "capability_id": "ombra_interfila_VER",
+      "regola_copilota": "ombra inter-fila / passo file",
+      "soglia": {
+        "valore_numerico": null,
+        "unita": "m",
+        "tipo": "formula_progettuale_non_soglia_normativa_unica"
+      },
+      "status": "VER_NO_SOGLIA_NORMATIVA_UNICA",
+      "fonte": [
+        {
+          "documento": "CEI 82-25/2:2024-12 - Guida alla realizzazione di sistemi di generazione fotovoltaica; Parte 2: Sistemi agrivoltaici",
+          "url": "https://mycatalogo.ceinorme.it/cei/item/0010011555?sso=y",
+          "data_accesso": "2026-08-09",
+          "nota": "Fonte catalografica CEI. Testo normativo completo non incluso per licenza; usato solo per bibliografia/VER, non per inventare soglie numeriche."
+        },
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "riferimenti normativi e operativita antincendio, non soglia inter-fila",
+          "pagina_pdf": "25-26",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Il motore puo calcolare in scena una soglia tecnica da latitudine, tilt, altezza e criterio di ombreggiamento, ma il risultato resta illustrativo/VER senza validazione.",
+      "limiti": "Nessun valore fisso nazionale gratuito trovato per passo minimo inter-fila. Vietato forzare numeri di resa.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "stringa_sbilanciata_VER_da_datasheet_inverter_modulo",
+      "capability_id": "stringa_sbilanciata",
+      "regola_copilota": "sbilanciamento stringhe / moduli per stringa / MPPT",
+      "soglia": {
+        "valore_numerico": null,
+        "unita": "moduli",
+        "tipo": "dipende_da_datasheet_inverter_modulo"
+      },
+      "status": "VER_NO_SOGLIA_NORMATIVA_UNICA",
+      "fonte": [
+        {
+          "documento": "CEI EN 62446-1 / CEI EN 62446-2 - prescrizioni per prove, documentazione, manutenzione e verifica dei sistemi FV",
+          "url": "citata nel documento VVF 2025 alle pagine 25-26; testo CEI non incluso per licenza",
+          "data_accesso": "2026-08-09",
+          "nota": "Riferimento tecnico citato da VVF; non fornisce nel pack una soglia pubblica unica per sbilanciamento stringhe."
+        },
+        {
+          "documento": "Dati progetto reali Podenzano/Pontecorvo",
+          "url": "provenance/layout_sources/*.json",
+          "sezione": "stringatura progetto: 24 moduli in serie per stringa"
+        }
+      ],
+      "applicabilita": "Il copilota confronta la scena con i limiti di progetto/datasheet; nelle scene reali disponibili la stringatura dichiarata e 24 moduli/stringa.",
+      "limiti": "CEI 0-21/0-16 riguardano connessione/interfaccia; non danno in questo pack una delta stringhe universale. Usare Voc/Vmp/Isc, temperatura, MPPT inverter e validazione progettista.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    },
+    {
+      "id": "agrivoltaico_vvf_100m_contesto_attivita_soggette",
+      "capability_id": "contesto_sito_non_patch_automatico",
+      "regola_copilota": "contesto agrivoltaico rispetto ad attivita soggette VVF",
+      "soglia": {
+        "valore_numerico": 100.0,
+        "unita": "m",
+        "tipo": "distanza_condizione_campo_applicazione"
+      },
+      "status": "REALE_NORMATIVO_VVF_CONTESTUALE_NON_PATCH",
+      "fonte": [
+        {
+          "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+          "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+          "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+          "data_accesso": "2026-08-09",
+          "sezione": "Campo di applicazione - esclusioni/contesto impianti agri-voltaici",
+          "pagina_pdf": "10",
+          "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+        }
+      ],
+      "applicabilita": "Contesto di campo applicazione: non e una patch di layout e richiede layer edifici/attivita soggette.",
+      "limiti": "Nei dati reali del pack non e disponibile un layer certificato delle attivita soggette entro/oltre 100 m; detection resta VER se manca tale layer.",
+      "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+      "paletti": [
+        "M1_solo_dati_reali",
+        "VER_dove_incerto",
+        "nessuna_resa_bancabile",
+        "nessuna_firma_invio_deposito"
+      ]
+    }
+  ],
+  "headline": {
+    "numeriche_certe_principali": [
+      {
+        "id": "clearance_efc_aperture_impianti_tecnici_vvf_1m",
+        "valore": "1 m",
+        "fonte": "VVF 2025, sez. 3.3.5.1, p.17"
+      },
+      {
+        "id": "distanza_compartimentazione_verticale_vvf_1m",
+        "valore": "1 m",
+        "fonte": "VVF 2025, p.16/18/29"
+      },
+      {
+        "id": "fascia_limite_copertura_vvf_1m",
+        "valore": "1 m",
+        "fonte": "VVF 2025, sez. 3.3.5.1, p.16/18"
+      },
+      {
+        "id": "corridoio_accesso_antincendio_vvf_1m_e_shed_2m_VER_condizionato",
+        "valore": "1 m; 2 m solo shed condizionato",
+        "fonte": "VVF 2025, p.16-19"
+      },
+      {
+        "id": "agrivoltaico_vvf_100m_contesto_attivita_soggette",
+        "valore": "100 m",
+        "fonte": "VVF 2025, p.10"
+      }
+    ],
+    "ver_non_forzati": [
+      "clearance ostacolo generico manutenzione",
+      "colmo/gronda/bordo generico fuori caso VVF esplicito",
+      "ombra inter-fila",
+      "sbilanciamento stringhe universale"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "GS_REAL_02_PONTECORVO_STRINGHE_24_MODULI_OK",
+  "tipo": "golden_scene_reale_layout_sintesi_progetto",
+  "site": {
+    "nome": "Pontecorvo VIA-064-2024",
+    "comune": "Pontecorvo",
+    "regione": "Lazio",
+    "coordinate": {
+      "lat": 41.49743788,
+      "lon": 13.60691095,
+      "fonte": "../provenance/layout_sources/pontecorvo_planimetria_coordinate.txt"
+    }
+  },
+  "source": {
+    "file": "../provenance/layout_sources/pontecorvo_benchmark_golden.json",
+    "stato": "OK_CASO_REALE_DEPOSITATO"
+  },
+  "layout_reale": {
+    "tipologia": "agrivoltaico",
+    "moduli_totali": 5136,
+    "modulo": {
+      "numero": 5136,
+      "marca": "Canadian Solar",
+      "modello": "CS7N-60MS 1500V",
+      "potenza_wp": 660,
+      "tecnologia": "silicio monocristallino bifacciale",
+      "superficie_totale_moduli_mq": 15922,
+      "verifica_potenza": "5136 x 660 Wp = 3.389.760 Wp = 3,390 MWp"
+    },
+    "inverter": {
+      "numero": 16,
+      "marca": "HUAWEI",
+      "modello": "SUN2000-215KTL-H0",
+      "tipo": "inverter di stringa"
+    },
+    "stringhe": {
+      "moduli_per_stringa": 24,
+      "max_stringhe_per_inverter": 14,
+      "stringhe_totali_stimate": 214,
+      "moduli_per_inverter_medi": 321,
+      "resto_moduli": 0
+    },
+    "struttura_tracker": {
+      "tipo": "tracker ad inseguimento solare (N-S)",
+      "azimut_gradi": 0,
+      "orientamento_file": "Nord-Sud",
+      "altezza_dal_suolo_m": 2.2,
+      "distanza_minima_file_m": 1.3
+    },
+    "ostacoli": [],
+    "ostacoli_status": "VER_OSTACOLI_DSM_LAS_NUMERICO_NON_PRESENTE_NEL_PACK_3D"
+  },
+  "thresholds_usate": [
+    "stringa_sbilanciata_VER_da_datasheet_inverter_modulo"
+  ],
+  "detections_attese": [],
+  "patch_set_atteso": [],
+  "criterio": "5136 moduli reali / 24 moduli per stringa = 214 stringhe intere; dati coerenti con progetto e nessuna patch elettrica preview attesa.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "guardrails": [
+    "solo_preview_grafica",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "VER_dove_manca_dato"
+  ]
+}

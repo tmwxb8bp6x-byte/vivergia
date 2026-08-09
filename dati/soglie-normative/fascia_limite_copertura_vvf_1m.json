@@ -1,0 +1,36 @@
+{
+  "id": "fascia_limite_copertura_vvf_1m",
+  "capability_id": "sconfinamento_bordo_falda",
+  "regola_copilota": "distanza minima da bordo falda / limite copertura per operativita antincendio",
+  "soglia": {
+    "valore_numerico": 1.0,
+    "unita": "m",
+    "tipo": "fascia_libera_minima"
+  },
+  "status": "REALE_NORMATIVO_VVF_BAPV",
+  "fonte": [
+    {
+      "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+      "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+      "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+      "data_accesso": "2026-08-09",
+      "sezione": "3.3.5.1 Accessibilita e distanze per pannelli BAPV",
+      "pagina_pdf": "16, 18",
+      "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+    }
+  ],
+  "applicabilita": "Coperture/BAPV: lasciare libera una fascia minima 1 m vicino al limite copertura, salvo eccezioni/condizioni del documento.",
+  "limiti": "Non trasforma automaticamente ogni colmo/gronda in divieto 1 m; serve tipo copertura e strategia antincendio.",
+  "patch_actions_ammesse": [
+    "trim_to_roof_boundary",
+    "move_module_to_nearest_safe_cell",
+    "add_preview_annotation"
+  ],
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "paletti": [
+    "M1_solo_dati_reali",
+    "VER_dove_incerto",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito"
+  ]
+}

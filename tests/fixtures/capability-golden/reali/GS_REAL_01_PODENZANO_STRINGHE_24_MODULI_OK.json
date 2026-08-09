@@ -1,0 +1,48 @@
+{
+  "id": "GS_REAL_01_PODENZANO_STRINGHE_24_MODULI_OK",
+  "tipo": "golden_scene_reale_layout_sintesi_progetto",
+  "site": {
+    "nome": "Podenzano ex Cava C.na del Custode",
+    "comune": "Podenzano",
+    "regione": "Emilia-Romagna",
+    "coordinate_status": "REALE_DA_ESTRATTO_UTM_BARICENTRICO"
+  },
+  "source": {
+    "file": "../provenance/layout_sources/podenzano_benchmark_golden.json",
+    "url": "https://www.comune.podenzano.pc.it/home/info/Urbanistica/PAS-Impianto-fotovoltaico-ex-Cava-C.na-del-Custode.html",
+    "stato": "OK_CASO_REALE_DEPOSITATO_PUBBLICO"
+  },
+  "layout_reale": {
+    "tipologia": "fotovoltaico a terra su tracker",
+    "moduli_totali": 9288,
+    "potenza_modulo_wp": 620,
+    "tracker": {
+      "tipo": "inseguitori monoassiali (tracker), palo infisso nel terreno",
+      "asse": "Nord-Sud (inseguimento Est-Ovest)",
+      "angolo_massimo_inseguimento_gradi": 55,
+      "configurazione": "N. 370 strutture Tipo 1 x 24 moduli + N. 34 strutture Tipo 2 x 12 moduli",
+      "verifica_strutture": "370x24 + 34x12 = 8.880 + 408 = 9.288 moduli"
+    },
+    "inverter": "16 x Huawei SUN2000-330KTL-H1 (fino a 300 kW cad.) + 1 x Huawei SUN2000-215KTL-H0 (fino a 200 kW)",
+    "stringhe": {
+      "moduli_per_stringa": 24,
+      "stringhe_totali_calcolate_da_layout": 387,
+      "resto_moduli": 0
+    },
+    "ostacoli": [],
+    "ostacoli_status": "VER_OSTACOLI_DSM_LAS_NON_PRESENTE_NEL_PACK_3D"
+  },
+  "thresholds_usate": [
+    "stringa_sbilanciata_VER_da_datasheet_inverter_modulo"
+  ],
+  "detections_attese": [],
+  "patch_set_atteso": [],
+  "criterio": "9288 moduli reali / 24 moduli per stringa = 387 stringhe intere; nessuna detection di sbilanciamento sulla sintesi reale disponibile.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "guardrails": [
+    "solo_preview_grafica",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "VER_dove_manca_dato"
+  ]
+}

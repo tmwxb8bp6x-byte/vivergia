@@ -1,0 +1,51 @@
+{
+  "id": "GS04_sconfinamento_bordo_falda_podenzano",
+  "site": "podenzano",
+  "asset_ref": "assets/3d/podenzano/podenzano.glb",
+  "roof_bounds": {
+    "x_min": 0,
+    "y_min": 0,
+    "x_max": 5,
+    "y_max": 5
+  },
+  "modules": [
+    {
+      "id": "M03",
+      "bbox": {
+        "x": 4.4,
+        "y": 1.0,
+        "w": 1.2,
+        "h": 1.8
+      },
+      "string": "S1"
+    }
+  ],
+  "obstacles": [],
+  "rows": [],
+  "strings": [
+    {
+      "id": "S1",
+      "module_count": 18
+    }
+  ],
+  "thresholds": {
+    "min_clearance_m": 0.6,
+    "max_string_module_delta": 2
+  },
+  "detections_attese": [
+    {
+      "capability_id": "sconfinamento_bordo_falda",
+      "subject": "M03"
+    }
+  ],
+  "patch_set_atteso": [
+    {
+      "capability_id": "sconfinamento_bordo_falda",
+      "actions": [
+        "trim_to_roof_boundary",
+        "move_module_to_nearest_safe_cell",
+        "add_preview_annotation"
+      ]
+    }
+  ]
+}

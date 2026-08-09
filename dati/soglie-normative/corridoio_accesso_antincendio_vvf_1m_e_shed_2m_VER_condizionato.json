@@ -1,0 +1,49 @@
+{
+  "id": "corridoio_accesso_antincendio_vvf_1m_e_shed_2m_VER_condizionato",
+  "capability_id": "sconfinamento_bordo_falda",
+  "regola_copilota": "corridoio di accesso e sicurezza antincendio VVF",
+  "soglia": {
+    "valore_numerico": 1.0,
+    "unita": "m",
+    "tipo": "fascia_minima_limite_copertura"
+  },
+  "soglie_condizionate": [
+    {
+      "valore_numerico": 2.0,
+      "unita": "m",
+      "tipo": "zone libere su copertura shed, non generale",
+      "status": "VER_CONDIZIONATA_SHED"
+    }
+  ],
+  "status": "REALE_NORMATIVO_VVF_PER_1M__VER_PER_GEOMETRIE_SPECIALI",
+  "fonte": [
+    {
+      "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+      "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+      "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+      "data_accesso": "2026-08-09",
+      "sezione": "3.3.5.1, operativita antincendio; esempi coperture shed",
+      "pagina_pdf": "16, 18, 19",
+      "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+    },
+    {
+      "documento": "CFPA-Europe Guideline No. 37:2025 F - Photovoltaic Systems: Recommendations on loss prevention",
+      "url": "https://cfpa-e.eu/category/publications/guidelines/fire-prevention-and-protection/",
+      "copia_locale": "../provenance/pdf/CFPA_E_Guideline_No_37_2025_F.pdf",
+      "data_accesso": "2026-08-09",
+      "uso": "supporto comparativo non sostitutivo della fonte italiana VVF",
+      "sezione": "5.2.5 roof arrangements, access/fire-fighting corridors",
+      "pagina_pdf": "15",
+      "estratto": "../provenance/extracts/CFPA_37_2025_estratti_minimi.txt"
+    }
+  ],
+  "applicabilita": "Il valore 1 m e usabile come fascia libera al limite copertura in contesto VVF BAPV; il 2 m e solo per il caso shed descritto, non headline generale.",
+  "limiti": "Le dimensioni interne dei percorsi tra sottoinsiemi non sono una costante unica nel testo: marcare VER se non ricadono nel caso esplicito.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "paletti": [
+    "M1_solo_dati_reali",
+    "VER_dove_incerto",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito"
+  ]
+}

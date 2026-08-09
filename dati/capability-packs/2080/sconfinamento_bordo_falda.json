@@ -1,0 +1,48 @@
+{
+  "id": "sconfinamento_bordo_falda",
+  "nome": "Sconfinamento bordo falda",
+  "categoria": "patch_set",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "module_outside_roof_bounds",
+    "condition": "bbox modulo non contenuta in roof_bounds",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "trim_to_roof_boundary",
+      "mode": "preview_only"
+    },
+    {
+      "action": "move_module_to_nearest_safe_cell",
+      "mode": "preview_only"
+    },
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Il modulo esce dal bordo falda/poligono utile della scena.",
+    "impatto": "Layout da correggere: eccedenza {overflow_m} m rispetto al bordo {edge}.",
+    "placeholder_numerici": [
+      "{module_id}",
+      "{edge}",
+      "{overflow_m}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}

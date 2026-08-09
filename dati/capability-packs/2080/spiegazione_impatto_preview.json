@@ -1,0 +1,45 @@
+{
+  "id": "spiegazione_impatto_preview",
+  "nome": "Spiegazione perche + impatto",
+  "categoria": "spiegazione",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "explain_detected_issue",
+    "condition": "attiva una spiegazione testuale per ogni detection trovata",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    },
+    {
+      "action": "request_professional_review",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Ogni detection viene trasformata in spiegazione leggibile con placeholder numerici.",
+    "impatto": "L utente capisce perche il sistema suggerisce una patch senza applicarla automaticamente.",
+    "placeholder_numerici": [
+      "{capability_id}",
+      "{why}",
+      "{impact}",
+      "{numeric_placeholders}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}
