@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "azioni": "Alias dichiarativo di un'azione grafica gia registrata; nessun codice viene eseguito dal JSON.",
   "actions": [
-    {"name": "proponi_spostamento_clearance", "base_action": "move_module"}
+    {"name": "proponi_spostamento_clearance", "base_action": "move_module"},
+    {"name": "proponi_correzione_ombra", "base_action": "move_module"},
+    {"name": "proponi_correzione_bordo", "base_action": "move_module"},
+    {"name": "proponi_correzione_stringa", "base_action": "move_string"}
   ],
   "detections": [
     {
@@ -14,6 +17,34 @@
       "delta": {"x": 1.0},
       "why": "Il modulo e' vicino a un ostacolo e richiede una verifica della fascia di rispetto.",
       "impact": "Propone uno spostamento grafico di 1 m; ombre, distanze e conformita restano da validare.",
+      "intent": {"source": "capability-pack"}
+    },
+    {
+      "id": "ombra_inter_fila",
+      "type": "ombra_inter_fila",
+      "max_row_gap_m": 2.0,
+      "action": "proponi_correzione_ombra",
+      "delta": {"y": 1.0},
+      "why": "Due moduli di file adiacenti hanno sovrapposizione in pianta e distanza ridotta.",
+      "impact": "Propone di allontanare la seconda fila; la verifica delle ombre resta da validare.",
+      "intent": {"source": "capability-pack"}
+    },
+    {
+      "id": "sconfinamento_bordo_falda",
+      "type": "sconfinamento_bordo_falda",
+      "action": "proponi_correzione_bordo",
+      "delta": {"x": 0.0, "y": 0.0},
+      "why": "Un modulo supera il perimetro dichiarato della falda.",
+      "impact": "Propone una correzione grafica; la posizione finale deve essere verificata dal tecnico.",
+      "intent": {"source": "capability-pack"}
+    },
+    {
+      "id": "stringa_sbilanciata",
+      "type": "stringa_sbilanciata",
+      "action": "proponi_correzione_stringa",
+      "delta": {"x": 0.0, "y": 0.0},
+      "why": "Le stringhe dichiarate hanno un numero non uniforme di moduli.",
+      "impact": "Propone una revisione della stringa; dimensionamento elettrico da validare.",
       "intent": {"source": "capability-pack"}
     }
   ]
