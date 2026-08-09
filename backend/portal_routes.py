@@ -210,6 +210,12 @@ def cad_editor_propose(payload: dict[str, Any] = Body(...), request: Request = N
     return {**result, "asset": editor.asset, "scene_status": editor.scene.get("status")}
 
 
+@router.get("/cad-editor/scene", response_class=HTMLResponse, include_in_schema=False)
+def cad_editor_scene(request: Request, session: Session = Depends(get_session)):
+    user = _session_user(request, session)
+    return HTMLResponse(_cad_editor_session(user).scene_html())
+
+
 @router.post("/cad-editor/apply")
 def cad_editor_apply(payload: dict[str, Any] = Body(...), request: Request = None, session: Session = Depends(get_session)):
     user = _session_user(request, session)

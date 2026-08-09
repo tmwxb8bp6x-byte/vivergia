@@ -4,7 +4,8 @@ from __future__ import annotations
 import copy
 from typing import Any
 
-from disegni.modello_3d import build_scene
+from disegni.modello_3d import _frame_scene, build_scene
+from disegni.three_production import _production_html
 
 from .cad_ai_patches import PatchPipeline, PatchProposal
 from .cad_scene_assets import resolve_podenzano_glb
@@ -50,6 +51,10 @@ class CadEditorSession:
 
     def redo(self) -> dict[str, Any]:
         return self.pipeline.redo()
+
+    def scene_html(self) -> str:
+        frames = [_frame_scene(self.pipeline.scene, "2026-06-21", hour) for hour in (9, 12, 15)]
+        return _production_html(self.pipeline.scene, frames)
 
     def new_audit_records(self) -> list[dict[str, Any]]:
         records = self.pipeline.audit_log[self._audited:]

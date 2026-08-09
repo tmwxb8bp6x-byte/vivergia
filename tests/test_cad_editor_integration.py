@@ -14,6 +14,10 @@ def test_portal_editor_routes_use_patch_pipeline_and_report_real_asset_status():
         assert page.status_code == 200
         assert "BOZZA DA VALIDARE" in page.text
         assert resolve_podenzano_glb()["stato"] == "VER_ASSET_NON_DISPONIBILE"
+        scene = client.get("/portal/cad-editor/scene")
+        assert scene.status_code == 200
+        assert 'canvas id="view"' in scene.text
+        assert "M5 sintetico" in scene.text
 
         proposal = client.post("/portal/cad-editor/propose", json={
             "source": "editor_testo",
