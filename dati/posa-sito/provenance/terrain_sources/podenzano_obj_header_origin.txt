@@ -1,0 +1,6 @@
+# VIVERGIA Podenzano terrain mesh from real RER DTM WCS + RER ortofoto WMS
+# BOZZA DA VALIDARE PROFESSIONISTA - no bankable yield declared
+# CRS source: EPSG:4326 GeoTIFF. Mesh coords: x east m, y north m from origin lon=9.7175484, lat=44.95199421; z=elevation m a.s.l.
+# GeoTIFF tiepoint lon=9.715, lat=44.954; pixel_scale_lon=1.2499999999993072e-05, pixel_scale_lat=9.999999999994458e-06
+mtllib podenzano_terrain_real_dtm_ortofoto.mtl
+usemtl ortofoto_rer2023_24

@@ -1,0 +1,53 @@
+{
+  "id": "stringa_sbilanciata",
+  "nome": "Stringa sbilanciata",
+  "categoria": "patch_set",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "string_module_count_imbalance",
+    "condition": "max(module_count stringhe) - min(module_count stringhe) > thresholds.max_string_module_delta",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "rebalance_string_modules",
+      "mode": "preview_only"
+    },
+    {
+      "action": "split_string",
+      "mode": "preview_only"
+    },
+    {
+      "action": "assign_module_to_mppt",
+      "mode": "preview_only"
+    },
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Le stringhe hanno conteggi moduli troppo diversi rispetto alla soglia scene.",
+    "impatto": "Possibile squilibrio elettrico preview: delta {delta_modules} moduli; verificare con progettista.",
+    "placeholder_numerici": [
+      "{string_max_id}",
+      "{string_min_id}",
+      "{delta_modules}",
+      "{threshold_modules}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}

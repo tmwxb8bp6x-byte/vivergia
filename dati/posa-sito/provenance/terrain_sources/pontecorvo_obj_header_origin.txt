@@ -1,0 +1,6 @@
+# VIVERGIA Pontecorvo terrain mesh from real TINITALY/1.1 DTM numeric GeoTIFF + Lazio AGEA 2023 ortofoto WMS
+# BOZZA DA VALIDARE PROFESSIONISTA - no bankable yield declared
+# CRS source DEM: EPSG:32632 UTM WGS84 zone 32N; mesh coords x/y meters relative to E=884571.751, N=4604235.766; z=elevation m
+# DEM bbox EPSG:32632: E 884070.000-885070.000, N 4603740.000-4604740.000; resolution 10 m; source TINITALY/1.1 CC BY 4.0
+# DSM/obstacles: VER, no numeric DSM/LAS available; no objects invented.
+mtllib pontecorvo_terrain_real_tinitaly_ortofoto.mtl

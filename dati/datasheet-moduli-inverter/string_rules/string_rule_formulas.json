@@ -1,0 +1,19 @@
+{
+  "VER_conditions": [
+    "temperatura minima cella sito assente",
+    "assegnazione esatta stringa->MPPT assente",
+    "modello dichiarato nel progetto ambiguo o fonte datasheet standalone non disponibile"
+  ],
+  "formulas": {
+    "n_max_mppt_vmp_stc": "floor(mppt_voltage_max_v / module_vmp_v)",
+    "n_max_voc_cold": "floor(inverter_max_dc_voltage_v / voc_at_Tmin)",
+    "n_max_voc_stc": "floor(inverter_max_dc_voltage_v / module_voc_v)",
+    "n_min_mppt": "ceil(mppt_voltage_min_v / module_vmp_v)",
+    "parallel_string_limit_imp": "floor(inverter_max_current_per_mppt_a / module_imp_a)",
+    "parallel_string_limit_isc": "floor(inverter_max_short_circuit_current_per_mppt_a / module_isc_a)",
+    "voc_at_T": "Voc_STC * (1 + abs(beta_voc_per_C) * (25 - T_cell_C))"
+  },
+  "guardrail": "BOZZA DA VALIDARE PROFESSIONISTA",
+  "id": "stringa_sbilanciata_parametri_elettrici",
+  "scope": "controllo preliminare elettrico su stringhe FV; non e' bancabilita' di resa"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "clearance_sotto_soglia",
+  "nome": "Clearance sotto soglia",
+  "categoria": "rilevamento",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "module_obstacle_clearance_below_threshold",
+    "condition": "distance_m tra modulo e ostacolo < thresholds.min_clearance_m senza overlap",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "set_module_clearance",
+      "mode": "preview_only"
+    },
+    {
+      "action": "move_module_to_nearest_safe_cell",
+      "mode": "preview_only"
+    },
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Il modulo rispetta il non-overlap ma resta troppo vicino a un ostacolo.",
+    "impatto": "Rischio manutenzione/accessibilita: clearance {distance_m} m contro soglia {threshold_m} m.",
+    "placeholder_numerici": [
+      "{module_id}",
+      "{obstacle_id}",
+      "{distance_m}",
+      "{threshold_m}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}

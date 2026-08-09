@@ -1,0 +1,66 @@
+{
+  "id": "vivergia_patch_action_registry_preview_v1",
+  "scope": "Azioni preview grafiche gia ammesse dal capability pack; nessuna firma, invio, deposito o resa bancabile.",
+  "actions_supported": [
+    {
+      "id": "add_keepout_zone",
+      "kind": "geometry_preview",
+      "description": "Aggiunge zona di rispetto/ostacolo alla scena grafica."
+    },
+    {
+      "id": "move_module_to_nearest_safe_cell",
+      "kind": "layout_preview",
+      "description": "Sposta modulo nella prima cella libera calcolabile in preview."
+    },
+    {
+      "id": "remove_module",
+      "kind": "layout_preview",
+      "description": "Rimuove modulo dalla preview mantenendo traccia della perdita di modulo come placeholder."
+    },
+    {
+      "id": "increase_row_pitch",
+      "kind": "layout_preview",
+      "description": "Aumenta passo file in preview per ridurre ombra inter-fila illustrativa."
+    },
+    {
+      "id": "trim_to_roof_boundary",
+      "kind": "layout_preview",
+      "description": "Taglia layout al bordo falda/poligono utile."
+    },
+    {
+      "id": "set_module_clearance",
+      "kind": "layout_preview",
+      "description": "Imposta clearance minima e sposta elementi violanti in preview."
+    },
+    {
+      "id": "rebalance_string_modules",
+      "kind": "electrical_preview",
+      "description": "Ribilancia conteggio moduli tra stringhe in preview."
+    },
+    {
+      "id": "split_string",
+      "kind": "electrical_preview",
+      "description": "Divide stringa sbilanciata in due stringhe preview."
+    },
+    {
+      "id": "assign_module_to_mppt",
+      "kind": "electrical_preview",
+      "description": "Riassegna modulo/stringa a MPPT in preview."
+    },
+    {
+      "id": "add_preview_annotation",
+      "kind": "explanation",
+      "description": "Aggiunge nota grafica BOZZA DA VALIDARE."
+    },
+    {
+      "id": "mark_ver_review_required",
+      "kind": "guardrail",
+      "description": "Marca VER quando serve validazione/professionista o dato mancante."
+    },
+    {
+      "id": "request_professional_review",
+      "kind": "guardrail",
+      "description": "Apre solo stato di review; non invia, non firma."
+    }
+  ]
+}

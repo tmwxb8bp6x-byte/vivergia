@@ -25,8 +25,11 @@ Funzionante in locale:
 - Adapter inDogana sostituibile:
   - default: `spid_cliente`/`manuale`, nessuna trasmissione automatica;
   - `InvioManualeSPID`: produce ZIP con PDF, XML e istruzioni PUDM/SPID;
-  - `AdmWebServiceS2S`: stub `NotImplementedError` finche' non arrivano
-    credenziali, certificato, firma XAdES-BES, delega e ricevute.
+  - `AdmS2SAdapter`: cablaggio HTTP(S) verso l'ambiente Web Service ADM prova,
+    XSD `EnergiaElettrica_2021.xsd`, certificato client/credenziali da env e
+    transport mock; resta `pronto-per-credenziali` e disattivato di default.
+    Path WSDL/servizio, firma XAdES-BES, delega e tracciato ricevute restano
+    requisiti espliciti da documentazione ADM riservata.
 - Riferimenti ADM Fase 1:
   - cache locale ignorata in `backend/riferimenti-adm/`;
   - XSD pubblico copiato in `backend/schema/`;
@@ -372,3 +375,12 @@ confermato dal doganalista.
 Repository git inizializzato nella cartella Vivergia, senza remote. Primo commit
 baseline: `9e494dd`. PDF, pratiche, DB, cache ADM, storage locale e segreti
 restano fuori dal versionamento.
+## Audit e retention
+
+Gli eventi di audit sono append-only e concatenati tramite `hash_prev` e
+`hash_self`; `verify_audit_chain(session)` rileva manomissioni e rotture della
+catena. Gli eventi di consenso e legali si conservano per la durata del
+rapporto e per i successivi termini di prescrizione applicabili. Non esiste
+uno scheduler di cancellazione. `purge_audit_before(session, data)` opera in
+modalita di conteggio (`dry_run=True`) per impostazione predefinita e cancella
+solo su richiesta esplicita.

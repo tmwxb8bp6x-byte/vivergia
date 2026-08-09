@@ -1,0 +1,57 @@
+{
+  "estrazione": "parametri numerici estratti da PDF reali e fonti progetto",
+  "modules": [
+    {
+      "id": "canadian_solar_cs7n_660ms",
+      "imp_a": 17.24,
+      "isc_a": 18.47,
+      "isc_temp_coeff_percent_per_c": 0.05,
+      "manufacturer": "Canadian Solar",
+      "max_series_fuse_a": 30,
+      "max_system_voltage_v": 1500,
+      "model": "CS7N-660MS / HiKu7 CS7N-MS 1500V",
+      "note_VER": [
+        "Il benchmark Pontecorvo riporta CS7N-60MS 1500V; il datasheet reale coerente e' CS7N-660MS della serie CS7N-MS.",
+        "Verifica finale modello/connector da professionista prima di uso esecutivo."
+      ],
+      "operating_temp_max_c": 85,
+      "operating_temp_min_c": -40,
+      "pmax_temp_coeff_percent_per_c": -0.34,
+      "pmax_w": 660,
+      "project_use": "Pontecorvo - modulo 660 Wp indicato nel benchmark progetto depositato",
+      "source_pdf": "datasheets/pdf/canadian_solar_hiku7_cs7n_ms_v1_7_au.pdf",
+      "source_status": "REALE_PDF_DATASHEET; repository SolarProof; prodotto reale Canadian Solar",
+      "source_url": "https://www.solarproof.com.au/datasheets/panel_datasheet_CS-Datasheet-HiKu7_CS7N-MS_v1.7_AU.pdf",
+      "vmp_v": 38.3,
+      "voc_temp_coeff_percent_per_c": -0.26,
+      "voc_v": 45.4
+    },
+    {
+      "id": "seraphim_srp_620_btz_bg",
+      "imp_a": 13.26,
+      "isc_a": 13.95,
+      "isc_temp_coeff_percent_per_c": 0.046,
+      "manufacturer": "Seraphim",
+      "max_series_fuse_a": 25,
+      "max_system_voltage_v": 1500,
+      "model": "SRP-620-BTZ-BG",
+      "note_VER": [
+        "Il PDF progetto contiene la tabella elettrica Seraphim SRP-615/620/625/630-BTZ-BG.",
+        "Per togliere il VER fonte, sostituire con PDF standalone ufficiale Seraphim se disponibile."
+      ],
+      "operating_temp_max_c": 85,
+      "operating_temp_min_c": -40,
+      "pmax_temp_coeff_percent_per_c": -0.3,
+      "pmax_w": 620,
+      "project_use": "Podenzano - allegato datasheet nel PDF tecnico raccolto dal progetto",
+      "source_pdf": "datasheets/pdf/seraphim_srp_620_btz_bg_from_podenzano_relation.pdf",
+      "source_status": "REALE_DA_PDF_PROGETTO; VER_PDF_STANDALONE_UFFICIALE_NON_REPERITO",
+      "source_url": "progetto locale Podenzano: podenzano_relazione_generale_rer_vinca.pdf",
+      "supporting_public_url": "https://www.scribd.com/document/642543751/SRP-615-630-BTZ-BG-182-EN-2023V1-0-min",
+      "vmp_v": 46.76,
+      "voc_temp_coeff_percent_per_c": -0.25,
+      "voc_v": 56.04
+    }
+  ],
+  "stato": "BOZZA_DA_VALIDARE_PROFESSIONISTA"
+}

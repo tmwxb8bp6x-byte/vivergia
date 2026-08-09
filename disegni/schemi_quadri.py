@@ -165,7 +165,7 @@ def quadri_to_svg(graph: dict[str, Any]) -> str:
         for node in nodes:
             x = x_positions[node["id"]]
             symbol = node["symbol"]
-            out.append(f'<use href="#{symbol}" x="{x - 25:.1f}" y="{y - 25:.1f}" width="50" height="50"/>')
+            out.append(f'<use data-q100-type="symbol:{node["id"]}" data-q100-bbox="{x - 25:.1f},{y - 25:.1f},50,50" href="#{symbol}" x="{x - 25:.1f}" y="{y - 25:.1f}" width="50" height="50"/>')
             out.append(f'<text x="{x:.1f}" y="{y - 38:.1f}" text-anchor="middle" font-size="10" font-weight="600">{escape(node["label"])}</text>')
             out.append(f'<text x="{x:.1f}" y="{y + 40:.1f}" text-anchor="middle" font-size="8" fill="#176b3a">{escape(node.get("detail", ""))}</text>')
             note = symbol_note(symbol) if symbol in SYMBOL_CATALOG else ""

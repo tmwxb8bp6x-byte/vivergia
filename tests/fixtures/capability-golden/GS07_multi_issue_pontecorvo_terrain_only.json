@@ -1,0 +1,88 @@
+{
+  "id": "GS07_multi_issue_pontecorvo_terrain_only",
+  "site": "pontecorvo",
+  "asset_ref": "assets/3d/pontecorvo/pontecorvo.glb",
+  "roof_bounds": {
+    "x_min": 0,
+    "y_min": 0,
+    "x_max": 8,
+    "y_max": 8
+  },
+  "modules": [
+    {
+      "id": "M05",
+      "bbox": {
+        "x": -0.2,
+        "y": 1.0,
+        "w": 1.1,
+        "h": 1.8
+      },
+      "string": "S_P1"
+    }
+  ],
+  "obstacles": [],
+  "obstacles_status": "VER_OSTACOLI_DSM_LAS_NUMERICO_NON_PRESENTE",
+  "rows": [
+    {
+      "id": "R_P1",
+      "pitch_to_next_m": 2.6,
+      "min_pitch_m": 3.4
+    }
+  ],
+  "strings": [
+    {
+      "id": "S_P1",
+      "module_count": 26
+    },
+    {
+      "id": "S_P2",
+      "module_count": 20
+    }
+  ],
+  "thresholds": {
+    "min_clearance_m": 0.6,
+    "max_string_module_delta": 3
+  },
+  "detections_attese": [
+    {
+      "capability_id": "sconfinamento_bordo_falda",
+      "subject": "M05"
+    },
+    {
+      "capability_id": "ombra_interfila_VER",
+      "subject": "R_P1"
+    },
+    {
+      "capability_id": "stringa_sbilanciata",
+      "subject": "S_P1",
+      "target": "S_P2"
+    }
+  ],
+  "patch_set_atteso": [
+    {
+      "capability_id": "sconfinamento_bordo_falda",
+      "actions": [
+        "trim_to_roof_boundary",
+        "move_module_to_nearest_safe_cell",
+        "add_preview_annotation"
+      ]
+    },
+    {
+      "capability_id": "ombra_interfila_VER",
+      "actions": [
+        "increase_row_pitch",
+        "add_preview_annotation",
+        "mark_ver_review_required"
+      ]
+    },
+    {
+      "capability_id": "stringa_sbilanciata",
+      "actions": [
+        "rebalance_string_modules",
+        "split_string",
+        "assign_module_to_mppt",
+        "add_preview_annotation"
+      ]
+    }
+  ]
+}

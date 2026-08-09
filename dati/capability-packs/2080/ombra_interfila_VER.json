@@ -1,0 +1,49 @@
+{
+  "id": "ombra_interfila_VER",
+  "nome": "Ombra inter-fila illustrativa",
+  "categoria": "rilevamento",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "interrow_shadow_pitch_below_threshold",
+    "condition": "row.pitch_to_next_m < row.min_pitch_m; output sempre VER illustrativo",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "increase_row_pitch",
+      "mode": "preview_only"
+    },
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    },
+    {
+      "action": "mark_ver_review_required",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Il passo tra file e inferiore alla soglia geometrica impostata nella scena.",
+    "impatto": "Possibile ombreggiamento inter-fila da verificare: deficit passo {pitch_deficit_m} m; resa non dichiarata.",
+    "placeholder_numerici": [
+      "{row_id}",
+      "{pitch_m}",
+      "{min_pitch_m}",
+      "{pitch_deficit_m}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}

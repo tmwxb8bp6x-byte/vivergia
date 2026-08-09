@@ -1,0 +1,50 @@
+{
+  "id": "GS05_stringa_sbilanciata_podenzano",
+  "site": "podenzano",
+  "asset_ref": "assets/3d/podenzano/podenzano.glb",
+  "roof_bounds": {
+    "x_min": 0,
+    "y_min": 0,
+    "x_max": 20,
+    "y_max": 20
+  },
+  "modules": [],
+  "obstacles": [],
+  "rows": [],
+  "strings": [
+    {
+      "id": "S_A",
+      "module_count": 24
+    },
+    {
+      "id": "S_B",
+      "module_count": 18
+    },
+    {
+      "id": "S_C",
+      "module_count": 23
+    }
+  ],
+  "thresholds": {
+    "min_clearance_m": 0.6,
+    "max_string_module_delta": 3
+  },
+  "detections_attese": [
+    {
+      "capability_id": "stringa_sbilanciata",
+      "subject": "S_A",
+      "target": "S_B"
+    }
+  ],
+  "patch_set_atteso": [
+    {
+      "capability_id": "stringa_sbilanciata",
+      "actions": [
+        "rebalance_string_modules",
+        "split_string",
+        "assign_module_to_mppt",
+        "add_preview_annotation"
+      ]
+    }
+  ]
+}

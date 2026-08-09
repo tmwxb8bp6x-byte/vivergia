@@ -1,0 +1,44 @@
+### TERMINI E CONDIZIONI D'USO — Piattaforma «Vivergia» (IUVANO S.R.L.S.)
+### BOZZA assemblata dalle CLAUSOLE-TIPO dell'Avv. Rognoni (dossier 06/08/2026) + disclaimer del dossier.
+### Dati IUVANO inseriti. Importi <DA DEFINIRE> (scelti alla fine). Validazione finale Avv. Rognoni a settembre.
+================================================================================
+
+1. TITOLARE E OGGETTO DEL SERVIZIO
+IUVANO S.R.L.S., sede legale in Corso Sebastopoli 219, 10137 Torino (TO), C.F./P.IVA 13491190016, REA TO-1366894, PEC iuvanosrls@pec.it (di seguito la "Società"), gestisce la piattaforma tecnologica «Vivergia» (di seguito la "Piattaforma").
+La Società gestisce una piattaforma tecnologica che offre: (a) strumenti di automazione e modelli di documenti giuridici/commerciali standardizzati da completare a cura dell'Utente; (b) servizi di assistenza stragiudiziale; (c) un servizio di informazioni, indicizzazione e contatto con professionisti abilitati (Avvocati e Commercialisti). L'Utente prende atto e accetta che la Società non fornisce servizi di consulenza legale o fiscale riservati per legge alle professioni protette. Qualsiasi utilizzo dei modelli contrattuali avviene sotto l'esclusiva responsabilità dell'Utente.
+
+2. NATURA DEL SERVIZIO — ESCLUSIONE DELLA CONSULENZA (DISCLAIMER)
+2.1 I servizi e i documenti generati dalla Piattaforma non costituiscono in alcun modo consulenza legale o fiscale, strategica o professionale. La Piattaforma fornisce esclusivamente uno strumento tecnologico di compilazione automatizzata basato su modelli standard. L'Utente prende atto che il diritto è soggetto a continue variazioni legislative e interpretazioni giurisprudenziali.
+2.2 Obbligo di verifica a carico dell'Utente. Il Cliente è l'unico ed esclusivo responsabile della verifica, dell'accuratezza e dell'adeguatezza del documento generato rispetto alle proprie specifiche esigenze, alla propria attività e alla situazione concreta. La Piattaforma non risponde di eventuali errori, omissioni o danni derivanti dall'utilizzo del documento senza la supervisione di un professionista abilitato.
+2.3 Esonero da responsabilità per input errati. La Piattaforma non assume alcuna responsabilità in merito alla correttezza dei dati inseriti dall'utente durante la procedura guidata, né sulla coerenza delle scelte effettuate. Il documento finale riflette unicamente gli input forniti dall'utente.
+
+3. ESCLUSIONE DI GARANZIA SUI DOCUMENTI
+I modelli e i documenti generati sulla Piattaforma si basano sulle risposte e sui dati inseriti autonomamente dall'Utente. Tali documenti costituiscono meri schemi orientativi standard e non integrano un'attività di consulenza personalizzata. La Società non garantisce l'idoneità del documento per lo specifico scopo perseguito dall'Utente, né la sua conformità a fattispecie particolari o atipiche. La Società è esonerata da qualsiasi responsabilità per danni derivanti da errori, omissioni, o dall'uso improprio o non aggiornato dei suddetti modelli.
+
+4. PROFESSIONISTI TERZI — INDIPENDENZA E MANLEVA
+La Piattaforma offre un mero servizio di informativa e di elencazione di dati, attività e specializzazioni su Professionisti terzi iscritti agli Albi, e non di messa in contatto e di scelta degli stessi. Il rapporto professionale ed economico si instaura esclusivamente e direttamente tra l'Utente e il Professionista selezionato e scelto liberamente dal cliente. La Società è totalmente estranea a tale rapporto e non risponde in alcun modo della qualità, della tempestività, della correttezza o degli esiti delle prestazioni professionali fornite dall'Avvocato o dal Commercialista, né degli onorari da questi richiesti nel rispetto dei propri codici deontologici.
+
+5. CRITERI DI POSIZIONAMENTO DEI PROFESSIONISTI
+I Professionisti sono elencati sulla Piattaforma in base a criteri oggettivi e trasparenti quali: la prossimità geografica rispetto all'Utente, la specializzazione dichiarata, il settore di attività, il punteggio delle recensioni certificate degli utenti.
+
+6. PAGAMENTI E ASSENZA DI INTERMEDIAZIONE SUL COMPENSO PROFESSIONALE
+Il pagamento della prestazione professionale avviene direttamente a favore del professionista, senza alcuna trattenuta o intermediazione da parte della Piattaforma. Il canone eventualmente dovuto dal Professionista alla Società costituisce esclusivamente un "Canone di utilizzo del software / corrispettivo per il servizio tecnologico di Lead Generation", fisso e del tutto indipendente dal numero di contatti e dall'esito di eventuali incarichi.
+
+7. SERVIZI STRAGIUDIZIALI — MANDATO ALL'INCASSO E SUCCESS FEE
+Per i servizi stragiudiziali (es. richieste di indennizzo/rimborso ex Reg. CE 261/2004, recupero crediti), l'Utente conferisce alla Società mandato esclusivo con rappresentanza e/o mandato all'incasso (o cessione del credito, a seconda del modello scelto). La Società opererà secondo il principio "Nessun Risultato, Nessun Costo" (No Win, No Fee). In caso di esito positivo, la Società tratterrà una percentuale pari al <DA DEFINIRE: X>% oltre IVA sulle somme complessivamente recuperate, a titolo di corrispettivo, e bonificherà la rimanente quota all'Utente entro <DA DEFINIRE: X> giorni dal reale incasso. Se l'Utente transige direttamente con la controparte eludendo la Piattaforma a pratica già avviata, sarà comunque dovuta alla Società la penale pari alla commissione pattuita.
+
+8. DIRITTO DI RECESSO (CONSUMATORI) E PULSANTE DI RECESSO
+8.1 Il Consumatore ha diritto di recedere entro 14 giorni dalla conclusione del contratto, mediante l'apposito modulo tipo e/o il pulsante di recesso digitale reso disponibile nell'interfaccia (art. 54-bis Codice del Consumo, D.Lgs 209/2025).
+8.2 Rinuncia al recesso per download/esecuzione. Ai sensi dell'art. 59 del Codice del Consumo, il diritto di recesso entro 14 giorni è escluso per: (a) i contratti di fornitura di contenuto digitale mediante supporto non materiale se l'esecuzione è iniziata; (b) i servizi stragiudiziali completamente eseguiti. L'Utente Consumatore, richiedendo il download immediato del modello o l'avvio immediato della pratica stragiudiziale, presta il proprio consenso espresso all'inizio dell'esecuzione e dichiara di accettare la perdita del proprio diritto di recesso.
+
+9. LICENZA D'USO LIMITATA
+Tutti i contenuti, i software, i testi dei modelli e gli algoritmi della Piattaforma sono di proprietà esclusiva della Società. L'acquisto di un modello contrattuale conferisce all'Utente una licenza d'uso personale, non esclusiva, non trasferibile e limitata al singolo utilizzo e/o per esigenze interne. È fatto espresso divieto di rivendere, sub-licenziare, distribuire o sfruttare commercialmente i modelli contrattuali della Piattaforma a favore di terzi.
+
+10. TRATTAMENTO DEI DATI PERSONALI
+Il trattamento dei dati personali è disciplinato dalla Privacy Policy e Cookie Policy e, per il ruolo della Società quale responsabile del trattamento, dall'Accordo sul Trattamento dei Dati (DPA) ex art. 28 GDPR, entrambi disponibili sulla Piattaforma.
+
+11. LEGGE APPLICABILE E FORO
+Il presente contratto è regolato dalla legge italiana. Per ogni controversia è competente in via esclusiva il Foro di Torino (salve le competenze inderogabili a favore del consumatore).
+
+--------------------------------------------------------------------------------
+NOTA: clausole 1, 3, 4, 5, 7, 9 e i disclaimer al §2 sono ripresi testualmente dalle clausole-tipo fornite dall'Avv. Rognoni nel dossier. Da sottoporre a Rognoni per validazione finale a settembre.

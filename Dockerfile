@@ -27,4 +27,4 @@ COPY . /app
 
 EXPOSE 8765
 
-CMD ["sh", "-c", "uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-8765}"]
+CMD ["sh", "-c", "alembic upgrade head && uvicorn ${VIVERGIA_APP_MODULE:-backend.app}:app --host 0.0.0.0 --port ${PORT:-8765}"]

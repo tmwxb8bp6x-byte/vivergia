@@ -1,0 +1,11 @@
+{
+  "package": "VIVERGIA-3D-REALE-PONTECORVO-Q100-20260809",
+  "files_total": 24,
+  "pontecorvo_glb": "pontecorvo/pontecorvo_terrain_real_tinitaly_ortofoto.glb",
+  "pontecorvo_obj": "pontecorvo/pontecorvo_terrain_real_tinitaly_ortofoto.obj",
+  "terrain_3d": "OK_3D_REALE_TERRAIN_ONLY_DTM_TINITALY_10M",
+  "dsm_obstacles": "VER_NO_RAW_DSM_LAS_NUMERICO",
+  "vertices": 10000,
+  "triangles": 19602,
+  "bankable_yield_declared": false
+}

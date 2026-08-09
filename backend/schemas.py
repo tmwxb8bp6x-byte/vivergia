@@ -113,6 +113,8 @@ class ProfessionistaRegistration(BaseModel):
     password: str
     piano_codice: str = "pro"
     periodo: str = "mensile"
+    regime_fiscale_dichiarato: Optional[str] = None
+    forma_soggetto_dichiarata: Optional[str] = None
 
 
 class MockPaymentInput(BaseModel):
@@ -138,6 +140,8 @@ class DoganeIntakeInput(BaseModel):
     immessa_kwh: float
     acconti_versati_eur: float = 0.0
     regime_fiscale: Optional[str] = None
+    regime_fiscale_dichiarato: Optional[str] = None
+    forma_soggetto_dichiarata: Optional[str] = None
 
 
 class APIMessage(BaseModel):

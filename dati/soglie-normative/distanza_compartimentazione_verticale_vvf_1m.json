@@ -1,0 +1,31 @@
+{
+  "id": "distanza_compartimentazione_verticale_vvf_1m",
+  "capability_id": "clearance_sotto_soglia",
+  "regola_copilota": "distanza da proiezione elementi verticali di compartimentazione antincendio",
+  "soglia": {
+    "valore_numerico": 1.0,
+    "unita": "m",
+    "tipo": "distanza_minima"
+  },
+  "status": "REALE_NORMATIVO_VVF",
+  "fonte": [
+    {
+      "documento": "Corpo Nazionale dei Vigili del Fuoco, COORD NOTA 01/09/2025 n. 14030 - Linee guida di prevenzione incendi per impianti fotovoltaici",
+      "url": "https://www.vigilfuoco.it/sites/default/files/2025-09/COORD_NOTA_01_09_2025_n_14030_linee_guida_FV.pdf",
+      "copia_locale": "../provenance/pdf/VVF_COOR_NOTA_14030_2025_linee_guida_FV.pdf",
+      "data_accesso": "2026-08-09",
+      "sezione": "criterio per elementi verticali di compartimentazione antincendio",
+      "pagina_pdf": "16, 18, 29",
+      "estratto": "../provenance/extracts/VVF_14030_2025_estratti_minimi.txt"
+    }
+  ],
+  "applicabilita": "Generatore FV su piano di appoggio sopra attivita con elementi verticali di compartimentazione, salvo copertura REI idonea come da testo VVF.",
+  "limiti": "Richiede dato progettuale sulla compartimentazione sottostante; senza quel layer la detection resta VER.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "paletti": [
+    "M1_solo_dati_reali",
+    "VER_dove_incerto",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito"
+  ]
+}

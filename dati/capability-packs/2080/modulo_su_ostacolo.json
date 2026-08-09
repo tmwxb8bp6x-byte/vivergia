@@ -1,0 +1,48 @@
+{
+  "id": "modulo_su_ostacolo",
+  "nome": "Modulo su ostacolo",
+  "categoria": "rilevamento",
+  "versione": "copilota-2080-capability-pack-v1",
+  "regola_rilevamento": {
+    "engine": "aabb_module_obstacle_overlap",
+    "condition": "overlap_area_m2 > 0 tra bbox modulo e bbox ostacolo",
+    "scene_inputs": [
+      "modules",
+      "obstacles",
+      "roof_bounds",
+      "rows",
+      "strings",
+      "thresholds"
+    ],
+    "calcolabile_sulla_scena": true
+  },
+  "patch_set": [
+    {
+      "action": "add_keepout_zone",
+      "mode": "preview_only"
+    },
+    {
+      "action": "move_module_to_nearest_safe_cell",
+      "mode": "preview_only"
+    },
+    {
+      "action": "add_preview_annotation",
+      "mode": "preview_only"
+    }
+  ],
+  "spiegazione": {
+    "perche": "Il modulo interseca un volume/ostacolo dichiarato nella scena.",
+    "impatto": "Possibile layout non installabile: perdita spazio utile {overlap_area_m2} m2 e spostamento/rimozione modulo {module_id}.",
+    "placeholder_numerici": [
+      "{module_id}",
+      "{obstacle_id}",
+      "{overlap_area_m2}"
+    ]
+  },
+  "paletti": [
+    "BOZZA_DA_VALIDARE",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito",
+    "ombre_solo_illustrative_VER_quando_presenti"
+  ]
+}

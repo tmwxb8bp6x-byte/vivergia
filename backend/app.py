@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from . import models, schemas
@@ -23,14 +24,15 @@ from .abbonamenti import (
 from .commesse import commessa_payload, create_commessa, parse_import
 from .adapters.indogana import DichiarazioneMeta, adapter_for_channel
 from .audit import audit_event
-from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, SEED_MODE
+from .market_overlap import build_overlap_report
+from .config import BASE_DIR, CANALE_INVIO_DEFAULT, DEV_HOST, DEV_PORT, MOTORE_DOGANE_DIR, PORTAL_ORIGINS, SEED_MODE
 from .db import get_session, init_db
 from .motore_bridge import run_calculation, validation_errors
 from .pratiche import persist_pratiche, pratiche_payload
 from .preventivi import payload as preventivo_payload, persist_preventivo
 from .relazioni_tecniche import payload as relazione_payload, persist_relazione
 from .calcoli_esecutivi import payload as calcolo_payload, persist_calcoli
-from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, verify_password
+from .security import create_session_token, get_current_user, hash_password, require_role, token_digest, user_from_bearer, verify_password
 from .seed import seed_initial_data
 from .state_machine import (
     BLOCCATA,
@@ -48,6 +50,7 @@ from .state_machine import (
 )
 from .storage import storage
 from .portal_app import via_bidone_case as build_unified_portal_case
+from .portal_routes import router as portal_router
 
 import sys
 
@@ -153,11 +156,13 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Vivergia Dogane API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=list(PORTAL_ORIGINS),
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.mount("/portal-static", StaticFiles(directory=str(BASE_DIR / "backend" / "static")), name="portal-static")
+app.include_router(portal_router)
 
 
 def current_user(
@@ -384,7 +389,7 @@ def state_change(
 
 @app.get("/")
 def root():
-    return RedirectResponse("/portale.html")
+    return RedirectResponse("/portal/login")
 
 
 @app.get("/portale.html")
@@ -393,7 +398,17 @@ def unified_portal():
 
 
 @app.get("/api/portal/cases/via-bidone")
-def unified_portal_case():
+def unified_portal_case(
+    request: Request,
+    session: Session = Depends(get_session),
+    authorization: Optional[str] = Header(default=None, alias="Authorization"),
+):
+    raw_cookie = request.cookies.get("vivergia_session")
+    user = user_from_bearer(session, authorization or (f"Bearer {raw_cookie}" if raw_cookie else None))
+    if not user:
+        raise HTTPException(status_code=401, detail="Autenticazione richiesta.")
+    if user.ruolo == "operatore":
+        require_active_subscription(session, user)
     return build_unified_portal_case()
 
 
@@ -514,7 +529,13 @@ def register_professionista(payload: schemas.ProfessionistaRegistration, session
         raise HTTPException(status_code=409, detail="Email gia' registrata.")
     selected = plan(payload.piano_codice)
     fixed_price(selected, payload.periodo)
-    user = models.Utente(email=payload.email, ruolo="operatore", hash_pw=hash_password(payload.password))
+    user = models.Utente(
+        email=payload.email,
+        ruolo="operatore",
+        hash_pw=hash_password(payload.password),
+        regime_fiscale_dichiarato=payload.regime_fiscale_dichiarato,
+        forma_soggetto_dichiarata=payload.forma_soggetto_dichiarata,
+    )
     session.add(user)
     session.flush()
     subscription = models.Abbonamento(
@@ -530,6 +551,15 @@ def register_professionista(payload: schemas.ProfessionistaRegistration, session
     audit_event(session, "Abbonamento", subscription.id, "REGISTRA_PROFESSIONISTA", user.id, {"piano": selected["codice"], "periodo": payload.periodo, "canone_fisso": True})
     session.commit()
     return {"user": {"id": user.id, "email": user.email, "ruolo": user.ruolo}, "abbonamento": subscription_payload(subscription)}
+
+
+@app.get("/admin/market/forfettari-overlap")
+def forfettari_overlap_report(
+    user: models.Utente = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    require_role(user, {"operatore"})
+    return build_overlap_report(session)
 
 
 @app.get("/abbonamento/me")
@@ -596,6 +626,8 @@ def dogane_intake(payload: schemas.DoganeIntakeInput, session: Session = Depends
         ruolo="cliente",
         hash_pw=hash_password(payload.password),
         titolare_id=titolare.id,
+        regime_fiscale_dichiarato=payload.regime_fiscale_dichiarato,
+        forma_soggetto_dichiarata=payload.forma_soggetto_dichiarata,
     )
     session.add(user)
     session.flush()
@@ -1500,6 +1532,8 @@ def trasmetti_s2s(
         outcome = adapter.trasmetti(storage.path(record.xml_ref).read_bytes(), transmission_meta(record))
     except NotImplementedError as exc:
         raise HTTPException(status_code=501, detail=str(exc))
+    if not outcome.trasmesso:
+        raise HTTPException(status_code=503, detail=outcome.messaggio)
     record.id_trasmissione = outcome.id_trasmissione
     state_change(session, record, "INVIATA", user, "TRASMETTI_S2S", outcome.__dict__)
     session.commit()

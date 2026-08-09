@@ -1,0 +1,33 @@
+{
+  "id": "stringa_sbilanciata_VER_da_datasheet_inverter_modulo",
+  "capability_id": "stringa_sbilanciata",
+  "regola_copilota": "sbilanciamento stringhe / moduli per stringa / MPPT",
+  "soglia": {
+    "valore_numerico": null,
+    "unita": "moduli",
+    "tipo": "dipende_da_datasheet_inverter_modulo"
+  },
+  "status": "VER_NO_SOGLIA_NORMATIVA_UNICA",
+  "fonte": [
+    {
+      "documento": "CEI EN 62446-1 / CEI EN 62446-2 - prescrizioni per prove, documentazione, manutenzione e verifica dei sistemi FV",
+      "url": "citata nel documento VVF 2025 alle pagine 25-26; testo CEI non incluso per licenza",
+      "data_accesso": "2026-08-09",
+      "nota": "Riferimento tecnico citato da VVF; non fornisce nel pack una soglia pubblica unica per sbilanciamento stringhe."
+    },
+    {
+      "documento": "Dati progetto reali Podenzano/Pontecorvo",
+      "url": "provenance/layout_sources/*.json",
+      "sezione": "stringatura progetto: 24 moduli in serie per stringa"
+    }
+  ],
+  "applicabilita": "Il copilota confronta la scena con i limiti di progetto/datasheet; nelle scene reali disponibili la stringatura dichiarata e 24 moduli/stringa.",
+  "limiti": "CEI 0-21/0-16 riguardano connessione/interfaccia; non danno in questo pack una delta stringhe universale. Usare Voc/Vmp/Isc, temperatura, MPPT inverter e validazione progettista.",
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA",
+  "paletti": [
+    "M1_solo_dati_reali",
+    "VER_dove_incerto",
+    "nessuna_resa_bancabile",
+    "nessuna_firma_invio_deposito"
+  ]
+}

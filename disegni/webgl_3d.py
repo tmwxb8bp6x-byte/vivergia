@@ -40,8 +40,8 @@ html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#09131a;co
 label{{display:flex;gap:5px;align-items:center}}input{{accent-color:#4dc4ed}}button,select{{background:#15303c;color:#e9f3f5;border:1px solid #5b7e8c;border-radius:4px;padding:6px 9px}}#status{{margin-left:auto;color:#b9d2d8;font-size:12px}}
 #legend{{position:fixed;bottom:14px;left:14px;max-width:560px;line-height:1.45;color:#c9dce0;text-shadow:0 1px 2px #000}}
 </style></head><body>
-<div id="toolbar"><strong>VIVERGIA · 3D FV</strong><label>Mese <input id="month" type="range" min="1" max="12" value="6"><output id="monthOut">6</output></label><label>Ora <input id="hour" type="range" min="6" max="20" step="0.25" value="12"><output id="hourOut">12:00</output></label><button id="shadow">Ombre: ON</button><button id="walk">Modalita camminata</button><button id="reset">Reset vista</button><span id="status">{escape(STATO)} · dati sintetici M5</span></div>
-<canvas id="view"></canvas><div id="legend"></div>
+<div id="toolbar" data-q100-generator="disegni.webgl_3d._html"><strong>VIVERGIA · 3D FV</strong><label>Mese <input id="month" type="range" min="1" max="12" value="6"><output id="monthOut">6</output></label><label>Ora <input id="hour" type="range" min="6" max="20" step="0.25" value="12"><output id="hourOut">12:00</output></label><button id="shadow">Ombre: ON</button><button id="walk">Modalita camminata</button><button id="reset">Reset vista</button><span id="status">{escape(STATO)} · dati sintetici M5</span></div>
+<canvas id="view" data-q100-type="canvas-scene"></canvas><div id="legend"></div>
 <script>
 const DATA={payload};
 const canvas=document.getElementById('view'), gl=canvas.getContext('webgl',{{antialias:true,alpha:false}});

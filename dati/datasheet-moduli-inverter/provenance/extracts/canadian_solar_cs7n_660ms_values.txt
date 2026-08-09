@@ -1,0 +1,4 @@
+Canadian Solar CS7N-MS datasheet, CS7N-660MS row.
+Pmax 660 W; Vmp 38.3 V; Imp 17.24 A; Voc 45.4 V; Isc 18.47 A.
+Temperature coefficients: Pmax -0.34 %/C; Voc -0.26 %/C; Isc +0.05 %/C.
+Max system voltage 1500 V; max series fuse 30 A; operating temp -40/+85 C.

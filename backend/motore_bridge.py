@@ -18,6 +18,8 @@ from modello import Contatore, Dichiarazione, Impianto, MeseEnergia, Titolare  #
 from parametri_fiscali import REGIME_FISCALE_ASSOGGETTATO, REGIME_FISCALE_RINNOVABILI_USO_ESENTE  # noqa: E402
 from parametri_tecnici import SOGLIA_OFFICINA_KW  # noqa: E402
 
+from .dogane_framework import verifica_framework
+
 
 def _period_months(periodo: str) -> List[int]:
     if periodo == "SEM1":
@@ -75,7 +77,12 @@ def validation_errors(record: models.Dichiarazione) -> List[str]:
     return errors
 
 
-def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, Optional[str]]:
+def run_calculation(
+    record: models.Dichiarazione,
+    *,
+    licenza_adm: str | None = None,
+    diritto_licenza_eur: float | str | None = None,
+) -> Tuple[Dict[str, Any], str, Optional[str]]:
     declaration = build_motore_declaration(record)
     quota_esente = None
     diritto = None
@@ -99,6 +106,13 @@ def run_calculation(record: models.Dichiarazione) -> Tuple[Dict[str, Any], str, 
         snapshot["classificazione_dogane"] = "rinnovabili_uso_esente"
     snapshot["canale_invio"] = record.canale_invio
     snapshot["regime_fiscale"] = result.regime_fiscale
+    snapshot["ai_label"] = "Preparato da AI · DA VALIDARE · supervisione umana"
+    snapshot["dogane_framework"] = verifica_framework(
+        declaration.impianto.potenza_kw,
+        licenza_adm=licenza_adm,
+        diritto_licenza_eur=diritto_licenza_eur,
+        periodo=record.periodo,
+    )
 
     pdf_ref = storage.ref_for(record.id, f"dichiarazione-{record.id}.pdf")
     genera_pdf(declaration, result, str(storage.path(pdf_ref)))

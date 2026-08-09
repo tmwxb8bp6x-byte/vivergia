@@ -1,0 +1,35 @@
+{
+  "guardrail": "BOZZA DA VALIDARE PROFESSIONISTA",
+  "podenzano": {
+    "inverters": [
+      {
+        "count": 16,
+        "id": "huawei_sun2000_330ktl_h1"
+      },
+      {
+        "count": 1,
+        "id": "huawei_sun2000_215ktl_h0"
+      }
+    ],
+    "module": "seraphim_srp_620_btz_bg",
+    "module_source_status": "REALE_DA_PDF_PROGETTO_CON_VER_DATASHEET_STANDALONE",
+    "modules_per_string": 24,
+    "modules_total": 9288,
+    "project_source": "provenance/project_sources/podenzano_benchmark_golden.json",
+    "strings_total": 387
+  },
+  "pontecorvo": {
+    "inverters": [
+      {
+        "count": 16,
+        "id": "huawei_sun2000_215ktl_h0"
+      }
+    ],
+    "module": "canadian_solar_cs7n_660ms",
+    "module_source_status": "REALE_DATASHEET_CS7N_MS; VER_MAPPING_TESTUALE_CS7N_60MS_TO_CS7N_660MS",
+    "modules_per_string": 24,
+    "modules_total": 5136,
+    "project_source": "provenance/project_sources/pontecorvo_benchmark_golden.json",
+    "strings_total_estimated": 214
+  }
+}

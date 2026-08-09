@@ -1,0 +1,7 @@
+{
+  "case_id": "via_bidone_cad_3d_tetti",
+  "expected": {"collision_check": "PASS", "three_render_smoke": "PASS"},
+  "project": {"id": "q100-via-bidone", "n_moduli": 8, "setback_m": 0.5, "obstacle_clearance_m": 0.2},
+  "segments": [{"id": "VIA-BIDONE-R1", "pitch_degrees": 12, "azimuth_degrees": 180, "area_m2": 100, "polygon_m": [[0, 0], [10, 0], [10, 10], [0, 10]], "obstacles_m": [{"id": "CAMINO-1", "x_m": 7.8, "y_m": 7.8, "width_m": 0.8, "length_m": 0.8, "clearance_m": 0.2}]}],
+  "module": {"length_mm": 1722, "width_mm": 1134, "pmax_w": 440}
+}

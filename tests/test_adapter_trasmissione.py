@@ -65,10 +65,10 @@ def test_adapter_factory_e_stub_s2s_non_trasmettono():
     assert isinstance(adapter_for_channel("s2s"), AdmWebServiceS2S)
 
     stub = AdmWebServiceS2S()
-    with pytest.raises(NotImplementedError, match="XAdES-BES"):
-        stub.trasmetti(b"<xml/>", meta())
-    with pytest.raises(NotImplementedError, match="credenziali sandbox"):
-        stub.prepara_pacchetto(b"%PDF", b"<xml/>", meta())
+    outcome = stub.trasmetti(b"<xml/>", meta())
+    assert outcome.stato == "SEMESTRALE_PROVVISORIO_NON_TRASMISSIBILE"
+    package = stub.prepara_pacchetto(b"%PDF", b"<xml/>", meta())
+    assert package.manifest["validazione_xsd"] == "PROVVISORIO_SEMESTRALE_2026_NON_VALIDATO"
 
 
 def test_endpoint_pacchetto_spid_restituisce_zip_pdf_xml_istruzioni():
@@ -185,6 +185,6 @@ def test_endpoint_s2s_stub_resta_protetto_e_non_cambia_stato():
         assert client.post(f"/dichiarazioni/{declaration_id}/conferma", headers=cliente).json()["stato"] == "CONFERMATA"
 
         response = client.post(f"/dichiarazioni/{declaration_id}/trasmetti", headers=op)
-        assert response.status_code == 501
-        assert "S2S inDogana non implementato" in response.json()["detail"]
+        assert response.status_code == 503
+        assert "semestrale 2026" in response.json()["detail"]
         assert client.get(f"/dichiarazioni/{declaration_id}", headers=op).json()["stato"] == "CONFERMATA"

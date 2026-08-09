@@ -18,6 +18,8 @@ class Utente(Base):
     hash_pw = Column(String, nullable=True)
     titolare_id = Column(Integer, ForeignKey("titolari.id"), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    regime_fiscale_dichiarato = Column(String, nullable=True)
+    forma_soggetto_dichiarata = Column(String, nullable=True)
 
 
 class SessionToken(Base):
@@ -29,6 +31,39 @@ class SessionToken(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     expires_at = Column(DateTime, nullable=False)
     revoked_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente")
+
+
+class WebAuthnCredential(Base):
+    """Public FIDO2 credential; biometric material never enters this table."""
+
+    __tablename__ = "webauthn_credentials"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=False, index=True)
+    credential_id = Column(String, unique=True, nullable=False, index=True)
+    public_key = Column(Text, nullable=False)
+    sign_count = Column(Integer, nullable=False, default=0)
+    device_type = Column(String, nullable=True)
+    backed_up = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    last_used_at = Column(DateTime, nullable=True)
+
+    user = relationship("Utente", backref="webauthn_credentials")
+
+
+class WebAuthnChallenge(Base):
+    """Short-lived one-time server challenge for registration or login."""
+
+    __tablename__ = "webauthn_challenges"
+
+    id = Column(String, primary_key=True)
+    user_id = Column(Integer, ForeignKey("utenti.id"), nullable=True, index=True)
+    purpose = Column(String, nullable=False)
+    challenge = Column(String, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    used_at = Column(DateTime, nullable=True)
 
     user = relationship("Utente")
 
@@ -256,3 +291,27 @@ class AuditEvent(Base):
     attore_utente_id = Column(Integer, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
     payload_json = Column(Text, nullable=False)
+    hash_prev = Column(String, nullable=True)
+    hash_self = Column(String, nullable=False, index=True)
+
+
+class Delega(Base):
+    """Mandato per operare per conto del cliente; il documento non e' firmato dal software."""
+
+    __tablename__ = "deleghe_mandati"
+
+    id = Column(String, primary_key=True)
+    delegante_id = Column(String, nullable=False, index=True)
+    delegato_id = Column(String, nullable=False, index=True)
+    ente = Column(String, nullable=False, index=True)
+    tipi_pratica_json = Column(Text, nullable=False)
+    valida_da = Column(DateTime, nullable=False)
+    valida_a = Column(DateTime, nullable=False)
+    fonte = Column(String, nullable=False)
+    stato = Column(String, nullable=False, default="attiva", index=True)
+    documento_ref = Column(String, nullable=True)
+    riferimento = Column(String, nullable=True)
+    verificata_umanamente = Column(Boolean, nullable=False, default=False)
+    created_by = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)

@@ -1,0 +1,58 @@
+{
+  "id": "GS06_clean_layout_podenzano",
+  "site": "podenzano",
+  "asset_ref": "assets/3d/podenzano/podenzano.glb",
+  "roof_bounds": {
+    "x_min": 0,
+    "y_min": 0,
+    "x_max": 10,
+    "y_max": 10
+  },
+  "modules": [
+    {
+      "id": "M04",
+      "bbox": {
+        "x": 1.0,
+        "y": 1.0,
+        "w": 1.0,
+        "h": 1.6
+      },
+      "string": "S1"
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "O_far",
+      "bbox": {
+        "x": 5.0,
+        "y": 5.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "height_m": 0.8
+    }
+  ],
+  "rows": [
+    {
+      "id": "R_ok",
+      "pitch_to_next_m": 3.5,
+      "min_pitch_m": 3.1
+    }
+  ],
+  "strings": [
+    {
+      "id": "S1",
+      "module_count": 20
+    },
+    {
+      "id": "S2",
+      "module_count": 21
+    }
+  ],
+  "thresholds": {
+    "min_clearance_m": 0.6,
+    "max_string_module_delta": 2
+  },
+  "detections_attese": [],
+  "patch_set_atteso": []
+}

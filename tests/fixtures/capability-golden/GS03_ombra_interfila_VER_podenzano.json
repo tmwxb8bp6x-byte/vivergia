@@ -1,0 +1,42 @@
+{
+  "id": "GS03_ombra_interfila_VER_podenzano",
+  "site": "podenzano",
+  "asset_ref": "assets/3d/podenzano/podenzano.glb",
+  "roof_bounds": {
+    "x_min": 0,
+    "y_min": 0,
+    "x_max": 20,
+    "y_max": 20
+  },
+  "modules": [],
+  "obstacles": [],
+  "rows": [
+    {
+      "id": "R1",
+      "pitch_to_next_m": 2.4,
+      "min_pitch_m": 3.1,
+      "height_m": 1.1
+    }
+  ],
+  "strings": [],
+  "thresholds": {
+    "min_clearance_m": 0.6,
+    "max_string_module_delta": 2
+  },
+  "detections_attese": [
+    {
+      "capability_id": "ombra_interfila_VER",
+      "subject": "R1"
+    }
+  ],
+  "patch_set_atteso": [
+    {
+      "capability_id": "ombra_interfila_VER",
+      "actions": [
+        "increase_row_pitch",
+        "add_preview_annotation",
+        "mark_ver_review_required"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "nome": "VIVERGIA_Q100_RUNTIME_GRAPHICS",
+  "generated_at": "2026-08-09T09:13:24",
+  "golden_zip": "/Users/lorisflorio/Downloads/VIVERGIA-Q100-GOLDEN-DATASET-GRAFICA-FV-20260808-CLEAN.zip",
+  "golden_zip_present": true,
+  "stato": "VER",
+  "controlli": {
+    "collision_check": {
+      "controllo": "collision_check_runtime",
+      "stato": "PASS",
+      "violazioni": [],
+      "cartiglio": "BOZZA DA VALIDARE"
+    },
+    "screenshot_tavole": {
+      "controllo": "screenshot_tavole_d1_d8_runtime",
+      "stato": "VER",
+      "tavole": {
+        "D1": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 322,
+            "varianza_media": 19.82,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 11,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/generated-tavole/D1-unifilare.svg",
+          "evidence": "storage/q100-runtime/tavole/D1.png",
+          "generator": "disegni/unifilare_generatore.py",
+          "function": "graph_to_svg"
+        },
+        "D2": {
+          "stato": "VER",
+          "motivo": "sorgente runtime assente",
+          "source": "tests/fixtures/q100_d2_missing.svg",
+          "generator": "non presente",
+          "function": "VER"
+        },
+        "D3": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 713,
+            "varianza_media": 30.6,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 13,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/generated-tavole/D3-schema-quadri.svg",
+          "evidence": "storage/q100-runtime/tavole/D3.png",
+          "generator": "disegni/schemi_quadri.py",
+          "function": "quadri_to_svg"
+        },
+        "D4": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 1731,
+            "varianza_media": 37.07,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 11,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/generated-tavole/D4-layout-moduli.svg",
+          "evidence": "storage/q100-runtime/tavole/D4.png",
+          "generator": "disegni/layout_moduli.py",
+          "function": "layout_to_svg"
+        },
+        "D5": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 1221,
+            "varianza_media": 33.92,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 15,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/generated-tavole/D5-planimetria-elettrica.svg",
+          "evidence": "storage/q100-runtime/tavole/D5.png",
+          "generator": "disegni/planimetria_elettrica.py",
+          "function": "planimetria_elettrica_svg"
+        },
+        "D6": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 325,
+            "varianza_media": 20.68,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 8,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/generated-tavole/D6-strutturale.svg",
+          "evidence": "storage/q100-runtime/tavole/D6.png",
+          "generator": "strutturale/motore.py",
+          "function": "report_svg"
+        },
+        "D7": {
+          "stato": "PASS",
+          "pixel_check": {
+            "pixel_non_bianchi": 4800,
+            "varianza_media": 27.31,
+            "non_vuota": true
+          },
+          "bbox_check": "PASS",
+          "bbox": {
+            "count": 9,
+            "malformed": [],
+            "partial_overlaps": []
+          },
+          "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
+          "evidence": "storage/q100-runtime/tavole/D7.png",
+          "generator": "disegni/three_production.py",
+          "function": "_production_html"
+        },
+        "D8": {
+          "stato": "VER",
+          "bbox_check": "VER_PDF_NON_HTML_SVG",
+          "source": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+          "nota": "Il controllo screenshot stretto usa solo output SVG/HTML aperti da Playwright.",
+          "generator": "disegni/fascicolo_d8.py",
+          "function": "VER_PDF"
+        }
+      },
+      "cartiglio": "BOZZA DA VALIDARE"
+    },
+    "three_render_smoke": {
+      "controllo": "three_render_smoke_runtime",
+      "stato": "PASS",
+      "asset_count": 9,
+      "camera": "runtime pagina locale",
+      "pixel_check": {
+        "pixel_non_bianchi": 4800,
+        "varianza_media": 27.31,
+        "non_vuota": true
+      },
+      "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
+      "evidence": "storage/q100-runtime/via_bidone_three.png",
+      "cartiglio": "BOZZA DA VALIDARE"
+    },
+    "d8_via_sorgente": {
+      "controllo": "d8_via_sorgente",
+      "stato": "PASS_VIA_SORGENTE",
+      "sorgenti": {
+        "D1": "PASS",
+        "D3": "PASS",
+        "D4": "PASS",
+        "D5": "PASS",
+        "D6": "PASS",
+        "D7": "PASS"
+      },
+      "pdf": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+      "nota": "Il PDF non viene analizzato nel DOM: D8 eredita solo dalla validazione Playwright delle sorgenti SVG/HTML reali.",
+      "cartiglio": "BOZZA DA VALIDARE"
+    }
+  },
+  "casi": {
+    "via_bidone_cad_3d_tetti": {
+      "collision_check": {
+        "controllo": "collision_check_runtime",
+        "stato": "PASS",
+        "violazioni": [],
+        "cartiglio": "BOZZA DA VALIDARE"
+      },
+      "three_render_smoke": {
+        "controllo": "three_render_smoke_runtime",
+        "stato": "PASS",
+        "asset_count": 9,
+        "camera": "runtime pagina locale",
+        "pixel_check": {
+          "pixel_non_bianchi": 4800,
+          "varianza_media": 27.31,
+          "non_vuota": true
+        },
+        "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
+        "evidence": "storage/q100-runtime/via_bidone_three.png",
+        "cartiglio": "BOZZA DA VALIDARE"
+      },
+      "screenshot_tavole": {
+        "stato": "VER_NON_APPLICABILE",
+        "motivo": "caso golden contiene output grafici ma non input tavole completo eseguibile"
+      }
+    },
+    "dossena_regressione_d1_d8": {
+      "collision_check": {
+        "stato": "VER_INPUT_LAYOUT_NON_ASSOCIATO"
+      },
+      "three_render_smoke": {
+        "stato": "VER_INPUT_SCENA_NON_ASSOCIATO"
+      },
+      "screenshot_tavole": {
+        "controllo": "screenshot_tavole_d1_d8_runtime",
+        "stato": "VER",
+        "tavole": {
+          "D1": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 322,
+              "varianza_media": 19.82,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 11,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/generated-tavole/D1-unifilare.svg",
+            "evidence": "storage/q100-runtime/tavole/D1.png",
+            "generator": "disegni/unifilare_generatore.py",
+            "function": "graph_to_svg"
+          },
+          "D2": {
+            "stato": "VER",
+            "motivo": "sorgente runtime assente",
+            "source": "tests/fixtures/q100_d2_missing.svg",
+            "generator": "non presente",
+            "function": "VER"
+          },
+          "D3": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 713,
+              "varianza_media": 30.6,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 13,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/generated-tavole/D3-schema-quadri.svg",
+            "evidence": "storage/q100-runtime/tavole/D3.png",
+            "generator": "disegni/schemi_quadri.py",
+            "function": "quadri_to_svg"
+          },
+          "D4": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 1731,
+              "varianza_media": 37.07,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 11,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/generated-tavole/D4-layout-moduli.svg",
+            "evidence": "storage/q100-runtime/tavole/D4.png",
+            "generator": "disegni/layout_moduli.py",
+            "function": "layout_to_svg"
+          },
+          "D5": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 1221,
+              "varianza_media": 33.92,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 15,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/generated-tavole/D5-planimetria-elettrica.svg",
+            "evidence": "storage/q100-runtime/tavole/D5.png",
+            "generator": "disegni/planimetria_elettrica.py",
+            "function": "planimetria_elettrica_svg"
+          },
+          "D6": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 325,
+              "varianza_media": 20.68,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 8,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/generated-tavole/D6-strutturale.svg",
+            "evidence": "storage/q100-runtime/tavole/D6.png",
+            "generator": "strutturale/motore.py",
+            "function": "report_svg"
+          },
+          "D7": {
+            "stato": "PASS",
+            "pixel_check": {
+              "pixel_non_bianchi": 4800,
+              "varianza_media": 27.31,
+              "non_vuota": true
+            },
+            "bbox_check": "PASS",
+            "bbox": {
+              "count": 9,
+              "malformed": [],
+              "partial_overlaps": []
+            },
+            "source": "storage/q100-runtime/via_bidone_three/modello-3d-three.html",
+            "evidence": "storage/q100-runtime/tavole/D7.png",
+            "generator": "disegni/three_production.py",
+            "function": "_production_html"
+          },
+          "D8": {
+            "stato": "VER",
+            "bbox_check": "VER_PDF_NON_HTML_SVG",
+            "source": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+            "nota": "Il controllo screenshot stretto usa solo output SVG/HTML aperti da Playwright.",
+            "generator": "disegni/fascicolo_d8.py",
+            "function": "VER_PDF"
+          }
+        },
+        "cartiglio": "BOZZA DA VALIDARE"
+      },
+      "d8_via_sorgente": {
+        "controllo": "d8_via_sorgente",
+        "stato": "PASS_VIA_SORGENTE",
+        "sorgenti": {
+          "D1": "PASS",
+          "D3": "PASS",
+          "D4": "PASS",
+          "D5": "PASS",
+          "D6": "PASS",
+          "D7": "PASS"
+        },
+        "pdf": "storage/fascicoli/dossena/anteprima-fascicolo-completo.pdf",
+        "nota": "Il PDF non viene analizzato nel DOM: D8 eredita solo dalla validazione Playwright delle sorgenti SVG/HTML reali.",
+        "cartiglio": "BOZZA DA VALIDARE"
+      }
+    }
+  },
+  "hard_limits": [
+    "Solo grafica/CAD/3D",
+    "Output BOZZA DA VALIDARE",
+    "Nessuna firma, trasmissione, deposito o bancabilita' automatica"
+  ],
+  "cartiglio": "BOZZA DA VALIDARE"
+}

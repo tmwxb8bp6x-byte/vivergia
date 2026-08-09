@@ -16,7 +16,7 @@ def _text_width(text: str, size: float) -> float:
 
 
 def _symbol(out: list[str], symbol: str, x: float, y: float, label: str, detail: str = "") -> None:
-    out.append(f'<use href="#{symbol}" x="{x - 28:.1f}" y="{y - 28:.1f}" width="56" height="56"/>')
+    out.append(f'<use data-q100-type="symbol:{label}" data-q100-bbox="{x - 28:.1f},{y - 28:.1f},56,56" href="#{symbol}" x="{x - 28:.1f}" y="{y - 28:.1f}" width="56" height="56"/>')
     out.append(f'<text x="{x:.1f}" y="{y - 40:.1f}" text-anchor="middle" font-size="10" font-weight="700">{escape(label)}</text>')
     if detail:
         out.append(f'<text x="{x:.1f}" y="{y + 42:.1f}" text-anchor="middle" font-size="8" fill="#176b3a">{escape(detail)}</text>')
@@ -72,17 +72,17 @@ def planimetria_elettrica_svg(layout: dict[str, Any], calcoli: dict[str, Any] | 
         points = " ".join(f"{roof_x + (x - origin_x) * scale:.1f},{roof_y + (y - origin_y) * scale:.1f}" for x, y in polygon)
         clip_id = f"d5-clip-{segment['id']}"
         out.append(f'<defs><clipPath id="{clip_id}"><polygon points="{points}"/></clipPath></defs>')
-        out.append(f'<polygon points="{points}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
+        out.append(f'<polygon data-q100-type="roof:{segment["id"]}" data-q100-bbox="{roof_x:.1f},{roof_y:.1f},{roof_w:.1f},{roof_h:.1f}" points="{points}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
     else:
         clip_id = ""
-        out.append(f'<rect x="{roof_x}" y="{roof_y}" width="{roof_w}" height="{roof_h}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
+        out.append(f'<rect data-q100-type="roof:{segment["id"]}" data-q100-bbox="{roof_x:.1f},{roof_y:.1f},{roof_w:.1f},{roof_h:.1f}" x="{roof_x}" y="{roof_y}" width="{roof_w}" height="{roof_h}" fill="#eef3f5" stroke="#394b59" stroke-width="2"/>')
     out.append(f'<text x="{roof_x:.1f}" y="{roof_y - 10:.1f}" font-size="11" font-weight="700">{escape(segment["id"])} · moduli D4: {layout["module_count_placed"]}</text>')
     if clip_id:
         out.append(f'<g clip-path="url(#{clip_id})">')
     for module in segment["modules"]:
         mx = roof_x + (module["x_m"] - origin_x) * scale
         my = roof_y + (module["y_m"] - origin_y) * scale
-        out.append(f'<rect x="{mx:.1f}" y="{my:.1f}" width="{module["width_m"] * scale:.1f}" height="{module["length_m"] * scale:.1f}" fill="#1e78a8" stroke="#0d3851" stroke-width="1"/>')
+        out.append(f'<rect data-q100-type="module:{module["id"]}" data-q100-bbox="{mx:.1f},{my:.1f},{module["width_m"] * scale:.1f},{module["length_m"] * scale:.1f}" x="{mx:.1f}" y="{my:.1f}" width="{module["width_m"] * scale:.1f}" height="{module["length_m"] * scale:.1f}" fill="#1e78a8" stroke="#0d3851" stroke-width="1"/>')
     if clip_id:
         out.append('</g>')
 

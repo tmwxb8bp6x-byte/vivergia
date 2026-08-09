@@ -1,0 +1,39 @@
+{
+  "id": "vivergia_posa_tetto_terreno_reale_index_20260809",
+  "purpose": "Dare al motore un punto reale e un frame di coordinate per appoggiare future geometrie reali su GLB terreno. Non contiene tetti/moduli inventati.",
+  "frames": [
+    {
+      "site": "podenzano",
+      "frame": "placement_frames/podenzano_pose_frame.json",
+      "terrain_glb": "assets/terrain/podenzano/podenzano.glb",
+      "anchor_local_m": {
+        "x": 0.00027403297837041854,
+        "y": 5.8702819165387095e-05
+      }
+    },
+    {
+      "site": "pontecorvo",
+      "frame": "placement_frames/pontecorvo_pose_frame.json",
+      "terrain_glb": "assets/terrain/pontecorvo/pontecorvo.glb",
+      "anchor_local_m": {
+        "x": 0.000374373747035861,
+        "y": -0.0004948005080223083
+      }
+    }
+  ],
+  "geometry_status": {
+    "podenzano_roof_polygon": "VER_NON_DISPONIBILE",
+    "podenzano_module_positions": "VER_POSIZIONI_PUNTUALI_NON_DISPONIBILI",
+    "pontecorvo_roof_polygon": "VER_NON_DISPONIBILE",
+    "pontecorvo_module_positions": "VER_POSIZIONI_PUNTUALI_NON_DISPONIBILI"
+  },
+  "not_included": [
+    "resa_bancabile",
+    "firma",
+    "invio",
+    "deposito",
+    "poligoni inventati",
+    "moduli inventati"
+  ],
+  "output": "BOZZA_DA_VALIDARE_PROFESSIONISTA"
+}

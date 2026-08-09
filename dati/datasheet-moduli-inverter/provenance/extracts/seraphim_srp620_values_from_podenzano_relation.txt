@@ -1,0 +1,4 @@
+Podenzano relazione generale - allegato datasheet Seraphim SRP-615/620/625/630-BTZ-BG.
+SRP-620-BTZ-BG Front STC: Pmp 620 W; Voc 56.04 V; Isc 13.95 A; Vmp 46.76 V; Imp 13.26 A.
+Temperature coefficients: Pmax -0.30 %/C; Voc -0.25 %/C; Isc +0.046 %/C.
+Application conditions: Maximum system voltage 1500 V DC; series fuse 25 A; operating temp -40/+85 C.

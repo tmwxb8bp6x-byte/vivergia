@@ -1,0 +1,50 @@
+### DPA — ACCORDO SUL TRATTAMENTO DEI DATI PERSONALI (art. 28 GDPR) — «Vivergia» / IUVANO S.R.L.S.
+### BOZZA A STRUTTURA STANDARD (art. 28 Reg. UE 2016/679). NON è un testo verbatim di Rognoni:
+### il dossier ne indica la NECESSITA' (nomina responsabile esterno) ma non forniva un modello.
+### => è il pezzo da far confermare per primo all'Avv. Rognoni a settembre. Dati IUVANO inseriti.
+================================================================================
+
+TRA
+- Il Cliente/Utente che aderisce alla Piattaforma, in qualità di TITOLARE DEL TRATTAMENTO ("Titolare");
+E
+- IUVANO S.R.L.S., sede legale in Corso Sebastopoli 219, 10137 Torino (TO), C.F./P.IVA 13491190016, PEC iuvanosrls@pec.it, esercente la piattaforma «Vivergia», in qualità di RESPONSABILE DEL TRATTAMENTO ("Responsabile").
+
+PREMESSO che il Titolare utilizza la Piattaforma per la predisposizione/gestione di documenti e pratiche e che, a tal fine, il Responsabile tratta dati personali per conto del Titolare, le Parti convengono quanto segue.
+
+ART. 1 — OGGETTO E DURATA
+Il presente Accordo disciplina il trattamento dei dati personali svolto dal Responsabile per conto del Titolare nell'ambito dei servizi della Piattaforma. Ha durata pari a quella del rapporto contrattuale principale e cessa con esso.
+
+ART. 2 — NATURA, FINALITA', DATI E INTERESSATI
+- Finalità: erogazione dei servizi tecnologici di predisposizione/compilazione documenti e gestione delle pratiche richieste dal Titolare.
+- Natura: raccolta, registrazione, organizzazione, conservazione, elaborazione, trasmissione (ove autorizzata), cancellazione.
+- Tipi di dati: dati anagrafici e di contatto, dati identificativi, dati relativi alle pratiche; eventuali categorie particolari solo se strettamente necessarie e su istruzione del Titolare.
+- Categorie di interessati: il Titolare e/o i soggetti indicati dal Titolare nelle pratiche.
+
+ART. 3 — OBBLIGHI DEL RESPONSABILE
+Il Responsabile: (a) tratta i dati solo su istruzione documentata del Titolare; (b) garantisce la riservatezza (persone autorizzate vincolate a segretezza); (c) adotta misure di sicurezza adeguate ex art. 32 GDPR (v. Allegato Sicurezza); (d) assiste il Titolare; (e) non trasferisce i dati a terzi/Paesi extra-UE senza istruzione/garanzie adeguate; (f) mette a disposizione le informazioni necessarie a dimostrare il rispetto degli obblighi.
+
+ART. 4 — SUB-RESPONSABILI
+Il Titolare autorizza il Responsabile a ricorrere a sub-responsabili (es. hosting/cloud) che offrano garanzie adeguate e siano vincolati agli stessi obblighi del presente Accordo. Il Responsabile informa il Titolare di eventuali modifiche, consentendo opposizione motivata.
+
+ART. 5 — ASSISTENZA AL TITOLARE
+Il Responsabile assiste il Titolare, con misure tecniche e organizzative adeguate, nel dare seguito alle richieste di esercizio dei diritti degli interessati (artt. 15-22), nonché negli obblighi di sicurezza, notifica delle violazioni, valutazione d'impatto (DPIA) e consultazione preventiva (artt. 32-36).
+
+ART. 6 — VIOLAZIONI DEI DATI (DATA BREACH)
+Il Responsabile notifica al Titolare senza ingiustificato ritardo ogni violazione dei dati personali di cui venga a conoscenza, fornendo le informazioni utili agli adempimenti del Titolare.
+
+ART. 7 — CANCELLAZIONE O RESTITUZIONE
+Al termine del trattamento, secondo la scelta del Titolare, il Responsabile cancella o restituisce i dati e cancella le copie esistenti, salvo obblighi di conservazione di legge.
+
+ART. 8 — REGISTRI, AUDIT E ISPEZIONI
+Il Responsabile tiene il registro delle attività di trattamento svolte per conto del Titolare e consente/contribuisce ad audit e ispezioni ragionevoli condotti dal Titolare o da un incaricato.
+
+ART. 9 — TRASFERIMENTI EXTRA-UE
+Eventuali trasferimenti fuori dallo Spazio Economico Europeo avvengono solo in presenza di garanzie adeguate ex Capo V GDPR (es. clausole contrattuali tipo).
+
+ART. 10 — MISURE DI SICUREZZA (Allegato)
+Misure coerenti con l'architettura della Piattaforma: elaborazione lato server, controllo degli accessi e autenticazione, cifratura in transito e a riposo, registrazione delle operazioni (audit log), minimizzazione, backup, segregazione ambienti. I dati inseriti per l'elaborazione tramite strumenti di IA non sono utilizzati per l'addestramento di modelli pubblici di terze parti.
+
+FORO: Torino (salve competenze inderogabili).
+
+--------------------------------------------------------------------------------
+NOTA: struttura standard art. 28 GDPR predisposta per partire; PRIORITARIO farla validare/integrare dall'Avv. Rognoni a settembre.
